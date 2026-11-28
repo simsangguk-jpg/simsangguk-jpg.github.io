@@ -438,11 +438,25 @@
       if (w >= 3 && w <= 5) return '08:00';
       return '';
     }
+    function moveKind(d) {
+      var cur = shiftState(d);
+      var prev = shiftState(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+      if (cur.isWork && !prev.isWork) return 'in';
+      if (cur.isWork && prev.isWork) return 'stay';
+      if (!cur.isWork && prev.isWork) return 'out';
+      return 'rest';
+    }
     function nextWorkLabel(from) {
       for (var i = 1; i <= 40; i++) {
         var d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
-        var st = shiftState(d);
-        if (st.isWork) return md(d) + '(' + DAYS[d.getDay()] + ')' + (goTime(d) ? ' ' + goTime(d) : '');
+        if (moveKind(d) === 'in') return md(d) + '(' + DAYS[d.getDay()] + ')' + (goTime(d) ? ' ' + goTime(d) : '');
+      }
+      return '—';
+    }
+    function nextLeaveLabel(from) {
+      for (var i = 0; i <= 20; i++) {
+        var d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+        if (moveKind(d) === 'out') return md(d) + '(' + DAYS[d.getDay()] + ')';
       }
       return '—';
     }
@@ -454,6 +468,7 @@
     function renderShift() {
       var now = new Date();
       var st = shiftState(now);
+      var mk = moveKind(now);
       var box = $('wShift'), main = $('shMain'), pips = $('shPips'), next = $('shNext'), note = $('shNote');
 
       box.className = 'sh ' + (st.isWork ? 'work' : (st.override === 'vacation' ? '' : 'rest'));
@@ -461,16 +476,23 @@
       if (st.override === 'vacation') {
         main.innerHTML = '오늘 <b>휴가</b>';
       } else {
-        main.innerHTML = '오늘 <b>' + st.label + '</b> · ' + st.dayInBlock + '/' + (st.blockLen || 5) + '일차';
+        var tag = mk === 'in' ? ' (출근일)' : (mk === 'stay' ? ' (부대 상주)' : (mk === 'out' ? ' (퇴근일)' : ''));
+        main.innerHTML = '오늘 <b>' + st.label + '</b> · ' + st.dayInBlock + '/' + (st.blockLen || 5) + '일차' + tag;
       }
 
       var n = st.blockLen || 0, html = '';
       for (var i = 1; i <= n; i++) html += '<i class="' + (i <= st.dayInBlock ? 'on' : '') + '"></i>';
       pips.innerHTML = html;
 
-      if (st.isWork) {
+      if (mk === 'in') {
         var t = goTime(now);
-        next.textContent = '오늘 ' + (t ? t + ' 출근' : '출근') + ' · 휴식까지 ' + Math.max(1, n - st.dayInBlock + 1) + '일';
+        next.textContent = '🚗 오늘 ' + (t ? t + ' 출근' : '출근') + ' · 퇴근일 ' + nextLeaveLabel(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+        note.textContent = '';
+      } else if (mk === 'stay') {
+        next.textContent = '🏕️ 부대 상주 중 · 퇴근일 ' + nextLeaveLabel(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+        note.textContent = '';
+      } else if (mk === 'out') {
+        next.textContent = '🏠 오늘 퇴근일(파주 복귀) · 다음 출근 ' + nextWorkLabel(now);
         note.textContent = '';
       } else {
         next.textContent = '다음 출근 ' + nextWorkLabel(now);
@@ -555,7 +577,10 @@
       var wx = WX_CAL[k] || '';
       $('wmTitle').textContent = '📂 ' + (+p[1]) + '/' + (+p[2]) + '(' + DAYS[dt.getDay()] + ')' + (wx ? ' ' + wx : '');
       var lab = st.override === 'vacation' ? '🟣 휴가' : (st.isWork ? '🔴 근무' : '🟢 휴식');
+      var mk = moveKind(dt);
+      var mkTag = mk === 'in' ? '🚗 출근일(부대 투입)' : (mk === 'stay' ? '🏕️ 부대 상주' : (mk === 'out' ? '🏠 퇴근일(파주 복귀)' : ''));
       var mHtml = '<span class="wm-tag">' + lab + (st.blockLen ? ' ' + st.dayInBlock + '/' + st.blockLen + '일차' : '') + '</span>' +
+        (mkTag ? '<span class="wm-tag">' + mkTag + '</span>' : '') +
         '<span class="wm-tag">초과근무 ' + ot + '시간</span>';
       if (hol) mHtml += '<span class="wm-tag hol">🇰🇷 ' + hol + '</span>';
       $('wmMeta').innerHTML = mHtml;
