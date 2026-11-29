@@ -492,7 +492,9 @@
         next.textContent = '🏕️ 부대 상주 중 · 퇴근일 ' + nextLeaveLabel(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
         note.textContent = '';
       } else if (mk === 'out') {
-        next.textContent = '🏠 오늘 퇴근일(파주 복귀) · 다음 출근 ' + nextWorkLabel(now);
+        var ldow = now.getDay();
+        var ltm = (ldow === 5) ? '16:00 퇴근' : (ldow >= 1 && ldow <= 4 ? '17:30 퇴근' : '파주 복귀');
+        next.textContent = '🏠 오늘 퇴근일(' + ltm + ') · 다음 출근 ' + nextWorkLabel(now);
         note.textContent = '';
       } else {
         next.textContent = '다음 출근 ' + nextWorkLabel(now);
