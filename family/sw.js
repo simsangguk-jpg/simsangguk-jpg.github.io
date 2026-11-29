@@ -1,10 +1,10 @@
-/* 우리가족포털 Service Worker · V18 (2026-11-23 · 아빠 전용 가족 회원 관리)
+/* 우리가족포털 Service Worker · V21 (2026-11-29 · 아이들 위치·동선 지도)
    - /family/ 범위만 담당한다(상국포털 본체 캐시와 섞이지 않게 별도 캐시 이름 사용)
    - install 단계에서 확장 모듈 + v10.css/v10.js 까지 모두 프리캐시한다
    - 화면(HTML)은 네트워크 우선: 새로 배포한 내용이 앱에서도 바로 뜨도록
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시
 */
-const SW_VERSION = 'family-portal-v20d-2026-11-28';
+const SW_VERSION = 'family-portal-v21-2026-11-29';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 const PRECACHE = [
   './',
@@ -21,6 +21,7 @@ const PRECACHE = [
   './v17.js',
   './admin12.js',
   './v20_profile.js',
+  './v21_locmap.js',
   './v10.css',
   './family_feed.json',
   './manifest.webmanifest',

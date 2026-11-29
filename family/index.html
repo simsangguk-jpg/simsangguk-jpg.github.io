@@ -1197,7 +1197,9 @@ function emptyDB() {
     /* V2 추가 노드 — 기존 노드는 그대로 두고 새 기능만 덧붙인다 */
     chat: {}, letters: {}, letterRead: {}, notices: {}, noticeAck: {}, diary: {}, dyc: {}, money: {},
     /* V17 추가 노드 — 용돈 요청·맡긴 돈·저 잘했어요 */
-    mnReq: {}, mnKeep: {}, mnCfg: {}, praise: {}, praiseCm: {}
+    mnReq: {}, mnKeep: {}, mnCfg: {}, praise: {}, praiseCm: {},
+    /* V21 추가 노드 — 위치 동선 이력 { memberId: [ {lat,lng,place,time,ts,date} ] } */
+    locHistory: {}
   };
 }
 function fetchDB() {
@@ -1292,6 +1294,33 @@ function mergeDoc(local, remote) {
     if (rd > ld) out.morningBrief = rb;
     else if (ld > rd) out.morningBrief = lb;
     else if (recAt(rb) >= recAt(lb)) out.morningBrief = rb;
+  }
+  /* 📍V21 위치 동선 이력(locHistory)은 기기마다 자기 위치를 쌓는 배열이라
+     '최신 하나만' 남기면 다른 기기가 남긴 동선이 사라진다. 합집합으로 합친다. */
+  var lh = local.locHistory, rh = remote.locHistory;
+  if (isObj(lh) || isObj(rh)) {
+    var outLH = {}, ids = {};
+    Object.keys(lh || {}).forEach(function (k) { ids[k] = 1; });
+    Object.keys(rh || {}).forEach(function (k) { ids[k] = 1; });
+    Object.keys(ids).forEach(function (k) {
+      var A = Array.isArray((lh || {})[k]) ? lh[k] : [];
+      var B = Array.isArray((rh || {})[k]) ? rh[k] : [];
+      var seen = {}, all = [];
+      A.concat(B).forEach(function (p) {
+        if (!p || typeof p.lat !== 'number' || typeof p.lng !== 'number') return;
+        var key = Math.round((p.ts || 0) / 60000) + '|' + Number(p.lat).toFixed(4) + '|' + Number(p.lng).toFixed(4);
+        if (seen[key]) {
+          /* 같은 지점이 양쪽에 있으면 장소명은 있는 쪽을 남긴다(주소가 늦게 온 기기 대비) */
+          if (!seen[key].place && p.place) seen[key].place = p.place;
+          return;
+        }
+        seen[key] = p; all.push(p);
+      });
+      all.sort(function (x, y) { return (x.ts || 0) - (y.ts || 0); });
+      if (all.length > 60) all = all.slice(all.length - 60);
+      if (all.length) outLH[k] = all;
+    });
+    out.locHistory = outLH;
   }
   return out;
 }
@@ -2804,6 +2833,10 @@ function pushFromPos(pos) {
     addr: (prev && prev.addr) || '', at: now, auto: autoShare ? 1 : 0
   };
   autoLastPush = now;
+  /* 📍V21: 최신 위치(live)와 별도로, 움직인 곳만 동선 이력에 남긴다(그 사람의 기기가 자기 몫을 남김) */
+  try {
+    if (window.FAMROUTE && window.FAMROUTE.record) window.FAMROUTE.record(ME.id, lat, lon, (prev && prev.addr) || '', now);
+  } catch (e) {}
   renderLive();
   renderLocSummary();
   autoShareUI();
@@ -2817,6 +2850,10 @@ function geocodeLive(lat, lon) {
     var l = DOC.live[ME.id];
     if (!l) return;
     l.addr = addr;
+    /* 📍V21: 늦게 온 주소로 동선 이력의 빈 장소명을 채운다 */
+    try {
+      if (window.FAMROUTE && window.FAMROUTE.setPlace) window.FAMROUTE.setPlace(ME.id, lat, lon, addr);
+    } catch (e) {}
     renderLive();
     renderLocSummary();
     renderMap();
@@ -4091,5 +4128,6 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 <script src="./v20_profile.js?v=23"></script>
+<script src="./v21_locmap.js?v=1"></script>
 </body>
 </html>

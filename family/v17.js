@@ -892,6 +892,7 @@
     'v17MoneyCard',    /* 💰 용돈 한눈에 */
     'v10EtaCard',      /* 도착 알림 */
     'v10LocCard',      /* 가족 위치 */
+    'v21LocCard',      /* 📍 아이들 위치·동선 지도 */
     'v9PodCard'        /* 오늘의 대표사진 */
   ];
   function hitTotals(v) {
