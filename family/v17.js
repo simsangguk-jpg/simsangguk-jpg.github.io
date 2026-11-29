@@ -932,12 +932,13 @@
     if (hitTimer) clearTimeout(hitTimer);
     hitTimer = setTimeout(flushHits, 8000);
   }
+  var FAM_ORDER_KEY = 'sgf_home_last_order_v1';
+  var SESSION_HOME_ORDER = null;
   function orderHome() {
     var home = $('view-home');
     var v = V9();
     if (!home || !v) return;
     if (v.layout.autoHits === false) return;         /* 수동(홈 꾸미기) 순서를 존중 */
-    if (now() - (lastHitAt || 0) < 1400) return;     /* 방금 누른 카드가 손가락 밑에서 튀지 않게 */
     var kids = Array.prototype.filter.call(home.children, function (el) {
       if (!el || el.nodeType !== 1 || !el.id) return false;
       if (el.id === 'v10Hero') return false;
@@ -945,14 +946,38 @@
       return true;
     });
     if (kids.length < 2) return;
-    var t = hitTotals(v);
-    var desired = kids.slice().sort(function (a, b) {
-      var ha = Number(t[a.id]) || 0, hb = Number(t[b.id]) || 0;
-      if (ha !== hb) return hb - ha;
-      var ia = DEFAULT_HOME.indexOf(a.id), ib = DEFAULT_HOME.indexOf(b.id);
-      if (ia < 0) ia = 900; if (ib < 0) ib = 900;
-      return ia - ib;
-    });
+    if (!SESSION_HOME_ORDER) {
+      var t = hitTotals(v);
+      var target = kids.slice().sort(function (a, b) {
+        var ha = Number(t[a.id]) || 0, hb = Number(t[b.id]) || 0;
+        if (ha !== hb) return hb - ha;
+        var ia = DEFAULT_HOME.indexOf(a.id), ib = DEFAULT_HOME.indexOf(b.id);
+        if (ia < 0) ia = 900; if (ib < 0) ib = 900;
+        return ia - ib;
+      }).map(function (el) { return el.id; });
+      var prev = [];
+      try { prev = JSON.parse(localStorage.getItem(FAM_ORDER_KEY) || '[]') || []; } catch (e) { prev = []; }
+      var cur = prev.filter(function (id) { return target.indexOf(id) >= 0; });
+      target.forEach(function (id) { if (cur.indexOf(id) < 0) cur.push(id); });
+      var rankMap = {};
+      target.forEach(function (id, idx) { rankMap[id] = idx; });
+      var moved = {};
+      for (var i = 0; i < cur.length - 1; i++) {
+        var a = cur[i], b = cur[i + 1];
+        if (moved[a] || moved[b]) continue;
+        if (rankMap[b] < rankMap[a]) {
+          cur[i] = b; cur[i + 1] = a;
+          moved[a] = 1; moved[b] = 1;
+        }
+      }
+      SESSION_HOME_ORDER = cur.slice();
+      try { localStorage.setItem(FAM_ORDER_KEY, JSON.stringify(SESSION_HOME_ORDER)); } catch (e) {}
+    }
+    var byId = {};
+    kids.forEach(function (el) { byId[el.id] = el; });
+    var desired = [];
+    SESSION_HOME_ORDER.forEach(function (id) { if (byId[id]) desired.push(byId[id]); });
+    kids.forEach(function (el) { if (desired.indexOf(el) < 0) desired.push(el); });
     var same = desired.every(function (el, i) { return el === kids[i]; });
     if (same) return;
     var frag = document.createDocumentFragment();
@@ -1002,6 +1027,7 @@
     if (!on && !(v.layout.order && v.layout.order.length)) v.layout.order = currentOrder();
     save();
     if (after) after();
+    SESSION_HOME_ORDER = null;
     orderHome();
     toast(on ? '🔥 인기순 자동정렬을 켰어요 · 많이 쓰는 칸이 위로 와요'
              : '🪄 지금 순서로 고정했어요 · 홈 꾸미기에서 바꿀 수 있어요');
