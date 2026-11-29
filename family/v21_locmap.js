@@ -21,11 +21,12 @@
   'use strict';
 
   var LS_OPEN = 'sgf_v21_open_v1';
-  var MAX_PTS = 60;                    /* 구성원별 보관 개수(최근 60건) */
-  var KEEP_MS = 7 * 86400000;          /* 최근 7일 */
+  var MAX_PTS = 120;                   /* 구성원별 보관 개수(최근 120건) */
+  var KEEP_MS = 14 * 86400000;         /* 최근 14일 */
   var SAME_M = 150;                    /* 같은 자리로 보는 거리 */
   var MOVE_M = 250;                    /* 이만큼 움직이면 남긴다 */
-  var MIN_MS = 5 * 60000;              /* 5분이 지나면 남긴다 */
+  var MIN_MS = 5 * 60000;              /* 이동 시 5분 간격 */
+  var STAY_MS = 30 * 60000;            /* 같은 자리여도 30분마다 시간·위치 점 찍기 */
   var COLORS = ['#2F6F9E', '#12905F', '#B0863F'];
 
   var F = null, ON = false;
@@ -127,7 +128,7 @@
     var last = arr.length ? arr[arr.length - 1] : null;
     var dist = last ? distM(last.lat, last.lng, lat, lon) : Infinity;
     var dt = last ? ts - (last.ts || 0) : Infinity;
-    if (last && dist < SAME_M) return false;                       /* 같은 자리 — 시각만 흐른 것 */
+    if (last && dist < SAME_M && dt < STAY_MS) return false;       /* 같은 자리 — 30분 미만이면 생략, 30분마다 점 찍기 */
     if (last && dist < MOVE_M && dt < MIN_MS) return false;        /* 잔떨림 — 남기지 않는다 */
     var place = '';
     if (addr && (!last || dist < 200)) place = addr;               /* 바로 옆이면 지금 주소를 그대로 */
