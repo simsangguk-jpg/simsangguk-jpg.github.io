@@ -13,6 +13,11 @@
 </head>
 <body>
 <div class="hdr">상국포털 · 390 × 844 (폰 화면)</div>
-<div class="wrap"><iframe src="./index.html?v=86preview" title="상국포털 390 미리보기"></iframe></div>
+<div class="wrap"><iframe id="pf" title="상국포털 390 미리보기"></iframe></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || String(Date.now());
+  document.getElementById('pf').src = './index.html?v=' + encodeURIComponent(v);
+</script>
 </body>
 </html>
