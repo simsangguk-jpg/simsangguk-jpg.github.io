@@ -7,7 +7,7 @@
      이제 대체 화면은 현재 버전 캐시에서만 꺼낸다.
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시로 대체
 */
-const SW_VERSION = 'sangguk-portal-v25-2026-11-30';
+const SW_VERSION = 'sangguk-portal-v26-2026-11-30';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
@@ -48,21 +48,25 @@ self.addEventListener('fetch', (e) => {
 
   if (isNavigation) {
     e.respondWith((async () => {
-      try {
-        const res = await fetch(req, { cache: 'no-store' });
+      const c = await caches.open(SW_VERSION);
+      const hit = await c.match(req) || await c.match('./index.html');
+      const netPromise = fetch(req, { cache: 'no-store' }).then(async (res) => {
         if (res && res.ok) {
-          try {
-            const c = await caches.open(SW_VERSION);
-            await c.put(req, res.clone());
-          } catch (err) {}
+          try { await c.put(req, res.clone()); } catch (err) {}
         }
         return res;
+      });
+      if (hit) {
+        e.waitUntil(netPromise.catch(() => {}));
+        return hit;
+      }
+      try {
+        return await netPromise;
       } catch (err) {
         /* 오프라인 대체: 현재 버전 캐시에 있는 화면만 쓴다(옛 캐시는 이미 지웠다) */
         try {
-          const c = await caches.open(SW_VERSION);
-          const hit = await c.match(req) || await c.match(OFFLINE_HTML);
-          if (hit) return hit;
+          const off = await c.match(OFFLINE_HTML);
+          if (off) return off;
         } catch (err2) {}
         return new Response(
           '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">' +
@@ -85,14 +89,19 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  e.respondWith(
-    fetch(req, { cache: 'no-store' }).catch(async () => {
-      try {
-        const c = await caches.open(SW_VERSION);
-        const hit = await c.match(req);
-        if (hit) return hit;
-      } catch (err) {}
-      return fetch(req, { cache: 'reload' });
-    })
-  );
+  e.respondWith((async () => {
+    const c = await caches.open(SW_VERSION);
+    const hit = await c.match(req);
+    const netPromise = fetch(req, { cache: 'no-store' }).then(async (res) => {
+      if (res && res.ok) {
+        try { await c.put(req, res.clone()); } catch (err) {}
+      }
+      return res;
+    });
+    if (hit) {
+      e.waitUntil(netPromise.catch(() => {}));
+      return hit;
+    }
+    return netPromise;
+  })());
 });
