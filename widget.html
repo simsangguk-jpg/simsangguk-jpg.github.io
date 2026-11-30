@@ -371,8 +371,9 @@
     function setShiftOverride(k, type) {
       try {
         var o = JSON.parse(localStorage.getItem(OV_KEY) || '{}') || {};
-        if (!type) delete o[k];
-        else o[k] = type;
+        /* V85 — '기본 규칙'은 항목을 지우지 않고 base 로 남긴다(기기 간 동기화에서 되살아나지 않게) */
+        if (!type || type === 'base') o[k] = { type: 'base', at: Date.now() };
+        else o[k] = { type: type, at: Date.now() };
         localStorage.setItem(OV_KEY, JSON.stringify(o));
       } catch (e) {}
     }
