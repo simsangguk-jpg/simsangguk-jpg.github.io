@@ -884,6 +884,18 @@
     F = FAM; ON = true;
     build();
     pinTop();
+    /* 홈 꾸미기(수동 순서)·인기순 정렬 어느 쪽이 돌아도 배너는 히어로 바로 아래에 남는다 */
+    try {
+      var home = $('view-home');
+      if (home && global.MutationObserver) {
+        var q = false;
+        new MutationObserver(function () {
+          if (q) return;
+          q = true;
+          setTimeout(function () { q = false; try { pinTop(); } catch (e) { } }, 0);
+        }).observe(home, { childList: true });
+      }
+    } catch (e) { }
     var pos = savedPos();
     if (pos) { if (!st.label) labelOf(pos.lat, pos.lng).then(function (s) { if (s) { st.label = s; setLabel('📍 ' + s, false); } }); }
   }
