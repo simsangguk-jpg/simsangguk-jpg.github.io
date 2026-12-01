@@ -637,7 +637,7 @@
         }).join('') +
       '</div>' +
       '<div class="v22-bn-ask">' +
-        '<input id="v22BnInput" type="text" maxlength="60" placeholder="예: 매콤한 거 먹고 싶어 / 아이들과 실내 갈 곳" autocomplete="off">' +
+        '<input id="v22BnInput" type="text" maxlength="60" placeholder="예: 매콤한 거 먹고 싶어" autocomplete="off">' +
         '<button type="button" data-v22="ask" data-q="" id="v22BnGo">찾기</button>' +
       '</div>' +
       '<div class="v22-bn-st" id="v22BnStat">질문을 누르면 지금 위치에서 찾아 드려요</div>';
