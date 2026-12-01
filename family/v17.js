@@ -942,6 +942,8 @@
     var kids = Array.prototype.filter.call(home.children, function (el) {
       if (!el || el.nodeType !== 1 || !el.id) return false;
       if (el.id === 'v10Hero') return false;
+      /* V22 배너는 히어로 바로 아래에 고정 — 인기순 정렬이 내리지 않는다 */
+      if (el.id === 'v22AroundBanner') return false;
       if (el.classList && el.classList.contains('v9-editbar')) return false;
       return true;
     });
@@ -979,10 +981,19 @@
     SESSION_HOME_ORDER.forEach(function (id) { if (byId[id]) desired.push(byId[id]); });
     kids.forEach(function (el) { if (desired.indexOf(el) < 0) desired.push(el); });
     var same = desired.every(function (el, i) { return el === kids[i]; });
-    if (same) return;
+    if (same) { pinBanner(home); return; }
     var frag = document.createDocumentFragment();
     desired.forEach(function (el) { frag.appendChild(el); });
     home.appendChild(frag);
+    pinBanner(home);
+  }
+  /* V22 배너를 히어로 바로 아래로 되돌린다 */
+  function pinBanner(home) {
+    var b = document.getElementById('v22AroundBanner');
+    if (!b || b.parentNode !== home) return;
+    var hero = document.getElementById('v10Hero');
+    var anchor = (hero && hero.parentNode === home) ? hero.nextElementSibling : home.firstElementChild;
+    if (anchor !== b) home.insertBefore(b, anchor || home.firstElementChild);
   }
   /* 홈 꾸미기 시트 맨 위에 '인기순 자동정렬' 스위치를 넣는다.
      (헤더의 🪄 버튼은 숨은 #v9Decorate 를 대신 눌러 주므로, 시트가 열린 뒤에 끼워 넣는다) */
@@ -1016,6 +1027,7 @@
     return Array.prototype.filter.call(home.children, function (el) {
       if (!el || el.nodeType !== 1 || !el.id) return false;
       if (el.id === 'v10Hero') return false;
+      if (el.id === 'v22AroundBanner') return false;
       if (el.classList && el.classList.contains('v9-editbar')) return false;
       return true;
     }).map(function (el) { return el.id; });

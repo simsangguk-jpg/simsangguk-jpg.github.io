@@ -619,6 +619,8 @@ body::after{
   .sky .c4,.sky .c5{display:none}
 }
 </style>
+<!-- V22 · 고급 UI(색은 그대로, 만듦새만) — 위 <style> 뒤에 와서 이긴다 -->
+<link rel="stylesheet" href="./v22_pro.css?v=1">
 <div class="saving-bar" id="savingBar"></div>
 
 <!-- ============ 부팅 ============ -->
@@ -704,6 +706,9 @@ body::after{
     <section id="view-home">
       <!-- ===== V8 ① 우리가족 달력 + 가족 경험치 배너 (cal7.js 가 채운다) ===== -->
       <div id="famCalBanner"></div>
+
+      <!-- ===== V22 ⓪ 🍽️ 오늘 뭐 먹고 싶어요? — 내 위치 기준 주변 맛집·놀거리 (v22_around.js) ===== -->
+      <div id="v22AroundBanner"></div>
 
       <!-- ===== V8 ② 지금 우리 가족 위치 (HOME8 이 가족별 주변 맛집·카페·명소 칩을 붙인다) ===== -->
       <div class="card" id="v10LocCard">
@@ -1010,7 +1015,7 @@ body::after{
 <script src="./home9.js?v=20c"></script>
 <script src="./hist11.js?v=2"></script>
 <script src="./v10.js?v=21"></script>
-<script src="./v17.js?v=4"></script>
+<script src="./v17.js?v=5"></script>
 <script src="./admin12.js?v=1"></script>
 <script>
 (function () {
@@ -4129,5 +4134,6 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script src="./v20_profile.js?v=23"></script>
 <script src="./v21_locmap.js?v=1"></script>
+<script src="./v22_around.js?v=1"></script>
 </body>
 </html>
