@@ -21,10 +21,10 @@
 
   var F = null, ON = false;
   var LS_POS = 'sgf22_pos_v1';
-  var LS_CACHE = 'sgf22_cache_v2';
+  var LS_CACHE = 'sgf22_cache_v3';
   var TTL = 20 * 60 * 1000;
   var GEM_HOST = 'https://generativelanguage.googleapis.com/v1beta';
-  var AI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-3-flash-preview'];
+  var AI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3-flash-preview'];
 
   var st = {
     open: false, busy: false, q: '', kind: 'all',
@@ -688,6 +688,16 @@
       var dd = (typeof p.lat === 'number') ? meters(st.coords.lat, st.coords.lng, p.lat, p.lng) : 9e9;
       return { p: p, score: score, d: dd };
     }).sort(function (a, b) { return (a.score - b.score) || (a.d - b.d); });
+    var hasSpecificFood = kw.some(function (w) { return !/^(오늘|뭐|먹지|먹고|싶어|맛집|밥|식사|점심|저녁|주변|가까운|추천|좋아|좋은|곳|어디)$/.test(w); });
+    var matchedCount = list.filter(function (x) { return x.score < 0; }).length;
+    if (hasSpecificFood && matchedCount === 0 && info.intent === 'food') {
+      return osmSearch(q).then(function (r) {
+        if (r && r.places && r.places.length) return r;
+        var out0 = list.slice(0, 5).map(function (x) { return x.p; });
+        st.note = pack.label + ' 생활권 기본 목록이에요(정확한 "' + q + '" 검색은 지도 버튼을 눌러 주세요).';
+        return { places: out0, sources: [], mode: 'pack' };
+      });
+    }
     var out = list.slice(0, 5).map(function (x) { return x.p; });
     st.note = far
       ? pack.label + ' 기준이에요 — 지금 위치와 30km 이상 떨어져 있어 가까운 생활권 정보로 안내해요.'
@@ -753,9 +763,11 @@
       contents: [{ role: 'user', parts: [{ text: userPrompt(q, label, Date.now()) }] }],
       systemInstruction: { parts: [{ text: sysPrompt() }] }
     };
-    var tools = {};
-    tools[toolKey] = {};
-    body.tools = [tools];
+    if (toolKey) {
+      var tools = {};
+      tools[toolKey] = {};
+      body.tools = [tools];
+    }
     body.generationConfig = { temperature: 0.25, maxOutputTokens: 2600 };
     var init = {
       method: 'POST', cache: 'no-store',
@@ -765,7 +777,7 @@
     var ctrl = null, t = null;
     if (global.AbortController) {
       ctrl = new AbortController(); init.signal = ctrl.signal;
-      t = setTimeout(function () { try { ctrl.abort(); } catch (e) { } }, 26000);
+      t = setTimeout(function () { try { ctrl.abort(); } catch (e) { } }, 22000);
     }
     return fetch(GEM_HOST + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), init)
       .then(function (r) {
@@ -791,27 +803,28 @@
   function aiSearch(q) {
     var key = (global.FAM9AI && global.FAM9AI.key) ? global.FAM9AI.key() : '';
     if (!key) { var e0 = new Error('AI 키 없음'); e0.noKey = true; return Promise.reject(e0); }
+    /* 1차: google_search 도구를 지원하는 경우 시도, 429/400/404 시 도구 없이 최신 3.x 모델로 바로 전환 */
+    var attempts = [
+      { model: 'gemini-3.5-flash-lite', tool: 'google_search' },
+      { model: 'gemini-3.5-flash-lite', tool: null },
+      { model: 'gemini-3.6-flash', tool: null },
+      { model: 'gemini-3.8-flash', tool: null },
+      { model: 'gemini-3-flash-preview', tool: null }
+    ];
     var i = 0;
     function next(lastErr) {
-      if (i >= AI_MODELS.length) return Promise.reject(lastErr || new Error('모든 모델 실패'));
-      var model = AI_MODELS[i++];
-      return aiCall(key, model, 'google_search', q, st.label).then(function (j) {
+      if (i >= attempts.length) return Promise.reject(lastErr || new Error('모든 모델 실패'));
+      var cur = attempts[i++];
+      return aiCall(key, cur.model, cur.tool, q, st.label).then(function (j) {
         var txt = pickText(j);
         var obj = parseJson(txt);
         if (!obj || !obj.places || !obj.places.length) {
           var e = new Error('근거 있는 결과 없음'); e.empty = true; throw e;
         }
-        return normalizeAi(obj, j);
+        var out = normalizeAi(obj, j);
+        if (!cur.tool) st.note = 'Gemini AI 추천이에요 (실시간 영업·가격은 아래 네이버·카카오 지도로 한 번 더 확인해 주세요).';
+        return out;
       }).catch(function (e) {
-        /* 도구 이름이 다른 버전(gemini-2.0 이전)이면 google_search_retrieval 로 한 번 더 */
-        var toolIssue = /tool|google_search|not supported|unknown name|invalid/i.test(String(e && e.message));
-        if (toolIssue && (e.status === 400 || e.status === 404)) {
-          return aiCall(key, model, 'google_search_retrieval', q, st.label).then(function (j) {
-            var obj = parseJson(pickText(j));
-            if (!obj || !obj.places || !obj.places.length) { var e2 = new Error('근거 있는 결과 없음'); e2.empty = true; throw e2; }
-            return normalizeAi(obj, j);
-          }).catch(function () { return next(e); });
-        }
         return next(e);
       });
     }
