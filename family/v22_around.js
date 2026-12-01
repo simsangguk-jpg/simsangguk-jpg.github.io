@@ -802,10 +802,8 @@
       var needLabel = !st.label || c.src === 'gps' || c.src === 'last';
       return (needLabel ? labelOf(c.lat, c.lng) : Promise.resolve(st.label)).then(function (lb) {
         if (lb) st.label = lb;
-        if (!st.label) st.label = c.src === 'home' ? '파주시 다율동' : '내 위치';
-        if (c.src === 'home' || c.src === 'last') {
-          st.label += c.src === 'home' ? ' (마지막 확인 위치)' : '';
-        }
+        if (!st.label) st.label = c.src === 'home' ? '파주시 다율동 (집)' : '내 위치';
+        if (c.src === 'last') st.label += ' (마지막 확인 위치)';
         setLabel('📍 ' + st.label, true);
         var k = cacheKey();
         var hit = cacheGet(k);
