@@ -7,7 +7,7 @@
      이제 대체 화면은 현재 버전 캐시에서만 꺼낸다.
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시로 대체
 */
-const SW_VERSION = 'sangguk-portal-v37-2026-12-01';
+const SW_VERSION = 'sangguk-portal-v38-2026-12-01';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
