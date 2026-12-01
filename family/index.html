@@ -232,8 +232,9 @@ main{padding:14px 14px 6px}
 .modal .m-body img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
 .modal .m-foot{color:#fff;font-size:12.5px;margin-top:10px;line-height:1.5}
 .modal .m-foot .loves{display:flex;align-items:center;gap:8px;margin-top:8px}
-.sheet{position:fixed;inset:0;z-index:95;background:rgba(10,14,18,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet-inner{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + var(--safe-b));max-height:88vh;overflow-y:auto;animation:up .22s ease}
+.sheet{position:fixed;inset:0;z-index:95;background:rgba(10,14,18,.45);display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
+.sheet-inner{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:10px 16px calc(16px + var(--safe-b));max-height:88vh;overflow-y:auto;overscroll-behavior:contain;animation:up .22s ease;will-change:transform}
+.sheet-grab{width:42px;height:4.5px;border-radius:99px;background:#CBD5E1;margin:0 auto 10px;touch-action:none}
 @keyframes up{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
 .sheet h3{font-size:15px;font-weight:800;margin:0 0 4px}
 .sheet .sdesc{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5}
@@ -3047,12 +3048,21 @@ function setStatus(s, eta, memo, msg) {
 }
 
 function openSheet(html) {
-  $('sheetInner').innerHTML = html;
-  $('sheet').classList.remove('hidden');
+  var inn = $('sheetInner'), sh = $('sheet');
+  inn.style.transition = '';
+  inn.style.transform = '';
+  sh.style.background = '';
+  inn.innerHTML = '<div class="sheet-grab" aria-hidden="true"></div>' + html;
+  inn.scrollTop = 0;
+  sh.classList.remove('hidden');
 }
 function closeSheet() {
-  $('sheet').classList.add('hidden');
-  $('sheetInner').innerHTML = '';
+  var inn = $('sheetInner'), sh = $('sheet');
+  sh.classList.add('hidden');
+  sh.style.background = '';
+  inn.style.transition = '';
+  inn.style.transform = '';
+  inn.innerHTML = '';
 }
 
 function etaSheet() {
@@ -3778,6 +3788,56 @@ function wire() {
   $('sheet').addEventListener('click', function (e) {
     if (e.target === $('sheet') || e.target.closest('[data-sheet-close]')) closeSheet();
   });
+  (function () {
+    var sh = $('sheet'), inn = $('sheetInner');
+    if (!sh || !inn) return;
+    var drag = null;
+    inn.addEventListener('touchstart', function (e) {
+      if (sh.classList.contains('hidden') || e.touches.length !== 1) { drag = null; return; }
+      var t = e.touches[0], rect = inn.getBoundingClientRect();
+      var atTop = inn.scrollTop <= 1;
+      var inHead = (t.clientY - rect.top) <= 84 || !!(e.target && e.target.closest && e.target.closest('.sheet-grab,.v22-sh-head'));
+      if (!atTop && !inHead) { drag = null; return; }
+      drag = { sx: t.clientX, sy: t.clientY, t0: Date.now(), dy: 0, active: false, force: inHead };
+    }, { passive: true });
+    inn.addEventListener('touchmove', function (e) {
+      if (!drag || e.touches.length !== 1) return;
+      var t = e.touches[0], dy = t.clientY - drag.sy, dx = t.clientX - drag.sx;
+      if (!drag.active) {
+        if (dy < 8 || Math.abs(dx) > Math.abs(dy)) {
+          if (dy < -8 || Math.abs(dx) > 12) drag = null;
+          return;
+        }
+        if (!drag.force && inn.scrollTop > 1) { drag = null; return; }
+        drag.active = true;
+        inn.style.transition = 'none';
+      }
+      if (drag.active && dy > 0) {
+        if (e.cancelable) e.preventDefault();
+        drag.dy = dy;
+        inn.style.transform = 'translateY(' + dy + 'px)';
+        sh.style.background = 'rgba(10,14,18,' + Math.max(0.08, 0.45 * (1 - dy / 360)).toFixed(2) + ')';
+      }
+    }, { passive: false });
+    function endDrag() {
+      if (!drag) return;
+      var d = drag; drag = null;
+      if (!d.active) return;
+      var dt = Date.now() - d.t0;
+      if (d.dy > 75 || (d.dy > 32 && dt < 280)) {
+        inn.style.transition = 'transform .18s ease-out';
+        inn.style.transform = 'translateY(100%)';
+        sh.style.background = 'rgba(10,14,18,0)';
+        setTimeout(function () { closeSheet(); }, 180);
+      } else {
+        inn.style.transition = 'transform .18s ease-out';
+        inn.style.transform = 'translateY(0)';
+        sh.style.background = '';
+      }
+    }
+    inn.addEventListener('touchend', endDrag, { passive: true });
+    inn.addEventListener('touchcancel', endDrag, { passive: true });
+  })();
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeSheet(); closePhoto(); }
   });
