@@ -21,7 +21,7 @@
 
   var F = null, ON = false;
   var LS_POS = 'sgf22_pos_v1';
-  var LS_CACHE = 'sgf22_cache_v1';
+  var LS_CACHE = 'sgf22_cache_v2';
   var TTL = 20 * 60 * 1000;
   var GEM_HOST = 'https://generativelanguage.googleapis.com/v1beta';
   var AI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-3-flash-preview'];
@@ -144,19 +144,31 @@
     });
   }
 
-  /* ---------------------------------------------------------------- ③ 질문 분류 */
-  function kindsFor(q) {
-    var s = String(q || '');
-    var food = /(먹|맛집|점심|저녁|아침|배고|국밥|고기|매콤|매운|순대|샤브|중식|짬뽕|짜장|칼국수|초밥|회|한식|분식|국수|찌개|갈비|보쌈|치킨|피자|밥)/.test(s);
-    var cafe = /(카페|디저트|커피|빵|케이크|베이커리)/.test(s);
-    var play = /(놀|갈 ?곳|나들이|여행|실내|바깥|체험|박물관|키즈|아이들과|아이랑|애랑|주말|산책|공원)/.test(s);
+  /* ---------------------------------------------------------------- ③ 질문 의도 분류 */
+  function detectIntent(q) {
+    var s = String(q || '').trim();
+    if (/(스키|보드|스키장|눈썰매|리프트|슬로프)/.test(s)) return { intent: 'ski', kinds: ['ski'], label: '스키장' };
+    if (/(바다|해수욕장|해변|바닷가|갯벌|서해|동해|오션뷰|물놀이|등대|해넘이)/.test(s)) return { intent: 'sea', kinds: ['sea'], label: '가까운 바다' };
+    if (/(배\s*아|배탈|복통|위염|장염|설사|구토|속\s*안|소화|감기|열\b|기침|목\s*아|내과|이비인후과|소아과|가정의학과)/.test(s)) {
+      return { intent: 'medical_internal', kinds: ['medical_internal'], label: '내과·가정의학과' };
+    }
+    if (/(허리|척추|디스크|어깨|무릎|관절|발목|손목|골절|신경외과|정형외과|재활|한의원|도수)/.test(s)) {
+      return { intent: 'medical_spine', kinds: ['medical_spine'], label: '신경외과·정형외과' };
+    }
+    if (/(병원|의원|치과|피부과|안과|산부인과|비뇨기과|응급실|약국|진료|아파|아프|통증)/.test(s)) {
+      return { intent: 'medical_other', kinds: ['medical_internal', 'medical_spine'], label: '가까운 병원·약국' };
+    }
+    var food = /(먹|맛집|점심|저녁|아침|배고|식당|국밥|고기|매콤|매운|순대|샤브|중식|짬뽕|짜장|칼국수|초밥|회|한식|분식|국수|찌개|갈비|보쌈|치킨|피자|밥)/.test(s);
+    var cafe = /(카페|디저트|커피|빵|케이크|베이커리|브런치)/.test(s);
+    var play = /(놀|갈 ?곳|나들이|여행|실내|바깥|체험|박물관|키즈|아이들과|아이랑|애랑|주말|산책|공원|찜질방|온천|워터파크)/.test(s);
     var out = [];
     if (food) out.push('food');
     if (cafe) out.push('cafe');
     if (play) out.push('play');
-    if (!out.length) out = ['food', 'cafe', 'play'];
-    return out;
+    if (!out.length) return { intent: 'general', kinds: ['general'], label: s || '주변 장소' };
+    return { intent: out.length === 1 ? out[0] : 'multi', kinds: out, label: out.join('·') };
   }
+  function kindsFor(q) { return detectIntent(q).kinds; }
   function keywords(q) {
     return String(q || '').split(/[\s,.·!?~]+/).filter(function (w) { return w.length >= 2; });
   }
@@ -398,8 +410,194 @@
           src: 'https://www.siksinhot.com/theme/magazine/10138', srcName: '식신 연천 전곡 추천'
         }
       ]
+    },
+    {
+      id: 'paju_med', label: '파주 다율동·운정 병원', lat: 37.7341, lng: 126.7305,
+      places: [
+        {
+          n: '운정더편한내과의원', c: '내과·가정의학과·신경과', kind: 'medical_internal', lat: 37.7343, lng: 126.7279,
+          addr: '경기 파주시 청암로 79, 504~507호 (다율동)',
+          rate: '메드노트 평점 4.8 · 방문 후기 35건',
+          menu: [['화요일 야간진료', '09:00~20:00'], ['월·목·금', '09:00~18:00'], ['수·토요일', '09:00~13:00'], ['내과 전문의', '2명 · 초음파·검진']],
+          good: ['내과 전문의 2명 세심한 진료 · 다율동 바로 근처', '화요일 저녁 8시까지·토요일도 진료해 이용 편함'],
+          bad: ['수요일은 오전 진료(13시 마감)만 운영', '주차·건물 진입 확인 필요'],
+          feat: ['초음파영상진단기·골밀도검사기·건강검진'],
+          warn: ['수요일 오후 휴진 · 방문 전 전화 확인 권장'],
+          wait: { w: '평일 10~20분', e: '토요일 15~30분' },
+          tags: ['내과', '배아픔', '복통', '감기', '다율동'],
+          src: 'https://mednote.kr/hospital/53564/%EC%9A%B4%EC%A0%95%EB%8D%94%ED%8E%B8%ED%95%9C%EB%82%B4%EA%B3%BC%EC%9D%98%EC%9B%90/', srcName: '메드노트 병원정보'
+        },
+        {
+          n: '최신내과의원', c: '내과 (위염·장염·감기)', kind: 'medical_internal', lat: 37.7340, lng: 126.7276,
+          addr: '경기 파주시 청암로 75, 상상메디컬프라자 505~509호 (다율동)',
+          rate: '캐시닥·메드노트 평점 4.8 · 인증 후기 36건',
+          menu: [['월·화·수·금', '09:00~18:00 (점심 13~14시)'], ['목·토요일', '09:00~13:00'], ['일요일·공휴일', '10:00~14:00'], ['전화', '031-943-1010']],
+          good: ['“원장님이 이야기를 잘 들어주고 설명이 쉽다”, “주사를 안 아프게 놓는다” 후기 다수', '주말(토·일)·공휴일에도 오전 진료 운영'],
+          bad: ['점심시간(13:00~14:00) 확인 필요', '대기 인원이 몰릴 때 있음'],
+          feat: ['내과 전문의 · 일요일·공휴일 진료'],
+          warn: ['목요일은 오후 휴진(13시 마감) · 전화 확인 권장'],
+          wait: { w: '평일 10~20분', e: '주말 15~30분' },
+          tags: ['내과', '위염', '장염', '식도염', '배탈', '일요일진료'],
+          src: 'https://cashdoc.me/hospital/A2119558/%EC%B5%9C%EC%8B%A0%EB%82%B4%EA%B3%BC%EC%9D%98%EC%9B%90', srcName: '캐시닥 후기'
+        },
+        {
+          n: '야당연세내과의원', c: '내과', kind: 'medical_internal', lat: 37.7131, lng: 126.7606,
+          addr: '경기 파주시 경의로 1080, 명동프라자 301호 (야당동)',
+          rate: '캐시닥 평점 4.8 · 후기 43건',
+          menu: [['화요일', '09:00~19:00'], ['토요일', '진료 운영'], ['위치', '야당역 150m 인근']],
+          good: ['의사·간호사가 친절하고 설명이 자세하다는 후기', '야당역 바로 앞이라 접근성 좋음'],
+          bad: ['환자가 많아 대기시간이 길 수 있음'],
+          feat: ['야당역 인근 · 평일·토요일 진료'],
+          warn: ['점심시간·접수 마감은 방문 전 확인'],
+          wait: { w: '평일 15~25분', e: '주말 20~35분' },
+          tags: ['내과', '운정', '야당역'],
+          src: 'https://cashdoc.me/hospital/list/%EC%9A%B4%EC%A0%95-%EB%82%B4%EA%B3%BC', srcName: '캐시닥 운정 내과'
+        },
+        {
+          n: '운정척신경외과의원', c: '신경외과·정형외과·통증', kind: 'medical_spine', lat: 37.7122, lng: 126.7595,
+          addr: '경기 파주시 경의로 1066, 야당중앙타워 302·304~306호 (야당동)',
+          rate: '카카오 평점 5.0 · 구글 4.5 · 네이버 리뷰 191건',
+          menu: [['월~금', '09:00~19:00 (점심 13~14시)'], ['토요일', '09:00~14:00'], ['일요일', '휴진'], ['전화', '031-935-6475']],
+          good: ['“원장님이 섬세하고 친절하게 진료해 목·허리 통증이 많이 좋아졌다” 후기', '예약·주차·물리치료 연계가 깔끔하다는 평'],
+          bad: ['비급여 주사·도수치료는 비용 사전 확인 권장'],
+          feat: ['신경외과·정형외과·마취통증의학과·재활 · 야당역 1번 출구 195m'],
+          warn: ['당일 예약·접수 마감 시간 전화 확인'],
+          wait: { w: '평일 10~20분', e: '토요일 15~30분' },
+          tags: ['허리', '신경외과', '목통증', '디스크', '야당'],
+          src: 'https://www.orthoguidekr.com/paju-car-accident', srcName: '파주 병원 비교'
+        },
+        {
+          n: '운정바른정형외과의원', c: '정형외과·척추·관절·통증', kind: 'medical_spine', lat: 37.7340, lng: 126.7276,
+          addr: '경기 파주시 청암로 75, 상상메디컬프라자 501~504호 (다율동)',
+          rate: '메드노트 평점 4.9 · 방문 후기 48건',
+          menu: [['월요일 야간', '09:00~20:00'], ['화~금', '09:00~19:00'], ['토요일', '09:00~14:00'], ['도수치료 참고', '9~15만 / 충격파 8~10만']],
+          good: ['“원장님 설명이 상세하고 직원이 친절하다” 평가 다수', '다율동 바로 옆 건물 + C-arm 신경치료·도수재활센터 보유'],
+          bad: ['비급여 치료 전 비용 안내 확인 필요'],
+          feat: ['정형외과 전문의 · 척추·관절·수부·소아정형'],
+          warn: ['일요일 휴진 · 접수 마감 확인'],
+          wait: { w: '평일 10~20분', e: '토요일 15~25분' },
+          tags: ['허리', '정형외과', '관절', '어깨', '무릎', '다율동'],
+          src: 'https://mednote.kr/hospital/53569/%EC%9A%B4%EC%A0%95%EB%B0%94%EB%A5%B8%EC%A0%95%ED%98%95%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90/', srcName: '메드노트 병원정보'
+        },
+        {
+          n: '운정365정형외과의원', c: '정형외과·신경외과·내과', kind: 'medical_spine', lat: 37.7219, lng: 126.7376,
+          addr: '경기 파주시 청암로17번길 53, 4층 401~405호 (목동동)',
+          rate: '메드노트 평점 4.9 · 방문 후기 51건',
+          menu: [['월·목·금', '09:00~19:00'], ['토요일', '09:00~18:00'], ['일요일', '09:00~13:00'], ['전화', '031-937-8365']],
+          good: ['“과잉 진료 없이 적정 치료하고 물리치료가 체계적이다” 후기 다수', '토·일요일 모두 진료해 주말 통증 시 유용'],
+          bad: ['화·수요일 휴진 여부 반드시 전화 확인 필요'],
+          feat: ['정형외과 전문의 · 엑스레이·체외충격파·도수운동클리닉'],
+          warn: ['방문 전 당일 진료 여부 전화 확인 권장'],
+          wait: { w: '평일 10~20분', e: '주말 15~30분' },
+          tags: ['허리', '신경외과', '정형외과', '주말진료', '목동동'],
+          src: 'https://mednote.kr/hospital/53561/%EC%9A%B4%EC%A0%95365%EC%A0%95%ED%98%95%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90/', srcName: '메드노트 병원정보'
+        }
+      ]
     }
   ];
+
+  var REGIONAL_PLACES = {
+    ski: [
+      {
+        n: '곤지암리조트 스키장', c: '수도권 스키장 · 가족·초중급 인기', kind: 'ski', lat: 37.3385, lng: 127.2951,
+        addr: '경기 광주시 도척면 도척윗로 278',
+        rate: '수도권 대표 스키장 · 시간제 리프트권',
+        menu: [['4시간권 정상가', '주중 81,000원 / 주말 96,000원'], ['권종', '2시간·4시간·6시간 시간제'], ['개장 참고', '12월 초순 순차 개장(모바일 예약)'], ['문의', '031-8026-5780']],
+        good: ['도착한 시간부터 2·4·6시간 골라 탈 수 있어 아이 컨디션 맞추기 최고', '강습자 전용 초급 슬로프 + 보호자 쉼터 분리'],
+        bad: ['주말·방학 시즌엔 미리 모바일 예약을 안 하면 대기·매진 가능', '자연설보다 제설 의존 시 설질 편차'],
+        feat: ['무료 주차 · 모바일 티켓 발권 · 직영 스키학교'],
+        warn: ['당일 포함 7일 이내 온라인 사전 예약 권장', '방문 전 실시간 개장 슬로프·기상 확인'],
+        wait: { w: '평일 한산', e: '주말 매표·리프트 15~30분' },
+        src: 'https://reservation.konjiamresort.co.kr/view/guideDetail.do?num=05', srcName: '곤지암리조트 공식'
+      },
+      {
+        n: '엘리시안 강촌 스키장', c: '전철·차량 모두 편한 스키장', kind: 'ski', lat: 37.8172, lng: 127.5880,
+        addr: '강원 춘천시 남산면 북한강변길 688',
+        rate: '슬로프 10면(초중급 8면) · 백양리역 직결',
+        menu: [['4시간권(25/26 기준)', '대인 주중 72,000원 / 주말 85,000원'], ['소인 4시간권', '주중 58,000원 / 주말 68,000원'], ['전철', '경춘선 백양리역(무료 순환셔틀)']],
+        good: ['전체 10면 중 8면이 초급·중급이라 초보자와 가족이 부담 없이 타기 좋음', '파주/서울 북부에서 외곽순환·춘천고속도로 진입이 비교적 수월'],
+        bad: ['상급자용 긴 슬로프 비중은 적은 편', '주말 야간 귀가 시 경춘선·고속도로 정체 주의'],
+        feat: ['직영 스키학교 · 렌탈 · 눈썰매(스노우힐&펀파크)'],
+        warn: ['방문 전 개장 슬로프 수와 셔틀 시간표 확인'],
+        wait: { w: '평일 0~10분', e: '주말 10~25분' },
+        src: 'https://domestictravel.co.kr/ski-resorts-near-seoul/', srcName: '수도권 스키장 비교'
+      },
+      {
+        n: '비발디파크 스키월드', c: '대규모 스키장 · 스노위랜드', kind: 'ski', lat: 37.6453, lng: 127.6819,
+        addr: '강원 홍천군 서면 한치골길 262',
+        rate: '구글 4.5(893) · 슬로프 10면 · 심야 운영',
+        menu: [['운영시간(정상 시)', '08:00~22:30 (시즌 심야 새벽 3시)'], ['가족 놀거리', '스노위랜드(눈썰매)·오션월드·사우나'], ['문의', '1588-4888']],
+        good: ['슬로프 규모가 크고 스노위랜드·숙박·식당 인프라가 한곳에 다 있음', '심야까지 운영해 체류형·당일 모두 선택 폭 넓음'],
+        bad: ['파주에서 거리가 꽤 있어(약 1시간 40분~2시간) 당일치기는 일찍 출발 필요', '성수기 주말 주차·렌탈 대기 김'],
+        feat: ['리프트·곤돌라·무빙워크 10기 · 서울/경기 셔틀'],
+        warn: ['월요일 심야 휴장 여부 및 시즌 리프트 요금 사전 확인'],
+        wait: { w: '평일 5~15분', e: '주말 20~40분' },
+        src: 'https://www.sonohotelsresorts.com/vp/', srcName: '비발디파크 공식'
+      },
+      {
+        n: '지산 포레스트 리조트', c: '대인·소인 통합요금 · 야간 스키', kind: 'ski', lat: 37.2170, lng: 127.3449,
+        addr: '경기 이천시 마장면 지산로 267',
+        rate: '슬로프 10면(주 7·보조 3) · 야간/심야',
+        menu: [['4시간권 정상가', '주중 75,000원 / 주말 92,000원'], ['온라인 할인 시', '주중 약 56,200원 / 주말 69,000원'], ['운영', '주간 09~17시 / 야간 18:30~24시']],
+        good: ['대인·소인 요금 구분을 없애 가족 계산이 단순하고 온라인 할인이 큼', '어린이 스키학교 선택지가 다양함'],
+        bad: ['수도권 남부(이천)라 파주에서는 영동·수도권제2순환 이동 시간 확인 필요'],
+        feat: ['초·중급 위주 넓은 슬로프 · 셔틀 운영'],
+        warn: ['시즌 개장일·온라인 예매 할인율 사전 확인'],
+        wait: { w: '평일 5~10분', e: '주말 15~30분' },
+        src: 'https://domestictravel.co.kr/ski-resorts-near-seoul/', srcName: '수도권 스키장 비교'
+      }
+    ],
+    sea: [
+      {
+        n: '강화도 동막해수욕장', c: '서해 바다 · 갯벌·해안데크·일몰', kind: 'sea', lat: 37.5936, lng: 126.4581,
+        addr: '인천 강화군 화도면 해안남로 1481',
+        rate: '파주에서 가장 가까운 대표 바다 · 무료 갯벌',
+        menu: [['공영주차장', '1일 2,000원 (시간제한 없음)'], ['갯벌·모래놀이', '무료 · 갈매기 새우깡 체험'], ['산책', '해안 데크길 · 분오리돈대(차 3분)']],
+        good: ['파주에서 차로 1시간 안팎으로 가장 부담 없이 다녀올 수 있는 바다', '공영주차장(2천원)·화장실·데크길이 깔끔하게 붙어 있어 아이와 산책하기 좋음'],
+        bad: ['서해 특성상 썰물 때는 바닷물이 멀리 빠지고 갯벌이 펼쳐짐(물때 확인 필요)', '주말 오후엔 주차장 만차 빠름'],
+        feat: ['밀물 때 물멍·일몰 / 썰물 때 게·갯벌 관찰'],
+        warn: ['겨울 바닷바람 매우 강함(방풍 자켓 필수) · 물때표 확인 권장'],
+        wait: { w: '평일 여유', e: '주말 오전 주차 권장' },
+        src: 'https://okload.tistory.com/600', srcName: '동막해변 주차·이용 후기'
+      },
+      {
+        n: '영종도 을왕리해수욕장', c: '백사장 · 솔밭 산책 · 조개구이', kind: 'sea', lat: 37.4455, lng: 126.3730,
+        addr: '인천 중구 용유서로302번길 16-15',
+        rate: '구글 4.4(126) · 넓은 백사장·솔숲',
+        menu: [['공영주차장', '유료(최초 30분 400원대~소액)'], ['즐길거리', '넓은 모래사장 · 솔숲 산책 · 해변 카페'], ['먹거리', '칼국수 · 조개구이']],
+        good: ['갯벌보다 고운 백사장이 넓게 펼쳐져 있어 “바다 보러 왔다”는 느낌이 확실함', '주변 오션뷰 대형 카페·음식점이 많아 식사까지 한 번에 해결'],
+        bad: ['바다 앞 호객행위·식당 가격대는 호불호(후기 보고 선택 추천)', '주말 일몰 시간대 영종대교·해변 도로 정체'],
+        feat: ['연중무휴 상시 개방 · 일몰 명소'],
+        warn: ['일몰 1시간 전 도착 추천 · 방한 대비'],
+        wait: { w: '평일 여유', e: '주말 오후 주차 혼잡' },
+        src: 'https://exa.ai/library/places?ids=nhghx4h375p%2C4f4hrqxtty8', srcName: '을왕리해변 위치·후기'
+      },
+      {
+        n: '영종도 선녀바위해변', c: '기암괴석 · 조용한 일몰 바다', kind: 'sea', lat: 37.4397, lng: 126.3782,
+        addr: '인천 중구 선녀바위로 60 (을왕동)',
+        rate: '구글 4.3(568) · 용유 3경 · 조용한 해변',
+        menu: [['입장', '상시 개방 · 무료'], ['주차', '인근 노상·을왕리 공영주차장 이용'], ['포인트', '선녀바위 기암 + 낙조 사진']],
+        good: ['을왕리 바로 옆인데 훨씬 한적하고 바위·파도 풍경이 멋지다는 후기', '일몰 시각에 맞춰 가면 선녀바위와 노을을 함께 담기 좋음'],
+        bad: ['백사장이 크지 않고 갯바위 구간은 미끄러워 아이 주의 필요'],
+        feat: ['드라이브 코스 · 조용한 산책·사진'],
+        warn: ['해 질 무렵 갯바위 미끄럼 주의'],
+        wait: { w: '평일 여유', e: '주말 일몰 전후 혼잡' },
+        src: 'https://nagaja.kr/along/west-coast-north', srcName: '서해안 일몰 명소'
+      },
+      {
+        n: '시흥 오이도 빨강등대 · 황새바위길', c: '방파제 산책 · 야경·전망대', kind: 'sea', lat: 37.3453, lng: 126.6873,
+        addr: '경기 시흥시 오이도로 170 (정왕동)',
+        rate: '바다 산책로 1.5~2.2km · 야간 전망',
+        menu: [['공영주차장', '1시간 1,200원 (20시 이후 무료)'], ['산책 코스', '빨강등대·생명의나무 전망대·황새바위길'], ['등대 개방', '17:30 마감(산책로는 상시)']],
+        good: ['방파제 위로 산책로가 평탄하게 잘 닦여 있어 걷기 편하고 야경·노을이 예쁨', '칼국수·조개구이집과 공영주차장이 바로 붙어 있음'],
+        bad: ['모래사장에서 노는 해수욕장보다는 방파제 바다 산책 느낌', '해풍이 차가움'],
+        feat: ['산책로 · 무료 전망대 · 저녁 무료 주차'],
+        warn: ['방파제 경사로 아이 안전 주의'],
+        wait: { w: '평일 여유', e: '주말 저녁 식당가 혼잡' },
+        src: 'https://nagaja.kr/along/west-coast-north', srcName: '나가자 서해 명소'
+      }
+    ]
+  };
 
   function nearestPack(lat, lng) {
     var best = null, bm = 1e9;
@@ -410,10 +608,75 @@
     return { pack: best, m: bm };
   }
 
-  /* ---------------------------------------------------------------- ⑤ 검색: 검증 데이터 */
-  function packSearch(q, kinds) {
+  /* ---------------------------------------------------------------- ⑤ 검색: 의도별 검증 데이터 + 무료 실시간 지도 폴백 */
+  function osmSearch(q) {
+    var lat = st.coords.lat, lng = st.coords.lng;
+    var dx = 0.12, dy = 0.09;
+    var viewbox = (lng - dx).toFixed(4) + ',' + (lat + dy).toFixed(4) + ',' + (lng + dx).toFixed(4) + ',' + (lat - dy).toFixed(4);
+    var u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=ko&limit=6&bounded=1&viewbox=' +
+      encodeURIComponent(viewbox) + '&q=' + encodeURIComponent(q);
+    return fetchJson(u, 7000).then(function (arr) {
+      if (!(arr instanceof Array) || !arr.length) return [];
+      return arr.slice(0, 5).map(function (it) {
+        var name = String(it.name || (it.display_name || '').split(',')[0] || q).trim();
+        var addr = String(it.display_name || '').split(',').slice(1, 5).reverse().join(' ').trim();
+        return {
+          n: name,
+          c: String(it.type || it.category || '주변 장소').replace(/_/g, ' '),
+          kind: 'place',
+          lat: parseFloat(it.lat) || null,
+          lng: parseFloat(it.lon) || null,
+          addr: addr,
+          rate: '실시간 지도 위치 검색 결과',
+          menu: [],
+          good: ['현재 위치 기준으로 가장 가까운 실제 등록 장소입니다'],
+          bad: ['상세 후기·진료/영업시간은 지도 링크 또는 AI 키 연결 후 확인하세요'],
+          feat: ['네이버·카카오·구글 지도에서 리뷰·영업상태 바로 확인'],
+          warn: [],
+          wait: null,
+          src: '', srcName: ''
+        };
+      });
+    }).catch(function () { return []; });
+  }
+
+  function packSearch(q, info) {
+    var intent = (info && info.intent) || 'general';
+    var kinds = (info && info.kinds) || kindsFor(q);
+    if (intent === 'ski' || intent === 'sea') {
+      var rlist = (REGIONAL_PLACES[intent] || []).slice().sort(function (a, b) {
+        return meters(st.coords.lat, st.coords.lng, a.lat, a.lng) - meters(st.coords.lat, st.coords.lng, b.lat, b.lng);
+      });
+      st.note = '내 위치에서 가까운 검증된 ' + (intent === 'ski' ? '스키장' : '바다') + ' 목록이에요. AI 키를 넣으면 실시간 개장·후기까지 더 꼼꼼히 찾아 드려요.';
+      return Promise.resolve({ places: rlist, sources: [], mode: 'pack' });
+    }
+    if (intent === 'medical_internal' || intent === 'medical_spine' || intent === 'medical_other') {
+      var mpack = PACKS.filter(function (pk) { return pk.id === 'paju_med'; })[0];
+      var mfar = meters(st.coords.lat, st.coords.lng, mpack.lat, mpack.lng) > 25000;
+      if (!mfar && mpack) {
+        var mlist = mpack.places.filter(function (p) { return kinds.indexOf(p.kind) >= 0; }).sort(function (a, b) {
+          return meters(st.coords.lat, st.coords.lng, a.lat, a.lng) - meters(st.coords.lat, st.coords.lng, b.lat, b.lng);
+        });
+        st.note = '파주 다율동·운정 생활권에서 실제 후기·진료시간을 확인해 둔 ' + info.label + ' 정보예요.';
+        return Promise.resolve({ places: mlist, sources: [], mode: 'pack' });
+      }
+      return osmSearch(info.label || q).then(function (osm) {
+        st.note = '현재 위치 주변 실제 ' + (info.label || '병원') + ' 지도 검색 결과예요.';
+        return { places: osm, sources: [], mode: 'pack' };
+      });
+    }
+    if (intent === 'general') {
+      return osmSearch(q).then(function (osm) {
+        st.note = osm.length
+          ? '현재 위치 주변 지도에서 “' + q + '” 관련 장소를 찾았어요. AI 키를 연결하면 후기·가격·영업여부까지 요약해 드려요.'
+          : '“' + q + '”에 맞는 주변 정보를 찾지 못했어요. 위에서 미쁠 AI 키를 연결하면 Google 실시간 검색으로 바로 찾아 드려요!';
+        return { places: osm, sources: [], mode: 'pack' };
+      });
+    }
     var near = nearestPack(st.coords.lat, st.coords.lng);
     var pack = near.pack, far = near.m > 30000;
+    /* 맛집·카페·놀거리 전용 PACKS만 사용 (paju_med 제외) */
+    if (pack.id === 'paju_med') pack = PACKS[0];
     var kw = keywords(q);
     var list = pack.places.filter(function (p) { return kinds.indexOf(p.kind) >= 0; });
     list = list.map(function (p) {
@@ -435,30 +698,39 @@
   /* ---------------------------------------------------------------- ⑥ 검색: Gemini + Google 검색 근거 */
   function sysPrompt() {
     return [
-      '너는 대한민국에서 가족과 사는 사람을 돕는 지역 맛집·나들이 도우미다.',
-      '반드시 Google 검색 결과로 확인되는 사실만 쓴다. 확인되지 않은 식당·메뉴·가격·영업시간은 절대 만들지 않는다.',
-      '확인되지 않은 값은 "확인 필요"라고 쓴다.',
-      '후기 요약은 여러 실제 후기에서 공통으로 나온 장점·아쉬움만 1~2개씩 적는다.',
-      '예상 웨이팅은 후기·예약 안내에서 확인되는 내용만 쓰고, 모르면 "확인 필요"라고 쓴다.',
+      '너는 대한민국에서 가족과 사는 사람을 돕는 AI 실시간 위치·장소·병원·나들이·맛집 추천 비서다.',
+      '사용자의 질문 의도를 정확히 파악해서 그 의도에 딱 맞는 장소만 추천한다.',
+      '예: 스키를 타고 싶다고 하면 오직 스키장만 추천한다(절대 음식점이나 수목원 등을 섞지 마라). 바다를 보고 싶다고 하면 가까운 해수욕장·해변·바닷가만 추천한다. 배가 아프다고 하면 가까운 내과·가정의학과만, 허리가 아프다고 하면 가까운 신경외과·정형외과만 추천한다.',
+      '반드시 Google 검색 결과로 확인되는 실제 장소·사실·방문자 후기만 쓴다. 확인되지 않은 장소·가격·진료시간·영업시간은 절대 지어내지 말고 모르면 "확인 필요"라고 쓴다.',
+      '후기 요약(good/bad)은 실제 방문자 리뷰에서 공통으로 나오는 장점·아쉬움만 1~2개씩 솔직하게 적는다.',
       '출력은 설명·인사·마크다운 없이 JSON 하나만. 형식:',
-      '{"places":[{"name":"장소명","cat":"분류","addr":"도로명 주소","kind":"food|cafe|play",',
-      '"rate":"평점·리뷰 수(확인된 것만)","menu":[["메뉴","가격"]],"good":["장점"],"bad":["아쉬움"],',
-      '"feat":["특징"],"warn":["주의"],"wait":"평일/주말 예상 웨이팅","link":"공식·상세 URL(있으면)","lat":0,"lng":0}]}'
+      '{"places":[{"name":"장소명","cat":"분류(예: 스키장/해변/내과/신경외과/한식 등)","addr":"도로명 주소","kind":"food|cafe|play|ski|sea|medical|place",',
+      '"rate":"평점·리뷰 수(확인된 것만)","menu":[["핵심항목(메뉴/진료시간/리프트권/주차 등)","값"]],"good":["후기 장점"],"bad":["후기 아쉬움"],',
+      '"feat":["특징"],"warn":["주의사항"],"wait":"평일/주말 예상 대기(또는 운영 팁)","link":"공식·상세 URL(있으면)","lat":0,"lng":0}]}'
     ].join('\n');
   }
   function userPrompt(q, label, at) {
-    var kindWord = { food: '먹을 곳(식당)', cafe: '카페·디저트', play: '놀 곳·나들이' };
-    var kinds = kindsFor(q).map(function (k) { return kindWord[k] || k; }).join(', ');
+    var info = detectIntent(q);
     var tm = new Date(at);
     var w = ['일', '월', '화', '수', '목', '금', '토'][tm.getDay()];
+    var scopeRule = '지금 이 위치에서 차로 20~30분 안쪽, 지금 영업 중인 곳 위주로 3~5곳.';
+    if (info.intent === 'ski') {
+      scopeRule = '근처 20분 이내에 스키장이 없으면 현재 위치에서 차로 가장 가깝고 접근성·설질·후기가 좋은 실제 국내 스키장(수도권·강원 등 1~2.5시간 이내) 3~4곳을 거리순으로 추천. 리프트권/렌탈 가격·슬로프·운영 팁 포함. 음식점/일반 공원은 절대 넣지 마라.';
+    } else if (info.intent === 'sea') {
+      scopeRule = '현재 위치에서 차로 가장 가깝고 물멍·산책·일몰·후기가 좋은 실제 바다/해변(예: 강화·영종·시흥 등 1~2시간 이내) 3~4곳을 거리순으로 추천. 주차요금·물때·주의점 포함. 음식점만 단독으로 넣지 마라.';
+    } else if (info.intent === 'medical_internal' || info.intent === 'medical_spine' || info.intent === 'medical_other') {
+      scopeRule = '현재 위치에서 가장 가깝고 실제 방문자 후기·평점이 좋은 [' + info.label + '] 병원/의원 3~5곳을 추천. 오늘(' + w + '요일) 진료시간·전문의/장비·주차·대기 후기를 반드시 확인해 적어라. 다른 진료과나 식당을 섞지 마라.';
+    } else if (info.intent === 'play') {
+      scopeRule = '지금 이 위치에서 차로 30~50분 이내의 실제 인기 나들이·여행·체험 장소 3~5곳. 음식점은 넣지 마라.';
+    }
     return [
       '지금 시각: ' + tm.getFullYear() + '년 ' + (tm.getMonth() + 1) + '월 ' + tm.getDate() + '일(' + w + ') ' +
         ('0' + tm.getHours()).slice(-2) + ':' + ('0' + tm.getMinutes()).slice(-2) + ' KST',
       '내 위치: ' + label + ' (위도 ' + st.coords.lat.toFixed(4) + ', 경도 ' + st.coords.lng.toFixed(4) + ')',
-      '찾는 것: ' + kinds,
-      '사용자 요청: "' + q + '"',
-      '조건: 지금 이 위치에서 차로 20분 안쪽, 지금 영업 중인 곳 위주로 3~5곳. 네이버·카카오·구글 지도에 실제로 있는 곳만.',
-      '가능하면 도로명 주소와 위도·경도를 검색 결과에서 확인해 채워라. 모르면 lat/lng 는 0으로 둬라.',
+      '파악된 의도: ' + info.label,
+      '사용자 질문: "' + q + '"',
+      '조건: ' + scopeRule + ' 네이버·카카오·구글 지도에 실제로 존재하는 곳만.',
+      '도로명 주소와 위도·경도를 검색 결과에서 확인해 채워라. 모르면 lat/lng 는 0으로 둬라.',
       'JSON만 출력.'
     ].join('\n');
   }
@@ -562,7 +834,7 @@
         else if (typeof m === 'string' && m) menu.push([m, '']);
       });
       var kind = String(p.kind || '');
-      if (kind !== 'cafe' && kind !== 'play') kind = 'food';
+      if (['food', 'cafe', 'play', 'ski', 'sea', 'medical', 'medical_internal', 'medical_spine', 'place'].indexOf(kind) < 0) kind = 'place';
       out.push({
         n: String(p.name).trim(), c: String(p.cat || '').trim(), kind: kind,
         addr: String(p.addr || '').trim(), menu: menu.slice(0, 6),
@@ -616,9 +888,9 @@
   /* ---------------------------------------------------------------- ⑧ 배너 */
   var CHIPS = [
     { q: '오늘 뭐 먹지?', e: '🍽️', t: '오늘 뭐 먹지?' },
-    { q: '오늘 뭐 하지? 아이들과 갈 곳', e: '🎡', t: '오늘 뭐 하지?' },
-    { q: '카페·디저트', e: '☕', t: '카페·디저트' },
-    { q: '가족 나들이·여행지', e: '🚗', t: '가족 나들이' }
+    { q: '스키 타고 싶어', e: '⛷️', t: '스키·겨울' },
+    { q: '가까운 바다 보고 싶어', e: '🌊', t: '가까운 바다' },
+    { q: '가까운 병원·내과·신경외과', e: '🏥', t: '병원·약국' }
   ];
   function build() {
     var box = $('v22AroundBanner');
@@ -626,18 +898,18 @@
     box.className = 'v22-bn';
     box.innerHTML =
       '<div class="v22-bn-top">' +
-        '<span class="v22-bn-ico">🍽️</span>' +
-        '<div class="v22-bn-tx"><b>오늘 뭐 먹고 싶어요?</b></div>' +
+        '<span class="v22-bn-ico">🧭</span>' +
+        '<div class="v22-bn-tx"><b>오늘 뭐 하고, 어디 가고 싶어요?</b></div>' +
         '<button type="button" class="v22-bn-loc" data-v22="relocate"><span id="v22BnLabel">📍 내 위치</span><i>↻</i></button>' +
       '</div>' +
-      '<div class="v22-bn-sub">지금 있는 곳에서 <em>실제 영업 중인</em> 맛집·놀거리를 찾아 드려요</div>' +
+      '<div class="v22-bn-sub">맛집·스키장·바다·병원까지 질문 의도에 맞춰 <em>후기까지 꼼꼼히</em> 찾아 드려요</div>' +
       '<div class="v22-bn-chips">' +
         CHIPS.map(function (c) {
           return '<button type="button" data-v22="ask" data-q="' + esc(c.q) + '"><span>' + c.e + '</span>' + esc(c.t) + '</button>';
         }).join('') +
       '</div>' +
       '<div class="v22-bn-ask">' +
-        '<input id="v22BnInput" type="text" maxlength="60" placeholder="예: 매콤한 거 먹고 싶어" autocomplete="off">' +
+        '<input id="v22BnInput" type="text" maxlength="60" placeholder="예: 스키 타고 싶어, 바다 갈래, 허리 아파" autocomplete="off">' +
         '<button type="button" data-v22="ask" data-q="" id="v22BnGo">찾기</button>' +
       '</div>' +
       '<div class="v22-bn-st" id="v22BnStat">질문을 누르면 지금 위치에서 찾아 드려요</div>';
@@ -712,7 +984,13 @@
             (p.bad && p.bad.length ? '<div class="v22-bad">' + p.bad.map(function (g) { return '<div>💬 ' + esc(g) + '</div>'; }).join('') + '</div>' : '') +
           '</div>' : '') +
       (menu.length
-        ? '<div class="v22-sec"><div class="v22-lbl">🍴 대표 메뉴 · 가격</div><div class="v22-menu">' +
+        ? '<div class="v22-sec"><div class="v22-lbl">' + (
+            String(p.kind || '').indexOf('medical') === 0 ? '🏥 진료시간 · 주요 안내'
+            : p.kind === 'ski' ? '🎿 리프트권 · 이용 안내'
+            : p.kind === 'sea' ? '🌊 주차 · 이용 팁'
+            : p.kind === 'play' ? '🎟️ 이용요금 · 안내'
+            : '🍴 대표 메뉴 · 가격'
+          ) + '</div><div class="v22-menu">' +
             menu.map(function (m) {
               return '<div><span>' + esc(m[0]) + '</span><i></i><b>' + esc(m[1] || '확인 필요') + '</b></div>';
             }).join('') + '</div></div>' : '') +
@@ -742,6 +1020,7 @@
       '<div class="v22-sh-tools">' +
         '<button type="button" data-v22="again">🔄 다시 찾기</button>' +
         '<button type="button" data-v22="relocate">📍 위치 새로 고침</button>' +
+        (st.noKey ? '<button type="button" data-v22="aikey">🔑 AI 키 연결</button>' : '') +
         '<button type="button" data-v22="close" class="x">닫기 ✕</button>' +
       '</div>' +
     '</div>';
@@ -824,15 +1103,18 @@
     });
   }
   function runSearch() {
+    st.noKey = false;
+    var info = detectIntent(st.q);
     return aiSearch(st.q).then(function (res) {
       st.places = res.places; st.sources = res.sources; st.mode = 'ai'; st.at = Date.now();
       cachePut(cacheKey(), res);
     }, function (e) {
-      return packSearch(st.q, kindsFor(st.q)).then(function (res) {
+      if (e && e.noKey) st.noKey = true;
+      return packSearch(st.q, info).then(function (res) {
         st.places = res.places; st.sources = res.sources; st.mode = 'pack'; st.at = Date.now();
-        if (e && e.noKey) st.note = '미쁠 AI 키를 넣으면 지금 이 순간의 실시간 검색 결과로 바뀌어요(⚙️ → 미쁠 AI 키). 지금은 ' + (st.note || '직접 확인해 둔 정보를 보여 드려요.');
+        if (e && e.noKey) st.note = (st.note ? st.note + ' ' : '') + '(🔑 위 "AI 키 연결"을 한 번만 설정하면 어떤 질문이든 Google 실시간 검색으로 바로 찾아 드려요)';
         else if (e && e.message) st.note = 'AI 실시간 검색을 못 썼어요(' + String(e.message).slice(0, 60) + '). ' + (st.note || '검증해 둔 정보로 안내해요.');
-        cachePut(cacheKey(), res);
+        if (!e || !e.noKey) cachePut(cacheKey(), res);
         return res;
       });
     }).then(function () {
@@ -873,6 +1155,13 @@
       resolvePos(false).then(function (c) { st.coords = c; return runSearch(); });
     } else if (act === 'relocate') {
       ev.preventDefault(); relocate();
+    } else if (act === 'aikey') {
+      ev.preventDefault();
+      if (global.FAM9AI && global.FAM9AI.keySheet) {
+        global.FAM9AI.keySheet('미쁠 AI 키 연결', '한 번만 저장하면 스키장·바다·병원·맛집을 Google 실시간 검색과 후기 검증으로 바로 찾아 드려요.', function () {
+          ask(st.q || '오늘 뭐 먹지?');
+        });
+      }
     } else if (act === 'close') {
       ev.preventDefault(); st.open = false; if (F && F.closeSheet) F.closeSheet();
     }
