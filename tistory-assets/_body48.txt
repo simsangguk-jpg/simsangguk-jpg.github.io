@@ -1,0 +1,118 @@
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">11월 25일 밤 10회가 올라온 뒤, 재혼 황후를 둘러싼 이야기는 두 갈래로 갈렸습니다. 한쪽은 "드디어 이혼했다"는 통쾌함이었고, 다른 쪽은 "그런데 재혼은 어디 있냐"는 허탈함이었습니다. 같은 장면을 보고 정반대의 말이 나온 이유가 궁금해서, 공개된 회차와 공식 예고, 보도 스틸을 하나씩 다시 맞춰 봤습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">먼저 밝혀 둘 게 있습니다. 본편 영상은 한 프레임도 잘라 쓰지 않았고, 이 글에 쓴 대사는 공식 예고와 보도에 남은 문장만 그대로 옮겼습니다. 제가 화면으로 확인한 장면과 기사로만 확인한 내용은 문단마다 구분해서 적었습니다.</div>
+
+<figure style="margin:26px 0;">
+<img src="https://simsangguk-jpg.github.io/tistory-assets/remarried-poster-wide.jpg" alt="재혼 황후 메인 포스터 신민아 주지훈 이종석 이세영" style="max-width:100%; width:100%; height:auto; display:block; border-radius:10px;" />
+<figcaption style="font-size:13px; color:#888; margin-top:8px; text-align:center;">자료 · 월트디즈니 컴퍼니 코리아 공식 포스터</figcaption>
+</figure>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">한눈에 보는 작품 정보 (몇부작·공개일·출연진)</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">검색하면 숫자가 조각조각 흩어져 있어서, 디즈니+ 공식 안내와 제작발표회 보도자료 기준으로 다시 정리했습니다.</div>
+
+<table style="width:100%; border-collapse:collapse; font-size:15px; line-height:1.7; margin:0 0 26px;">
+<tbody>
+<tr><td style="border:1px solid #e3e6ec; padding:9px 12px; background:#fafbfc; font-weight:700; width:30%;">공개</td><td style="border:1px solid #e3e6ec; padding:9px 12px;">2026년 11월 3일 1~4회 (당초 4일 예정에서 하루 앞당김) · 11일 5·6회 · 18일 7·8회 · <strong>25일 9·10회 최종회</strong>, 매주 수요일 오후 5시</td></tr>
+<tr><td style="border:1px solid #e3e6ec; padding:9px 12px; background:#fafbfc; font-weight:700;">플랫폼·편수</td><td style="border:1px solid #e3e6ec; padding:9px 12px;">디즈니+ 오리지널 · <strong>총 10부작</strong> (일부 지역 훌루 동시 제공)</td></tr>
+<tr><td style="border:1px solid #e3e6ec; padding:9px 12px; background:#fafbfc; font-weight:700;">연출·극본</td><td style="border:1px solid #e3e6ec; padding:9px 12px;">조수원 연출 · 여지나, 현충열 극본 · 스튜디오N 제작</td></tr>
+<tr><td style="border:1px solid #e3e6ec; padding:9px 12px; background:#fafbfc; font-weight:700;">출연</td><td style="border:1px solid #e3e6ec; padding:9px 12px;">신민아(나비에), 주지훈(소비에슈), 이종석(하인리), 이세영(라스타) / 이봉련, 최대훈, 정영주, 박호산, 남윤호</td></tr>
+<tr><td style="border:1px solid #e3e6ec; padding:9px 12px; background:#fafbfc; font-weight:700;">원작</td><td style="border:1px solid #e3e6ec; padding:9px 12px;">알파타르트 웹소설 〈재혼황후〉 → 네이버웹툰(히어리 글·숨풀 그림). 웹툰 글로벌 누적 조회 약 29억 7천만 회(2026년 7월 기준)</td></tr>
+<tr><td style="border:1px solid #e3e6ec; padding:9px 12px; background:#fafbfc; font-weight:700;">화제성</td><td style="border:1px solid #e3e6ec; padding:9px 12px;">굿데이터 펀덱스 TV·OTT 드라마 11월 1주 차 1위(점유율 21.16%), 2·3주 차 2위 · 플릭스패트롤 글로벌 2위</td></tr>
+</tbody>
+</table>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">디즈니 쪽 발표로는 공개 사흘 만에 역대 디즈니+ 로컬 오리지널 가운데 가장 많이 본 작품이 됐습니다. 원작을 모르는 사람까지 끌어들인 힘은 결국 이 한 문장에서 나왔다고 봅니다. 버려진 황후가 우는 대신, 자기 다음 자리를 직접 고르는 이야기.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">10회, 법정에서 실제로 벌어진 일</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">9회가 하인리의 즉위식이었다면, 10회의 무대는 동대제국의 이혼 법정입니다. 서왕국의 왕이 된 하인리(이종석)가 나비에(신민아)에게 청혼하고, 나비에는 그 마음을 받아들입니다. 그리고 법정에 섭니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">여기서 나오는 대사가 예고편에 먼저 공개된 그 문장입니다. "저는 더 이상 폐하의 황후가 아닙니다." 소비에슈(주지훈)가 이혼을 요구한 당사자이면서도, 막상 나비에가 재혼을 승인해 달라고 하자 "해괴망측한 짓"이라며 막아섭니다. 이혼한 황후가 다시 결혼한 전례가 없다는 말에는 나비에가 "내가 그 단 한 명이 될 거예요"라고 받아넘기고, 대법관은 이혼을 성립시키는 같은 자리에서 재혼까지 승인합니다. 재혼 승인은 자기 권한이라며 황제의 반발을 잘라내는 대목까지, 디즈니+가 공개한 9·10회 하이라이트 클립과 보도로 확인했습니다.</div>
+
+<figure style="margin:26px 0;">
+<img src="https://simsangguk-jpg.github.io/tistory-assets/remarried-2.jpg" alt="재혼 황후 10회 이혼 법정 신민아 이종석 스틸" style="max-width:100%; width:100%; height:auto; display:block; border-radius:10px;" />
+<figcaption style="font-size:13px; color:#888; margin-top:8px; text-align:center;">10회 이혼 법정 · 자료 월트디즈니 컴퍼니 코리아</figcaption>
+</figure>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">이 장면이 오래 남는 이유는 이겼기 때문이 아닙니다. 나비에는 이혼을 거부하지도, 황후 자리를 붙잡지도 않습니다. 이미 다음 사람을 정해 둔 채 법정에 섰고, 황제가 시작한 절차를 자기 선택을 밝히는 자리로 바꿔 버립니다. 10부작 내내 쌓인 답답함이 한 문장으로 풀리는 순간이라, 종영 뒤에도 이 장면만 다시 찾는 사람이 많았습니다.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">무릎 꿇은 황제, 그리고 감옥</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">소비에슈의 몰락은 한 번에 오지 않습니다. 나비에의 재혼 선언에 무너진 그는 무릎까지 꿇고 애원합니다. 그런데 그가 마지막에 꺼낸 고백이 이 인물의 진짜 얼굴입니다. 라스타의 아이를 황후의 아이로 만들기 위한 계획이었고, 그다음에는 나비에를 다시 황후 자리에 올리려 했다는 겁니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">사랑해서 붙잡는 게 아니라, 자기 판에 다시 놓고 싶어서 붙잡는 거였습니다. 그래서 무릎을 꿇은 장면이 오히려 더 차갑게 느껴집니다. 이 장면에서 나비에의 대답이 이 드라마 전체를 관통합니다. 나를 괴롭히려고 그 남자를 고른 거냐는 물음에, 그녀는 "나는 내 삶에 선택을 했을 뿐입니다"라고 답합니다. 마음이 돌아오지 않자 소비에슈는 이혼 재판에 참석했던 하인리를 적국 간첩으로 몰아 감옥에 가두고, 나비에를 서궁에 감금합니다. 황제의 권위로 관계를 되돌릴 수 있다고 아직 믿고 있는 셈이죠.</div>
+
+<figure style="margin:26px 0;">
+<img src="https://simsangguk-jpg.github.io/tistory-assets/remarried-4.jpg" alt="재혼 황후 주지훈 소비에슈 이세영 라스타 최종회 스틸" style="max-width:100%; width:100%; height:auto; display:block; border-radius:10px;" />
+<figcaption style="font-size:13px; color:#888; margin-top:8px; text-align:center;">소비에슈(왼쪽)와 라스타 · 자료 월트디즈니 컴퍼니 코리아</figcaption>
+</figure>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">탈출은 하인리가 미리 준비해 둔 사람들 손에서 이뤄집니다. 맥켄나(최대훈)의 도움으로 두 사람은 동대제국을 빠져나가고, 마지막 장면은 그들이 함께 국경을 넘는 것으로 끝납니다. 서궁 시녀장 엘리자(이봉련)가 "영원히 사는 사람도 있던가요"라고 되묻는 장면도 여기서 나옵니다. 나비에 곁에 남은 사람이 남편이 아니라, 그녀를 지지하는 사람들이었다는 걸 보여 주는 대목입니다.</div>
+
+<figure style="margin:26px 0;">
+<img src="https://simsangguk-jpg.github.io/tistory-assets/remarried-1.jpg" alt="재혼 황후 최종회 신민아 이종석 탈출 포옹 스틸" style="max-width:100%; width:100%; height:auto; display:block; border-radius:10px;" />
+<figcaption style="font-size:13px; color:#888; margin-top:8px; text-align:center;">동대제국을 떠나는 두 사람 · 자료 월트디즈니 컴퍼니 코리아</figcaption>
+</figure>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">남겨진 두 사람의 마지막 표정</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">떠난 사람보다 남은 사람의 표정이 더 오래 남습니다. 라스타(이세영)는 나비에가 비운 서궁에 들어서며 기뻐합니다. 임신한 배를 어루만지며, 이제 자신도 황후가 될 수 있다고 꿈꾸는 얼굴입니다. 그토록 원하던 자리를 얻었지만, 그 자리의 임자는 1년짜리로 설계되어 있었습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">반대편에는 황제가 홀로 남습니다. 보도에 따르면 마지막 장면에서 소비에슈는 갑옷을 입고 궁을 나섭니다. 후회를 인정하는 대신 전쟁을 택하는 쪽으로 읽히는 연출인데, 그래서 이 드라마는 끝까지 그를 구원하지 않습니다. 네 사람이 각자 고른 것이 서로 다른 결말로 갈라지는 구조, 그게 최종회의 전부입니다.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">"허무하다"는 말이 나온 세 가지 이유</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">종영 직후 커뮤니티에서 가장 많이 본 문장은 "재혼 황후인데 이혼만 하고 끝났다"였습니다. 그 말이 나온 지점을 세 개로 정리하면 이렇습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;"><strong>첫째, 결혼식이 없습니다.</strong> 재혼을 승인받았는데 두 사람의 결혼식은 화면에 담기지 않았습니다. 원작 팬들이 가장 기다린 장면이라 아쉬움이 클 수밖에 없습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;"><strong>둘째, 라스타의 몰락이 없습니다.</strong> 10부작 내내 나비에를 괴롭힌 인물인데, 최종회에서 라스타는 오히려 원하던 자리에 들어갑니다. 악역이 대가를 치르는 장면을 기다린 사람에게는 이게 가장 답답한 부분입니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;"><strong>셋째, 두 개의 질문이 그대로 남았습니다.</strong> 나비에가 아이를 갖지 못한 이유로 나왔던 '불임 쿠키' 이야기, 그리고 라스타의 아이가 정말 소비에슈의 아이인지. 원작에서 후반부를 뒤집는 두 축인데, 드라마는 이걸 다음 이야기로 넘겨 둡니다. 그래서 어떤 사람에게는 해피엔딩이고, 어떤 사람에게는 예고편입니다.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">원작은 어디까지 갔나 (스포일러 주의)</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">원작 웹소설 〈재혼황후〉는 337화로 완결된 작품입니다. 드라마가 다룬 건 그중 앞쪽 3분의 1 남짓, 원작 첫 장면인 이혼 법정까지입니다. 웹툰도 같은 지점에서 멈춰 있어서, 본편은 2026년 1월 15일 247화로 완결됐고 10월 29일부터 248화 외전이 연재 중입니다. 외전에는 쌍둥이 남매를 얻은 나비에와 하인리의 신혼 이야기와 함께, 라스타가 나비에의 하녀가 된다는 설정 같은 'IF' 이야기도 들어갑니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">원작 결말은 훨씬 사이다에 가깝습니다. 나비에는 하인리와 결혼해 쌍둥이를 낳고 서대제국의 황후가 됩니다. 라스타는 처절한 최후를 맞고, 소비에슈는 라스타의 아이가 사실 자신의 친자였다는 사실을 뒤늦게 깨닫고 무너집니다. 드라마가 멈춘 자리가 원작에서는 절반의 시작점인 셈입니다.</div>
+
+<figure style="margin:26px 0;">
+<img src="https://simsangguk-jpg.github.io/tistory-assets/remarried-3.jpg" alt="재혼 황후 신민아 이종석 서왕국 스틸" style="max-width:100%; width:100%; height:auto; display:block; border-radius:10px;" />
+<figcaption style="font-size:13px; color:#888; margin-top:8px; text-align:center;">원작에서는 이 두 사람의 결혼 이후가 본편 · 자료 월트디즈니 컴퍼니 코리아</figcaption>
+</figure>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">다만 원작과 똑같이 갔으면 어땠을까 싶기도 합니다. 10부작에 337화를 넣으려면 사건을 솎아내야 하고, 솎아낸 자리에 감정이 남지 않으면 결말이 허전해집니다. 드라마가 법정과 탈출에 분량을 몰아준 선택은 이해가 되지만, 그 대신 라스타의 내면이 정리될 시간을 잃었다는 생각은 듭니다.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">배우들이 말한 이 결말</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">신민아는 종영 인터뷰에서 이 결말을 "잃은 게 아니라 벗어난 것"으로 읽었습니다. 냉정하고 완벽한 황후이기 이전에 한 사람이었고, 평생을 약속한 사람에게 배신당했을 때 새 사람을 고르는 것 자체가 새로운 시작이라는 설명이었습니다. 시즌2 이야기가 나오면 "재혼한 황후가 나와야죠"라고 웃어 넘긴 대목도 함께 화제가 됐습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">라스타를 연기한 이세영은 "아쉬움보다 '그래서 그 뒤는 어떻게 되는데'라는 기대감이 있다"고 했습니다. 시즌2가 만들어진다면 "무조건 하겠다, 더 큰 욕을 먹고 싶다"고도 했습니다. 배우들도 결말을 닫힌 것으로 보지 않았다는 뜻입니다.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">시즌2, 지금까지 확인된 것</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">11월 26일 기준으로 디즈니+는 시즌2 제작을 공식 발표하지 않았습니다. 예고편도, 제작 일정도 없습니다. 확인된 것은 세 가지입니다. 원작 분량이 3분의 2 가까이 남아 있다는 것, 공개 사흘 만에 역대 디즈니+ 로컬 오리지널 최다 시청 기록을 세웠다는 것, 그리고 쿠키 영상이 다음 이야기를 암시하며 끝났다는 것.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">쿠키 영상은 하인리가 새 '퀸'으로 변해 하늘로 날아오르는 장면입니다. 나비에가 편지를 주고받던 그 새가 하인리였다는 사실을 관객에게만 다시 확인시켜 주고 끝납니다. 나비에가 그 사실을 듣는 장면은 없습니다. 이 한 컷 때문에 "시즌2는 확정이다"라는 말까지 돌았지만, 그건 아직 기대일 뿐입니다.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">몇부작·출연진·다시보기 정리</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">〈재혼 황후〉는 10부작이고, 전편이 디즈니+에 올라와 있습니다. 1~4회가 11월 3일, 5·6회가 11일, 7·8회가 18일, 9·10회가 25일에 공개됐습니다. 국내 재방송은 없고, 디즈니+ 단독 공개입니다. 일부 지역에서는 훌루로도 볼 수 있습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">출연진은 신민아(나비에), 주지훈(소비에슈), 이종석(하인리), 이세영(라스타)이 중심이고, 이봉련(엘리자), 최대훈(맥켄나), 정영주(알바니 부인), 박호산(로테슈 자작), 남윤호가 주변을 채웁니다. 연출은 조수원 감독, 극본은 여지나·현충열 작가, 제작은 스튜디오N입니다.</div>
+
+<h2 style="font-size:24px; margin:38px 0 16px; letter-spacing:-0.6px;">제가 이 결말을 읽는 방식</h2>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">제목이 약속한 재혼을 보여주지 않은 건 분명 아쉽습니다. 그런데 이 드라마가 마지막에 보여준 건 결혼식이 아니라 선택이었습니다. 황후 자리를 잃는 걸 두려워하던 사람이, 그 자리를 스스로 내려놓는 장면. 10부작 전체가 그 한 장면을 향해 달려온 것처럼 보였습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">그래서 저는 이 결말을 미완성이라고 부르고 싶지 않습니다. 라스타의 몰락과 소비에슈의 파국을 다음 시즌으로 미룬 건 제작진의 선택이고, 그 선택이 옳았는지는 후속 이야기가 나와야 알 수 있습니다. 지금 확실한 건 하나입니다. 최소한 나비에의 이야기만큼은, 자기 손으로 끝냈다는 것.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">다음 글에서는 시즌2 소식이 확정되는 대로, 원작에서 아직 다뤄지지 않은 라스타의 몰락과 쌍둥이 서사를 따로 정리해 보겠습니다. 구독해 두시면 놓치지 않습니다.</div>
+
+<div style="font-size:17px; line-height:1.9; margin:0 0 22px;">마지막으로 하나만 여쭙겠습니다. 이 결말, 보시고 통쾌하셨나요, 아니면 허무하셨나요. 저는 법정에서 손을 잡는 장면보다, 라스타가 빈 서궁에 들어서며 웃는 마지막 표정이 더 오래 남았습니다.</div>
+
+<figure style="margin:26px 0;">
+<img src="https://simsangguk-jpg.github.io/tistory-assets/remarried-card.jpg" alt="유튜브 쇼츠 바로 재생 - 재혼 황후 최종회 결말 50초" style="max-width:100%; width:100%; height:auto; display:block; border-radius:12px;" />
+<figcaption style="font-size:13px; color:#888; margin-top:8px; text-align:center;">재혼 황후 최종회 결말 · 미쁠세라 쇼츠</figcaption>
+</figure>
