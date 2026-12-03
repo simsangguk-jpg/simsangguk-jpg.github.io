@@ -24,6 +24,10 @@
        ========================================================================== */
     :root{
       color-scheme: dark;
+      /* 2026-12-03 · v8.10 — 위젯 뒤 바탕화면이 비쳐 보이게 하는 투명도
+         ?a=0(불투명) ~ ?a=90(거의 투명), 저장값 없으면 기본 50.
+         값은 head 의 작은 스크립트가 --base / --card / --cell 로 계산해 넣는다. */
+      --base:.65; --card:.71; --cell:.67;
       --bg:#0A0B0E; --surf:#13161C; --surf2:#1B1F27; --surf3:#23272F;
       --gold:#D4AF37; --gold2:#E5C158; --gold-d:#9C7C22;
       --ink:#F5F6F8; --ink2:#C9D0DC; --ink3:#8C96A8;
@@ -36,7 +40,9 @@
     html{ -webkit-text-size-adjust:100%; }
     body{
       font-family:'Pretendard Variable',Pretendard,'Inter',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
-      background:var(--bg); color:var(--ink);
+      /* 바탕화면이 그대로 비치도록 페이지 바탕은 투명 — 어두운 정도는 --base 하나로만 조절한다 */
+      background:rgba(10,11,14,var(--base)); color:var(--ink);
+      text-shadow:0 1px 2px rgba(0,0,0,.55);
       letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
       font-feature-settings:'tnum' 1;
       overflow:hidden;
@@ -58,7 +64,7 @@
     .w-date{ font-size:11px; font-weight:600; color:var(--ink3); font-variant-numeric:tabular-nums; white-space:nowrap; }
 
     /* ── 공통 카드 ──────────────────────────────────────── */
-    .card{ background:var(--surf); border:1px solid var(--line); border-radius:12px; padding:6px 9px; flex:0 0 auto; }
+    .card{ background:rgba(19,22,28,var(--card)); border:1px solid var(--line); border-radius:12px; padding:6px 9px; flex:0 0 auto; }
     .hd{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px; }
     .hd-t{ font-size:12px; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
     .pill{
@@ -69,7 +75,7 @@
 
     /* ── ① 오늘 근무 ─────────────────────────────────────── */
     .sh{
-      background:linear-gradient(180deg,rgba(212,175,55,.07) 0%,rgba(212,175,55,.015) 60%,rgba(212,175,55,0) 100%),var(--surf);
+      background:linear-gradient(180deg,rgba(212,175,55,.07) 0%,rgba(212,175,55,.015) 60%,rgba(212,175,55,0) 100%),rgba(19,22,28,var(--card));
       border:1px solid rgba(212,175,55,.22); border-radius:12px; padding:6px 9px;
       flex:0 0 auto;
     }
@@ -92,7 +98,7 @@
 
     /* ── ② 오늘 날씨 ─────────────────────────────────────── */
     .wx-2{ display:grid; grid-template-columns:1fr 1fr; gap:5px; }
-    .wx-c{ background:var(--surf2); border:1px solid var(--line); border-radius:9px; padding:4px 7px 5px; min-width:0; }
+    .wx-c{ background:rgba(27,31,39,var(--card)); border:1px solid var(--line); border-radius:9px; padding:4px 7px 5px; min-width:0; }
     .wx-n{ display:flex; align-items:baseline; justify-content:space-between; gap:4px; font-size:11.5px; font-weight:700; color:var(--ink2); }
     .wx-n span{ font-size:10.5px; font-weight:600; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .wx-t{ display:flex; align-items:flex-start; gap:1px; font-size:17px; font-weight:800; line-height:1.05; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin:1px 0 0; }
@@ -120,9 +126,9 @@
       border-radius:6px; border:1px solid transparent; background:transparent;
       padding:2px 3px; line-height:1.1; gap:2px;
     }
-    .cc.work{ background:var(--work-bg); border-color:var(--work-ln); }
-    .cc.rest{ background:var(--rest-bg); border-color:var(--rest-ln); }
-    .cc.vac{ background:rgba(167,139,250,.12); border-color:rgba(167,139,250,.32); }
+    .cc.work{ background:linear-gradient(var(--work-bg),var(--work-bg)),rgba(19,22,28,var(--cell)); border-color:var(--work-ln); }
+    .cc.rest{ background:linear-gradient(var(--rest-bg),var(--rest-bg)),rgba(19,22,28,var(--cell)); border-color:var(--rest-ln); }
+    .cc.vac{ background:linear-gradient(rgba(167,139,250,.12),rgba(167,139,250,.12)),rgba(19,22,28,var(--cell)); border-color:rgba(167,139,250,.32); }
     .cc .cc-d{ font-size:11px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1; white-space:nowrap; flex:0 0 auto; }
     .cc.work .cc-d{ color:#FFE4E6; }
     .cc.rest .cc-d{ color:#D1FAE5; }
@@ -209,7 +215,7 @@
       font-size:12px; font-weight:800; padding:0 11px; cursor:pointer; font-family:inherit; white-space:nowrap;
     }
     .cc.today{
-      background:rgba(212,175,55,.15); border:1.5px solid var(--gold);
+      background:linear-gradient(rgba(212,175,55,.15),rgba(212,175,55,.15)),rgba(19,22,28,var(--cell)); border:1.5px solid var(--gold);
       box-shadow:0 0 0 1px rgba(212,175,55,.22) inset;
     }
     .cc .cc-b{
@@ -252,6 +258,29 @@
       .wx-t, .wx-t b{ font-size:16px; }
     }
   </style>
+  <!-- 2026-12-03 · v8.10 — 위젯 투명도(뒤 바탕화면 비침)
+       바탕화면 위젯은 이 페이지를 그대로 그리기 때문에, 페이지 배경을 투명하게 두고
+       카드·칸만 알파를 입혀야 뒤 사진이 비친다. 값은 주소 뒤 ?a=NN(0~90) 또는
+       이 위젯 전용 저장값(localStorage)에서 읽고, 없으면 기본 50% 로 시작한다.
+       (0 = 지금까지의 불투명 검정, 50 = 기본, 70 이상 = 배경이 거의 그대로 보임) -->
+  <script>
+  (function () {
+    var D = 50;
+    try {
+      var q = new URLSearchParams(location.search).get('a');
+      if (q !== null && q !== '') D = parseInt(q, 10);
+      else { var s = localStorage.getItem('sg_widget_alpha'); if (s !== null) D = parseInt(s, 10); }
+    } catch (e) {}
+    if (!isFinite(D)) D = 50;
+    D = Math.max(0, Math.min(90, D));
+    var base = (100 - D) / 100;
+    var r = document.documentElement;
+    r.style.setProperty('--base', base.toFixed(3));
+    r.style.setProperty('--card', Math.min(1, base + 0.06).toFixed(3));
+    r.style.setProperty('--cell', Math.min(1, base + 0.02).toFixed(3));
+    r.setAttribute('data-alpha', String(D));
+  })();
+  </script>
 </head>
 <body>
   <div class="w">
