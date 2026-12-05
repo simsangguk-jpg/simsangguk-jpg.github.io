@@ -128,11 +128,11 @@
     }
     .cc.work{ background:linear-gradient(var(--work-bg),var(--work-bg)),rgba(19,22,28,var(--cell)); border-color:var(--work-ln); }
     .cc.rest{ background:linear-gradient(var(--rest-bg),var(--rest-bg)),rgba(19,22,28,var(--cell)); border-color:var(--rest-ln); }
-    .cc.vac{ background:linear-gradient(rgba(167,139,250,.12),rgba(167,139,250,.12)),rgba(19,22,28,var(--cell)); border-color:rgba(167,139,250,.32); }
+    .cc.vac{ background:linear-gradient(rgba(37,99,235,.16),rgba(37,99,235,.16)),rgba(19,22,28,var(--cell)); border-color:rgba(37,99,235,.55); }
     .cc .cc-d{ font-size:11px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1; white-space:nowrap; flex:0 0 auto; }
     .cc.work .cc-d{ color:#FFE4E6; }
     .cc.rest .cc-d{ color:#D1FAE5; }
-    .cc.vac .cc-d{ color:#EDE9FE; }
+    .cc.vac .cc-d{ color:#DBEAFE; }
     .cc.dim .cc-d{ color:rgba(140,150,168,.45); }
     .cc.sun:not(.work):not(.rest):not(.vac) .cc-d{ color:#E0A0A0; }
     .cc.sat:not(.work):not(.rest):not(.vac) .cc-d{ color:#9AB8DE; }
@@ -148,11 +148,13 @@
     }
     .cc-bar.wk{ background:rgba(220,38,38,.82); color:#FFFFFF; }
     .cc-bar.rs{ background:rgba(16,185,129,.76); color:#FFFFFF; }
-    .cc-bar.vc{ background:rgba(139,92,246,.85); color:#FFFFFF; }
+    .cc-bar.vc{ background:rgba(37,99,235,.92); color:#FFFFFF; }
     .cc-wx{ font-size:9px; line-height:1; }
     .cc .cc-l{
       font-size:9px; font-weight:700; color:#F3F4F6; width:100%;
-      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      /* v8.15 — 6자 이름(장인어른생신·결혼기념일)이 잘리지 않게 두 줄까지 접는다 */
+      white-space:normal; word-break:break-all; overflow:hidden;
+      max-height:2.5em;
       letter-spacing:-.04em; text-align:center; line-height:1.25; display:block;
     }
     .cc.hol .cc-d{ color:#F87171 !important; }
@@ -330,7 +332,7 @@
       <div class="wm-sh-row" id="wmShiftRow">
         <button type="button" class="wm-sh-btn" data-ov="work">🔴 근무</button>
         <button type="button" class="wm-sh-btn" data-ov="rest">🟢 휴식</button>
-        <button type="button" class="wm-sh-btn" data-ov="vacation">🟣 휴가</button>
+        <button type="button" class="wm-sh-btn" data-ov="vacation">🔵 휴가</button>
         <button type="button" class="wm-sh-btn" data-ov="">↺ 기본</button>
       </div>
       <div class="wm-list" id="wmList"></div>
@@ -346,7 +348,7 @@
        SNAP  = 그날 아침 날씨 스냅샷(실시간 조회 실패 시 표시값)
        EVENTS= 포털 EVENTS 에서 뽑은 이번·다음 달 핵심 일정의 짧은 달력 라벨 */
     window.SG_WIDGET_SNAP = /*SNAP_START*/ {"at":"2026-12-05 05:56","pa":{"t":4,"f":4,"lo":4,"hi":10,"sky":"흐림","rain":100,"hum":91,"pm10":34,"pm10g":"보통","pm25":26,"pm25g":"보통"},"yc":{"t":3,"f":4,"lo":3,"hi":8,"sky":"흐림","rain":99,"hum":93,"pm10":31,"pm10g":"보통","pm25":null,"pm25g":"통신장애"}} /*SNAP_END*/;
-    window.SG_WIDGET_EVENTS = /*EVENT_START*/ {"2026-11-25":[{"l":"CGV","p":3},{"l":"크루발표","p":2},{"l":"뽑기","p":2}],"2026-11-26":[{"l":"지섭병원","p":3},{"l":"금통위","p":2},{"l":"증시휴장","p":2}],"2026-11-27":[{"l":"삼성배당","p":3},{"l":"시험발표","p":2},{"l":"워치페이스","p":2}],"2026-11-28":[{"l":"애플비데기지","p":2}],"2026-11-30":[{"l":"이취임식","p":3},{"l":"구독종료","p":3}],"2026-12-01":[{"l":"프리미엄","p":3}],"2026-12-02":[{"l":"기지확인","p":3}],"2026-12-03":[{"l":"처남생일","p":3},{"l":"소비자의날","p":1}],"2026-12-04":[{"l":"천진봉상사","p":3},{"l":"美 고용","p":2}],"2026-12-05":[{"l":"무역의날","p":1}],"2026-12-07":[{"l":"한종원하사","p":3},{"l":"대설","p":1}],"2026-12-09":[{"l":"현장확인","p":3}],"2026-12-10":[{"l":"FOMC","p":3},{"l":"美 CPI","p":3},{"l":"네마녀","p":2}],"2026-12-11":[{"l":"크샵","p":3},{"l":"N페이","p":2}],"2026-12-12":[{"l":"결혼식","p":3},{"l":"입금","p":3}],"2026-12-15":[{"l":"벤츠납입","p":3},{"l":"美 PPI","p":2},{"l":"도착","p":2}],"2026-12-20":[{"l":"장인생신","p":3}],"2026-12-21":[{"l":"애드센스","p":3},{"l":"밈스교육2차","p":2}],"2026-12-22":[{"l":"노원치과","p":2},{"l":"동지","p":1}],"2026-12-23":[{"l":"수향","p":3},{"l":"美 PCE","p":2}],"2026-12-24":[{"l":"촬영","p":3},{"l":"기념일","p":3}],"2026-12-25":[{"l":"성탄절","p":1}],"2026-12-27":[{"l":"원자력안전및","p":1}],"2026-12-30":[{"l":"폐장·배당","p":3},{"l":"연가보상","p":3},{"l":"업비트","p":2}],"2026-12-31":[{"l":"FOMC록","p":2}],"2027-01-01":[{"l":"윌라결제","p":3},{"l":"새해첫날","p":1}],"2027-01-03":[{"l":"차량검사","p":2}],"2027-01-05":[{"l":"소한","p":1}],"2027-01-08":[{"l":"삼성잠정","p":3}],"2027-01-13":[{"l":"美 CPI","p":3}],"2027-01-15":[{"l":"벤츠납입","p":3}],"2027-01-28":[{"l":"FOMC","p":3},{"l":"삼성확정","p":3}]} /*EVENT_END*/;
+    window.SG_WIDGET_EVENTS = /*EVENT_START*/ {"2026-11-25":[{"l":"CGV","p":3},{"l":"크루발표","p":2},{"l":"뽑기","p":2}],"2026-11-26":[{"l":"지섭병원","p":3},{"l":"금통위","p":2},{"l":"증시휴장","p":2}],"2026-11-27":[{"l":"삼성배당","p":3},{"l":"시험발표","p":2},{"l":"워치페이스","p":2}],"2026-11-28":[{"l":"애플비데기지","p":2}],"2026-11-30":[{"l":"이취임식","p":3},{"l":"구독종료","p":3}],"2026-12-01":[{"l":"프리미엄","p":3}],"2026-12-02":[{"l":"기지확인","p":3}],"2026-12-03":[{"l":"처남생일","p":3},{"l":"소비자의날","p":1}],"2026-12-04":[{"l":"천진봉상사","p":3},{"l":"美 고용","p":2}],"2026-12-05":[{"l":"무역의날","p":1}],"2026-12-07":[{"l":"한종원하사","p":3},{"l":"대설","p":1}],"2026-12-09":[{"l":"현장확인","p":3}],"2026-12-10":[{"l":"FOMC","p":3},{"l":"美 CPI","p":3},{"l":"네마녀","p":2}],"2026-12-11":[{"l":"크리에이터","p":3},{"l":"N페이","p":2}],"2026-12-12":[{"l":"결혼식","p":3},{"l":"입금","p":3}],"2026-12-15":[{"l":"벤츠납입","p":3},{"l":"美 PPI","p":2},{"l":"도착","p":2}],"2026-12-20":[{"l":"장인어른생신","p":3}],"2026-12-21":[{"l":"애드센스","p":3},{"l":"밈스교육2차","p":2}],"2026-12-22":[{"l":"노원치과","p":2},{"l":"동지","p":1}],"2026-12-23":[{"l":"49제","p":3},{"l":"美 PCE","p":2}],"2026-12-24":[{"l":"결혼촬영","p":3},{"l":"결혼기념일","p":3}],"2026-12-25":[{"l":"성탄절","p":1}],"2026-12-27":[{"l":"원자력안전","p":1}],"2026-12-30":[{"l":"폐장·배당","p":3},{"l":"연가보상","p":3},{"l":"업비트","p":2}],"2026-12-31":[{"l":"FOMC록","p":2}],"2027-01-01":[{"l":"윌라결제","p":3},{"l":"새해첫날","p":1}],"2027-01-03":[{"l":"차량검사","p":2}],"2027-01-05":[{"l":"소한","p":1}],"2027-01-08":[{"l":"삼성잠정","p":3}],"2027-01-13":[{"l":"美 CPI","p":3}],"2027-01-15":[{"l":"벤츠납입","p":3}],"2027-01-28":[{"l":"FOMC","p":3},{"l":"삼성확정","p":3}]} /*EVENT_END*/;
   </script>
 
   <script>
@@ -585,8 +587,22 @@
         var ev = mergedEventsFor(k);
         if (ev && ev.length && linesLeft > 0) {
           var sorted = ev.slice().sort(function (a, b) { return (b.p || 0) - (a.p || 0); });
-          for (var j = 0; j < Math.min(linesLeft, sorted.length); j++) {
-            label += '<span class="cc-l">' + sorted[j].l + '</span>';
+          /* v8.15 — 공휴일 이름(성탄절)·같은 이름이 두 번 나오지 않게 (위젯 앱 EventLines 와 같은 규칙) */
+          var seen = {};
+          if (hol) seen[String(hol).replace(/\s/g, '')] = 1;
+          var shown = 0;
+          for (var j = 0; j < sorted.length && shown < linesLeft; j++) {
+            var nm = String(sorted[j].l || '').trim();
+            var key = nm.replace(/\s|·/g, '');
+            if (!key || seen[key]) continue;
+            var dup = false;
+            for (var sk in seen) {
+              if (sk.length >= 2 && (key.indexOf(sk) === 0 || sk.indexOf(key) === 0)) { dup = true; break; }
+            }
+            if (dup) continue;
+            seen[key] = 1;
+            label += '<span class="cc-l">' + nm + '</span>';
+            shown++;
           }
         }
 
@@ -608,7 +624,7 @@
       var st = shiftState(dt), ot = overtimeOf(dt), hol = KR_HOLIDAYS[k] || '';
       var wx = WX_CAL[k] || '';
       $('wmTitle').textContent = '📂 ' + (+p[1]) + '/' + (+p[2]) + '(' + DAYS[dt.getDay()] + ')' + (wx ? ' ' + wx : '');
-      var lab = st.override === 'vacation' ? '🟣 휴가' : (st.isWork ? '🔴 근무' : '🟢 휴식');
+      var lab = st.override === 'vacation' ? '🔵 휴가' : (st.isWork ? '🔴 근무' : '🟢 휴식');
       var mk = moveKind(dt);
       var mkTag = mk === 'in' ? '🚗 출근일(부대 투입)' : (mk === 'stay' ? '🏕️ 부대 상주' : (mk === 'out' ? '🏠 퇴근일(파주 복귀)' : ''));
       var mHtml = '<span class="wm-tag">' + lab + (st.blockLen ? ' ' + st.dayInBlock + '/' + st.blockLen + '일차' : '') + '</span>' +
