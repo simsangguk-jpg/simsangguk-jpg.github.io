@@ -416,10 +416,56 @@
       try { localStorage.setItem(USER_EV_KEY, JSON.stringify(arr)); } catch (e) {}
     }
     function _normW(s) { return String(s || '').toLowerCase().replace(/[\s\[\]()·.,\-_:!?"'~]+/g, ''); }
+    /* 2026-12-05 · v8.17 — 🎂 주요 기념일 자동 표시 (포털 js/07-calendar-v57.js·앱 Anniversaries.java 와 같은 표)
+       · 매년 같은 날(월-일)이라 어느 해든 붙는다
+       · 그 날 이미 있는 일정·공휴일 이름이 같거나 서로를 품으면 넣지 않는다
+       · 포털 일정 탭의 '🎂 기념일 ON/OFF'(sg_anniv_enabled)를 그대로 따른다 */
+    var ANNIV = [
+      { md: '02-14', n: '발렌타인데이', l: '발렌타인' },
+      { md: '03-14', n: '화이트데이', l: '화이트데이' },
+      { md: '04-14', n: '블랙데이', l: '블랙데이' },
+      { md: '05-08', n: '어버이날', l: '어버이날' },
+      { md: '05-15', n: '스승의날', l: '스승의날' },
+      { md: '05-21', n: '부부의날', l: '부부의날' },
+      { md: '11-11', n: '빼빼로데이', l: '빼빼로데이' }
+    ];
+    function annivOnW() {
+      try {
+        var v = JSON.parse(localStorage.getItem('sg_anniv_enabled'));
+        if (v === false || v === 0 || v === '0' || v === 'false') return false;
+      } catch (e) {}
+      return true;
+    }
+    function annivDupW(name, list) {
+      var nn = _normW(name);
+      if (!nn) return false;
+      for (var i = 0; i < list.length; i++) {
+        var x = _normW(list[i]);
+        if (!x) continue;
+        if (x === nn) return true;
+        var sh = x.length <= nn.length ? x : nn, lo = x.length <= nn.length ? nn : x;
+        if (sh.length >= 2 && lo.indexOf(sh) === 0) return true;
+      }
+      return false;
+    }
+    function annivForW(k, titles) {
+      if (!annivOnW()) return [];
+      var md = String(k).slice(5, 10), out = [];
+      for (var i = 0; i < ANNIV.length; i++) {
+        if (ANNIV[i].md !== md) continue;
+        if (annivDupW(ANNIV[i].n, titles)) continue;
+        out.push({ l: ANNIV[i].l, p: 1, anniv: 1 });
+      }
+      return out;
+    }
     function mergedEventsFor(k) {
       var list = [];
       var base = (window.SG_WIDGET_EVENTS || {})[k] || [];
-      for (var i = 0; i < base.length; i++) list.push({ l: base[i].l, p: base[i].p || 1, user: false });
+      for (var i = 0; i < base.length; i++) {
+        /* a=1 은 아침 데이터가 넣은 자동 기념일 — 끄기 상태면 그리지 않는다 */
+        if (Number(base[i].a) === 1 && !annivOnW()) continue;
+        list.push({ l: base[i].l, p: base[i].p || 1, user: false, a: Number(base[i].a) || 0 });
+      }
       var u = loadUserEvents();
       for (var j = 0; j < u.length; j++) {
         if (!u[j] || u[j].d !== k) continue;
@@ -433,6 +479,13 @@
         }
         if (!dup) list.push({ l: ul, t: u[j].t, p: u[j].pri || 3, user: true, id: u[j].k || u[j].id });
       }
+      /* 기념일 — 그 날 이미 있는 이름 + 공휴일 이름과 겹치지 않을 때만 */
+      var titles = [];
+      for (var t1 = 0; t1 < list.length; t1++) titles.push(list[t1].t || list[t1].l);
+      var hol = KR_HOLIDAYS[k];
+      if (hol) titles.push(hol);
+      var anns = annivForW(k, titles);
+      for (var a1 = 0; a1 < anns.length; a1++) list.push(anns[a1]);
       return list;
     }
 
