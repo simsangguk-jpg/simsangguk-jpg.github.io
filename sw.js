@@ -78,19 +78,21 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok) { try { await c.put(OFFLINE_HTML, res.clone()); } catch (err) {} }
         return res;
       });
+      let hit = null;
+      try { hit = await c.match(OFFLINE_HTML) || await c.match(req); } catch (err) {}
+      /* 캐시가 있으면 네트워크 우선(최대 5초) → 실패·지연이면 즉시 캐시.
+         캐시가 없으면(첫 방문) 네트워크 응답을 끝까지 기다린다(빈 화면을 보여 주지 않는다). */
+      if (!hit) {
+        try { return await netPromise; } catch (err) { return offlinePage(); }
+      }
       try {
         return await Promise.race([
           netPromise,
           new Promise((_, rej) => setTimeout(() => rej(new Error('slow-net')), NAV_TIMEOUT_MS))
         ]);
       } catch (err) {
-        /* 늦은 네트워크는 계속 받아 캐시에 넣어 둔다 */
-        e.waitUntil(netPromise.catch(() => {}));
-        try {
-          const hit = await c.match(OFFLINE_HTML) || await c.match(req);
-          if (hit) return hit;
-        } catch (err2) {}
-        try { return await netPromise; } catch (err3) { return offlinePage(); }
+        e.waitUntil(netPromise.catch(() => {}));   /* 늦은 응답은 계속 받아 캐시에 넣어 둔다 */
+        return hit;
       }
     })());
     return;
