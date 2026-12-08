@@ -1,0 +1,95 @@
+<div style="padding-bottom:2.2em;">벽에 TV를 걸려면 구멍을 네 개 뚫어야 합니다. 전세 살이라면 집주인 눈치도 봐야 하고, 아이가 어리면 화면 모서리가 늘 신경 쓰입니다. 그래서 요즘은 벽에 붙이지 않고 바퀴로 끌고 다니는 이동식 스크린을 찾는 분들이 많습니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 들어 LG와 삼성이 나란히 연말 세일을 열면서 이 세 대의 가격이 거의 매일 바뀌고 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스탠바이미 2 Max(32LX6BPGAC), 스탠바이미 2(27LX6TPGA), 삼성 더 무빙스타일(KU27LSFM7AXXKR)</mark>입니다. 같은 27형 두 대에 32형 한 대가 끼어 있는데, 12월 8일 실구매가는 100만 원대 초반과 150만 원 사이로 갈렸습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-official-lgmax-20261208.jpg" alt="LG 스탠바이미 2 Max 공식 제품 이미지" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">LG전자 공식 제품 이미지 — 거실 한가운데 세워둔 스탠바이미 2 Max</div></div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">32형 4K와 27형 QHD, 5인치보다 해상도 차이가 큽니다</h2>
+
+<div style="padding-bottom:2.2em;">스탠바이미 2 Max의 화면은 79cm(32형), 해상도는 4K UHD입니다. 스탠바이미 2와 더 무빙스타일은 68cm(27형)에 QHD(2,560×1,440)입니다. 숫자로만 보면 5인치 차이지만, 픽셀 수로는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">4K가 829만 개, QHD가 369만 개로 2.25배</mark> 차이가 납니다. 침대에서 1m 거리로 본다면 32형 4K가 훨씬 촘촘하게 보입니다.</div>
+
+<div style="padding-bottom:2.2em;">셋 다 손가락 터치가 됩니다. 다만 Max는 공식 스펙표에 터치 항목이 따로 없어서 헷갈리는 분들이 있는데, LG전자 보도자료에 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"32형 터치 디스플레이"</mark>로 명시돼 있고 제품 페이지에도 풀터치 스크린으로 안내됩니다. 넷플릭스나 유튜브처럼 앱이 자체 조작 방식을 쓰는 경우에는 가상 리모컨이 뜨는 점은 같습니다.</div>
+
+<div style="padding-bottom:2.2em;">주사율은 갈립니다. 스탠바이미 두 대는 60Hz, 더 무빙스타일은 120Hz입니다. 영화나 드라마만 본다면 차이를 느끼기 어렵지만, 콘솔 게임이나 스포츠 중계를 주로 본다면 120Hz가 체감됩니다. 대신 무빙스타일도 절전 모드에서는 60Hz로 떨어집니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-official-lg27-20261208.jpg" alt="LG 스탠바이미 2 공식 제품 이미지" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">LG전자 공식 제품 이미지 — 27형 스탠바이미 2. 스탠드 포함 15.2kg으로 셋 중 가장 가볍습니다</div></div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">스탠드까지 합치면 20kg, 15kg, 26kg입니다</h2>
+
+<div style="padding-bottom:2.2em;">이동식 TV를 고를 때 스펙표보다 먼저 봐야 하는 숫자가 무게입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스탠드 포함 무게는 스탠바이미 2 Max 20.3kg, 스탠바이미 2 15.2kg, 더 무빙스타일 25.7kg</mark>입니다. 화면만 떼면 각각 5.6kg, 4.3kg, 5.2kg으로 줄어듭니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-weight-20261208.jpg" alt="이동식 스크린 3종 무게 비교 도표" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">제조사 공식 스펙의 스탠드 포함·제외 무게를 그대로 비교했습니다</div></div>
+
+<div style="padding-bottom:2.2em;">평평한 마루에서는 20kg이든 26kg이든 바퀴가 잘 굴러갑니다. 문제는 문턱과 계단, 차량 적재입니다. 더 무빙스타일은 스탠드가 25.7kg이라 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">터치할 때 화면이 밀리지 않을 만큼 안정적</mark>이지만, 계단이 있는 집이나 차에 싣는 일은 각오해야 합니다. 스탠바이미 2 Max는 20.3kg으로 그 중간입니다. 27형 스탠바이미 2는 15.2kg이라 성인이 한 손으로 밀 수 있는 수준입니다.</div>
+
+<div style="padding-bottom:2.2em;">화면을 떼어내는 방식도 다릅니다. 더 무빙스타일은 화면 뒤쪽 손잡이가 그대로 킥스탠드가 되어 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">별도 액세서리 없이 식탁에 세울 수 있습니다</mark>. 스탠바이미는 원클릭 스탠드나 폴리오 커버 같은 별매 액세서리가 필요합니다. 3종세트(32LX6BPGAC)에는 원클릭 스탠드와 벽걸이 스트랩, 스마트 캠이 들어 있습니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">배터리는 4시간 30분, 4시간, 3시간인데 실제로는</h2>
+
+<div style="padding-bottom:2.2em;">공식 표기는 스탠바이미 2 Max가 144Wh로 최대 4시간 30분, 스탠바이미 2가 90Wh로 최대 4시간, 더 무빙스타일이 69Wh로 최대 3시간입니다. 세 대 모두 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">에코 모드와 볼륨 30, HDMI 입력 기준</mark>으로 잰 숫자입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-battery-20261208.jpg" alt="이동식 스크린 3종 배터리 용량과 충전 스펙 비교" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">배터리 용량과 충전기 요구 출력. 충전기는 별도 구매입니다</div></div>
+
+<div style="padding-bottom:2.2em;">실사용 후기를 보면 차이가 더 벌어집니다. 한국경제 기자가 더 무빙스타일로 넷플릭스 드라마 두 편을 연속 재생했더니 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2시간 14분 만에 꺼졌다</mark>고 합니다. 밝기를 최대로 올린 다른 후기에서도 한 시간에 45%가 소모됐습니다. 3시간은 에코 모드에서 나오는 숫자라고 보는 편이 정확합니다.</div>
+
+<div style="padding-bottom:2.2em;">충전기도 확인해야 합니다. 스탠바이미 2 Max는 USB-C로 화면을 충전할 때 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">100W 이상 어댑터가 필요하고, 빠른 충전에는 140W를 권장</mark>합니다. 스탠바이미 2는 65W 이상, 86W 권장입니다. 집에 있는 65W 노트북 충전기로 Max를 충전하면 시간이 오래 걸릴 수 있습니다. 더 무빙스타일은 USB-C 보조배터리로 충전할 수 있고, 45W 이상 충전기로 보면서 충전했다는 후기가 있습니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">179만 원은 스탠드와 카메라까지 포함한 가격입니다</h2>
+
+<div style="padding-bottom:2.2em;">스탠바이미 2 Max의 출고가로 알려진 159만 원은 화면만 있는 구성(32LX6BPGA)입니다. 이 글에서 다루는 32LX6BPGAC는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">원클릭 스탠드, 벽걸이 스트랩, 스마트 캠이 들어간 3종세트로 179만 원</mark>입니다. LG닷컴 제품 페이지에서도 1,790,000원으로 표기됩니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-official-set-20261208.jpg" alt="스탠바이미 2 Max 3종세트 구성품" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">LG전자 공식 이미지 — mini 리모컨, 원클릭 스탠드, 벽걸이 스트랩, 스마트 캠이 기본 구성입니다</div></div>
+
+<div style="padding-bottom:2.2em;">사운드도 돈이 더 들어갑니다. 세 대 모두 기본 스피커가 10W 2.0채널입니다. 스탠바이미 2 Max는 전용 스피커 XT7S를 붙이면 저음이 확실히 달라지지만 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스피커 값이 279,000원</mark>입니다. 본체와 합치면 177만 원대가 됩니다. 더 무빙스타일도 뮤직 프레임이나 슬림핏 카메라가 별매입니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">12월 8일, 같은 날 세 곳에서 가격을 뽑아보니</h2>
+
+<div style="padding-bottom:2.2em;">공식몰 판매가와 오픈마켓 최저가를 같은 날짜로 맞춰 봤습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스탠바이미 2 Max 1,495,660원, 스탠바이미 2 1,001,690원, 더 무빙스타일 1,119,990원</mark>입니다. 에누리 가격비교의 12월 8일 갱신 최저가이고, 카드 즉시할인은 빼고 본 숫자입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-price-20261208.jpg" alt="이동식 스크린 3종 공식가와 실구매가 비교" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">공식 판매가와 12월 8일 최저가. 스탠바이미 2는 공식가보다 38만 원 넘게 내려왔습니다</div></div>
+
+<div style="padding-bottom:2.2em;">숫자만 놓고 보면 32형 4K와 27형 QHD의 차이는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">49만 3,970원</mark>입니다. 27형 두 대끼리는 11만 8,300원 차이로, 이번 달에는 스탠바이미 2가 더 무빙스타일보다 쌉니다. 출고가가 149만 원이었던 무빙스타일이 112만 원까지 내려왔는데도, 100만 원까지 떨어진 스탠바이미 2를 따라가지는 못했습니다.</div>
+
+<div style="padding-bottom:2.2em;"><table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
+<thead><tr style="background:#172a45;color:#fff;"><th style="padding:10px 8px;text-align:left;">항목</th><th style="padding:10px 8px;">스탠바이미 2 Max</th><th style="padding:10px 8px;">스탠바이미 2</th><th style="padding:10px 8px;">더 무빙스타일</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #e1e6ee;"><td style="padding:10px 8px;font-weight:700;">모델명</td><td style="padding:10px 8px;text-align:center;">32LX6BPGAC</td><td style="padding:10px 8px;text-align:center;">27LX6TPGA</td><td style="padding:10px 8px;text-align:center;">KU27LSFM7AXXKR</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;background:#f8fafc;"><td style="padding:10px 8px;font-weight:700;">화면</td><td style="padding:10px 8px;text-align:center;">32형 4K 60Hz</td><td style="padding:10px 8px;text-align:center;">27형 QHD 60Hz</td><td style="padding:10px 8px;text-align:center;">27형 QHD 120Hz</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;"><td style="padding:10px 8px;font-weight:700;">무게(스탠드 포함)</td><td style="padding:10px 8px;text-align:center;">20.3kg</td><td style="padding:10px 8px;text-align:center;">15.2kg</td><td style="padding:10px 8px;text-align:center;">25.7kg</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;background:#f8fafc;"><td style="padding:10px 8px;font-weight:700;">배터리</td><td style="padding:10px 8px;text-align:center;">144Wh · 4시간 30분</td><td style="padding:10px 8px;text-align:center;">90Wh · 4시간</td><td style="padding:10px 8px;text-align:center;">69Wh · 3시간</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;"><td style="padding:10px 8px;font-weight:700;">운영체제</td><td style="padding:10px 8px;text-align:center;">webOS 26</td><td style="padding:10px 8px;text-align:center;">webOS 24</td><td style="padding:10px 8px;text-align:center;">타이젠</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;background:#f8fafc;"><td style="padding:10px 8px;font-weight:700;">단자</td><td style="padding:10px 8px;text-align:center;">HDMI 1 · USB-C 4</td><td style="padding:10px 8px;text-align:center;">HDMI 1 · USB-C 3</td><td style="padding:10px 8px;text-align:center;">HDMI 1 · USB-C 2</td></tr>
+<tr><td style="padding:10px 8px;font-weight:700;">12월 8일 최저가</td><td style="padding:10px 8px;text-align:center;font-weight:700;color:#a51d2d;">1,495,660원</td><td style="padding:10px 8px;text-align:center;font-weight:700;color:#a51d2d;">1,001,690원</td><td style="padding:10px 8px;text-align:center;font-weight:700;color:#143d8f;">1,119,990원</td></tr>
+</tbody></table><div style="font-size:13px;color:#777;margin-top:8px;">제조사 공식 스펙과 2026년 12월 8일 에누리 최저가 기준</div></div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">이런 집이라면 이렇게 고르시면 됩니다</h2>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-choice-20261208.jpg" alt="이동식 스크린 3종 선택 기준" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">같은 값을 다르게 쓰는 세 가지 경우</div></div>
+
+<div style="padding-bottom:2.2em;">거실과 침실을 오가며 가족이 같이 본다면 스탠바이미 2 Max가 맞습니다. 32형 4K에 4시간 30분 배터리, 스탠드가 20.3kg이라 넘어질 걱정도 덜합니다. 다만 밝기가 27형보다 낮다는 측정이 있습니다. 테크 유튜버 테크몽이 실측한 SDR 최대 밝기는 Max가 약 420니트, 스탠바이미 2가 약 520니트였습니다. 낮에 창가에 두고 본다면 이 차이를 감안하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">영상 위주로 가볍게 밀고 다니며, 예산을 100만 원대로 맞추겠다면 스탠바이미 2입니다. 15.2kg이라 문턱도 혼자 넘길 수 있고, QHD에 돌비 비전까지 지원합니다. 32형 4K가 주는 몰입감을 포기하는 대신 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">49만 원을 아끼는 선택</mark>입니다.</div>
+
+<div style="padding-bottom:2.2em;">콘솔 게임이나 스포츠를 120Hz로 보고, 화면을 자주 떼어 식탁에 세울 생각이라면 더 무빙스타일입니다. 별도 액세서리 없이 킥스탠드로 세울 수 있는 점은 확실한 장점입니다. 대신 배터리가 3시간(실사용 2시간 안팎)이라 무선으로 오래 보기는 어렵습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/sm-official-samsung-20261208.jpg" alt="삼성 더 무빙스타일 공식 제품 이미지" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">삼성전자 뉴스룸 제공 — 화면을 분리해 세로로 세운 더 무빙스타일</div></div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">사기 전에 확인할 세 가지</h2>
+
+<div style="padding-bottom:2.2em;">첫째, 세 대 모두 방송 수신 튜너가 없습니다. 지상파를 실시간으로 보려면 셋톱박스를 HDMI에 연결해야 합니다. 넷플릭스·유튜브·웨이브 같은 앱은 바로 됩니다. IPTV를 이미 쓰고 있다면 셋톱을 옮겨 다니는 번거로움이 생깁니다.</div>
+
+<div style="padding-bottom:2.2em;">둘째, LCD 패널의 한계입니다. 세 대 모두 LED LCD라서 불을 끄고 어두운 장면을 보면 검은색이 완전히 꺼지지 않습니다. 침실에서 불 끄고 영화 보는 용도라면 OLED TV와 비교해 기대를 조금 낮추는 편이 좋습니다.</div>
+
+<div style="padding-bottom:2.2em;">셋째, 브라우저 사용입니다. 조선비즈 체험기에서는 스탠바이미 2 Max의 웹브라우저로 유튜브를 보면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">5분쯤 뒤 메모리 경고와 함께 창이 꺼지는 현상</mark>이 반복됐다고 합니다. 웹 서핑용으로 쓰기보다는 앱 중심으로 쓰는 기기라고 생각하시는 편이 낫습니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">그래서 12월에 산다면</h2>
+
+<div style="padding-bottom:2.2em;">세 대의 차이는 결국 화면 크기와 무게, 그리고 배터리입니다. 32형 4K를 한 번 쓰기 시작하면 27형으로 돌아가기 어렵다는 후기가 많지만, 그 5인치에 49만 원을 더 내는 셈입니다. 반대로 무게 5kg과 배터리 1시간은 매일 체감되는 차이입니다.</div>
+
+<div style="padding-bottom:2.2em;">이동식 TV를 고민하고 있다면 <a href="https://feelyour15.tistory.com/222" style="color:#1565c0;font-weight:700;text-decoration:underline;">189만 원 탭 S12 울트라 대신 117만 원 탭 S10+를 고르게 되는 12월</a>도 같이 보시면 도움이 됩니다. 큰 화면을 집 안에서 옮겨 쓰는지, 들고 나가는지에 따라 답이 달라집니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 12월 셋째 주에 바뀌는 삼성닷컴 위클리 특가와 LG 연말결산 쿠폰이 실제 결제액을 얼마나 낮추는지 계산해 보겠습니다. 구독해 두시면 새 글이 올라올 때 바로 보실 수 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">혹시 지금 쓰고 계신 이동식 스크린이 있다면, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">한 달에 몇 번이나 방을 옮겨 쓰시는지</mark> 댓글로 알려주세요. 그 숫자가 다음 비교에서 가장 현실적인 기준이 됩니다.</div>
+
+<div style="padding-bottom:2.2em;text-align:center;"><a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener" style="display:inline-block;padding:14px 24px;background:#03c75a;color:#fff;font-weight:700;font-size:16px;border-radius:10px;text-decoration:none;">👉 소개한 제품 구성·혜택 모아보기 (네이버 크리에이터샵)</a></div>
