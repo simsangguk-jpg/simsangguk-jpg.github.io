@@ -1,0 +1,103 @@
+<div style="padding-bottom:2.2em;">12월 9일 아침, 이사와 혼수를 앞둔 지인에게서 로봇청소기 링크 세 개가 연달아 왔습니다. 로보락 S10 MaxV Ultra Steam 물통형 189만 원, 같은 모델 직배수형 204만 원, 그리고 팔이 달린 사로스 Z70 219만 원. &#39;스팀이 좋다는데 직배수까지 가야 하느냐&#39;, &#39;조금 더 보태면 로봇팔이 달린 게 낫냐&#39;고 물었는데, 세 링크의 정가만 보고는 답이 나오지 않았습니다.</div>
+
+<div style="padding-bottom:2.2em;">그래서 오늘 오전에 로보락 공식몰과 다나와, 롯데하이마트, SSG를 직접 열어 같은 모델의 값을 하나씩 확인했습니다. 결론부터 말하면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">정가 순서와 실제 최저가 순서가 다릅니다</mark>. 정가가 가장 비싼 Z70이 오늘 최저가로는 스팀보다 15만 원 넘게 쌉니다. 숫자가 뒤집히는 이유까지 따라가 보겠습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-steam-20261209.jpg" alt="로보락 S10 MaxV Ultra Steam 물통형 공식 제품 이미지" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">로보락 공식 이미지 — S10 MaxV Ultra Steam 물통형(도크 높이 47cm)</div></div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">정가 189만 원이 157만 원이 되는 네 단계</h2>
+
+<div style="padding-bottom:2.2em;">먼저 스팀 물통형입니다. 로보락 코리아 정가는 189만 원인데, 공식몰은 12월 9일 현재 169만 원에 팔고 있습니다. 여기서 끝이 아니라 다나와 최저가가 163만 5,600원, 롯데하이마트 잠실점이 12월 8일 올린 연말 공동구매 글이 157만 원입니다. 같은 제품이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">정가에서 32만 원까지 내려간 셈</mark>입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-ladder.jpg" alt="로보락 S10 MaxV Ultra Steam 물통형 정가에서 공동구매가까지 가격 단계" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">정가 → 공식몰 → 다나와 최저가 → 매장 공동구매 순으로 내려갑니다</div></div>
+
+<div style="padding-bottom:2.2em;">직배수형은 정가 204만 원, 공식몰 184만 원, 다나와 최저가도 184만 원입니다. 공동구매 글에서는 172만 원입니다. 여기서 눈에 띄는 건 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">직배수형이 다나와에서 공식몰보다 비싸지 않다</mark>는 점입니다. 오늘의집처럼 204만 원에 올린 곳도 있지만, 14~15개 몰이 184만 원에 맞춰져 있습니다.</div>
+
+<div style="padding-bottom:2.2em;"><table style="width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45;">
+<thead><tr style="background:#172a45;color:#fff;"><th style="padding:9px 6px;text-align:left;">모델</th><th style="padding:9px 6px;">정가</th><th style="padding:9px 6px;">공식몰</th><th style="padding:9px 6px;">다나와 최저가</th><th style="padding:9px 6px;">매장 공동구매</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #e1e6ee;"><td style="padding:9px 6px;font-weight:700;">S10 스팀 물통형</td><td style="padding:9px 6px;text-align:center;">1,890,000</td><td style="padding:9px 6px;text-align:center;">1,690,000</td><td style="padding:9px 6px;text-align:center;font-weight:700;color:#056e50;">1,635,600</td><td style="padding:9px 6px;text-align:center;font-weight:700;color:#056e50;">1,570,000</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;background:#f8fafc;"><td style="padding:9px 6px;font-weight:700;">S10 스팀 직배수</td><td style="padding:9px 6px;text-align:center;">2,040,000</td><td style="padding:9px 6px;text-align:center;">1,840,000</td><td style="padding:9px 6px;text-align:center;font-weight:700;color:#056e50;">1,840,000</td><td style="padding:9px 6px;text-align:center;font-weight:700;color:#056e50;">1,720,000</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;"><td style="padding:9px 6px;font-weight:700;">S10 일반 물통형</td><td style="padding:9px 6px;text-align:center;color:#999;">품절</td><td style="padding:9px 6px;text-align:center;color:#999;">판매 안 함</td><td style="padding:9px 6px;text-align:center;">1,490,000</td><td style="padding:9px 6px;text-align:center;">1,520,000</td></tr>
+<tr style="border-bottom:1px solid #e1e6ee;background:#f8fafc;"><td style="padding:9px 6px;font-weight:700;">Saros Z70 물통형</td><td style="padding:9px 6px;text-align:center;">2,190,000</td><td style="padding:9px 6px;text-align:center;">2,090,000</td><td style="padding:9px 6px;text-align:center;font-weight:700;color:#a52a2e;">1,479,640</td><td style="padding:9px 6px;text-align:center;color:#999;">확인 필요</td></tr>
+<tr><td style="padding:9px 6px;font-weight:700;">Saros Z70 직배수</td><td style="padding:9px 6px;text-align:center;">2,340,000</td><td style="padding:9px 6px;text-align:center;">2,240,000</td><td style="padding:9px 6px;text-align:center;">1,840,000</td><td style="padding:9px 6px;text-align:center;color:#999;">확인 필요</td></tr>
+</tbody></table><div style="font-size:13px;color:#777;margin-top:8px;">2026년 12월 9일 오전 확인. 공식몰은 kr.roborock.com 표시가, 최저가는 다나와 갱신일 11/26~12/2 기준. 금액 단위 원.</div></div>
+
+<div style="padding-bottom:2.2em;">값만 보면 147만 원대 Z70이 가장 싸고, 189만 원 스팀 일반형이 가장 비쌉니다. 그런데 공동구매 글은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">특정 매장이 올린 안내문</mark>이라 재고와 조건이 매번 달라집니다. 링크를 눌러 결제되는 값이 아니라 상담으로 확정되는 값이라는 뜻입니다. 오늘 결제 화면에서 확인되는 금액은 공식몰과 오픈마켓 쪽입니다.</div>
+
+<div style="padding-bottom:2.2em;text-align:center;"><a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener" style="display:inline-block;padding:14px 24px;background:#03c75a;color:#fff;font-weight:700;font-size:16px;border-radius:10px;text-decoration:none;">👉 오늘 비교한 로봇청소기와 소모품 모아보기 (네이버 크리에이터샵)</a></div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">직배수형에 15만 원을 더 내면 사는 것</h2>
+
+<div style="padding-bottom:2.2em;">물통형과 직배수형의 차이는 도크 크기에서 먼저 보입니다. 물통형 도크는 높이 47cm이고, 직배수형은 30cm입니다. 정수통과 오수통이 빠진 자리만큼 낮아진 것인데, 싱크대 옆 좁은 틈에 넣을 생각이라면 이 17cm가 결정적입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-drain-20261209.jpg" alt="로보락 S10 MaxV Ultra Steam 직배수형 공식 제품 이미지" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">로보락 공식 이미지 — 직배수형 도크는 30cm로 더 낮습니다</div></div>
+
+<div style="padding-bottom:2.2em;">값 차이는 15만 원입니다. 정가로는 189만 원과 204만 원, 공식몰 가격으로는 169만 원과 184만 원입니다. 이 15만 원으로 사는 것은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">정수통을 채우고 오수통을 비우는 일이 사라지는 것</mark>입니다. 일주일 동안 스팀 물통형을 써 본 기자도 직접 손댄 일이 정수통 채우기와 오수통 비우기, 헹구기뿐이었다고 적었습니다.</div>
+
+<div style="padding-bottom:2.2em;">대신 조건이 붙습니다. 급수관과 배수구가 도크 근처에 있어야 하고, 설치 기사 방문이 필요합니다. SSG는 직배수 모델을 &#39;무료방문설치&#39;로 따로 표시하고, 이사할 때 재설치를 지원하는 서비스도 모델과 채널에 따라 다릅니다. 전세나 월세로 곧 옮길 예정이라면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">철거와 재설치 비용</mark>을 함께 계산해야 합니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">스팀은 바닥이 아니라 걸레를 씻습니다</h2>
+
+<div style="padding-bottom:2.2em;">이름 때문에 오해하기 쉬운데, 스팀은 바닥에 뿌리는 기능이 아닙니다. 청소를 마친 로봇이 도크로 돌아오면 최대 100℃ 온수로 물걸레를 한 번 씻고, 최대 110℃ 스팀으로 섬유 깊숙한 오염을 한 번 더 불린 뒤, 63℃ 열풍으로 말립니다. 로보락 FAQ에도 스팀은 도크에서 물걸레를 관리하는 기능이라고 적혀 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">여기서 두 가지를 정확히 해 두겠습니다. 110℃는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">도크 내부 히터 출구에서 잰 온도</mark>이고, 100℃는 도크 물 출수구 기준입니다. 걸레에 닿는 순간의 온도는 공개되지 않았습니다. 그리고 이 스팀 세척은 기본이 꺼져 있어서 앱에서 직접 켜야 합니다. 모르고 지나가면 비싼 스팀 모델을 그냥 고온수 세척 모델처럼 쓰게 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">실사용 후기에서 갈리는 지점도 분명합니다. 일주일 체험기들은 걸레에서 쉰내가 올라오지 않았고 바닥 얼룩이 두 번의 걸레질로 지워졌다고 적었습니다. 반대로 소음은 아쉬움으로 남습니다. 먼지를 비울 때와 고온 세척이 돌 때 순간적으로 커져서, 밤에 돌릴 때는 앱의 무음 모드를 켜야 한다는 지적이 여러 기사에 나옵니다.</div>
+
+<div style="padding-bottom:2.2em;">숨은 비용도 있습니다. 전용 세제는 따로 사야 하고 3만 원 정도입니다. 자동 먼지 비움은 되지만 먼지봉투(2.7L) 교체와 도크 세척판 청소는 남습니다. 스팀은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">사람이 하던 걸레 빨래를 없애 주는 기능</mark>이지, 도크 관리 전체를 없애 주는 기능은 아닙니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">그런데 왜 로봇팔 Z70이 더 싸졌나</h2>
+
+<div style="padding-bottom:2.2em;">Z70은 2025년 5월에 나온 모델입니다. 출시 당시 정가가 물통형 219만 원, 직배수형 234만 원이었고, 지금 공식몰은 209만 원과 224만 원에 팔고 있습니다. 문제는 오픈마켓입니다. 다나와 최저가가 물통형 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">147만 9,640원</mark>까지 내려와 있습니다. 공식몰보다 61만 원 낮은 값입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-gap.jpg" alt="로보락 공식몰 표시가와 다나와 최저가 차이 비교" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">스팀은 5만 원, Z70은 61만 원 벌어집니다</div></div>
+
+<div style="padding-bottom:2.2em;">이렇게 벌어지는 데는 이유가 있습니다. 1년 반 지난 모델이라 재고를 털어내는 판매처가 생기고, 신모델보다 스펙이 낮습니다. Z70의 최대 흡입력은 22,000Pa로 스팀의 36,000Pa보다 낮고, 물걸레 세척은 80℃, 건조는 55℃입니다. 본체 무게는 4.9kg으로 200g 가볍고, 도크는 48.8cm로 더 큽니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-spec.jpg" alt="로보락 S10 스팀과 S10 일반, Saros Z70 스펙 비교표" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">흡입력과 물걸레 온도는 스팀이 앞서고, 로봇팔은 Z70에만 있습니다</div></div>
+
+<div style="padding-bottom:2.2em;">그래도 147만 원이면 스팀 물통형보다 16만 원쯤 싼데, 왜 다들 Z70을 먼저 권하지 않을까요. 이유는 로봇팔이 아니라 그 옆에 있습니다. Z70은 배터리가 짧아 30평 남짓 집을 한 번에 끝내지 못하고 중간에 충전하러 돌아가는 일이 잦았다는 시험기가 여러 건 있습니다. 청소 시간이 길어지고, 카펫 위에 떨어진 물건은 집지도 못합니다. 물걸레 세척 온도도 80℃로 스팀의 100℃보다 낮습니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">로봇팔에 기대할 수 있는 것과 없는 것</h2>
+
+<div style="padding-bottom:2.2em;">Z70의 팔은 300g까지 집습니다. 양말, 슬리퍼, 휴지 뭉치, 작은 수건이 대상입니다. 시험기들의 성공률은 80~90% 정도로 모입니다. 국내 시험기에서는 정리함에 넣지 못하고 턱에 걸치거나 근처 바닥에 내려놓는 경우가 있었고, 해외 리뷰에서는 &#39;정리 실패&#39;만 반복하다 돌아간 날도 있었다고 적었습니다.</div>
+
+<div style="padding-bottom:2.2em;">속도도 변수입니다. 물건 하나를 집어 옮기는 데 최소 1분이 걸린다고 본 시험기가 있고, 여러 리뷰가 &#39;느리다&#39;는 점을 공통으로 지적합니다. 청소 중 팔이 나오는 횟수보다 장애물을 피해 지나가는 쪽이 잦다는 지적도 초기부터 있었고, 로보락은 소프트웨어 업데이트로 개선 중이라고 답했습니다.</div>
+
+<div style="padding-bottom:2.2em;">집게에 압력 센서가 없다는 점은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">아이가 있거나 반려동물이 있는 집에서 꼭 알아야 할 부분</mark>입니다. 집게가 손가락을 물면 놓아주지 않고, 다칠 정도는 아니지만 아프다고 시험기자가 적었습니다. 카펫 위에 있는 물건은 집지 못하고, 머리 위 45cm 안에 물체가 있으면 팔을 펴지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-z70-20261209.jpg" alt="로보락 Saros Z70 로봇팔 옴니그립 공식 제품 이미지" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">로보락 공식 이미지 — 5축 로봇팔 옴니그립, 300g까지 집습니다</div></div>
+
+<div style="padding-bottom:2.2em;">정리하면 Z70은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">바닥 청소를 잘하는 로봇에 실험적인 팔을 얹은 모델</mark>입니다. 팔이 잘하는 일은 양말과 휴지 몇 개를 치우고, 그 자리를 청소해 주는 정도입니다. 이걸 16만 원 싸게 산다고 생각하면 만족할 수 있지만, 집 안 정리를 로봇에 맡기려는 기대를 걸면 실망할 가능성이 큽니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">12월에 값과 혜택이 바뀌는 세 날</h2>
+
+<div style="padding-bottom:2.2em;">오늘(12월 9일) 저녁 8시에는 SSG.LIVE에서 로보락 S10 스팀 특가 방송이 예고되어 있습니다. 전용 액세서리 키트와 쓱머니 적립이 붙는다고만 안내되어 있고, 방송 가격은 그때 열려 봐야 압니다. SSG 일반 판매가는 물통형 174만 원, 직배수형 189만 원이니, 방송가가 이보다 낮게 나오는지가 관전 포인트입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-cal.jpg" alt="12월 로보락 구매 일정 정리" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">오늘 저녁, 11일부터 17일, 그리고 31일</div></div>
+
+<div style="padding-bottom:2.2em;">12월 11일부터 17일까지는 롯데하이마트 잠실점 공동구매 글에 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">10만 원 상당 정품 액세서리 키트 증정</mark>이 걸려 있습니다. 먼지봉투 4개, 물걸레 2개, 사이드브러시 2개, 필터 1개, 메인브러시 2개입니다. S10 일반형과 스팀 모델 구매 고객이 대상이고, 기간과 재고는 매장마다 다르니 상담할 때 확인하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">키트 값을 따로 계산해 두면 판단이 쉬워집니다. 157만 원에 10만 원어치 소모품이 붙으니, 소모품을 살 돈까지 함께 계산하면 147만 원대에 산 셈이 됩니다. 다만 카드에서 빠져나가는 금액은 157만 원 그대로입니다. 이 조합은 특정 매장에서만 나옵니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">5년 보증은 자동으로 붙지 않습니다</h2>
+
+<div style="padding-bottom:2.2em;">세 모델 모두 5년 무상 A/S를 내세우지만, 구조가 다릅니다. Z70은 제품 페이지에 보증 기한 5년이 기본으로 적혀 있습니다. S10 시리즈는 기본 2년에 3년을 더하는 연장 혜택이고, 로보락 이벤트 페이지에서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">구매 후 5주 안에 시리얼 번호로 조회</mark>해야 적용 내역이 확인됩니다.</div>
+
+<div style="padding-bottom:2.2em;">조회 페이지는 12월 31일까지 열려 있습니다. 시리얼 번호는 앱의 기기 설정이나 본체 먼지통 아래, 청소기 하단에서 확인할 수 있습니다. 하이마트 공동구매 글에는 &#39;1년에서 5년으로 연장&#39;이라고 적혀 있는데, 공식 안내는 기본 2년 기준입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">매장 안내 문구와 제조사 기준이 다를 수 있으니</mark> 구매할 때 어느 쪽이 적용되는지 적어 두시는 게 좋습니다.</div>
+
+<div style="padding-bottom:2.2em;">보증이 5년이어도 소모품은 해당되지 않습니다. 먼지봉투, 물걸레, 브러시, 필터, 세제는 계속 사야 합니다. 5년 동안 이 값이 얼마나 드는지는 모델마다 다르지만, 액세서리 키트를 받으면 첫 1년치는 아끼는 셈입니다.</div>
+
+<h2 style="font-size:23px;color:#172a45;margin:34px 0 18px;">우리 집 기준으로 고르면</h2>
+
+<div style="padding-bottom:2.2em;">값과 스펙을 다 놓고 보면 결국 집의 조건으로 갈립니다. 싱크대 옆에 급수와 배수가 있고 물통 만지는 일이 가장 싫다면 직배수형 184만 원입니다. 물통은 감수하되 바닥 위생과 흡입력을 먼저 본다면 스팀 물통형 163만 5,600원입니다. 로봇이 양말을 치우는 걸 한 번쯤 보고 싶고 카펫이 거의 없다면 Z70 147만 9,640원입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-choice.jpg" alt="로보락 로봇청소기 선택 기준 카드" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"><div style="font-size:13px;color:#777;text-align:center;margin-top:8px;">세 질문 중 가장 급한 것 하나로 갈립니다</div></div>
+
+<div style="padding-bottom:2.2em;">제가 이 셋 중 하나를 산다면 스팀 물통형입니다. 집에 직배수 배관을 새로 내는 공사가 부담이고, 36,000Pa 흡입력과 63℃ 건조가 1년 반 지난 모델보다 오래 쓰기 좋아 보이기 때문입니다. Z70의 로봇팔은 값이 16만 원 싸다고 해도 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">청소 시간이 길어지는 대가</mark>를 매일 치르게 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">마지막으로 하나만 더. 오늘 확인한 값은 모두 &#39;표시가&#39;입니다. 카드 청구할인, 포인트 적립, 상품권 증정은 결제 화면과 청구서에서 따로 움직입니다. 147만 원이라는 숫자에 끌렸다면 그 판매처가 로보락 정품을 파는지, 5년 A/S가 같은 조건으로 붙는지부터 확인하시길 권합니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 12월 넷째 주에 바뀌는 로봇청소기 소모품 가격과, 먼지봉투를 3년 쓰면 얼마가 되는지 계산해 보겠습니다. 구독해 두시면 새 글이 올라올 때 바로 보실 수 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰고 계신 로봇청소기에서 가장 손이 가는 일은 무엇인가요? 물통 채우기인지, 걸레 빨래인지, 브러시에 감긴 머리카락인지 댓글로 알려주시면 다음 계산에 반영하겠습니다.</div>
