@@ -1,0 +1,55 @@
+<style>#s58 div[style]{line-height:1.95;font-size:17.5px}#s58 h2{margin:2.6em 0 1.1em !important;font-size:1.38em;line-height:1.5;letter-spacing:-.02em}#s58 figure{margin:0 0 2.2em}#s58 img{width:100%;display:block;border-radius:6px}#s58 figcaption{margin:.6em 0 0;color:#666;font-size:13px;line-height:1.6;text-align:center}#s58 table{width:100%;border-collapse:collapse;margin:0 0 2.2em;font-size:15.5px}#s58 th,#s58 td{border:1px solid #e3e3e3;padding:10px 12px;text-align:left;vertical-align:top}#s58 th{background:#f6f4ef;width:26%;font-weight:600}</style>
+<div id="s58">
+<div style="padding-bottom:2.2em;">오늘 아침 11시에 극장 예매 앱을 열었다가 숫자를 두 번 다시 봤습니다. 개봉이 엿새 남은 영화가 전체 예매의 3분의 2를 가져갔습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">예매율 65.8%, 예매 관객 85만 3,704명</mark>. 12월 10일 오전 11시 기준입니다.</div>
+<div style="padding-bottom:2.2em;">이건 흥행 예고가 아니라 극장가가 한쪽으로 쏠린 장면입니다. 같은 날 개봉하는 〈듄: 파트 3〉가 22.5%인데, 두 편을 합치면 전체 예매의 87.8%입니다. 연말 극장가가 두 영화로 갈라졌고, 그 한가운데 7년 만에 돌아온 어벤져스가 있습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg58-cover.jpg" alt="영화 어벤져스 둠스데이 공식 포스터"><figcaption>〈어벤져스: 둠스데이〉 공식 포스터. 12월 16일 전 세계 최초 개봉. 사진 = 월트디즈니컴퍼니 코리아</figcaption></figure>
+<div style="padding-bottom:2.2em;">개봉 전 영화를 이렇게까지 미리 사는 사람이 많다는 게 먼저 놀랍고, 그다음에는 궁금해집니다. 대체 무엇이 7년을 기다리게 만든 걸까. 숫자와 일정, 그리고 확인된 정보만 정리했습니다.</div>
+
+<h2>개봉 엿새 전 65.8%, 하루에 10만 장씩</h2>
+<div style="padding-bottom:2.2em;">예매는 12월 3일 오후에 열렸습니다. 24시간 만에 32만 장, 4일째 50만 장, 6일째 70만 장. 9일 저녁 8시를 조금 넘겨 80만 장을 넘겼고, 오늘 아침 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">85만 장</mark>을 통과했습니다. 하루에 10만 장씩 더 붙는 속도입니다.</div>
+<div style="padding-bottom:2.2em;">영진위 통합전산망 기준으로는 오전 9시 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">65.7%, 84만 7,599명</mark>이었고, 예매 매출은 이미 99억 원을 넘었습니다. 집계 기관과 시각에 따라 소수점과 인원이 조금씩 다르지만 방향은 같습니다. 남은 엿새 동안 100만 장을 넘길지가 첫 번째 관전 포인트입니다.</div>
+<div style="padding-bottom:2.2em;">올해 최고 사전 예매 기록은 〈스파이더맨: 브랜드 뉴 데이〉입니다. 〈어벤져스: 엔드게임〉이 국내에서 1,393만 명을 모아 역대 외화 흥행 1위라는 것도 함께 놓고 봐야 합니다. 비교 대상이 워낙 커서, 이 영화가 어디에 서게 될지는 개봉 다음 주에야 보일 것 같습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg58-doom.jpg" alt="어벤져스 둠스데이 닥터 둠 스틸"><figcaption>빅터 폰 둠 / 닥터 둠 역의 로버트 다우니 주니어. 사진 = 월트디즈니컴퍼니 코리아</figcaption></figure>
+
+<h2>한국이 전 세계에서 가장 먼저, 이틀 먼저</h2>
+<div style="padding-bottom:2.2em;">개봉일은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 16일 수요일</mark>입니다. 북미 개봉은 12월 18일이니 한국이 이틀 빠릅니다. 포스터에 '전 세계 최초 개봉'이라고 적힌 이유가 이것입니다.</div>
+<div style="padding-bottom:2.2em;">7일 서울 콘래드 호텔 기자간담회에서 케빈 파이기 마블 스튜디오 사장은 "전 세계보다 이틀이나 먼저 보게 된 걸 축하드린다"고 말했습니다. 한국 팬덤을 두고는 "마블과 어벤져스에게 아주 중요하다"면서, 제작 과정에서도 한국에 꼭 갈 수 있게 해달라고 요청했다고 했습니다.</div>
+<div style="padding-bottom:2.2em;">내한 일정도 예매를 밀어 올렸습니다. 7일 기자간담회에 이어 8일 장충체육관에서 그린카펫 행사가 열렸고, 크리스 에반스는 11년 만에, 크리스 헴스워스는 마블 영화 홍보로는 처음 한국에 왔습니다. 세 사람이 팬들에게 사인을 해주는 장면이 그날 오후 내내 돌았습니다.</div>
+
+<h2>아이언맨이 아니라 닥터 둠</h2>
+<div style="padding-bottom:2.2em;">로버트 다우니 주니어가 아이언맨이 아닌 닥터 둠으로 돌아옵니다. 2024년 샌디에이고 코믹콘에서 "새 가면, 같은 임무(New mask, same task)" 한 문장으로 캐스팅을 알렸을 때가 떠오릅니다. 그때 농담처럼 들렸던 발표가 이제 실제 영화가 됐습니다.</div>
+<div style="padding-bottom:2.2em;">파이기 사장은 다우니 주니어의 집을 직접 찾아가 둠의 이미지를 보여주며 출연을 제안했다고 합니다. "최고의 히어로와 최고의 악당을 모두 연기할 기회를 누가 거절하겠나"라는 말이 그 자리에서 나왔다고 하니, 마블이 이 카드에 얼마나 공을 들였는지 알 만합니다.</div>
+<div style="padding-bottom:2.2em;">닥터 둠은 라트베리아의 군주이자 과학과 마법을 함께 다루는 빌런입니다. 3일 공개된 20분 푸티지에서는 토르가 던진 공격을 손짓 하나로 막아내는 장면이 나왔습니다. 그 한 장면으로 이번 위기의 크기가 설명됩니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg58-doom2.jpg" alt="어벤져스 둠스데이 닥터 둠 손짓 스틸"><figcaption>잿빛 하늘 아래, 손짓 하나로 위압감을 만드는 닥터 둠. 사진 = 월트디즈니컴퍼니 코리아</figcaption></figure>
+
+<h2>세 세계가 한 화면에 서는 영화</h2>
+<div style="padding-bottom:2.2em;">이번 영화의 진짜 볼거리는 조합입니다. 어벤져스 원년 멤버인 스티브 로저스와 토르, 〈판타스틱 4〉의 리드 리처즈·수 스톰·조니 스톰·벤 그림, 2000년대 〈엑스맨〉의 자비에 교수·매그니토·사이클롭스·미스틱·비스트·나이트크롤러, 와칸다의 슈리와 음바쿠, 그리고 옐레나·버키·샘 윌슨으로 이어지는 새 라인업까지.</div>
+<div style="padding-bottom:2.2em;">서로 다른 스튜디오에서 따로 만들어진 세계관이 한 화면에 서는 건 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">마블 영화 39번째 작품</mark>에서 처음입니다. 그래서 이 영화는 〈어벤져스 5〉이면서 동시에 멀티버스 사가의 정산에 가깝습니다. 감독은 〈인피니티 워〉와 〈엔드게임〉을 만든 안소니·조 루소 형제가 맡았고, 음악은 앨런 실베스트리가 다시 붙었습니다.</div>
+<div style="padding-bottom:2.2em;">아직 개봉 전이라 누가 어디서 어떻게 만나는지까지는 확인된 것만 말할 수 있습니다. 스티브 로저스가 토르에게 묠니르를 건네는 장면, 와칸다 전사들과 판타스틱 4가 마주 서는 장면은 공식 스틸로 공개됐습니다. 세 세계의 첫 대면이 어떤 온도일지가 두 번째 관전 포인트입니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg58-team.jpg" alt="어벤져스 둠스데이 와칸다 판타스틱4 스틸"><figcaption>와칸다 전사들과 마주 선 판타스틱 4. 사진 = 월트디즈니컴퍼니 코리아</figcaption></figure>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg58-steve-thor.jpg" alt="어벤져스 둠스데이 스티브 로저스와 토르 스틸"><figcaption>돌아온 스티브 로저스에게 묠니르를 건네는 토르. 사진 = 월트디즈니컴퍼니 코리아</figcaption></figure>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg58-peggy.jpg" alt="어벤져스 둠스데이 페기 카터 스틸"><figcaption>과거를 배경으로 미소 짓는 페기 카터(헤일리 앳웰). 사진 = 월트디즈니컴퍼니 코리아</figcaption></figure>
+
+<h2>20분 푸티지에서 확인된 것, 아직 아닌 것</h2>
+<div style="padding-bottom:2.2em;">3일 푸티지 시사회에서 20분이 공개됐습니다. 스티브 로저스는 페기 카터와 평범하게 살고 있고, 아들에게도 자기 정체를 숨깁니다. 그 집 마당에 우주선이 내려앉고, 문이 열리자 다른 세계의 영웅들인 판타스틱 4가 내려옵니다. 은퇴한 사람을 다시 전장으로 부르는 방식이 참 조용합니다.</div>
+<div style="padding-bottom:2.2em;">닥터 둠은 "나에게는 원대한 계획이 있다"는 말만 남깁니다. 계획의 내용은 아직 공개되지 않았습니다. 푸티지에 나온 장면이 완성본에서 그대로인지, 쿠키영상이 있는지도 아직 공식 안내가 없습니다. 여기까지가 확인된 범위이고, 그 뒤는 개봉 후에 봐야 합니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg58-mystique.jpg" alt="어벤져스 둠스데이 미스틱 스틸"><figcaption>카리스마를 내뿜는 미스틱(레베카 로메인). 사진 = 월트디즈니컴퍼니 코리아</figcaption></figure>
+
+<h2>러닝타임 149분, 12세, 그리고 아이맥스가 없는 이유</h2>
+<div style="padding-bottom:2.2em;">영진위 영화정보 기준 러닝타임은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">149분 36초</mark>, 등급은 12세 이상 관람가입니다. 12월 2일 등급분류를 받았고, 표시 항목은 폭력성·대사·공포입니다. 롯데시네마는 150분, CGV는 2시간 30분으로 표기하는데, 분 단위를 올리거나 내려 적은 차이입니다.</div>
+<div style="padding-bottom:2.2em;">상영 형식은 2D, 4D, 스크린X, 돌비 시네마입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">아이맥스는 없습니다</mark>. 같은 날 개봉하는 〈듄: 파트 3〉가 국내 아이맥스관을 먼저 잡았다는 보도가 있었고, 영진위 상영 형식 목록에도 아이맥스가 올라 있지 않습니다. 배급사 공식 공지는 확인하지 못했으니, 편성이 바뀔 가능성은 열어 두는 게 맞습니다.</div>
+<div style="padding-bottom:2.2em;">대신 디즈니의 프리미엄 상영 인증인 '인피니티 비전' 인증관이 있습니다. 일정 규모 이상의 스크린과 7.1채널 이상 음향, 화면 밝기 기준을 통과한 관에 주어지는 인증입니다. 롯데시네마는 인피니티 비전 버전을 아예 별도 영화로 올려 두었으니, 예매할 때 일반 버전을 고르면 그 회차가 보이지 않을 수 있습니다.</div>
+<table>
+<tr><th>2D 일반관</th><td>회차가 가장 많고 자리 잡기 쉽습니다. 처음 보는 사람에게 무난합니다.</td></tr>
+<tr><th>스크린X</th><td>좌우 벽면까지 화면이 펼쳐집니다. 와칸다·우주선처럼 넓은 장면에서 차이가 납니다.</td></tr>
+<tr><th>돌비 시네마</th><td>화면 밝기와 돌비 애트모스 음향. 액션보다 분위기와 대사가 중요한 순간에 강합니다.</td></tr>
+<tr><th>4DX</th><td>좌석이 움직이고 바람·물 효과가 붙습니다. 극장마다 4DX·슈퍼 4D·MX4D로 이름이 다릅니다.</td></tr>
+</table>
+
+<h2>예매 전에 정할 세 가지</h2>
+<div style="padding-bottom:2.2em;">첫째는 형식입니다. 좌석은 상영 형식별로 따로 팔리고, 특별관은 일반관보다 자리 수가 훨씬 적습니다. 개봉 첫 주말 저녁 회차는 이미 가운데 자리가 회색으로 바뀐 곳이 많습니다. 형식을 정했다면 좌석 배치도부터 보고 결제하는 편이 낫습니다.</div>
+<div style="padding-bottom:2.2em;">둘째는 날짜와 회차입니다. 12월 16일 이후 회차가 극장별로 순차 오픈하기 때문에, 원하는 날짜가 비어 있으면 그 극장의 다음 오픈을 기다려야 합니다. 셋째는 취소 규정입니다. 예매를 미리 잡아두고 마음이 바뀌면 취소하면 되지만, 극장과 결제 수단에 따라 기준이 다르니 결제 전에 한 번 확인하는 게 좋습니다.</div>
+<div style="padding-bottom:2.2em;">정리하면 지금 확실한 건 다섯 가지입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 16일 개봉, 149분 36초, 12세 이상, 아이맥스 없음, 예매율 65.8%</mark>. 이 다섯 개만 알고 좌석을 고르면, 개봉 날 당황할 일은 없습니다.</div>
+<div style="padding-bottom:2.2em;">저는 스크린X로 먼저 보고, 마음에 들면 돌비 시네마로 한 번 더 볼 생각입니다. 7년을 기다린 영화라면 관을 바꿔 두 번 보는 것도 아깝지 않을 것 같습니다.</div>
+<div style="padding-bottom:2.2em;">영화 보고 나서 찾게 되는 것들을 아래 상점에 모아 두었습니다. → https://cshop.naver.com/sim0369<br><span style="font-size:13px;color:#777;">이 글에는 구매 시 일정 수수료를 받는 링크가 포함될 수 있습니다.</span></div>
+</div>
