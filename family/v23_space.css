@@ -350,7 +350,7 @@ body > #sheet {
 .boot, .auth {
   background:
     radial-gradient(120% 70% at 50% 0%, rgba(56, 189, 248, .2) 0%, rgba(5, 10, 24, 0) 60%),
-    #050A18 url("./space-bg.jpg") center bottom / cover no-repeat !important;
+    #050A18 url("./space-bg.jpg") center 18% / cover no-repeat !important;
 }
 .boot .b-title { color: #F8FAFC !important; }
 .boot .b-sub { color: #A9C2DE !important; }
