@@ -115,6 +115,7 @@
     v9ShiftCard: 'pane-sched-shift', v9SchoolCard: 'pane-sched-shift',
     v9GoalsCard: 'pane-sched-dday',   /* V15: 디데이는 홈에 매일 보이도록 옮기지 않는다(PANE_OF 제외) */
     v9Money: 'pane-record-money',
+    v23SbBoardCard: 'pane-sched-sb',   /* V23: 상벌점 배너를 패널 맨 위에 */
     v9SbCard: 'pane-sched-sb',
     v10PlanCard: 'pane-sched-plan', v10PlanForm: 'pane-sched-plan',
     /* 기록 */

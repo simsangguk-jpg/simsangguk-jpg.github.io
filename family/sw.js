@@ -1,10 +1,11 @@
-/* 우리가족포털 Service Worker · V22 (2026-12-01 · 주변 맛집·놀거리 + 고급 UI)
+/* 우리가족포털 Service Worker · V23 (2026-12-10 · 우주·스페이스X·달·별 테마 + 지섭·지율 상벌점 배너)
+   - V22: 주변 맛집·놀거리 + 고급 UI (누적)
    - /family/ 범위만 담당한다(상국포털 본체 캐시와 섞이지 않게 별도 캐시 이름 사용)
    - install 단계에서 확장 모듈 + v10.css/v10.js 까지 모두 프리캐시한다
    - 화면(HTML)은 네트워크 우선: 새로 배포한 내용이 앱에서도 바로 뜨도록
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시
 */
-const SW_VERSION = 'family-portal-v22d-2026-12-01';
+const SW_VERSION = 'family-portal-v23-2026-12-10';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 const PRECACHE = [
   './',
@@ -23,8 +24,11 @@ const PRECACHE = [
   './v20_profile.js',
   './v21_locmap.js',
   './v22_around.js',
+  './v23_sb.js',
   './v10.css',
   './v22_pro.css',
+  './v23_space.css',
+  './space-bg.jpg',
   './family_feed.json',
   './manifest.webmanifest',
   './mippeul-avatar.png',

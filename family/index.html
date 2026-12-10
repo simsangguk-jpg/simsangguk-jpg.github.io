@@ -623,6 +623,8 @@ body::after{
 </style>
 <!-- V22 · 고급 UI(색은 그대로, 만듦새만) — 위 <style> 뒤에 와서 이긴다 -->
 <link rel="stylesheet" href="./v22_pro.css?v=1">
+<!-- V23 · 우주·스페이스X·달·별·테슬라 로봇 테마 (딥 스페이스) — 맨 마지막에 와서 이긴다 -->
+<link rel="stylesheet" href="./v23_space.css?v=23">
 <div class="saving-bar" id="savingBar"></div>
 
 <!-- ============ 부팅 ============ -->
@@ -1328,6 +1330,51 @@ function mergeDoc(local, remote) {
       if (all.length) outLH[k] = all;
     });
     out.locHistory = outLH;
+  }
+  /* 🏅V23 상벌점(v23sb) — 항목별 '누적 횟수'는 늘었다 줄었다 하는 수라서
+     숫자 기본 병합(Math.max)으로는 -1회 조정이 되살아난다.
+     월·아이 단위로 '마지막으로 고친 기기'의 값을 그대로 쓴다. */
+  var lsb = local.v23sb, rsb = remote.v23sb;
+  if (isObj(lsb) || isObj(rsb)) {
+    var A = lsb || {}, B = rsb || {};
+    var OSB = {};
+    /* 항목 정의는 항목마다 at 이 있어 최신 것이 남는다(삭제 del 도 함께) */
+    OSB.items = mergeNode(A.items || {}, B.items || {});
+    /* 기본 용돈은 아이별로 마지막에 저장한 기기 것을 쓴다 */
+    OSB.baseAllowance = {}; OSB.baseAt = {};
+    var bKeys = {};
+    Object.keys(A.baseAllowance || {}).forEach(function (k) { bKeys[k] = 1; });
+    Object.keys(B.baseAllowance || {}).forEach(function (k) { bKeys[k] = 1; });
+    Object.keys(bKeys).forEach(function (k) {
+      var ta = ((A.baseAt || {})[k] || 0), tb = ((B.baseAt || {})[k] || 0);
+      var src = (tb > ta) ? B : A;
+      OSB.baseAllowance[k] = Number((src.baseAllowance || {})[k] || 0);
+      OSB.baseAt[k] = Math.max(ta, tb);
+    });
+    /* 월·아이 단위 누적 횟수 */
+    OSB.counts = {}; OSB.at = {};
+    var mKeys = {};
+    Object.keys(A.counts || {}).forEach(function (m) { mKeys[m] = 1; });
+    Object.keys(B.counts || {}).forEach(function (m) { mKeys[m] = 1; });
+    Object.keys(mKeys).forEach(function (m) {
+      OSB.counts[m] = {}; OSB.at[m] = {};
+      var kKeys = {};
+      Object.keys(((A.counts || {})[m] || {})).forEach(function (k) { kKeys[k] = 1; });
+      Object.keys(((B.counts || {})[m] || {})).forEach(function (k) { kKeys[k] = 1; });
+      Object.keys(kKeys).forEach(function (k) {
+        var ta = ((((A.at || {})[m] || {})[k]) || 0), tb = ((((B.at || {})[m] || {})[k]) || 0);
+        var src = (tb > ta) ? B : A;
+        var cnt = (((src.counts || {})[m] || {})[k]) || {};
+        var o = {};
+        Object.keys(cnt).forEach(function (id) {
+          var v = Number(cnt[id]) || 0;
+          if (v > 0) o[id] = v;
+        });
+        OSB.counts[m][k] = o;
+        OSB.at[m][k] = Math.max(ta, tb);
+      });
+    });
+    out.v23sb = OSB;
   }
   return out;
 }
@@ -4196,5 +4243,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="./v20_profile.js?v=23"></script>
 <script src="./v21_locmap.js?v=1"></script>
 <script src="./v22_around.js?v=3"></script>
+<script src="./v23_sb.js?v=23"></script>
 </body>
 </html>

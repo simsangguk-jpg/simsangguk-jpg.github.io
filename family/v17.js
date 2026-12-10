@@ -890,6 +890,7 @@
     'v17PraiseCard',   /* 🌟 저 잘했어요! */
     'v9MoodCard',      /* 지금 우리 가족 기분 */
     'v17MoneyCard',    /* 💰 용돈 한눈에 */
+    'v23SbHomeCard',   /* 🏅 상벌점 · 다음 달 용돈 (V23) */
     'v10EtaCard',      /* 도착 알림 */
     'v10LocCard',      /* 가족 위치 */
     'v21LocCard',      /* 📍 아이들 위치·동선 지도 */
@@ -944,6 +945,8 @@
       if (el.id === 'v10Hero') return false;
       /* V22 배너는 히어로 바로 아래에 고정 — 인기순 정렬이 내리지 않는다 */
       if (el.id === 'v22AroundBanner') return false;
+      /* V23 상벌점 배너도 홈 상단(주변 배너 아래)에 고정한다 */
+      if (el.id === 'v23SbHomeCard') return false;
       if (el.classList && el.classList.contains('v9-editbar')) return false;
       return true;
     });

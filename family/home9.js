@@ -1396,6 +1396,7 @@
     { id: 'v9SleepCard', n: '😴 수면·피로도·에너지' },
     { id: 'v9SchoolCard', n: '🎒 등교·귀가 안심' },
     { id: 'v9SbCard', n: '🏅 가족 상벌점' },
+    { id: 'v23SbHomeCard', n: '🏅 상벌점 · 다음 달 용돈' },
     { id: 'v9NewsCard', n: '📰 교육·학습 사이트' },
     { id: 'v9WkCard', n: '🎡 주말 추천·주변 검색' },
     { id: 'v9LogCard', n: '🕘 홈 꾸미기 이력' }
