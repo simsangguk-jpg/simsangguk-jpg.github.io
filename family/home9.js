@@ -1395,7 +1395,6 @@
     { id: 'v9GoalsCard', n: '🎯 가족 목표' },
     { id: 'v9SleepCard', n: '😴 수면·피로도·에너지' },
     { id: 'v9SchoolCard', n: '🎒 등교·귀가 안심' },
-    { id: 'v9SbCard', n: '🏅 가족 상벌점' },
     { id: 'v23SbHomeCard', n: '🏅 상벌점 · 다음 달 용돈' },
     { id: 'v9NewsCard', n: '📰 교육·학습 사이트' },
     { id: 'v9WkCard', n: '🎡 주말 추천·주변 검색' },
@@ -1452,7 +1451,10 @@
   function decorateSheet() {
     var v = V9();
     var cards = cardList();
-    var order = (v.layout.order || []).slice();
+    var known = {};
+    cards.forEach(function (c) { known[c.id] = 1; });
+    /* 지워진 구버전 카드(v9SbCard 등)의 옛 순서는 목록에서 빠진다 */
+    var order = (v.layout.order || []).filter(function (id) { return known[id]; });
     cards.forEach(function (c) { if (order.indexOf(c.id) < 0) order.push(c.id); });
     var hidden = (v.layout.hidden || []).slice();
     var listHtml = function () {
@@ -1614,6 +1616,28 @@
     return { total: total, lv: 1 + Math.floor(total / 100), doneN: doneN, openN: openN };
   }
 
+  /* V23 단일 상벌점 장부(DOC.v23sb)에서 이번 달 아이별 총점 — 1점 = 1,000원 */
+  function v23sbMonthKey() {
+    var x = new Date();
+    return x.getFullYear() + '-' + (x.getMonth() + 1 < 10 ? '0' : '') + (x.getMonth() + 1);
+  }
+  function v23sbTotals(D) {
+    var s = (D && D.v23sb) || {};
+    var counts = (s.counts || {})[v23sbMonthKey()] || {};
+    var out = {};
+    Object.keys(s.items || {}).forEach(function (id) {
+      var it = s.items[id];
+      if (!it || it.del || !String(it.title || '').trim()) return;
+      var n = Math.abs(Number(it.pts)) || 1;
+      var pts = it.kind === 'minus' ? -n : n;
+      Object.keys(counts).forEach(function (kid) {
+        var c = Number((counts[kid] || {})[id]) || 0;
+        if (c > 0) out[kid] = (out[kid] || 0) + pts * c;
+      });
+    });
+    return out;
+  }
+
   function buildLiveFamContext() {
     var D = d(), v = V9();
     if (!D || !v) return '';
@@ -1656,14 +1680,9 @@
     });
     if (dds.length) L.push('[가족 디데이] ' + dds.slice(0, 6).join(' · '));
 
-    /* 3) 가족별 기록 */
-    var sb = v.sb || { cat: {}, rec: {} };
-    var sbTot = {};
-    Object.keys(sb.rec || {}).forEach(function (k) {
-      var r = sb.rec[k];
-      if (!r || r.del || r.st !== 'ok') return;
-      sbTot[r.to] = (sbTot[r.to] || 0) + (r.pts || 0);
-    });
+    /* 3) 가족별 기록 — 상벌점은 V23 단일 장부(DOC.v23sb)의 이번 달 점수만 본다.
+       구버전 DOC.v9.sb 는 화면·요약 어디에도 쓰지 않는다(데이터만 보존). */
+    var sbTot = v23sbTotals(D);
     var wishes = liveList(v.wish);
     var rows = [];
     ms.forEach(function (m) {
@@ -1694,7 +1713,12 @@
         var rm = mn.items.slice(0, 2).map(function (x) { return x.d.slice(5).replace('-', '/') + ' ' + (x.it.k === 'got' ? '+' : '-') + wonNum(x.it.amt) + (x.it.t ? '(' + clipTxt(x.it.t, 10) + ')' : ''); }).join(', ');
         p.push('용돈 잔액 ' + wonNum(mn.bal) + ' · 최근 ' + rm);
       } else p.push('용돈 기록 없음');
-      if (sbTot[m.id] != null) p.push('상벌점 ' + (sbTot[m.id] > 0 ? '+' : '') + sbTot[m.id] + '점');
+      if (sbTot[m.id] != null) {
+        var sbBase = (((D.v23sb || {}).baseAllowance || {})[m.id] || 0);
+        p.push('상벌점 ' + (sbTot[m.id] > 0 ? '+' : '') + sbTot[m.id] + '점(이번 달) · 다음 달 용돈 ' +
+          (sbTot[m.id] * 1000 === 0 ? '변동 없음' : (sbTot[m.id] > 0 ? '+' : '-') + wonNum(Math.abs(sbTot[m.id] * 1000))) +
+          (Number(sbBase) > 0 ? ' · 기본 ' + wonNum(sbBase) + ' → 예상 ' + wonNum(Math.max(0, Number(sbBase) + sbTot[m.id] * 1000)) : ''));
+      }
       var lk = ((D.v4 && D.v4.like) || {})[m.id];
       if (lk && (lk.food || lk.hobby || lk.interest)) {
         var lks = [];
@@ -2503,7 +2527,6 @@
     mk('v9NewsCard', 'card', '<div class="card-head"><h2>📰 학교·교육 소식</h2><span class="sub" id="v9NewsSub">–</span></div><div id="v9NewsBody"></div>');
     mk('v9LocalCard', 'card', '<div class="card-head"><h2>🏞️ 파주 주변 나들이·행사</h2><span class="sub" id="v9LocalSub">–</span></div><div id="v9LocalBody"></div>');
     mk('v9WkCard', 'card', '<div class="card-head"><h2>🎡 이번 주말 뭐할까 · 뭐먹을까</h2><span class="sub">네이버·카카오맵 바로 연결</span></div><div id="v9WkBody"></div>');
-    mk('v9SbCard', 'card', '<div class="card-head"><h2>🏅 우리 가족 상벌점</h2><span class="sub" id="v9SbSum">–</span></div><div id="v9SbBody"></div>');
     mk('v9LogCard', 'card', '<div class="card-head"><h2>🕘 홈 꾸미기 기록</h2><span class="sub">누가 · 언제 · 무엇을</span></div><div id="v9LogBody"></div>');
     decorateEdit();
   }

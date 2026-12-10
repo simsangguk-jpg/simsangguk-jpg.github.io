@@ -4,8 +4,9 @@
    - install 단계에서 확장 모듈 + v10.css/v10.js 까지 모두 프리캐시한다
    - 화면(HTML)은 네트워크 우선: 새로 배포한 내용이 앱에서도 바로 뜨도록
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시
+   - V24(2026-12-10): 상벌점 단일 장부(v23sb)·부모 전용 이중 잠금·용돈 계산식·기기 자동 백업
 */
-const SW_VERSION = 'family-portal-v23-2026-12-10';
+const SW_VERSION = 'family-portal-v24-2026-12-10';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 const PRECACHE = [
   './',

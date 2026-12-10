@@ -8,7 +8,12 @@
        at            : { 'YYYY-MM': { [kidId]: 마지막조정시각 } }  ← 기기 간 병합 기준
    · 1점 = 1,000원 변동. '이번 달 점수'가 '다음 달 용돈'의 기준이 된다.
    · 지섭(tla123439)·지율(jiyulsim)만 대상 — 중복 계정(감자지율 등)은 제외.
-   · 부모(아빠·엄마)만 추가·수정·삭제. 아이는 누적 횟수·종합점수·예상 용돈을 실시간으로 본다.
+   · 부모 계정은 아이디(simsangguk·20713387)와 역할(아빠·엄마)을 '둘 다' 확인한다.
+     화면(입력·버튼 숨김)과 저장 함수(bump·setBase·추가·수정·삭제) 양쪽에서 잠근다(이중 잠금).
+   · 아이는 모든 변경 버튼·입력창 없이 조회 전용 — 우리 가족 전체 항목과 지섭·지율 점수·
+     다음 달 예상 용돈을 함께 본다.
+   · 바꿀 때마다 localStorage(sgf9_v23sb_snap_v1)에 최근 스냅샷 20개를 남긴다.
+     삭제는 항목을 지우지 않고 del:1 만 남겨 지난 달 기록·복구가 가능하다.
    · 카드 3곳
        #v23SbBoardCard : 일정 > 🏅 상벌점 패널(pane-sched-sb) 최상단
        #v23SbHomeCard  : 홈 배너(미쁠 안내 포함)
@@ -27,6 +32,9 @@
     { id: 'jiyulsim', nm: '지율', emoji: '👦' }
   ];
   var KID_IDS = [KIDS[0].id, KIDS[1].id];
+
+  /* 부모 전용 계정 — 이 아이디이면서 역할이 아빠·엄마일 때만 수정할 수 있다 */
+  var PARENT_IDS = { 'simsangguk': 1, '20713387': 1 };
 
   var selKid = KIDS[0].id;
   var selMonth = '';              /* 'YYYY-MM' — 비어 있으면 이번 달 */
@@ -63,7 +71,51 @@
 
   /* ---------------- 데이터 ---------------- */
   function d() { return (F && F.doc) ? F.doc() : null; }
-  function save() { try { if (F && F.save) F.save(); } catch (e) {} }
+  function save(reason) { try { if (F && F.save) F.save(); } catch (e) {} snap(reason); }
+
+  /* ---------------- 백업: 이 기기(localStorage) 자동 스냅샷 ---------------- */
+  var SNAP_KEY = 'sgf9_v23sb_snap_v1';
+  var SNAP_MAX = 20;
+  function snapList() {
+    try {
+      var a = JSON.parse(global.localStorage.getItem(SNAP_KEY) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function lastSnap() { var a = snapList(); return a.length ? a[a.length - 1] : null; }
+  function snap(reason) {
+    try {
+      var s = node(); if (!s) return null;
+      var arr = snapList();
+      var json = JSON.stringify(s);
+      var last = arr.length ? arr[arr.length - 1] : null;
+      if (last && last.json === json) return last;      /* 바뀐 게 없으면 새로 쌓지 않는다 */
+      var rec = { at: nowMs(), by: (me() || {}).id || '', why: reason || '', json: json };
+      arr.push(rec);
+      while (arr.length > SNAP_MAX) arr.shift();
+      global.localStorage.setItem(SNAP_KEY, JSON.stringify(arr));
+      return rec;
+    } catch (e) { return null; }
+  }
+  /* 기기 백업에서 빠진 항목만 되살린다(누적 횟수·기본 용돈은 지금 값을 그대로 둔다) */
+  function restoreSnap() {
+    if (!isParent()) { toast('기기 백업 복원은 엄마·아빠만 할 수 있어요'); return; }
+    var last = lastSnap();
+    if (!last) { toast('복원할 기기 백업이 없어요'); return; }
+    var old = null;
+    try { old = JSON.parse(last.json); } catch (e) { old = null; }
+    if (!old || !old.items) { toast('백업을 읽지 못했어요'); return; }
+    var s = node(); if (!s) return;
+    var n = 0;
+    Object.keys(old.items).forEach(function (id) {
+      var a = old.items[id];
+      if (a && !s.items[id]) { s.items[id] = a; n++; }
+    });
+    if (!n) { toast('빠진 항목이 없어요 — 지금 화면이 최신이에요'); return; }
+    save('restore');
+    render();
+    toast('🛟 기기 백업에서 항목 ' + n + '개를 되살렸어요');
+  }
 
   function node() {
     var D = d();
@@ -79,9 +131,11 @@
   }
   function baseOf(kid) { var s = node(); return s ? num(s.baseAllowance[kid]) : 0; }
   function setBase(kid, v, ts) {
-    var s = node(); if (!s) return;
+    if (!isParent()) return false;          /* 저장 함수 자체에서 한 번 더 잠근다 */
+    var s = node(); if (!s) return false;
     s.baseAllowance[kid] = Math.max(0, Math.round(num(v)));
     s.baseAt[kid] = ts || nowMs();
+    return true;
   }
   /* 점수는 kind 로 부호를 정한다(항목에 -1 처럼 저장돼 있어도 안전) */
   function ptsOf(it) {
@@ -103,6 +157,7 @@
     return num(v);
   }
   function bump(month, kid, itemId, delta) {
+    if (!isParent()) return 0;              /* 저장 함수 자체에서 한 번 더 잠근다 */
     var s = node(); if (!s) return 0;
     if (!s.counts[month]) s.counts[month] = {};
     if (!s.counts[month][kid]) s.counts[month][kid] = {};
@@ -111,7 +166,7 @@
     var next = Math.max(0, Math.min(99, cur + delta));
     s.counts[month][kid][itemId] = next;
     s.at[month][kid] = nowMs();
-    save();
+    save('count');
     return next;
   }
   /* 한 달·한 아이의 점수 합계 */
@@ -140,6 +195,21 @@
   function ptTxt(n) { return (n > 0 ? '+' : '') + com(n) + '점'; }
   function wonTxt(n) { return (n > 0 ? '+' : (n < 0 ? '-' : '')) + com(Math.abs(n)) + '원'; }
 
+  /* 총 상점 +X점 / 총 벌점 -Y점 → 총 Z점 (변동 ±W원) */
+  function formulaLine(s) {
+    return '총 상점 ' + ptTxt(s.plus) + ' / 총 벌점 ' + ptTxt(s.minus) + ' → 총 ' + ptTxt(s.total) +
+      ' <em>(' + (s.varAmt === 0 ? '변동 없음' : wonTxt(s.varAmt)) + ')</em>';
+  }
+  /* 기본 용돈 + 변동액 = 다음 달 예상 용돈 */
+  function eqLine(e) {
+    if (!e.has) {
+      return '기본 용돈 미설정 · 기본 용돈을 정하면 ' + nextMonthLabel(curMonth()) + ' 예상 용돈까지 계산해 드려요' +
+        (e.varAmt === 0 ? '' : ' (현재 변동 ' + wonTxt(e.varAmt) + ')');
+    }
+    return '기본 용돈 ' + com(e.base) + '원 + 변동 ' + (e.varAmt === 0 ? '0원' : wonTxt(e.varAmt)) +
+      ' = ' + nextMonthLabel(curMonth()) + ' 예상 ' + com(e.expected) + '원';
+  }
+
   /* ---------------- 구성원 ---------------- */
   function members() { try { return (F && F.members) ? F.members() : []; } catch (e) { return []; } }
   function memberOf(kid) {
@@ -158,12 +228,23 @@
     cand.sort(function (a, b) { return (a.name === alt ? 0 : 1) - (b.name === alt ? 0 : 1); });
     return cand[0] || null;
   }
-  function kidName(kid) { var m = memberOf(kid); return (m && m.name) || (kid === KIDS[0].id ? KIDS[0].nm : KIDS[1].nm); }
+  function kidName(kid) {
+    var m = memberOf(kid);
+    var nm = String((m && m.name) || '');
+    var k = (kid === KIDS[0].id) ? KIDS[0] : KIDS[1];
+    /* 390px 화면에서 두 줄로 뻐지지 않게 '지섭·지율'로 짧게 — 닉네임('멋쟁이 지율')에
+       이름이 들어 있으면 이름만 보여 준다 */
+    if (nm && nm.indexOf(k.nm) >= 0) return k.nm;
+    return nm || k.nm;
+  }
   function kidEmoji(kid) { var m = memberOf(kid); return (m && m.emoji) || '👦'; }
   function me() { try { return (F && F.me) ? F.me() : null; } catch (e) { return null; } }
+  /* 이중 잠금 — ① 부모 아이디인가 ② 역할이 아빠·엄마인가 */
   function isParent() {
     var m = me();
-    return !!(m && (m.role === '아빠' || m.role === '엄마'));
+    if (!m || !m.id) return false;
+    if (!PARENT_IDS[String(m.id)]) return false;
+    return (m.role === '아빠' || m.role === '엄마');
   }
   function myKids() {
     /* 접속한 아이가 자기 화면에서 보는 대상 */
@@ -196,7 +277,7 @@
 
     /* ── 상단 종합 점수판 (지섭·지율 각각) ── */
     html += '<div class="v23sb-score">' + KIDS.map(function (k) {
-      var s = scoreOf(m, k.id), e = expectedOf(m, k.id);
+      var s = scoreOf(m, k.id);
       var up = s.total > 0, dn = s.total < 0;
       return '<div class="v23sb-sc' + (k.id === selKid ? ' on' : '') + (up ? ' up' : (dn ? ' dn' : '')) + '">' +
         '<div class="v23sb-sc-h"><span class="av">' + kidEmoji(k.id) + '</span><b>' + esc(kidName(k.id)) + '</b>' +
@@ -207,11 +288,21 @@
         '<span class="n">⚠️ 벌점 <b>' + ptTxt(s.minus) + '</b></span>' +
         '</div>' +
         '<div class="v23sb-sc-var">' + nextMonthLabel(m) + ' 용돈 <b>' + (s.varAmt === 0 ? '변동 없음' : wonTxt(s.varAmt)) + '</b></div>' +
-        (e.has
-          ? '<div class="v23sb-sc-exp">' + nextMonthLabel(m) + ' 예상 <b>' + wonTxt(e.expected).replace('+', '') + '</b></div>'
-          : '<div class="v23sb-sc-exp off">기본 용돈 미설정</div>') +
         '</div>';
     }).join('') + '</div>';
+
+    /* ── 계산식 — 총 상점/벌점/총점/변동액 → 다음 달 예상 용돈 ── */
+    html += '<div class="v23sb-formula">' + KIDS.map(function (k) {
+      var s = scoreOf(m, k.id), e = expectedOf(m, k.id);
+      return '<div class="v23sb-fm' + (s.total > 0 ? ' up' : (s.total < 0 ? ' dn' : '')) + '">' +
+        '<div class="fm1"><span class="av">' + kidEmoji(k.id) + '</span><b>' + esc(kidName(k.id)) + '</b>' +
+        '<span class="fo">' + formulaLine(s) + '</span></div>' +
+        '<div class="fm2' + (e.has ? '' : ' off') + '">' + eqLine(e) + '</div>' +
+        '</div>';
+    }).join('') + '</div>';
+
+    /* ── 월 기본 용돈 — 부모는 점수판 바로 아래에서 크게 입력 ── */
+    html += baseHtml(m);
 
     /* ── 아이 전환 탭 + 월 전환 ── */
     html += '<div class="v23sb-bar">' +
@@ -230,8 +321,8 @@
     /* ── 상점 표 / 벌점 표 ── */
     html += '<div id="v23SbTables">' + tablesHtml(m) + '</div>';
 
-    /* ── 기본 용돈 ── */
-    html += baseHtml();
+    /* ── 기기 자동 백업 안내 ── */
+    html += backupHtml();
 
     return html;
   }
@@ -257,7 +348,7 @@
         return '<tr data-row="' + esc(it._id) + '">' +
           '<td class="v23sb-c-name">' +
           (parent
-            ? '<input class="v23sb-in" type="text" maxlength="20" value="' + esc(it.title) + '" data-v23sb-title="' + esc(it._id) + '" aria-label="항목 이름">' +
+            ? '<textarea class="v23sb-in v23sb-title" rows="2" maxlength="20" data-v23sb-title="' + esc(it._id) + '" aria-label="항목 이름">' + esc(it.title) + '</textarea>' +
             '<button type="button" class="v23sb-x" data-v23sb-del="' + esc(it._id) + '" aria-label="항목 삭제">✕</button>'
             : '<span class="v23sb-nm">' + esc(it.title) + '</span>') +
           '</td>' +
@@ -271,7 +362,9 @@
           '<b>' + c + '회</b>' +
           (parent ? '<button type="button" class="v23sb-p1" data-v23sb-c="' + esc(it._id) + ':1" aria-label="1회 더하기">＋1회</button>' : '') +
           '</td>' +
-          '<td class="v23sb-c-sum">' + (c > 0 ? ptTxt(pts * c) : '–') + '</td>' +
+          '<td class="v23sb-c-sum">' + (c > 0
+            ? '<b>' + ptTxt(pts * c) + '</b><small>' + wonTxt(pts * c * WON_PER_PT) + '</small>'
+            : '<b>–</b>') + '</td>' +
           '</tr>';
       }).join('');
     }
@@ -280,7 +373,7 @@
       '<div class="v23sb-tb-h"><b>' + (plus ? '🏅 상점' : '⚠️ 벌점') + '</b>' +
       '<span class="sum">합계 ' + ptTxt(sub) + '</span></div>' +
       '<table class="v23sb-tbl"><thead><tr>' +
-      '<th class="c-name">항목</th><th class="c-pt">점수</th><th class="c-cnt">누적 횟수</th><th class="c-sum">합계</th>' +
+      '<th class="c-name">항목</th><th class="c-pt">점수</th><th class="c-cnt">누적 횟수</th><th class="c-sum">합계<small>점·원</small></th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table>' +
       (parent
         ? '<button type="button" class="v23sb-addbtn" data-v23sb-add="' + kind + '">＋ ' + (plus ? '상점' : '벌점') + ' 항목 추가</button>'
@@ -292,25 +385,51 @@
     return tableHtml('plus', month, selKid) + tableHtml('minus', month, selKid);
   }
 
-  function baseHtml() {
+  function baseHtml(m) {
+    m = m || curMonth();
     var parent = isParent();
-    if (parent) {
-      return '<div class="v23sb-base">' +
-        '<div class="v23sb-base-h">💰 월 기본 용돈 <span>부모가 정해요 · 다음 달 예상 용돈 = 기본 용돈 + 점수 변동</span></div>' +
-        KIDS.map(function (k) {
-          return '<div class="v23sb-base-row"><label>' + kidEmoji(k.id) + ' ' + esc(kidName(k.id)) + '</label>' +
-            '<input type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="' + baseOf(k.id) + '" data-v23sb-base="' + k.id + '" aria-label="' + esc(kidName(k.id)) + ' 기본 용돈">' +
-            '<span class="u">원</span></div>';
-        }).join('') +
-        '<button type="button" class="btn soft" data-v23sb-basesave="1" style="margin-top:8px">기본 용돈 저장</button>' +
-        '</div>';
-    }
-    return '<div class="v23sb-base">' +
-      '<div class="v23sb-base-h">💰 월 기본 용돈</div>' +
-      KIDS.map(function (k) {
+    var rows = KIDS.map(function (k) {
+      var e = expectedOf(m, k.id);
+      if (parent) {
         return '<div class="v23sb-base-row"><label>' + kidEmoji(k.id) + ' ' + esc(kidName(k.id)) + '</label>' +
-          '<b class="v23sb-base-v">' + (baseOf(k.id) > 0 ? com(baseOf(k.id)) + '원' : '미설정') + '</b></div>';
-      }).join('') +
+          '<input type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="' + baseOf(k.id) + '" data-v23sb-base="' + k.id + '" aria-label="' + esc(kidName(k.id)) + ' 기본 용돈">' +
+          '<span class="u">원</span></div>' +
+          '<div class="v23sb-base-eq">' + eqLine(e) + '</div>';
+      }
+      return '<div class="v23sb-base-row"><label>' + kidEmoji(k.id) + ' ' + esc(kidName(k.id)) + '</label>' +
+        '<b class="v23sb-base-v">' + (baseOf(k.id) > 0 ? com(baseOf(k.id)) + '원' : '미설정') + '</b></div>' +
+        '<div class="v23sb-base-eq">' + eqLine(e) + '</div>';
+    }).join('');
+    return '<div class="v23sb-base' + (parent ? ' parent' : '') + '">' +
+      '<div class="v23sb-base-h">💰 월 기본 용돈 <span>' +
+      (parent ? '엄마·아빠만 바꿀 수 있어요 — 입력하고 저장하면 바로 반영돼요' : '엄마·아빠가 정해요') +
+      ' · 다음 달 예상 용돈 = 기본 용돈 + 점수 변동</span></div>' +
+      rows +
+      (parent ? '<button type="button" class="v23sb-base-save" data-v23sb-basesave="1">기본 용돈 저장</button>' : '') +
+      '</div>';
+  }
+
+  /* 기기 자동 백업 상태 — 삭제(del:1)한 항목도 함께 보관 */
+  function backupHtml() {
+    var last = lastSnap();
+    var parent = isParent();
+    var when = '', cnt = 0, del = 0;
+    if (last) {
+      var x = new Date(last.at);
+      when = (x.getMonth() + 1) + '/' + x.getDate() + ' ' + pad2(x.getHours()) + ':' + pad2(x.getMinutes());
+      try {
+        var j = JSON.parse(last.json);
+        var items = (j && j.items) || {};
+        Object.keys(items).forEach(function (id) { cnt++; if (items[id] && items[id].del) del++; });
+      } catch (e) {}
+    }
+    return '<div class="v23sb-bk">' +
+      '<div class="bk-t">🛟 기기 자동 백업' +
+      (last ? ' · 최근 ' + when + ' · 항목 ' + cnt + '개' + (del ? '(삭제 ' + del + '포함)' : '') + ' 보관' : ' · 아직 없음') +
+      '</div>' +
+      '<div class="bk-s">바꿀 때마다 이 기기 브라우저에 최근 스냅샷 ' + SNAP_MAX + '개를 남겨요. ' +
+      '항목을 삭제해도 기록은 지우지 않고 <b>del</b> 표시만 남겨 지난 달 점수와 복구가 그대로 남아요.</div>' +
+      (parent && last ? '<button type="button" class="v23sb-bk-btn" data-v23sb-restore="1">기기 백업에서 빠진 항목 되살리기</button>' : '') +
       '</div>';
   }
 
@@ -338,8 +457,12 @@
       return '<div class="v23sb-hc' + (s.total > 0 ? ' up' : (s.total < 0 ? ' dn' : '')) + '">' +
         '<div class="hc-h"><span class="av">' + kidEmoji(k.id) + '</span>' + esc(kidName(k.id)) + '</div>' +
         '<div class="hc-pt">' + ptTxt(s.total) + '</div>' +
+        '<div class="hc-fo">총 상점 ' + ptTxt(s.plus) + ' / 총 벌점 ' + ptTxt(s.minus) +
+        ' → 총 <b>' + ptTxt(s.total) + '</b> (' + (s.varAmt === 0 ? '변동 없음' : wonTxt(s.varAmt)) + ')</div>' +
         '<div class="hc-var">' + monthKo(shiftMonth(m, 1)) + ' 용돈 <b>' + (s.varAmt === 0 ? '변동 없음' : wonTxt(s.varAmt)) + '</b></div>' +
-        '<div class="hc-exp">' + (e.has ? '예상 ' + com(e.expected) + '원' : '기본 용돈 미설정') + '</div>' +
+        '<div class="hc-exp">' + (e.has
+          ? '<span>기본 ' + com(e.base) + '원</span><span>' + (e.varAmt === 0 ? '+ 0원' : (e.varAmt > 0 ? '+ ' : '- ') + com(Math.abs(e.varAmt)) + '원') + '</span><span>= ' + com(e.expected) + '원</span>'
+          : '기본 용돈 미설정') + '</div>' +
         '</div>';
     }).join('') + '</div>';
   }
@@ -378,9 +501,8 @@
     var box = $('v23SbMoneyNote');
     if (!box) return;
     var m = curMonth();
-    var mine = myKids().filter(function (k) { return KID_IDS.indexOf(k) >= 0; });
-    if (!mine.length) mine = KID_IDS.slice();
-    var body = mine.map(function (k) {
+    /* 가족 모두 지섭·지율 둘의 점수와 다음 달 예상 용돈을 함께 본다 */
+    var body = KID_IDS.map(function (k) {
       var s = scoreOf(m, k), e = expectedOf(m, k);
       return '<div class="v23sb-mn-row">' +
         '<span class="av">' + kidEmoji(k) + '</span>' +
@@ -388,7 +510,9 @@
         '<span class="pt' + (s.total > 0 ? ' up' : (s.total < 0 ? ' dn' : '')) + '">' + ptTxt(s.total) + '</span>' +
         '<span class="var">' + monthKo(shiftMonth(m, 1)) + ' 용돈 <b>' + (s.varAmt === 0 ? '변동 없음' : wonTxt(s.varAmt)) + '</b></span>' +
         '<span class="exp">' + (e.has ? '예상 ' + com(e.expected) + '원' : '기본 용돈 미설정') + '</span>' +
-        '</div>';
+        '</div>' +
+        '<div class="v23sb-mn-fo">' + formulaLine(s) + '</div>' +
+        '<div class="v23sb-mn-eq">' + eqLine(e) + '</div>';
     }).join('');
     var html = '<div class="v23sb-mn">' +
       '<div class="v23sb-mn-h">🏅 이번 달 상벌점 → 다음 달 용돈 <span class="lb">' + m + '</span></div>' +
@@ -405,6 +529,11 @@
   function ensure() {
     var D = d();
     if (!D) return false;
+
+    /* 구버전 v9 상벌점 카드(DOC.v9.sb 장부)는 화면에서 완전히 치운다 —
+       상벌점은 V23 단일 장부(DOC.v23sb)만 보여 준다. 데이터(v9.sb)는 지우지 않는다. */
+    var legacy = $('v9SbCard');
+    if (legacy && legacy.parentNode) legacy.parentNode.removeChild(legacy);
 
     /* (1) 일정 > 상벌점 패널 최상단 */
     if (!$('v23SbBoardCard')) {
@@ -449,7 +578,8 @@
       if (moneyCard) {
         var note = DOC_.createElement('div');
         note.id = 'v23SbMoneyNote';
-        moneyCard.insertBefore(note, moneyCard.firstChild);
+        var headEl = moneyCard.querySelector('.card-head');
+        moneyCard.insertBefore(note, headEl ? headEl.nextSibling : moneyCard.firstChild);
       }
     }
     return true;
@@ -488,6 +618,12 @@
      동작 — 추가·수정·삭제·횟수·기본 용돈
      ============================================================ */
   function toast(msg) { try { if (F && F.toast) F.toast(msg); } catch (e) {} }
+  /* 기본 용돈 입력은 부모만 — 입력창 자체도 부모에게만 그려진다(이중 잠금) */
+  function guardBase() {
+    if (isParent()) return true;
+    toast('기본 용돈은 엄마·아빠만 정할 수 있어요');
+    return false;
+  }
 
   function addSheet(kind) {
     var plus = kind !== 'minus';
@@ -525,7 +661,7 @@
         id: id, kind: plus ? 'plus' : 'minus', title: title.slice(0, 20),
         pts: plus ? n : -n, order: nowMs(), del: 0, at: nowMs(), by: (me() || {}).id || ''
       };
-      save();
+      save('add');
       try { F.closeSheet(); } catch (e) {}
       render();
       toast((plus ? '🏅 상점' : '⚠️ 벌점') + ' 항목 "' + title + '"을(를) 추가했어요');
@@ -563,6 +699,7 @@
       return;
     }
     if (t.closest('[data-v23sb-go]')) { goBoard(); return; }
+    if (t.closest('[data-v23sb-restore]')) { restoreSnap(); return; }
 
     var addBtn = t.closest('[data-v23sb-add]');
     if (addBtn) {
@@ -580,25 +717,25 @@
     }
     var delBtn = t.closest('[data-v23sb-del]');
     if (delBtn) {
-      if (!isParent()) return;
+      if (!isParent()) { toast('항목 삭제는 엄마·아빠만 할 수 있어요'); return; }
       var id = delBtn.getAttribute('data-v23sb-del');
       var s = node();
       var it = s && s.items[id];
       if (!it) return;
-      if (!confirm('"' + it.title + '" 항목을 삭제할까요?\n지난 달 기록은 그대로 남고, 이 항목은 목록에서 빠집니다.')) return;
+      if (!confirm('"' + it.title + '" 항목을 삭제할까요?\n지난 달 점수는 그대로 남고, 항목 기록도 지우지 않고 목록에서만 뻐집니다(백업에서 되살릴 수 있어요).')) return;
       it.del = 1; it.at = nowMs();
-      save(); render();
-      toast('항목을 삭제했어요');
+      save('del'); render();
+      toast('항목을 삭제했어요 — 기록은 보관돼요');
       return;
     }
     var saveBase = t.closest('[data-v23sb-basesave]');
     if (saveBase) {
-      if (!isParent()) return;
+      if (!guardBase()) return;
       var ts = nowMs();
       Array.prototype.forEach.call(DOC_.querySelectorAll('[data-v23sb-base]'), function (inp) {
         setBase(inp.getAttribute('data-v23sb-base'), num(inp.value), ts);
       });
-      save(); render();
+      save('base'); render();
       toast('기본 용돈을 저장했어요 — 다음 달 예상 용돈에 반영됩니다');
       return;
     }
@@ -612,14 +749,14 @@
     var baseIn = t.closest('[data-v23sb-base]');
     if (!titleIn && !ptsIn && !baseIn) return;
     var s = node(); if (!s) return;
-    if (!isParent()) { render(); return; }
+    if (!isParent()) { toast('상벌점은 엄마·아빠만 바꿀 수 있어요'); render(); return; }
     if (titleIn) {
       var id = titleIn.getAttribute('data-v23sb-title');
       var it = s.items[id];
       if (!it) return;
       var v = String(titleIn.value || '').trim().slice(0, 20);
       if (!v) { toast('항목 이름을 비울 수 없어요'); render(); return; }
-      it.title = v; it.at = nowMs(); save(); render();
+      it.title = v; it.at = nowMs(); save('edit'); render();
       return;
     }
     if (ptsIn) {
@@ -629,13 +766,13 @@
       var n = Math.abs(num(ptsIn.value)) || 1;
       if (n > 50) n = 50;
       it2.pts = (it2.kind === 'minus') ? -n : n;
-      it2.at = nowMs(); save(); render();
+      it2.at = nowMs(); save('edit'); render();
       return;
     }
     if (baseIn) {
       var k = baseIn.getAttribute('data-v23sb-base');
-      setBase(k, num(baseIn.value));
-      save(); renderHome(); renderMoneyNote(); renderBoard();
+      if (!setBase(k, num(baseIn.value))) return;
+      save('base'); renderHome(); renderMoneyNote(); renderBoard();
     }
   }
 
@@ -683,15 +820,19 @@
     expected: function (m, kid) { return expectedOf(m || curMonth(), kid || selKid); },
     items: function (kind) { return itemsOf(kind); },
     add: function (kind, title, pts) {
+      if (!isParent()) return null;
       var s = node(); if (!s) return null;
       var id = 'sb' + nowMs().toString(36) + Math.random().toString(36).slice(2, 4);
       var n = Math.abs(num(pts)) || 1;
       s.items[id] = { id: id, kind: kind === 'minus' ? 'minus' : 'plus', title: String(title || '').slice(0, 20), pts: kind === 'minus' ? -n : n, order: nowMs(), del: 0, at: nowMs() };
-      save(); render();
+      save('add'); render();
       return id;
     },
     bump: function (itemId, delta) { var n = bump(curMonth(), selKid, itemId, delta); render(); return n; },
-    setBase: function (kid, v) { setBase(kid, v); save(); render(); },
+    setBase: function (kid, v) { if (!setBase(kid, v)) return false; save('base'); render(); return true; },
+    snapshots: function () { return snapList().map(function (x) { return { at: x.at, by: x.by, why: x.why }; }); },
+    restore: restoreSnap,
+    isParent: isParent,
     KIDS: KIDS
   };
 })(window);
