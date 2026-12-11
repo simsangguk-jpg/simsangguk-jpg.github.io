@@ -418,7 +418,7 @@
       '<div class="v23sb-ed-row"><label for="v23SbEdTitle">이름</label>' +
       '<input id="v23SbEdTitle" class="v23sb-ed-in" maxlength="20" autocomplete="off" value="' + esc(title) + '" data-v23sb-ed="title" aria-label="항목 이름"></div>' +
       '<div class="v23sb-ed-row"><label for="v23SbEdPts">점수</label>' +
-      '<input id="v23SbEdPts" class="v23sb-ed-in n" type="number" inputmode="numeric" min="1" max="50" step="1" autocomplete="off" value="' + n + '" data-v23sb-ed="pts" aria-label="점수"><span class="u">점</span></div>' +
+      '<input id="v23SbEdPts" class="v23sb-ed-in n" type="number" inputmode="numeric" min="1" max="50" step="1" autocomplete="off" enterkeyhint="done" value="' + n + '" data-v23sb-ed="pts" aria-label="점수"><span class="u">점</span></div>' +
       '<div class="v23sb-ed-prev" id="v23SbEdPrev">' + (sg > 0 ? '+' : '-') + n + '점 = ' + (sg > 0 ? '+' : '-') + com(n * WON_PER_PT) + '원</div>' +
       '<div class="v23sb-ed-btns">' +
       '<button type="button" class="v23sb-ed-cancel" data-v23sb-editcancel="1">취소</button>' +
@@ -831,6 +831,14 @@
         if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
       } catch (e) {}
     }, 40);
+    /* 휴대폰 키보드가 올라온 뒤 수정 상자가 화면 가운데 오게 — [💾 저장]이 키보드에 가리지 않게 */
+    setTimeout(function () {
+      try {
+        var el = $('v23SbEdTitle');
+        var box = el && el.closest ? el.closest('.v23sb-ed') : null;
+        if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+      } catch (e) {}
+    }, 420);
   }
 
   function cancelEdit() {
