@@ -826,4 +826,10 @@
     if (prevView) { try { prevView(v); } catch (e) {} }
     if (v === 'home' && ON) { try { renderProfileBoard(); } catch (e) {} }
   };
+
+  /* V25: '우리집 > 💗 마음·테스트' 허브에서 같은 검사 창을 열 수 있게 내보낸다 */
+  global.FAMPROF = {
+    openTest: function (kind) { try { openPsychModal(kind); } catch (e) { } },
+    render: function () { try { renderProfileBoard(); } catch (e) { } }
+  };
 })(window);

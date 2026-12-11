@@ -83,7 +83,7 @@
     {
       id: 'house', label: '우리집', items: [
         { id: 'family', label: '👨‍👩‍👧‍👦 가족', view: 'house', pane: 'family' },
-        { id: 'mind', label: '💗 마음·선물', view: 'house', pane: 'mind' },
+        { id: 'mind', label: '💗 마음·테스트', view: 'house', pane: 'mind' },
         { id: 'news', label: '📰 소식', view: 'house', pane: 'news' },
         { id: 'reco', label: '🍽️ 추천', view: 'life', panel: 'reco' },
         { id: 'tools', label: '🧰 생활도구', view: 'house', pane: 'tools' },
@@ -113,15 +113,24 @@
     /* 일정 */
     famCalBanner: 'pane-sched-cal',
     v9ShiftCard: 'pane-sched-shift', v9SchoolCard: 'pane-sched-shift',
-    v9GoalsCard: 'pane-sched-dday',   /* V15: 디데이는 홈에 매일 보이도록 옮기지 않는다(PANE_OF 제외) */
+    /* V25: 디데이는 '일정 > 🎯 목표' 배너로 옮기고 홈에는 한 줄 요약만 둔다 */
+    v9DdayCard: 'pane-sched-dday',
+    v9GoalsCard: 'pane-sched-dday',
     v9Money: 'pane-record-money',
     v23SbBoardCard: 'pane-sched-sb',   /* V23: 상벌점 배너를 패널 맨 위에 (구버전 v9SbCard 는 V24에서 제거) */
+    /* V25: 홈 상벌점 카드도 '일정 > 상벌점' 배너로 합친다(홈은 한 줄 요약) */
+    v23SbHomeCard: 'pane-sched-sb',
     v10PlanCard: 'pane-sched-plan', v10PlanForm: 'pane-sched-plan',
     /* 기록 */
     v9Arch: 'pane-record-backup',
     /* 우리집 */
-    houseHero: 'pane-house-family', v4Visit: 'pane-house-family', v9SleepCard: 'pane-house-family',
+    houseHero: 'pane-house-family',
+    /* V25: 4인 명함(V20)은 '우리집 > 가족' 맨 앞(히어로 다음)에 — 홈 명함 줄이 여기로 온다 */
+    v20ProfileCard: 'pane-house-family',
+    v4Visit: 'pane-house-family', v9SleepCard: 'pane-house-family',
     v4Geo: 'pane-house-family',
+    /* V25: 매거진은 '우리집 > 소식' 배너에 모은다 */
+    v9MagCard: 'pane-house-news',
     v9Wish: 'pane-house-mind', v4Worry: 'pane-house-mind',
     v9NewsCard: 'pane-house-news', v9LocalCard: 'pane-house-news', v9WkCard: 'pane-house-news', v4Tube: 'pane-house-news',
     v4Food: 'pane-house-tools', v9LogCard: 'pane-house-tools', v4Notif: 'pane-house-tools',
@@ -411,8 +420,10 @@
       box.style.display = 'none';
       DOC_.body.appendChild(box);
     }
+    /* V25: '내 귀가 알리기'(v10MyEtaCard)는 홈 접이식 '귀가 현황' 안에 그대로 보여 준다
+       (예전에는 숨은 보관함으로 보내 시트에서만 열 수 있었고, 시트를 닫으면 버튼이 사라졌다) */
     ['ntBanner', 'chatTopBtn', 'pgTopBtn', 'fbTopBtn', 'p7strip1', 'p7strip2', 'p7strip3',
-      'p8pod', 'v10MyEtaCard'].forEach(function (id) {
+      'p8pod'].forEach(function (id) {
       var el = $(id);
       if (el && el.parentNode !== box) box.appendChild(el);
     });

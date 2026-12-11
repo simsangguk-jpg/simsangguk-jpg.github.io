@@ -625,6 +625,8 @@ body::after{
 <link rel="stylesheet" href="./v22_pro.css?v=1">
 <!-- V23 · 우주·스페이스X·달·별·테슬라 로봇 테마 (딥 스페이스) — 맨 마지막에 와서 이긴다 -->
 <link rel="stylesheet" href="./v23_space.css?v=24">
+<!-- V25 · 홈 슬림 대시보드 · 위치 허브 · 마음/테스트 허브 (테마 위에 얹는 레이아웃만) -->
+<link rel="stylesheet" href="./v25_home.css?v=25">
 <div class="saving-bar" id="savingBar"></div>
 
 <!-- ============ 부팅 ============ -->
@@ -997,6 +999,7 @@ body::after{
 <div class="modal hidden" id="photoModal">
   <div class="m-head">
     <span id="pmBy">가족 사진</span><span class="sp"></span>
+    <button type="button" id="pmRot" title="사진을 90도 돌려서 저장">↻ 돌리기</button>
     <button type="button" id="pmDl">⬇️ 저장</button>
     <button type="button" id="pmClose">닫기</button>
   </div>
@@ -1018,7 +1021,7 @@ body::after{
 <script src="./life9.js?v=19a"></script>
 <script src="./home9.js?v=21"></script>
 <script src="./hist11.js?v=2"></script>
-<script src="./v10.js?v=22"></script>
+<script src="./v10.js?v=25"></script>
 <script src="./v17.js?v=5"></script>
 <script src="./admin12.js?v=1"></script>
 <script>
@@ -3244,19 +3247,137 @@ function readFileAsDataUrl(file) {
     fr.readAsDataURL(file);
   });
 }
+/* ============================================================
+   V25 · 사진 방향(EXIF Orientation) 보정
+   ------------------------------------------------------------------
+   폰으로 찍은 가로 사진은 픽셀은 눕혀 저장되고 '세워서 보라'는 표시(EXIF 6/8)가
+   붙는다. 예전 compressImage 는 이 표시를 무시하고 캔버스에 그려서, 올린 사진이
+   세로로 누운 채 저장됐다. 이제 파일에서 EXIF 방향(1~8)을 직접 읽어 캔버스에서
+   돌려 그린 뒤 저장하고, 원본 픽셀에 이미 표시가 적용된 경우(가로·세로가 바뀐 경우)
+   에는 두 번 돌리지 않도록 확인한다.
+   ============================================================ */
+function readFileAsArrayBuffer(file) {
+  return new Promise(function (res, rej) {
+    var fr = new FileReader();
+    fr.onload = function () { res(fr.result); };
+    fr.onerror = rej;
+    fr.readAsArrayBuffer(file);
+  });
+}
+/* JPEG 헤더에서 {o: 방향(1~8), w: 원본 가로, h: 원본 세로} 를 읽는다 */
+function jpegExifInfo(buf) {
+  var out = { o: 1, w: 0, h: 0 };
+  try {
+    var dv = new DataView(buf);
+    if (dv.byteLength < 4 || dv.getUint16(0, false) !== 0xFFD8) return out;
+    var len = dv.byteLength, off = 2;
+    while (off + 4 < len) {
+      if (dv.getUint8(off) !== 0xFF) { off++; continue; }
+      var marker = dv.getUint8(off + 1);
+      if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { off += 2; continue; }
+      if (marker === 0xD9 || marker === 0xDA) break;
+      var size = dv.getUint16(off + 2, false);
+      if (size < 2) break;
+      if (marker === 0xE1 && size > 8) {
+        /* APP1: 'Exif\0\0' + TIFF 헤더 */
+        var p = off + 4;
+        if (dv.getUint8(p) === 0x45 && dv.getUint8(p + 1) === 0x78 && dv.getUint8(p + 2) === 0x69 && dv.getUint8(p + 3) === 0x66) {
+          var tiff = p + 6;
+          var little = dv.getUint16(tiff, false) === 0x4949;
+          var ifdOff = dv.getUint32(tiff + 4, little);
+          var n = dv.getUint16(tiff + ifdOff, little);
+          for (var i = 0; i < n; i++) {
+            var e = tiff + ifdOff + 2 + i * 12;
+            if (e + 12 > len) break;
+            if (dv.getUint16(e, little) === 0x0112) {
+              var v = dv.getUint16(e + 8, little);
+              if (v >= 1 && v <= 8) out.o = v;
+              break;
+            }
+          }
+        }
+      }
+      /* SOF0~SOF15 (DHT·JPG·DAC 제외) — 가로·세로 크기 */
+      if (marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC) {
+        out.h = dv.getUint16(off + 5, false);
+        out.w = dv.getUint16(off + 7, false);
+        if (out.o !== 1 && out.w && out.h) break;
+      }
+      off += 2 + size;
+    }
+  } catch (e) { }
+  return out;
+}
+/* 브라우저가 사진을 '이미 세워서' 디코드하는지 한 번만 재어 본다.
+   4×2 가로 사진에 '90도 돌려 보라'(Orientation 6)를 붙인 아주 작은 JPEG.
+   · 세워서 디코드되면 2×4(세로)로 나온다 → 캔버스에서 또 돌리면 두 번 돌아간다.
+   · 그대로(4×2) 나오면 → 우리가 EXIF 1~8 을 직접 계산해 돌려야 한다. */
+var V25_PROBE_JPG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAACAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDLACqAoAA4AHaiiivPZ9dHZH//2Q==';
+var v25OrientProbe = null;
+function v25OrientApplied() {
+  if (v25OrientProbe) return v25OrientProbe;
+  v25OrientProbe = new Promise(function (res) {
+    if (typeof createImageBitmap !== 'function') { res(true); return; }
+    fetch(V25_PROBE_JPG)
+      .then(function (r) { return r.blob(); })
+      .then(function (bl) { return createImageBitmap(bl, { imageOrientation: 'none' }); })
+      .then(function (bmp) {
+        var applied = bmp.height > bmp.width;
+        if (bmp.close) { try { bmp.close(); } catch (e) { } }
+        res(applied);
+      })
+      .catch(function () { res(true); });
+  });
+  return v25OrientProbe;
+}
 async function compressImage(file, maxSide, quality) {
-  var url = await readFileAsDataUrl(file);
-  var img = await loadImage(url);
-  var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-  var scale = Math.min(1, maxSide / Math.max(w, h));
-  w = Math.max(1, Math.round(w * scale));
-  h = Math.max(1, Math.round(h * scale));
+  var info = { o: 1, w: 0, h: 0 };
+  try { info = jpegExifInfo(await readFileAsArrayBuffer(file)); } catch (e) { }
+  /* 브라우저가 이미 세워 주면 또 돌리지 않는다(두 번 돌면 반대로 눕는다) */
+  var applied = true;
+  try { applied = await v25OrientApplied(); } catch (e) { applied = true; }
+
+  var src = null, iw = 0, ih = 0;
+  if (typeof createImageBitmap === 'function') {
+    try {
+      src = await createImageBitmap(file, { imageOrientation: applied ? 'from-image' : 'none' });
+      iw = src.width; ih = src.height;
+    } catch (e) { src = null; }
+  }
+  if (!src) {
+    /* 아주 오래된 브라우저: <img> 로 읽는다(대부분 브라우저는 이때도 세워서 그린다) */
+    var url = await readFileAsDataUrl(file);
+    var img = await loadImage(url);
+    src = img;
+    iw = img.naturalWidth || img.width;
+    ih = img.naturalHeight || img.height;
+  }
+
+  var o = applied ? 1 : (info.o || 1);
+  var scale = Math.min(1, maxSide / Math.max(iw, ih));
+  var w = Math.max(1, Math.round(iw * scale));
+  var h = Math.max(1, Math.round(ih * scale));
+  var cw = (o >= 5) ? h : w, ch = (o >= 5) ? w : h;
   var c = document.createElement('canvas');
-  c.width = w; c.height = h;
+  c.width = cw; c.height = ch;
   var ctx = c.getContext('2d');
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(0, 0, w, h);
-  ctx.drawImage(img, 0, 0, w, h);
+  ctx.fillRect(0, 0, cw, ch);
+  try {
+    switch (o) {
+      case 2: ctx.transform(-1, 0, 0, 1, w, 0); break;
+      case 3: ctx.transform(-1, 0, 0, -1, w, h); break;
+      case 4: ctx.transform(1, 0, 0, -1, 0, h); break;
+      case 5: ctx.transform(0, 1, 1, 0, 0, 0); break;
+      case 6: ctx.transform(0, 1, -1, 0, h, 0); break;
+      case 7: ctx.transform(0, -1, -1, 0, h, w); break;
+      case 8: ctx.transform(0, -1, 1, 0, 0, w); break;
+      default: break;
+    }
+    ctx.drawImage(src, 0, 0, w, h);
+  } finally {
+    if (src && src.close) { try { src.close(); } catch (e) { } }
+  }
   return c.toDataURL('image/jpeg', quality);
 }
 function photoIds() {
@@ -3351,6 +3472,48 @@ async function openPhoto(pid) {
     $('pmCap').textContent = '사진을 불러오지 못했어요. 잠시 후 다시 열어 주세요.';
   }
   $('pmSpin').classList.add('hidden');
+}
+/* V25: 예전에 눕혀 저장된 사진(EXIF 정보가 이미 없어진 것)은 보기 화면에서 90도 돌려 저장한다.
+   원본 올린 사람·시간은 그대로 두고 사진·썸네일만 바꾼다(되돌리기는 세 번 더 돌리면 된다) */
+async function rotatePhoto() {
+  if (!pmPhotoId || !pmData) { toast('사진을 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요'); return; }
+  var btn = $('pmRot');
+  if (btn) { btn.disabled = true; btn.textContent = '돌리는 중…'; }
+  try {
+    var img = await loadImage(pmData);
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    var c = document.createElement('canvas');
+    c.width = ih; c.height = iw;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(img, -iw / 2, -ih / 2);
+    var full = c.toDataURL('image/jpeg', 0.85);
+
+    var sc = Math.min(1, 320 / Math.max(c.width, c.height));
+    var tc = document.createElement('canvas');
+    tc.width = Math.max(1, Math.round(c.width * sc));
+    tc.height = Math.max(1, Math.round(c.height * sc));
+    tc.getContext('2d').drawImage(c, 0, 0, tc.width, tc.height);
+    var thumb = tc.toDataURL('image/jpeg', 0.62);
+
+    var p = DOC.photos[pmPhotoId] || {};
+    await putText(CFG.ph + pmPhotoId, await encryptText({ v: 1, by: p.by || (ME && ME.id), at: p.at || Date.now(), img: full }));
+    p.thumb = thumb;
+    p.rotAt = Date.now();
+    DOC.photos[pmPhotoId] = p;
+    pmData = full;
+    $('pmImg').src = full;
+    markDirty();
+    renderPhotos();
+    toast('사진을 90도 돌려서 저장했어요');
+  } catch (e) {
+    console.warn('rotate fail', e);
+    toast('사진을 돌리지 못했어요. 잠시 뒤 다시 시도해 주세요');
+  }
+  if (btn) { btn.disabled = false; btn.textContent = '↻ 돌리기'; }
 }
 function paintCaption(p) {
   var box = $('pmCap');
@@ -3774,6 +3937,7 @@ function wire() {
   });
   $('pmClose').addEventListener('click', closePhoto);
   $('pmLove').addEventListener('click', togglePhotoLike);
+  $('pmRot').addEventListener('click', rotatePhoto);
   $('pmDl').addEventListener('click', function () {
     if (pmData) downloadDataUrl(pmData, '우리가족_' + Date.now() + '.jpg');
     else toast('사진을 아직 불러오는 중이에요');
@@ -4240,9 +4404,10 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('DOMContentLoaded', tidy);
 })();
 </script>
-<script src="./v20_profile.js?v=23"></script>
+<script src="./v20_profile.js?v=25"></script>
 <script src="./v21_locmap.js?v=1"></script>
 <script src="./v22_around.js?v=3"></script>
 <script src="./v23_sb.js?v=24"></script>
+<script src="./v25_home.js?v=25"></script>
 </body>
 </html>
