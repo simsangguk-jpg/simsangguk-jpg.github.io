@@ -1,0 +1,67 @@
+<style>#s59 div[style]{line-height:1.95;font-size:17.5px}#s59 h2{margin:2.6em 0 1.1em !important;font-size:1.38em;line-height:1.5;letter-spacing:-.02em}#s59 figure{margin:0 0 2.2em}#s59 img{width:100%;display:block;border-radius:6px}#s59 figcaption{margin:.6em 0 0;color:#666;font-size:13px;line-height:1.6;text-align:center}#s59 table{width:100%;border-collapse:collapse;margin:0 0 2.2em;font-size:15.5px}#s59 th,#s59 td{border:1px solid #e3e3e3;padding:10px 12px;text-align:left;vertical-align:top}#s59 th{background:#f6f4ef;width:26%;font-weight:600}</style>
+<div id="s59">
+<div style="padding-bottom:2.2em;">토요일 밤 11시, 6회가 끝나고 한동안 화면을 껐다 켰습니다. 2년 전 그 집안에서 뻔뻔하게 굴던 남자가, 이번엔 자기 아내의 외도 증거를 들고 전처 사무실에 앉아 있었기 때문입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">전국 14.6%, 수도권 14.3%, 순간 최고 16.4%</mark>. 닐슨코리아 기준으로 이 드라마가 세운 자체 최고 기록입니다.</div>
+<div style="padding-bottom:2.2em;">〈굿파트너〉는 이혼을 다루는 드라마인데, 정작 제일 무서운 장면은 법정이 아니라 가족이 밥 먹는 식탁에서 나옵니다. 오늘 밤 7회를 앞두고, 6회에서 뒤집힌 것과 7회 예고, 그리고 몇부작·OTT·인물관계도까지 확인된 것만 정리했습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg59-cover.jpg" alt="SBS 굿파트너 2 공식 포스터"><figcaption>SBS 금토드라마 〈굿파트너 2〉 공식 포스터. 11월 20일 첫 방송. 사진 = SBS</figcaption></figure>
+
+<h2>10.5%에서 14.6%, 하루 만에 4.1%포인트</h2>
+<div style="padding-bottom:2.2em;">6회는 12월 5일(토) 밤 9시 50분에 나갔습니다. 바로 앞선 5회가 10.5%로 처음 두 자릿수를 넘었는데, 하루 만에 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">4.1%포인트</mark>를 더 얹었습니다. 개인 시청자 수는 291만 6,000명으로, 하루 새 86만 명이 늘었습니다(헤럴드경제 보도).</div>
+<div style="padding-bottom:2.2em;">2049 시청률도 평균 5.0%, 순간 최고 6.2%로 토요일 방송된 전체 프로그램 1위였습니다. SBS는 이날 성적이 12월에 방송된 전체 프로그램 가운데 가장 높았다고 밝혔습니다.</div>
+<table>
+<tr><th>1회</th><td>11월 20일(금) · 전국 8.4%</td></tr>
+<tr><th>2회</th><td>11월 21일(토) · 전국 7.7% (1~6회 중 최저)</td></tr>
+<tr><th>3회</th><td>11월 27일(금) · 전국 9.8%</td></tr>
+<tr><th>4회</th><td>11월 28일(토) · 전국 8.9% · 순간 최고 12.2%</td></tr>
+<tr><th>5회</th><td>12월 4일(금) · 전국 10.5% · 수도권 10.2%</td></tr>
+<tr><th>6회</th><td>12월 5일(토) · <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">전국 14.6% · 수도권 14.3% · 순간 최고 16.4%</mark></td></tr>
+<tr><th>7회</th><td>12월 11일(금) 밤 9시 50분 · 방송 전</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">재미있는 건 시즌1과 비교했을 때입니다. 시즌1은 3회 만에 두 자릿수에 들어갔고 최고 17.7%까지 갔습니다. 시즌2는 두 자릿수 진입이 두 회 늦었지만, 6회 14.6%로 같은 회차의 시즌1(13.6%)을 1%포인트 앞질렀습니다.</div>
+
+<h2>전남편이 전처를 찾아와 이혼을 시켜 달라고 했다</h2>
+<div style="padding-bottom:2.2em;">6회의 사건은 시즌1에서 차은경(장나라)을 배신하고 떠난 김지상(지승현)이 들고 왔습니다. 재혼한 아내 진유희(김소은)가 학원 원장 김성철(권혁)과 외도를 하고 있다는 증거, 그리고 그 두 사람이 딸 김재희(유나)를 두고 선을 넘는 말을 주고받은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">녹취 파일</mark>이었습니다.</div>
+<div style="padding-bottom:2.2em;">차은경은 "미쳤어? 제정신이야? 이 시간 이후로 면접교섭권 박탈"이라고 소리쳤습니다. 김지상이 "이번엔 나도 피해자"라고 하자 돌아온 말이 이 회차를 요약합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"너는 인과응보고, 피해자는 또 내 딸이지."</mark></div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg59-eunkyung.jpg" alt="굿파트너2 차은경 장나라 법정 스틸"><figcaption>차은경 역의 장나라. 6회에서 전남편의 이혼 사건을 수임한다. 사진 = SBS</figcaption></figure>
+<div style="padding-bottom:2.2em;">처음에 차은경은 거절했습니다. 그런데 김지상이 다른 변호사들은 "재희는 전혼 자녀라 법적으로 중요하지 않다"고 했다는 말을 꺼내자 태도가 바뀝니다. 이 사건의 승패가 아니라, 딸이 앞으로 어른들 사이에서 어떤 자리에 서게 되는지가 걸려 있었기 때문입니다.</div>
+<div style="padding-bottom:2.2em;">그래서 이 회차의 진짜 반전은 시청률이 아니라 인물의 위치입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2년 전 외도한 남자가, 이번엔 똑같은 말을 아내에게 듣고 무너지는 자리</mark>에 섰습니다. "다 내 업보인 거 같다"는 대사가 그 장면을 정리합니다.</div>
+
+<h2>조정석에서 나온 두 장의 카드</h2>
+<div style="padding-bottom:2.2em;">차은경과 강혜성(김혜윤)의 방식은 정면 승부가 아니었습니다. 두 사람은 박태수(박해진)에게 조정 자리를 만들자고 제안하고, 그 자리에서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">재산분할 포기</mark>와 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">언론 재판</mark>이라는 두 장의 카드를 꺼냅니다.</div>
+<div style="padding-bottom:2.2em;">강혜성은 "재산분할 포기해라. 못 받아들인다면 재희에 대한 모욕, 언론에 공개하겠다. 가정재판 말고 언론재판이 더 효율적일 것 같다"고 밀어붙였습니다. 학원을 운영하고 교육자로 불리는 사람들에게는 법정보다 학부모들의 시선이 더 무섭다는 걸 정확히 짚은 겁니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg59-hyeseong.jpg" alt="굿파트너2 강혜성 김혜윤 스틸"><figcaption>강혜성 역의 김혜윤. 조정석에서 '언론 재판' 카드를 꺼낸다. 사진 = SBS</figcaption></figure>
+<div style="padding-bottom:2.2em;">차은경의 한마디도 남았습니다. 변호사의 비밀 유지 의무를 방패로 삼으려는 상대에게 "변호사는 절대 못 하죠. 근데 엄마는 뭐든 하죠"라고 했습니다. 6회가 사이다로 불린 이유는 이 한 줄에 다 들어 있습니다.</div>
+<div style="padding-bottom:2.2em;">여기에 하나 더. 방송 말미에 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">권해효가 김석훈 판사</mark>로 등판해 차은경에게 의미심장한 미소를 지었습니다. 6회부터 합류한 인물이라, 이 재판이 어디로 흔들릴지가 7회 이후의 긴장이 됩니다.</div>
+
+<h2>오늘 밤 7회, 로비에서 멱살이 잡혔다</h2>
+<div style="padding-bottom:2.2em;">7회는 12월 11일(금) 밤 9시 50분, 오늘입니다. SBS가 공개한 스틸에는 법무법인 리봄 로비에서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">새 의뢰인 지영준(한준우)이 상대의 멱살을 잡는</mark> 장면이 담겼습니다. 강혜성은 당황한 얼굴로 말리고, 박태수가 나서서 그를 제압합니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg59-lobby.jpg" alt="굿파트너2 7회 로비 멱살잡이 스틸"><figcaption>7회 스틸. 몸싸움을 말리는 강혜성(김혜윤). 사진 = SBS</figcaption></figure>
+<div style="padding-bottom:2.2em;">제작진의 설명은 이렇습니다. "사랑하는 사람에게 배신당한 고통에 휩싸인 의뢰인, 지영준의 이야기가 그려진다. 흔들리는 의뢰인을 위로하고 해결할 강혜성만의 활약 역시 기대한다면 좋을 것."</div>
+<div style="padding-bottom:2.2em;">누구에게 격분했는지, 두 사람이 어떤 일로 충돌했는지는 아직 공개되지 않았습니다. SBS 7회 예고의 제목은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"절대 믿지 마세요"</mark>이고, 차은경이 '상간남'과 마주한 의뢰인에게 조언하는 장면이 담겼습니다. 한준우는 7회 특별출연으로 등장합니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg59-taesu.jpg" alt="굿파트너2 박태수 박해진 7회 스틸"><figcaption>흥분한 의뢰인을 제압하는 박태수(박해진). 사진 = SBS</figcaption></figure>
+<div style="padding-bottom:2.2em;">6회 내내 이어진 김재희의 사건도 계속됩니다. 차은경과 강혜성이 재희를 지키기 위해 어떤 이혼 전략을 쓰는지, 그 전략이 끝난 자리에 어떤 사건이 기다리는지가 7회의 관전 포인트로 예고됐습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg59-ep7.jpg" alt="굿파트너2 7회 스틸 6컷"><figcaption>7회 공개 스틸. 로비 소동과 사건의 실마리를 찾는 두 변호사. 사진 = SBS</figcaption></figure>
+
+<h2>몇부작, OTT, 인물관계도 한 번에</h2>
+<div style="padding-bottom:2.2em;">방송은 SBS 금·토요일 밤 9시 50분부터 11시 10분까지입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">총 16부작</mark>으로 소개됐는데, 이 숫자는 첫 방송 당일 언론 보도 기준입니다. SBS 공식 프로그램 페이지 본문에는 회차 수가 적혀 있지 않습니다. 16부작이면 8주 편성이라 2027년 1월 초 종영이 계산되지만, 연말 결방이 끼면 달라질 수 있습니다.</div>
+<div style="padding-bottom:2.2em;">OTT는 넷플릭스입니다. 넷플릭스에서는 작품명이 〈굿파트너〉로 통합돼 있어서, 검색한 뒤 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">회차 목록에서 시즌 2를 선택</mark>해야 시즌2가 나옵니다. 11월 30일~12월 6일 주간 대한민국 시리즈 순위는 1위였고(넷플릭스 공식 집계), 12월 11일 오전 집계 일간 순위는 2위입니다(오뜨랑 집계, 전일 기준).</div>
+<div style="padding-bottom:2.2em;">화제성도 같이 올랐습니다. 굿데이터코퍼레이션 펀덱스의 12월 1주 차 TV-OTT 통합 드라마 화제성에서 1위, 출연자 화제성에서도 장나라가 1위였습니다. 시청률과 화제성이 같은 주에 함께 정상에 선 셈입니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg59-partners.jpg" alt="굿파트너2 4인 포스터"><figcaption>장나라·김혜윤·표지훈·박해진. 사진 = SBS</figcaption></figure>
+<table>
+<tr><th>차은경</th><td>장나라 · 법무법인 리봄 대표 변호사</td></tr>
+<tr><th>강혜성</th><td>김혜윤 · 리봄 어쏘 변호사, 5년 차 경력직</td></tr>
+<tr><th>박태수</th><td>박해진 · 법무법인 태수 대표, 채널 '법대로 태수' 운영</td></tr>
+<tr><th>전은호</th><td>표지훈 · 리봄 어쏘 변호사</td></tr>
+<tr><th>김지상 · 김재희</th><td>지승현 · 유나 · 차은경의 전남편과 딸</td></tr>
+<tr><th>진유희 · 김성철</th><td>김소은 · 권혁 · 김지상의 재혼 아내와 상간남</td></tr>
+<tr><th>지영준</th><td>한준우 · 7회 리봄을 찾아온 새 의뢰인</td></tr>
+<tr><th>김석훈</th><td>권해효 · 6회부터 등장한 판사</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">극본은 시즌1에 이어 최유나 작가, 연출은 서민정·윤재순 감독입니다. 제작은 스튜디오S·스튜디오앤뉴·아티스트컴퍼니가 맡았고, 원작은 최유나 작가의 인스타툰 〈메리지레드〉입니다.</div>
+
+<h2>아직 모르는 것</h2>
+<div style="padding-bottom:2.2em;">7회의 결말은 당연히 방송 전이라 알 수 없습니다. 지영준이 누구에게 분노했는지, 그 상대가 정말 상간남인지도 제작진이 공개하지 않았습니다. 예고 제목과 스틸로 짐작할 수 있는 범위이고, 확정된 사실이 아닙니다.</div>
+<div style="padding-bottom:2.2em;">넷플릭스에 시즌2가 몇 회까지 올라와 있는지도 시청 화면에서 확인해야 합니다. 방송 직후 공개 시각은 회차마다 다를 수 있고, 공식 안내가 없습니다. 종영일도 16부작 보도와 금토 편성으로 계산한 예상일 뿐입니다.</div>
+<div style="padding-bottom:2.2em;">정리하면 오늘 확실한 건 네 가지입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">7회는 오늘 밤 9시 50분, 6회 최고는 14.6%, 16부작 보도, 넷플릭스 공개</mark>. 이 네 가지만 알고 보면 오늘 밤 헛갈릴 일은 없습니다.</div>
+<div style="padding-bottom:2.2em;">저는 6회 조정 장면을 두 번 봤습니다. 법정에서 이기는 장면보다, 진 사람이 자기 말을 그대로 돌려받는 표정이 더 오래 남더군요. 오늘 7회에서 그 표정이 한 번 더 나올지가 궁금합니다.</div>
+<div style="padding-bottom:2.2em;">드라마 보면서 같이 찾게 되는 것들을 아래 상점에 모아 두었습니다. → https://cshop.naver.com/sim0369<br><span style="font-size:13px;color:#777;">이 글에는 구매 시 일정 수수료를 받는 링크가 포함될 수 있습니다.</span></div>
+</div>
