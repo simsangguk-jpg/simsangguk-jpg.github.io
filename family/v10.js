@@ -403,10 +403,27 @@
     Object.keys(byPane).forEach(function (p) {
       var pane = $(p);
       if (!pane) return;
+      /* ① 이 패널에 실제로 들어가 있어야 할 카드 순서 */
+      var want = [];
       byPane[p].forEach(function (id) {
         var el = $(id);
-        if (el && el.parentNode === pane) pane.appendChild(el);
+        if (el && el.parentNode === pane) want.push(el);
       });
+      if (want.length < 2) return;
+      /* ② 지금 순서와 같으면 appendChild 로 건드리지 않는다
+         (같은 부모에 다시 넣어도 노드가 잠깐 빠졌다 들어오며 포커스·키보드가 끊긴다) */
+      var cur = [];
+      Array.prototype.forEach.call(pane.children, function (ch) {
+        if (want.indexOf(ch) >= 0) cur.push(ch);
+      });
+      var same = cur.length === want.length;
+      for (var i = 0; same && i < want.length; i++) if (cur[i] !== want[i]) same = false;
+      if (same) return;
+      /* ③ 그 패널 안에서 입력 중이면 미룬다(다음 틱에 다시 맞춘다) */
+      var a = DOC_.activeElement;
+      if (a && a !== DOC_.body && pane.contains(a) &&
+          (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return;
+      want.forEach(function (el) { pane.appendChild(el); });
     });
   }
 
