@@ -1,0 +1,148 @@
+<div style="padding-bottom:2.2em;">12월 10일 저녁, 폰이 두 번 울렸습니다. 하나는 로보락 홀리데이 세일 시작 알림이었고, 다른 하나는 연말 가전전 광고였습니다. 장바구니에 넣어 둔 S10 맥스V 울트라 스팀 가격표가 189만 원에서 166만 원으로 바뀌어 있었습니다.</div>
+
+<div style="padding-bottom:2.2em;">그런데 작년 이맘때 쓴 로봇청소기가 먼저 떠올랐습니다. 바닥은 반짝였지만 일주일 만에 걸레에서 쉰내가 났고, 결국 손으로 빨아 말리는 일이 다시 생겼습니다. 그때 배운 건 하나였습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">로봇청소기의 값은 본체가 아니라 걸레를 어떻게 씻고 말리는지에서 갈립니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">그래서 12월 11일 오전, 세 대를 같은 자리에 놓고 결제창에 찍히는 금액을 직접 확인했습니다. 로보락 S10 맥스V 울트라 스팀, 삼성 비스포크 AI 스팀(일반형 자동급배수), 드리미 L10s 울트라 Gen3입니다.</div>
+
+<h2>12월 11일 결제창에 찍히는 금액</h2>
+
+<div style="padding-bottom:2.2em;">먼저 돈입니다. 정가와 실구매가를 같이 적었습니다. 실구매가는 카드 할인과 쿠폰을 반영한, 오늘 실제로 결제되는 금액입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6f8;">
+<th style="border:1px solid #dfe3e8;padding:10px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe3e8;padding:10px;text-align:right;">정가</th>
+<th style="border:1px solid #dfe3e8;padding:10px;text-align:right;">12월 11일 실구매가</th>
+<th style="border:1px solid #dfe3e8;padding:10px;text-align:left;">확인한 판매처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dfe3e8;padding:10px;">로보락 S10 맥스V 울트라 스팀</td>
+<td style="border:1px solid #dfe3e8;padding:10px;text-align:right;">1,890,000원</td>
+<td style="border:1px solid #dfe3e8;padding:10px;text-align:right;"><strong>1,660,000원</strong></td>
+<td style="border:1px solid #dfe3e8;padding:10px;">네이버 로보락 공식스토어</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe3e8;padding:10px;">삼성 비스포크 AI 스팀 VR70F00SGG<br><span style="color:#6b7280;">자동급배수·리폼비 포함</span></td>
+<td style="border:1px solid #dfe3e8;padding:10px;text-align:right;">1,590,000원</td>
+<td style="border:1px solid #dfe3e8;padding:10px;text-align:right;"><strong>1,299,780원</strong><br><span style="color:#6b7280;">삼성카드 1,289,780원</span></td>
+<td style="border:1px solid #dfe3e8;padding:10px;">G마켓·에누리 최저가</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe3e8;padding:10px;">드리미 L10s 울트라 Gen3</td>
+<td style="border:1px solid #dfe3e8;padding:10px;text-align:right;">990,000원</td>
+<td style="border:1px solid #dfe3e8;padding:10px;text-align:right;"><strong>549,000원</strong><br><span style="color:#6b7280;">최저 532,530원</span></td>
+<td style="border:1px solid #dfe3e8;padding:10px;">네이버 스토어·에누리</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:2.2em;">세 대 모두 배송비는 무료였습니다. 값은 하루 단위로 흔들리니 결제 직전에 한 번 더 보셔야 하고, 아래 숫자는 12월 11일 오전 9시 무렵에 확인한 값입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rv-3way-price-20261211.jpg" alt="로보락 S10 맥스V 울트라 스팀, 삼성 비스포크 AI 스팀, 드리미 L10s 울트라 Gen3 실구매가 비교" style="width:100%;height:auto;border-radius:8px;"></div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">가장 비싼 로보락과 가장 싼 드리미의 차이는 111만 1,000원입니다.</mark> 같은 '올인원'이라는 이름을 달고도 이만큼 벌어집니다. 그 차이가 어디서 오는지가 이 글의 나머지입니다.</div>
+
+<h2>흡입력 숫자보다 먼저 볼 것</h2>
+
+<div style="padding-bottom:2.2em;">공표된 흡입력은 로보락 36,000Pa, 드리미 20,000Pa입니다. 삼성 일반형은 파스칼을 공개하지 않아서, 같은 회사 플러스 모델의 22,000Pa(10W)를 참고로 적었습니다. 숫자만 놓으면 로보락이 압도적입니다.</div>
+
+<div style="padding-bottom:2.2em;">다만 파스칼은 측정 조건이 브랜드마다 달라서 숫자만으로 먼지 제거율을 알 수 없습니다. 실제 체감을 가르는 건 브러시가 머리카락을 감아먹지 않는지, 문턱을 넘는지, 그리고 물걸레를 도크가 어떻게 관리하는지입니다.</div>
+
+<div style="padding-bottom:2.2em;">이번 세 대는 걸레 관리 방식이 셋으로 갈렸습니다. 로보락은 도크에서 100도 온수로 씻고 110도 스팀으로 살균한 뒤 63도 열풍으로 말립니다. 삼성은 온수 세척에 스팀 살균과 온풍 건조를 더했습니다. 드리미는 냉수로 씻고 열풍으로 말립니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rv-mop-care-20261211.jpg" alt="로보락·삼성·드리미 물걸레 세척 및 건조 방식 비교" style="width:100%;height:auto;border-radius:8px;"></div>
+
+<div style="padding-bottom:2.2em;">여기서 오해 하나를 정리해야 합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">로보락의 110도 스팀은 바닥에 뿌리는 게 아니라 도크에서 걸레를 살균하는 기능입니다.</mark> 바닥을 뜨겁게 닦는 제품이 아니라, 걸레를 위생적으로 관리하는 제품이라고 보셔야 맞습니다. 로보락 공식 FAQ에도 같은 설명이 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">그래서 냉수 세척인 드리미가 무조건 나쁘다고 말할 수는 없습니다. 다만 기름기가 많은 주방 바닥이나 장마철에는 온수·스팀 쪽이 냄새 관리에서 손이 덜 갑니다. 반대로 걸레를 자주 갈고 세제를 쓰는 집이라면 냉수 세척도 충분합니다.</div>
+
+<h2>스펙을 나란히 놓으면</h2>
+
+<div style="padding-bottom:2.2em;">문턱과 높이는 사진으로는 절대 알 수 없는 값입니다. 이게 실제로 갈리는 지점입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rv-3way-spec-20261211.jpg" alt="로보락·삼성·드리미 핵심 스펙 3종 비교" style="width:100%;height:auto;border-radius:8px;"></div>
+
+<div style="padding-bottom:2.2em;">문턱은 로보락과 삼성이 4.5cm, 드리미가 2cm입니다. 로보락은 4.5cm 문턱 위에 4.3cm를 더한 이중 문턱까지 8.8cm로 표기합니다. 드리미의 2cm는 화장실 턱이나 베란다 턱에서 걸릴 수 있는 높이입니다. 집에 3cm짜리 턱이 하나라도 있으면 드리미는 그 방을 포기해야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">본체 높이는 로보락 79.8mm, 드리미 97mm입니다. 소파 밑이 8cm 안팎이라면 로보락만 들어갑니다. 반대로 물통은 드리미가 정수 4.5L·오수 4L로 가장 큽니다. 물 비우는 횟수가 줄어드는 쪽은 드리미입니다.</div>
+
+<div style="padding-bottom:2.2em;">직배수는 조건이 다릅니다. 삼성은 자동급배수 모델이 기본이고 출고가에 리폼비가 포함됩니다. 로보락은 직배수 모델이 15만 원 더 비쌉니다(181만 원). 드리미는 직배수를 지원하지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">배관 공사까지 계산하면 삼성 130만 원과 로보락 직배수 181만 원의 차이는 50만 원입니다.</mark> 로보락 일반형 166만 원과 비교해도 36만 원 차이입니다.</div>
+
+<h2>로보락 166만 원의 정체</h2>
+
+<div style="padding-bottom:2.2em;">이번 세일은 12월 10일부터 24일까지 15일입니다. 공식스토어 기준으로 스팀 모델은 12%, 직배수 모델은 11%, 스팀이 빠진 모델은 17% 내려왔습니다. 구형 S9 맥스V 울트라는 32% 빠져서 125만 원입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/rr-s10-price-path-20261211.jpg" alt="로보락 S10 시리즈 홀리데이 세일 가격과 정품 소모품 가격" style="width:100%;height:auto;border-radius:8px;"></div>
+
+<div style="padding-bottom:2.2em;">여기에 행사 쿠폰이 붙습니다. 구매 금액에 따라 10%(최대 5,000원), 7%(최대 2만 원), 5%(최대 7만 원) 쿠폰이 나오는데, 30만 원 이상 구간이라 166만 원에는 5% 쿠폰이 적용됩니다. 매일 선착순이라 상시 조건은 아니지만, 받으면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">166만 원이 159만 원까지 내려갑니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">카드 적립도 큽니다. 결제창에 최대 70,100포인트 적립이 찍혔고, 네이버 현대카드 Ed3로 결제하면 3만 포인트, 라인프렌즈 카드는 4%인 66,400원이 추가로 붙습니다. 다만 이건 결제 금액을 깎는 게 아니라 포인트로 돌아오는 돈이라, 현금처럼 쓸 수 있는 범위를 확인하고 비교하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 14일 오후 7시에는 라이브 방송이 한 번 더 예고돼 있습니다. 지난 10일 라이브에서도 가격이 따로 나왔으니, 급하지 않다면 그날 값을 보고 결정해도 늦지 않습니다.</div>
+
+<h2>삼성 130만 원의 조건</h2>
+
+<div style="padding-bottom:2.2em;">삼성 비스포크 AI 스팀 일반형 자동급배수(VR70F00SGG)의 출고가는 159만 원이고, 12월 11일 최저가는 129만 원대입니다. 카드 할인을 포함한 값이라 결제 수단에 따라 몇만 원씩 달라집니다.</div>
+
+<div style="padding-bottom:2.2em;">이 모델의 강점은 배관입니다. 자동급배수가 기본이라 급수·배수 호스를 연결하면 물통을 들 일이 없고, 리폼비가 출고가에 들어 있습니다. 로보락에서 같은 조건을 만들려면 181만 원을 내야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">스마트싱스로 집안 가전과 묶이는 점, UL 솔루션즈 보안 '다이아몬드' 등급을 받은 점도 국산 브랜드를 고르는 이유가 됩니다. A/S망이 전국에 있다는 것도 고가 가전에서는 무시할 수 없는 값입니다.</div>
+
+<div style="padding-bottom:2.2em;">대신 흡입력을 파스칼로 공개하지 않는다는 점, 문턱이 4.5cm라는 점은 알고 사셔야 합니다. 지난 6월 '감사 페스티벌'에서는 구매가의 20%를 디지털 온누리상품권으로 돌려줬는데, 12월 11일 기준으로 같은 조건은 확인되지 않았습니다. 온누리상품권을 기대하고 계셨다면 이번에는 해당되지 않는다고 보시는 게 안전합니다.</div>
+
+<h2>드리미 54.9만 원이 성립하는 이유</h2>
+
+<div style="padding-bottom:2.2em;">드리미 L10s 울트라 Gen3는 정가 99만 원에서 45% 빠진 54만 9,000원입니다. 에누리 기준 최저가는 53만 2,530원까지 내려갑니다. 올해 1월에 나온 모델인데, 1년 만에 값이 절반 아래로 내려온 셈입니다.</div>
+
+<div style="padding-bottom:2.2em;">값이 싼 이유는 분명합니다. 물걸레를 냉수로 씻고, 직배수를 지원하지 않고, 문턱이 2cm이고, 본체 높이가 97mm입니다. A/S는 SK네트웍스 서비스(1566-8134)가 맡고 보증은 2년입니다.</div>
+
+<div style="padding-bottom:2.2em;">그런데 먼지봉투 3.2L, 정수 4.5L, 오수 4L는 이번 비교에서 가장 큽니다. 자동 먼지비움과 열풍 건조도 다 됩니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">값이 3분의 1이면, 3년마다 새로 바꿔도 같은 돈입니다.</mark> 첫 로봇청소기이거나 문턱이 낮은 집이라면 이 선택이 합리적입니다.</div>
+
+<h2>유지비와 A/S는 따로 봐야 합니다</h2>
+
+<div style="padding-bottom:2.2em;">본체 값 다음에 오는 게 소모품입니다. 로보락 공식스토어 기준 정품 먼지봉투가 16,900원, 물걸레 32,000원, 세제 27,000원, 소모품 키트 99,000원입니다. 드리미는 호환 먼지봉투 6개가 16,900원, 호환 물걸레 8개가 16,900원, 정품 세제 1L가 2만 원대입니다.</div>
+
+<div style="padding-bottom:2.2em;">정품만 고집하면 로보락 쪽 유지비가 눈에 띄게 높아집니다. 반대로 호환 부품을 쓰면 어느 브랜드든 부담이 줄지만, 보증과 무상 수리 조건이 달라질 수 있으니 구매 전에 약관을 확인하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">A/S 접점도 다릅니다. 로보락은 1577-8911(판매·설치 팅크웨어모바일), 삼성은 전국 서비스센터, 드리미는 SK네트웍스 1566-8134입니다. 집 근처에 서비스센터가 있는지, 수거·배달 서비스가 되는지는 100만 원이 넘는 가전에서 실제로 체감되는 차이입니다.</div>
+
+<h2>그래서 지금 사도 될까</h2>
+
+<div style="padding-bottom:2.2em;">세 대를 놓고 보면 답은 취향이 아니라 집 구조에서 나옵니다. 정리하면 세 갈래입니다.</div>
+
+<div style="padding-bottom:2.2em;"><strong>물걸레 냄새에 예민하고, 소파 밑이 낮고, 문턱이 높다</strong>면 로보락입니다. 110도 스팀과 63도 건조, 79.8mm 높이, 4.5cm 문턱은 이번 비교에서 가장 넓은 범위를 커버합니다. 대신 166만 원이고, 직배수까지 가면 181만 원입니다.</div>
+
+<div style="padding-bottom:2.2em;"><strong>배관 공사를 한 번에 끝내고, A/S를 가까이 두고 싶다</strong>면 삼성입니다. 130만 원대에 자동급배수와 리폼비가 포함되는 건 실질 할인으로 봐야 합니다. 흡입력 표기가 불친절한 점은 감수해야 합니다.</div>
+
+<div style="padding-bottom:2.2em;"><strong>첫 로봇청소기이고, 100만 원을 넘기기 부담스럽고, 집에 낮은 턱이 없다</strong>면 드리미입니다. 54만 9,000원에 자동 먼지비움·세척·건조가 다 들어갑니다. 대신 문턱 2cm와 냉수 세척은 미리 감안하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">정가로 살 이유는 없습니다. 세일가로 사도 되는지는 우리 집 문턱과 배관이 결정합니다.</mark> 값이 아니라 구조를 먼저 보세요.</div>
+
+<h2>사기 전 5분 체크리스트</h2>
+
+<div style="padding-bottom:2.2em;">1. 현관·화장실·베란다 문턱을 자로 재세요. 3cm가 넘는 턱이 있으면 2cm 모델은 탈락입니다.</div>
+
+<div style="padding-bottom:2.2em;">2. 소파와 침대 밑 높이를 재세요. 8cm 아래면 79.8mm 본체만 들어갑니다.</div>
+
+<div style="padding-bottom:2.2em;">3. 도크 놓을 자리와 급수·배수 위치를 확인하세요. 직배수는 배관이 없으면 리폼비가 따로 듭니다.</div>
+
+<div style="padding-bottom:2.2em;">4. 결제 카드의 즉시 할인과 포인트 적립을 같은 날 비교하세요. 5만 원 차이는 카드에서 나오는 경우가 많습니다.</div>
+
+<div style="padding-bottom:2.2em;">5. 설치와 반품 조건을 확인하세요. 대형 가전은 개봉 후 반품이 어려운 경우가 있습니다.</div>
+
+<h2>다음 글에서는</h2>
+
+<div style="padding-bottom:2.2em;">12월 24일 세일이 끝나기 전에, 같은 돈이면 어떤 구성이 유리한지 계산해 보겠습니다. 로보락 스팀에 무선청소기를 묶은 패키지가 175만 9,000원인데, 이게 따로 사는 것보다 나은지, 아니면 본체만 사고 나머지를 다른 데 쓰는 게 나은지 비교할 예정입니다.</div>
+
+<div style="padding-bottom:2.2em;">연말에 가전 하나 바꾸려고 알아보는 분들이 많습니다. 이 글이 그 결정을 조금이라도 줄여 주면 좋겠습니다. 구독해 두시면 다음 비교도 놓치지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;">마지막으로 하나 여쭙겠습니다. <strong>지금 쓰시는 로봇청소기에서 가장 불편한 게 무엇인가요?</strong> 걸레 냄새인지, 문턱인지, A/S인지 알려주시면 다음 비교에 그대로 반영하겠습니다.</div>
+
+<div style="padding-bottom:2.2em;text-align:center;">
+<a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener" style="display:inline-block;padding:16px 30px;background:#03c75a;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;">생활가전·살림템 모아 둔 크리에이터샵 보러 가기</a>
+</div>
