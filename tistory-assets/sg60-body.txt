@@ -1,0 +1,68 @@
+<style>#s60 div[style]{line-height:1.95;font-size:17.5px}#s60 h2{margin:2.6em 0 1.1em !important;font-size:1.38em;line-height:1.5;letter-spacing:-.02em}#s60 figure{margin:0 0 2.2em}#s60 img{width:100%;display:block;border-radius:6px}#s60 figcaption{margin:.6em 0 0;color:#666;font-size:13px;line-height:1.6;text-align:center}#s60 table{width:100%;border-collapse:collapse;margin:0 0 2.2em;font-size:15.5px}#s60 th,#s60 td{border:1px solid #e3e3e3;padding:10px 12px;text-align:left;vertical-align:top}#s60 th{background:#f6f4ef;width:26%;font-weight:600}</style>
+<div id="s60">
+<div style="padding-bottom:2.2em;">금요일 오후 다섯 시에 넷플릭스 알림이 왔습니다. 스물두 부작이라고 하니 8화까지 보고 접을 생각이었는데, 1화 첫 장면에서 손을 놓지 못했습니다. 비닐을 덮은 판자집 지붕, 신발도 없이 골목을 달리는 아이들, 국물 냄새가 올라올 것 같은 시장통. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1960년대 하주 마을</mark>입니다.</div>
+<div style="padding-bottom:2.2em;">그리고 하루가 지난 오늘 오전, 이 드라마가 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">넷플릭스 대한민국 TOP 10 시리즈 1위</mark>에 올랐습니다. 어제 저녁 공개된 파트1이 하룻밤 만에 순위표 맨 위를 가져간 겁니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-cover.jpg" alt="넷플릭스 시리즈 천천히 강렬하게 메인 포스터"><figcaption>넷플릭스 〈천천히 강렬하게〉 메인 포스터. 카피는 “그래도 망가지지 않고 끝까지”. (자료 · 넷플릭스)</figcaption></figure>
+
+<h2>어제 저녁 다섯 시, 순위표 맨 위가 바뀌었다</h2>
+<div style="padding-bottom:2.2em;">공개 시각이 오후 5시인 건 계산이 맞아서입니다. 넷플릭스 오리지널은 보통 미국 태평양 시간 자정에 전 세계 동시 공개되는데, 서머타임이 없는 12월에는 한국이 17시간 빠릅니다. 그래서 금요일 퇴근 시간에 맞춰 1화부터 8화까지 한꺼번에 풀렸습니다.</div>
+<div style="padding-bottom:2.2em;">주말 저녁에 볼 거리를 찾던 사람들이 몰린 흔적은 숫자로도 남았습니다. 공개 직전 집계된 KOFICE 한류 빅데이터 주간 리포트에서 작품과 배우가 나란히 키워드 순위에 올랐고, 공개 첫날 밤부터 커뮤니티에는 1화 감상이 쏟아졌습니다. 오늘 아침 순위표 1위는 그 흐름의 결과입니다.</div>
+<div style="padding-bottom:2.2em;">잠깐, 순위는 집계처마다 조금씩 다릅니다. 1위가 이 작품이라는 건 여러 곳에서 같지만, 2·3위 자리는 사이트에 따라 순서가 바뀝니다. 제목만 확인하고 들어가도 오늘은 헛갈릴 일이 없습니다.</div>
+
+<h2>12월 11일, 18일, 25일 — 세 번에 나눠 온다</h2>
+<div style="padding-bottom:2.2em;">요즘 OTT 문법과는 정반대입니다. 6~8부작이 기본인 시대에 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">총 22부작</mark>이고, 전편을 한 번에 올리지도 않았습니다. 매주 금요일 오후 5시, 세 파트로 끊어서 공개합니다.</div>
+<table>
+<tr><th>파트</th><td><b>파트1</b> 1~8화 · 12월 11일(금) 공개 완료<br><b>파트2</b> 9~15화 · 12월 18일(금) 오후 5시<br><b>파트3</b> 16~22화 · <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 25일(금) 크리스마스 완결</mark></td></tr>
+<tr><th>등급</th><td>전 회차 청소년 관람불가</td></tr>
+<tr><th>제작</th><td>지티스트 · 스튜디오드래곤 · 이매지너스 / 제작비 800억 원 안팎으로 보도(매체에 따라 700억 원대 표기)</td></tr>
+<tr><th>볼 곳</th><td>넷플릭스 단독 (지상파·케이블 편성 없음)</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">노희경 작가가 제목의 뜻을 이렇게 설명했습니다. “‘천천히’는 빨리 도약하고 싶은 사람에게는 힘든 시간입니다. 억눌리고 제동이 걸리는 것 같지만, 그래서 나중에 폭발적으로 강렬해질 수 있습니다.” 22부작을 세 번에 쪼갠 것도 같은 맥락입니다. 결말을 크리스마스에 두고, 그 전까지 준비의 시간을 버티게 만드는 구조입니다.</div>
+<div style="padding-bottom:2.2em;">다만 이 호흡이 진입장벽이라는 지적도 나옵니다. 숏폼에 길들여진 시청자에게 22부작은 만만치 않고, 파트1 초반이 느리면 “강렬해지기 전에 나가떨어진다”는 겁니다. 실제로 공유도 제작발표회에서 “짧은 작품에 익숙해진 분들이 긴 서사를 어떻게 봐줄지 궁금하다”고 말했습니다.</div>
+
+<h2>1화부터 6화까지는 아이들의 시간</h2>
+<div style="padding-bottom:2.2em;">파트1의 절반이 넘는 분량이 유년기입니다. 1화부터 6화까지는 주로 아역 배우들이 어린 민자와 동구를 연기하고, 7화부터 성인이 된 두 사람이 등장합니다. 한 회차에 한 사건씩 처리하는 요즘 드라마와 달리, 여섯 회차를 통째로 한 아이의 어린 시절에 쓰는 셈입니다.</div>
+<div style="padding-bottom:2.2em;">그 시간의 중심에는 양자(이하늬)가 있습니다. 가난한 살림에 가수의 꿈을 놓지 못한 사람, 아이들을 데리고 미8군 쇼 무대를 보러 간 사람입니다. 무대 위에서 노래하는 그 모습을 본 아이들이 처음으로 ‘저 자리에 서고 싶다’는 마음을 품습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-yangja.jpg" alt="천천히 강렬하게 양자와 어린 민자 동구 재관"><figcaption>무대 위의 양자(이하늬)와 그를 바라보는 아이들. 파트1 유년기 서사의 출발점입니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;">공개된 회차 제목 중에 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“12살에 어른이 되었다”</mark>가 있습니다. 예고편에서 이 아이가 무엇을 견디는지 짐작하게 하는 대목입니다. 어른들의 사정으로 뿔뿔이 흩어지고, 민자는 열두 살에 생계를 혼자 짊어집니다. 하주 마을의 판자집과 물 긷는 골목이 그 무게를 대신 보여줍니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-village.jpg" alt="천천히 강렬하게 하주 마을 말순"><figcaption>하주 마을의 말순(나문희). 양자와 민자의 어머니입니다. (자료 · 넷플릭스)</figcaption></figure>
+
+<h2>청계천 미싱 앞에서, 클럽 무대 위에서</h2>
+<div style="padding-bottom:2.2em;">세월이 뛰고, 다시 만난 두 사람은 서로 다른 자리에 서 있습니다. 민자(송혜교)는 청계천 봉제 공장에서 미싱을 돌리고, 동구(공유)는 클럽에서 춤을 춥니다. 둘 다 돈을 벌기 위해서입니다. 어린 시절 가장 든든했던 얼굴이, 어른이 되어서는 가장 초라한 자리에서 다시 마주치는 장면이 이 드라마의 진짜 출발점입니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-minja.jpg" alt="천천히 강렬하게 봉제공장 민자 송혜교"><figcaption>봉제 공장의 민자(송혜교). 파트1 후반의 표정이 여기서 결정됩니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;">두 사람은 곧 클럽에서 함께 일하기 시작합니다. 극중에서는 가수를 관리하는 사람을 ‘모찌’라고 불렀다고 합니다. 그 옛말이 이 드라마에서는 직업이자 신분 상승의 사다리입니다. 포스터 배경에 민자와 동구가 모찌의 꿈을 키운 ‘조커 클럽’ 사진이 들어간 이유이기도 합니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-club.jpg" alt="천천히 강렬하게 클럽에서 춤추는 동구 공유"><figcaption>클럽에서 춤을 추는 동구(공유). 어린 시절과 가장 멀어진 자리에서 다시 만납니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;">그리고 두 사람 앞에 가수가 한 명 나타납니다. 양자의 딸이자 민자의 조카인 민희(김설현)입니다. 예고편에서 민희는 민자에게 이렇게 묻습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“엄마도 나 버렸는데 너까지 나 버리게?”</mark> 가족이면서 동시에 사업 상대가 되는 관계, 이 드라마가 22부작을 쓰는 이유가 여기 있습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-minhee.jpg" alt="천천히 강렬하게 민희 김설현"><figcaption>가수를 꿈꾸는 민희(김설현). 민자와 애증으로 얽히는 인물입니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;">민희의 노래를 스타로 만들어 줄 사람도 등장합니다. 당대 최고의 작곡가 석길여(차승원)입니다. 신인도 한 곡에 스타로 만든다는 설정인데, 화면에서는 그 능력보다 태도가 먼저 눈에 들어옵니다. 담배 한 대 물고 사람을 위아래로 훑는 몇 초면 이 사람이 어떤 사람인지 다 설명됩니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-gilyeo.jpg" alt="천천히 강렬하게 석길여 차승원"><figcaption>작곡가 석길여(차승원). 파트1에서 가장 강한 인상을 남기는 조연입니다. (자료 · 넷플릭스)</figcaption></figure>
+
+<h2>출연진과 인물관계도, 한 표로 정리</h2>
+<div style="padding-bottom:2.2em;">이름이 많아서 1화부터 헷갈립니다. 확정된 배역만 표로 묶었습니다. 파트1에서는 유년기 아역이 같은 인물을 연기하니, 얼굴이 바뀌어도 같은 사람이라고 보고 따라가면 됩니다.</div>
+<table>
+<tr><th>송혜교 · 민자</th><td>가난한 유년기를 지나 음반 산업에 뛰어드는 신입 매니저(모찌). 노희경 작가와는 〈그들이 사는 세상〉〈그 겨울, 바람이 분다〉에 이어 세 번째 호흡입니다.</td></tr>
+<tr><th>공유 · 동구</th><td>민자의 소꿉친구. 민자를 지키기 위해 앞뒤 안 가리는 인물. 이윤정 감독과는 〈커피프린스 1호점〉 이후 19년 만의 재회입니다.</td></tr>
+<tr><th>김설현 · 민희</th><td>양자의 딸, 민자의 조카. 자기 방식으로 무대에 서려는 신인 가수.</td></tr>
+<tr><th>차승원 · 석길여</th><td>당대 최고의 작곡가. 표절 시비로 이름을 한 번 잃은 인물이기도 합니다.</td></tr>
+<tr><th>이하늬 · 양자</th><td>민희의 어머니이자 가수를 꿈꾸는 사람. 파트1 유년기 서사의 시작점.</td></tr>
+<tr><th>나문희 · 말순</th><td>양자와 민자의 어머니. 하주 마을에서 하루 종일 일하는 사람.</td></tr>
+<tr><th>김정우 · 재관</th><td>민자·동구의 어린 시절 친구. 자라서 방송국 라디오 PD가 됩니다.</td></tr>
+<tr><th>김국희 · 제인킴</th><td>당대 최고 인기 가수.</td></tr>
+</table>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/sg60-waiter.jpg" alt="천천히 강렬하게 민자 동구 웨이터"><figcaption>웨이터 복을 입은 민자(송혜교)와 동구(공유). 공개 당일 넷플릭스가 배포한 스틸입니다. (자료 · 넷플릭스)</figcaption></figure>
+
+<h2>청불 등급을 두고 갈리는 말들</h2>
+<div style="padding-bottom:2.2em;">공개 전부터 화제였던 건 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">전 회차 청소년 관람불가</mark> 판정입니다. 제작진은 선정성이나 노출 때문이 아니라 “1960~80년대 시대 배경에 맞게 그려지는 것들” 때문이라고 설명했습니다. 실제로 파트1에는 담배 연기와 욕설이 화면 대부분에 깔려 있습니다.</div>
+<div style="padding-bottom:2.2em;">논쟁의 중심은 아역 배우들입니다. 초등학생으로 보이는 아이들이 담배를 물고 거친 말을 내뱉는 장면을 두고 “시대 반영이라 해도 지나치다”는 반응과 “그 시절 가난한 아이들이 곱게 자랐을 것 같냐”는 반응이 정면으로 부딪혔습니다. 오늘 아침 리뷰 한 편은 아예 “천천히 지치고 강렬하게 불편하다”는 제목으로 혹평을 냈습니다. 인물에 감정이입이 안 되고, 불행을 반복해서 보여주는 방식이 피로하다는 지적입니다.</div>
+<div style="padding-bottom:2.2em;">반대편도 만만치 않습니다. 1화를 본 직후 “야만의 시대를 이렇게 날것으로 밀어붙인 게 오히려 현실감 있다”, “아역들 연기에 입이 떨어지지 않는다”는 감상이 커뮤니티에 여럿 올라왔습니다. 해외에서는 “제2의 〈폭싹 속았수다〉가 온다”는 기대 섞인 반응도 나왔습니다. 좋다·나쁘다가 아니라, 이 드라마를 어디까지 시대극으로 받아들이느냐의 문제로 갈리는 셈입니다.</div>
+
+<h2>내가 오래 본 장면은 미싱 앞이었다</h2>
+<div style="padding-bottom:2.2em;">솔직히 파트1에서 마음이 편한 순간은 많지 않습니다. 사건이 시원하게 풀리지도 않고, 응원할 만한 인물도 계속 흔들립니다. 그런데 봉제 공장에서 민자가 미싱을 돌리다 고개를 돌리는 장면은 오래 남았습니다.</div>
+<div style="padding-bottom:2.2em;">화를 내지도, 울지도 않습니다. 그냥 뒤를 한 번 보는데, 그 눈에 ‘나는 여기서 끝나지 않는다’는 게 다 적혀 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">노희경 작가가 “캐릭터를 동정하지 말고 그냥 따라가 달라”고 한 이유</mark>를 이 장면에서 알 것 같았습니다. 불쌍해서 보는 게 아니라, 저 사람이 어디까지 가는지 보려고 보게 되는 겁니다.</div>
+
+<h2>아직 모르는 것</h2>
+<div style="padding-bottom:2.2em;">파트2가 어떤 사건으로 시작하는지는 아직 확인된 바가 없습니다. 공식 안내는 “음반 산업에 뛰어든 민자·동구와 민희의 도전” 수준이고, 예고편에 나온 장면 이상은 공개되지 않았습니다. 8화 마지막 장면에 대한 해외 리뷰 요약도 있지만, 국내 공식 자료로 교차 확인되지는 않았습니다.</div>
+<div style="padding-bottom:2.2em;">파트1 안에서도 확정되지 않은 게 있습니다. 7화 이후 두 사람이 클럽에서 어떤 일을 맡게 되는지, 민희가 석길여에게 어떻게 접근하는지는 화면을 직접 봐야 합니다. 22부작 중 8화까지 나온 상태이니, 결말이나 반전을 미리 단정하는 글은 아직 믿지 않는 게 좋습니다.</div>
+<div style="padding-bottom:2.2em;">정리하면 오늘 확실한 건 네 가지입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">파트1 1~8화 공개 완료, 12월 12일 넷플릭스 대한민국 1위, 파트2 12월 18일 오후 5시, 완결은 12월 25일</mark>. 이 네 줄만 알고 보면 주말에 헛갈릴 일은 없습니다.</div>
+<div style="padding-bottom:2.2em;">드라마 보면서 같이 찾게 되는 것들을 아래 상점에 모아 두었습니다. → https://cshop.naver.com/sim0369<br><span style="font-size:13px;color:#777;">이 글에는 구매 시 일정 수수료를 받는 링크가 포함될 수 있습니다.</span></div>
+</div>
