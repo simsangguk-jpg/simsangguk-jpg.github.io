@@ -514,7 +514,9 @@
       if (!ov) return base;
       if (ov === 'work') return { isWork: true, label: '근무', dayInBlock: base.isWork ? base.dayInBlock : 1, blockLen: base.isWork ? base.blockLen : 0, override: 'work' };
       if (ov === 'rest') return { isWork: false, label: '휴식', dayInBlock: base.isWork ? 1 : base.dayInBlock, blockLen: base.isWork ? 0 : base.blockLen, override: 'rest' };
-      return { isWork: false, label: '휴가', dayInBlock: 1, blockLen: 0, override: 'vacation' };
+      /* 2026-12-12 · 주말 휴가는 표시만 '휴가' — 원래 쉬는 날이면 휴식일 누적(4/5일차)을 이어 간다 */
+      var dow = dateObj.getDay(), isWknd = (dow === 0 || dow === 6), keepBlock = isWknd && !base.isWork;
+      return { isWork: false, label: '휴가', dayInBlock: keepBlock ? base.dayInBlock : 1, blockLen: keepBlock ? base.blockLen : 0, override: 'vacation' };
     }
     /* 출근 시각: 월·화 08:30, 수·목·금 08:00 (합수리검문소 기준) */
     function goTime(d) {
@@ -559,7 +561,7 @@
       box.className = 'sh ' + (st.isWork ? 'work' : (st.override === 'vacation' ? '' : 'rest'));
 
       if (st.override === 'vacation') {
-        main.innerHTML = '오늘 <b>휴가</b>';
+        main.innerHTML = '오늘 <b>휴가</b>' + (st.blockLen ? ' · ' + st.dayInBlock + '/' + st.blockLen + '일차' : '');
       } else {
         var tag = mk === 'in' ? ' (출근일)' : (mk === 'stay' ? ' (부대 상주)' : (mk === 'out' ? ' (퇴근일)' : ''));
         main.innerHTML = '오늘 <b>' + st.label + '</b> · ' + st.dayInBlock + '/' + (st.blockLen || 5) + '일차' + tag;
