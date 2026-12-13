@@ -1945,3 +1945,191 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .v23sb-tbl input[type="number"] { text-align: center; }
 .v23sb-tbl input[type="number"]::-webkit-inner-spin-button { display: none !important; }
+
+/* ============================================================================
+   16. V22 '뭐할까?' 결과 시트 — 딥 스페이스 고대비 (2026-12-13)
+   ----------------------------------------------------------------------------
+   제보 스크린샷(2026-12-13 · 64964-5000b499…)에서 결과 시트만 흰 바탕에
+   연한 글씨로 떠서 읽을 수 없었다.
+   원인: v22_pro.css 가 v22-sh-head/#fff, v22-sh-tools button/#F7FBFF,
+         v22-badge(ai·pk·ca)/#EDF7F1·#FFF6E4·#EDF4FB, v22-sec.warn/#FFF9F2,
+         v22-wait/#F3FBF7, v22-links a/#F4FAFE 같은 '밝은 배경'을 깔고,
+         v23_space.css 는 그 위의 '글자색'만 밝게 덮어 버렸다.
+   → 여기서 배경·테두리·그림자까지 전부 우주 다크 톤으로 다시 깐다.
+   ========================================================================== */
+
+/* ── 시트 머리(스크롤해도 위에 붙는 판) ── */
+.v22-sh-head {
+  background: rgba(14, 23, 44, .98) !important;
+  border-bottom: 1px solid rgba(103, 232, 249, .22) !important;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  box-shadow: 0 8px 16px -14px rgba(0, 0, 0, .95) !important;
+  padding-top: 4px !important;
+}
+.v22-sh-loc b { color: #F8FAFC !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
+.v22-sh-loc small { color: #94A3B8 !important; }
+
+/* ── 머리 배지: AI 실시간 / 검증된 정보 / 최근 결과 ── */
+.v22-badge.ai {
+  background: rgba(16, 185, 129, .2) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(16, 185, 129, .5) !important;
+}
+.v22-badge.pk {
+  background: rgba(245, 158, 11, .2) !important;
+  color: #FDE68A !important;
+  border: 1px solid rgba(245, 158, 11, .5) !important;
+}
+.v22-badge.ca {
+  background: rgba(56, 189, 248, .2) !important;
+  color: #BAE6FD !important;
+  border: 1px solid rgba(56, 189, 248, .5) !important;
+}
+
+/* ── 도구 버튼: 다시 찾기 · 위치 새로 고침 · AI 키 연결 · 닫기 ── */
+.v22-sh-tools button {
+  background: rgba(23, 35, 63, .92) !important;
+  border: 1px solid rgba(103, 232, 249, .25) !important;
+  color: #E2E8F0 !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .45) !important;
+}
+.v22-sh-tools button:active { background: rgba(56, 189, 248, .28) !important; }
+.v22-sh-tools button.x {
+  background: rgba(30, 41, 59, .95) !important;
+  border: 1px solid rgba(148, 163, 184, .34) !important;
+  color: #CBD5E1 !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .45) !important;
+}
+
+/* ── 결과 카드 ── */
+.v22-rc {
+  background: linear-gradient(180deg, rgba(17, 27, 52, .92), rgba(12, 20, 40, .94)) !important;
+  border: 1px solid rgba(103, 232, 249, .22) !important;
+  box-shadow: 0 12px 26px -22px rgba(0, 0, 0, .95) !important;
+}
+.v22-rank {
+  background: linear-gradient(180deg, #7DD3FC, #38BDF8) !important;
+  color: #04121F !important;
+  box-shadow: 0 2px 0 #0284C7 !important;
+}
+.v22-rc-t b { color: #F8FAFC !important; }
+.v22-rc-meta { color: #A9C2DE !important; }
+.v22-cat {
+  background: rgba(56, 189, 248, .16) !important;
+  color: #BAE6FD !important;
+  border: 1px solid rgba(103, 232, 249, .3) !important;
+}
+.v22-ai {
+  background: rgba(148, 163, 184, .18) !important;
+  color: #C7D2FE !important;
+  border: 1px solid rgba(148, 163, 184, .3) !important;
+}
+.v22-addr { color: #A9C2DE !important; }
+.v22-rate { color: #FBBF24 !important; }
+
+/* ── 후기 다각도 검증 ── */
+.v22-veri {
+  background: rgba(15, 23, 42, .88) !important;
+  border: 1.5px dashed rgba(103, 232, 249, .28) !important;
+}
+.v22-lbl { color: #7DD3FC !important; }
+.v22-good div { color: #A7F3D0 !important; }
+.v22-bad div { color: #FCD9A8 !important; }
+
+/* ── 대표 메뉴·특징 (점선 리더 포함) ── */
+.v22-menu span { color: #D6E3F5 !important; }
+.v22-menu i { border-bottom: 1px dotted rgba(148, 163, 184, .45) !important; }
+.v22-menu b { color: #E0F2FE !important; }
+.v22-sec li { color: #D6E3F5 !important; }
+
+/* ── ⚠️ 주의할 점 ── */
+.v22-sec.warn {
+  background: rgba(245, 158, 11, .14) !important;
+  border: 1px solid rgba(245, 158, 11, .35) !important;
+}
+.v22-sec.warn .v22-lbl { color: #FBBF24 !important; }
+.v22-sec.warn li { color: #FDE68A !important; }
+
+/* ── ⏳ 예상 웨이팅 ── */
+.v22-wait {
+  background: rgba(16, 185, 129, .14) !important;
+  border: 1px solid rgba(16, 185, 129, .35) !important;
+}
+.v22-wait b { color: #34D399 !important; }
+.v22-wait span {
+  background: rgba(16, 185, 129, .22) !important;
+  color: #A7F3D0 !important;
+  border: 1px solid rgba(16, 185, 129, .4) !important;
+}
+.v22-waitnote { color: #9FB2CC !important; }
+
+/* ── 🗺️ 네이버 지도 · 🟡 카카오맵 · 📍 구글 길찾기 ── */
+.v22-links a {
+  background: rgba(23, 35, 63, .92) !important;
+  border: 1px solid rgba(103, 232, 249, .28) !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .45) !important;
+}
+.v22-links a:active { background: rgba(56, 189, 248, .26) !important; box-shadow: 0 1px 0 rgba(0, 0, 0, .45) !important; }
+
+/* ── 검색 근거 · 꼬리말 · 로딩 · 비었을 때 ── */
+.v22-src {
+  background: rgba(15, 23, 42, .88) !important;
+  border: 1px solid rgba(103, 232, 249, .22) !important;
+}
+.v22-src a { color: #7DD3FC !important; }
+.v22-foot { color: #94A3B8 !important; }
+.v22-skel {
+  background: linear-gradient(100deg, rgba(17, 27, 52, .9) 20%, rgba(30, 45, 78, .9) 40%, rgba(17, 27, 52, .9) 60%) !important;
+  background-size: 220% 100% !important;
+}
+.v22-loadtx { color: #A9C2DE !important; }
+.v22-empty {
+  background: rgba(15, 23, 42, .88) !important;
+  border: 1.5px dashed rgba(103, 232, 249, .28) !important;
+  color: #A9C2DE !important;
+}
+
+/* ── 위치 목록·타임라인 (v21_locmap.js 가 주입하는 밝은 칩 배경) ── */
+.v21-badge {
+  background: rgba(16, 185, 129, .18) !important;
+  border: 1px solid rgba(16, 185, 129, .38) !important;
+  color: #6EE7B7 !important;
+}
+.v21-badge.gray {
+  background: rgba(148, 163, 184, .2) !important;
+  border: 1px solid rgba(148, 163, 184, .35) !important;
+  color: #CBD5E1 !important;
+}
+.v21-row { border-bottom: 1px dashed rgba(103, 232, 249, .16) !important; }
+.v21-row:active { background: rgba(56, 189, 248, .14) !important; }
+.v21-row.live .v21-num { background: rgba(16, 185, 129, .9) !important; color: #04121F !important; }
+
+/* ── 홈 꾸미기 시트: 인기순 자동정렬 띠(v10.css 의 크림색 그라데이션) ── */
+.v17-sortrow {
+  background: linear-gradient(135deg, rgba(251, 191, 36, .16), rgba(56, 189, 248, .1)) !important;
+  border: 1px solid rgba(251, 191, 36, .36) !important;
+}
+.v17-sr-tx b { color: #FDE68A !important; }
+.v17-sr-tx small { color: #D6C9A8 !important; }
+.v17-sw { background: rgba(120, 145, 175, .45) !important; }
+.v17-sw i { background: #E8F1FF !important; }
+.v17-sw.on { background: linear-gradient(180deg, #FBBF24, #F59E0B) !important; }
+.v17-sw.on i { background: #04121F !important; }
+
+/* ── 홈 꾸미기 목록: 순서 이동 ▲▼ 버튼 ── */
+.ly9-row { border-bottom: 1px dashed rgba(103, 232, 249, .16) !important; }
+.ly9-row .ops button {
+  background: rgba(23, 35, 63, .92) !important;
+  border: 1px solid rgba(103, 232, 249, .22) !important;
+  color: #D6E3F5 !important;
+}
+.ly9-row .ops button:active { background: rgba(56, 189, 248, .26) !important; }
+.ly9-row.off .n { color: #7E93B0 !important; }
+
+/* ── 히어로(오늘의 우리 가족) 작은 글자 — 파란 그라데이션 위에서도 또렷하게 ── */
+.v10-hero .v10-hero-ov { color: #BAE6FD !important; letter-spacing: .04em; }
+.v10-hero .v10-hero-date { color: #D6E3F5 !important; }
+.v10-hero .syncbar, .v10-hero .sync-holder .syncbar, .syncbar { color: #D6E3F5 !important; }
+.v10-hero .cheer-line, .v10-hero .cheer-line .who { color: #EAF3FF !important; }

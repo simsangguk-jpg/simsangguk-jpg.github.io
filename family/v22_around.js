@@ -1,5 +1,5 @@
 /* ============================================================================
-   우리가족포털 V22 · 🍽️ "오늘 뭐 먹고 싶어요? / 오늘 뭐 하고 싶어요?"
+   우리가족포털 V22 · 🧭 "뭐할까?" — 내 위치 기준 주변 장소 바로 찾기
    ----------------------------------------------------------------------------
    상국 님 요청(2026-12-01): "내 위치 기준으로 지금 실제로 영업하는 맛집·놀거리를
    후기 검증까지 해서 추천해 주고, 지도 바로가기까지 붙여 줘."
@@ -899,11 +899,12 @@
   }
 
   /* ---------------------------------------------------------------- ⑧ 배너 */
+  var DEFAULT_Q = '내 주변 맛집·놀거리';
   var CHIPS = [
-    { q: '오늘 뭐 먹지?', e: '🍽️', t: '오늘 뭐 먹지?' },
-    { q: '스키 타고 싶어', e: '⛷️', t: '스키·겨울' },
-    { q: '가까운 바다 보고 싶어', e: '🌊', t: '가까운 바다' },
-    { q: '가까운 병원·내과·신경외과', e: '🏥', t: '병원·약국' }
+    { q: '내 주변 맛집', e: '🍽️', t: '맛집' },
+    { q: '조용한 카페', e: '☕', t: '카페' },
+    { q: '아이랑 갈 놀거리', e: '🎡', t: '놀거리' },
+    { q: '가까운 병원·약국', e: '🏥', t: '병원·약국' }
   ];
   function build() {
     var box = $('v22AroundBanner');
@@ -912,23 +913,23 @@
     box.innerHTML =
       '<div class="v22-bn-top">' +
         '<span class="v22-bn-ico">🧭</span>' +
-        '<div class="v22-bn-tx"><b>오늘 뭐 하고, 어디 가고 싶어요?</b></div>' +
+        '<div class="v22-bn-tx"><b>뭐할까?</b></div>' +
         '<button type="button" class="v22-bn-loc" data-v22="relocate"><span id="v22BnLabel">📍 내 위치</span><i>↻</i></button>' +
       '</div>' +
-      '<div class="v22-bn-sub">맛집·스키장·바다·병원까지 질문 의도에 맞춰 <em>후기까지 꼼꼼히</em> 찾아 드려요</div>' +
+      '<div class="v22-bn-sub">내 위치 기준 맛집·놀거리·여행지 바로 찾기 — <em>후기까지 꼼꼼히</em></div>' +
       '<div class="v22-bn-chips">' +
         CHIPS.map(function (c) {
           return '<button type="button" data-v22="ask" data-q="' + esc(c.q) + '"><span>' + c.e + '</span>' + esc(c.t) + '</button>';
         }).join('') +
       '</div>' +
       '<div class="v22-bn-ask">' +
-        '<input id="v22BnInput" type="text" maxlength="60" placeholder="예: 스키 타고 싶어, 바다 갈래, 허리 아파" autocomplete="off">' +
+        '<input id="v22BnInput" type="text" maxlength="60" placeholder="예: 이번 주말 스키장, 아이랑 실내 놀거리" autocomplete="off">' +
         '<button type="button" data-v22="ask" data-q="" id="v22BnGo">찾기</button>' +
       '</div>' +
       '<div class="v22-bn-st" id="v22BnStat">질문을 누르면 지금 위치에서 찾아 드려요</div>';
     var inp = $('v22BnInput');
     if (inp) inp.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') { ev.preventDefault(); ask(inp.value || '오늘 뭐 먹지?'); }
+      if (ev.key === 'Enter') { ev.preventDefault(); ask(inp.value || DEFAULT_Q); }
     });
     var l = lastPos();
     if (l) setLabel('확인한 위치 · ' + agoText(l.at) + ' 기준', true);
@@ -1083,7 +1084,9 @@
 
   /* ---------------------------------------------------------------- ⑩ 실행 */
   function ask(q) {
-    st.q = String(q || '').trim() || '오늘 뭐 먹지?';
+    st.q = String(q || '').trim() || DEFAULT_Q;
+    /* 로그인 화면에서(마운트 전) 부르면 로그인 뒤에 이어서 찾는다 */
+    if (!ON) { PENDING_Q = st.q; return; }
     if ($('v22BnGo')) $('v22BnGo').textContent = '찾는 중…';
     st.busy = true; st.places = []; st.sources = []; st.mode = '';
     bannerBusy(true);
@@ -1146,7 +1149,7 @@
   function relocate() {
     st.coords = null; st.label = '';
     toast('현재 위치를 다시 확인할게요');
-    ask(st.q || '오늘 뭐 먹지?');
+    ask(st.q || DEFAULT_Q);
   }
 
   /* ---------------------------------------------------------------- ⑪ 이벤트 */
@@ -1159,7 +1162,7 @@
     if (act === 'ask') {
       ev.preventDefault();
       var q = el.getAttribute('data-q');
-      if (!q) { var inp = $('v22BnInput'); q = (inp && inp.value.trim()) || '오늘 뭐 먹지?'; }
+      if (!q) { var inp = $('v22BnInput'); q = (inp && inp.value.trim()) || DEFAULT_Q; }
       ask(q);
     } else if (act === 'again') {
       ev.preventDefault();
@@ -1172,7 +1175,7 @@
       ev.preventDefault();
       if (global.FAM9AI && global.FAM9AI.keySheet) {
         global.FAM9AI.keySheet('미쁠 AI 키 연결', '한 번만 저장하면 스키장·바다·병원·맛집을 Google 실시간 검색과 후기 검증으로 바로 찾아 드려요.', function () {
-          ask(st.q || '오늘 뭐 먹지?');
+          ask(st.q || DEFAULT_Q);
         });
       }
     } else if (act === 'close') {
@@ -1180,7 +1183,53 @@
     }
   }
 
-  /* ---------------------------------------------------------------- ⑫ 시작 */
+  /* ---------------------------------------------------------------- ⑫ 딥링크
+     앱·위젯에서 ?act=around&q=검색어 로 열면 로그인 직후 그 검색어로 바로 찾는다.
+     (이미 열려 있으면 window.FAM9AROUND.ask('검색어') / window.FAMAROUND.ask(...))
+     로그인 전이면 PENDING_Q 에 담아 두었다가 mount() 뒤에 실행한다. */
+  var PENDING_Q = '', DEEP_DONE = false;
+  function urlQ() {
+    try {
+      var sp = new URLSearchParams(global.location.search || '');
+      var q = sp.get('q') || sp.get('query') || '';
+      var act = (sp.get('act') || '').toLowerCase();
+      if (!q && act === 'around') q = DEFAULT_Q;
+      return String(q || '').trim();
+    } catch (e) { return ''; }
+  }
+  /* 한 번 찾은 검색어는 주소창에서 지워, 닫은 뒤 새로고침에 다시 뜨지 않게 한다 */
+  function stripUrl() {
+    try {
+      var h = global.history, loc = global.location;
+      if (!h || !h.replaceState) return;
+      var sp = new URLSearchParams(loc.search || '');
+      if (!sp.has('q') && !sp.has('query') && !sp.has('act')) return;
+      sp.delete('q'); sp.delete('query'); sp.delete('act');
+      var qs = sp.toString();
+      h.replaceState(null, '', loc.pathname + (qs ? '?' + qs : '') + (loc.hash || ''));
+    } catch (e) { }
+  }
+  function flushPending() {
+    if (!PENDING_Q || !ON) return;
+    var q = PENDING_Q; PENDING_Q = '';
+    stripUrl();
+    setTimeout(function () { try { ask(q); } catch (e) { console.warn('v22 deep ask', e); } }, 60);
+  }
+  function deepOpen() {
+    if (DEEP_DONE) return;
+    var q = urlQ();
+    if (!q) return;
+    DEEP_DONE = true;
+    PENDING_Q = q;
+    flushPending();
+  }
+  try {
+    global.addEventListener('popstate', function () { DEEP_DONE = false; deepOpen(); });
+    if (global.document && global.document.readyState !== 'loading') setTimeout(deepOpen, 0);
+    else global.addEventListener('DOMContentLoaded', function () { setTimeout(deepOpen, 0); });
+  } catch (e) { }
+
+  /* ---------------------------------------------------------------- ⑬ 시작 */
   function mount(FAM) {
     if (ON) return;
     F = FAM; ON = true;
@@ -1200,6 +1249,8 @@
     } catch (e) { }
     var pos = savedPos();
     if (pos) { if (!st.label) labelOf(pos.lat, pos.lng).then(function (s) { if (s) { st.label = s; setLabel('📍 ' + s, false); } }); }
+    /* ?q=… 딥링크 · 로그인 전에 눌러 둔 위젯 검색어를 이제 실행 */
+    try { deepOpen(); flushPending(); } catch (e) { console.warn('v22 deep', e); }
   }
   /* 이 배너는 홈의 첫 카드로 고정한다(인기순 정렬이 내려도 항상 맨 위) */
   function pinTop() {
@@ -1231,6 +1282,9 @@
   global.FAMAROUND = {
     ask: ask,
     pack: function () { return PACKS; },
-    state: st
+    state: st,
+    defaultQuery: function () { return DEFAULT_Q; }
   };
+  /* 앱/위젯이 부르는 이름 — 예전 이름(FAM9AROUND)도 같이 열어 둔다 */
+  global.FAM9AROUND = global.FAMAROUND;
 })(window);

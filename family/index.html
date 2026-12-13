@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 우리가족포털 V22 (2026-12-01) · 홈 '오늘 뭐 먹고 싶어요?' 주변 맛집·놀거리 + 고급 UI -->
+<!-- 우리가족포털 V26 (2026-12-13) · 홈 '🧭 뭐할까?' 주변 장소 찾기 + 우주 다크 고대비 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
@@ -622,11 +622,11 @@ body::after{
 }
 </style>
 <!-- V22 · 고급 UI(색은 그대로, 만듦새만) — 위 <style> 뒤에 와서 이긴다 -->
-<link rel="stylesheet" href="./v22_pro.css?v=1">
+<link rel="stylesheet" href="./v22_pro.css?v=2">
 <!-- V23 · 우주·스페이스X·달·별·테슬라 로봇 테마 (딥 스페이스) — 맨 마지막에 와서 이긴다 -->
-<link rel="stylesheet" href="./v23_space.css?v=25">
+<link rel="stylesheet" href="./v23_space.css?v=26">
 <!-- V25 · 홈 슬림 대시보드 · 위치 허브 · 마음/테스트 허브 (테마 위에 얹는 레이아웃만) -->
-<link rel="stylesheet" href="./v25_home.css?v=25">
+<link rel="stylesheet" href="./v25_home.css?v=26">
 <div class="saving-bar" id="savingBar"></div>
 
 <!-- ============ 부팅 ============ -->
@@ -713,10 +713,10 @@ body::after{
       <!-- ===== V8 ① 우리가족 달력 + 가족 경험치 배너 (cal7.js 가 채운다) ===== -->
       <div id="famCalBanner"></div>
 
-      <!-- ===== V22 ⓪ 🍽️ 오늘 뭐 먹고 싶어요? — 내 위치 기준 주변 맛집·놀거리 (v22_around.js) ===== -->
+      <!-- ===== V22 ⓪ 🧭 뭐할까? — 내 위치 기준 맛집·놀거리·여행지 바로 찾기 (v22_around.js) ===== -->
       <div id="v22AroundBanner"></div>
 
-      <!-- ===== V8 ② 지금 우리 가족 위치 (HOME8 이 가족별 주변 맛집·카페·명소 칩을 붙인다) ===== -->
+      <!-- ===== V8 ② 지금 우리 가족 위치 (HOME8 이 가족별 가까운 곳 추천 칩을 붙인다) ===== -->
       <div class="card" id="v10LocCard">
         <div class="card-head"><h2>📍 지금 우리 가족 위치</h2><span class="sub" id="locSumAt">–</span></div>
         <div id="locMineBox" style="display:none"></div>
@@ -4406,8 +4406,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script src="./v20_profile.js?v=25"></script>
 <script src="./v21_locmap.js?v=1"></script>
-<script src="./v22_around.js?v=3"></script>
+<script src="./v22_around.js?v=4"></script>
 <script src="./v23_sb.js?v=25"></script>
-<script src="./v25_home.js?v=25"></script>
+<script src="./v25_home.js?v=26"></script>
 </body>
 </html>

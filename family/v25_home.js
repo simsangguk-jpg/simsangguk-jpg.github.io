@@ -5,7 +5,7 @@
    · 홈(#view-home)은 '한 줄 요약 행'만 남긴다. 줄을 누르면 v10 탭/패널로 이동.
    · 무거운 카드(출근날씨·귀가현황·디데이·명함·상벌점·매거진·사진·용돈 등)는
      각자의 탭으로 옮기거나(V12 방식: id 그대로, 자리만 이동) 홈에서 접는다.
-   · 위치 관련(가족 지도·아이들 동선·주변 맛집)은 기록 > 📍 위치 한 곳에 모은다.
+   · 위치 관련(가족 지도·아이들 동선·뭐할까?)은 기록 > 📍 위치 한 곳에 모은다.
    · 기존 모듈의 렌더 함수·DOM id 는 건드리지 않는다. 카드가 다시 만들어져도
      이 모듈이 1~2초마다 '자리'만 맞춰 준다(발열·버벅임 없음: 텍스트 비교 후 변경).
    ========================================================================== */
@@ -325,7 +325,7 @@
       /* ④ 소식 · 도구 */
       box.appendChild(section('소식 · 도구'));
       var l4 = list();
-      l4.appendChild(makeRow('around', '🍽️', '오늘 뭐 먹지 · 주변 맛집', '내 위치 기준 맛집·놀거리 찾기', { 'data-act': 'around' }));
+      l4.appendChild(makeRow('around', '🧭', '뭐할까? · 주변 장소 찾기', '내 위치 기준 맛집·놀거리·여행지 바로 찾기', { 'data-act': 'around' }));
       l4.appendChild(makeRow('news', '📰', '소식 · 매거진', S.sumNews, { 'data-go': 'house|news' }));
       l4.appendChild(makeRow('fb', '💡', '개선사항 의견', S.sumFb, { 'data-go': 'share|fb' }));
       box.appendChild(l4);
@@ -507,7 +507,7 @@
         '<div class="v25-hub-chips">' +
         '<button type="button" data-scroll="v25FamMapCard">🗺️ 가족 지도</button>' +
         '<button type="button" data-scroll="v21LocCard">🧭 아이들 위치·동선</button>' +
-        '<button type="button" data-scroll="v22AroundBanner">🍽️ 주변 맛집</button>' +
+        '<button type="button" data-scroll="v22AroundBanner">🧭 뭐할까?</button>' +
         '<button type="button" data-refresh="1">📍 내 위치 갱신</button>' +
         '</div>' +
         '<div class="hint">가족 위치는 앱을 열어 둔 동안 20~30초마다 갱신되고, 아이들 동선은 30분마다 한 점씩 쌓여요. 위치는 우리 가족만 볼 수 있어요.</div>';
