@@ -865,7 +865,7 @@ function bridgeCardHtml(m, room) {
 function missionCardHtml(m) {
   const ms = state.missions.find(x => x.id === m.missionId);
   const st = STATUS[(ms && ms.status) || '대기'] || STATUS['대기'];
-  return '<div class="mcard"><div class="mt">🎯 임무 ' + esc(ms ? ms.title : m.title || '') +
+  return '<div class="mcard"><div class="mt">📌 임무 ' + esc(ms ? ms.title : m.title || '') +
     ' <span class="chip ' + st.chip + '" style="padding:1px 7px;font-size:9.5px">' + esc(ms ? ms.status : '') + '</span></div>' +
     '<div class="mb">' + esc(m.text) + '</div>' +
     '<div class="row" style="margin-top:8px;gap:6px"><button class="btn sm" data-act="mission-open" data-id="' + (ms ? ms.id : '') + '">임무 보기</button></div></div>';
@@ -1239,7 +1239,7 @@ function openMissionSheet(pre) {
   const staff = state.staff;
   if (!staff.length) { toast('먼저 직원을 추가하세요'); return; }
   Sheet.open({
-    title: '🎯 임무 부여',
+    title: '임무 부여',
     body: '<div class="field"><label>임무 제목</label><input id="msTitle" value="' + esc(pre.title || '') + '" placeholder="예: 경계작전 준비 상황 점검"></div>' +
       '<div class="field"><label>지시 내용</label><textarea id="msDetail" rows="3" placeholder="무엇을 언제까지 어떻게">' + esc(pre.detail || '') + '</textarea></div>' +
       '<div class="field"><label>담당 직원</label><select id="msWho">' + staff.map(s => '<option value="' + s.id + '"' + (pre.staffId === s.id ? ' selected' : '') + '>' + esc(titleOf(s)) + '</option>').join('') + '</select></div>' +
