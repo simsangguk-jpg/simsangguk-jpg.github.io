@@ -1748,6 +1748,15 @@ function bindGlobal() {
     const sec = state.settings.autoLockSec || 0;
     if (sec > 0 && Date.now() - ui.lastAct > sec * 1000) lockNow('자동 잠금');
   }, 15000);
+  window.__ctBack = function () {
+    try {
+      if (ui.locked) return false;
+      const sr = document.getElementById('sheetRoot');
+      if (sr && sr.classList.contains('on')) { Sheet.close(); return true; }
+      if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); return true; }
+    } catch (e) { }
+    return false;
+  };
   window.addEventListener('error', e => {
     try {
       const b = document.createElement('div');
