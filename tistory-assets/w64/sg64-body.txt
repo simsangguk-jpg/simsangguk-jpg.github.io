@@ -1,0 +1,58 @@
+<style>#s64 div[style]{line-height:1.95;font-size:17.5px}#s64 h2{margin:2.6em 0 1.1em !important;font-size:1.38em;line-height:1.5;letter-spacing:-.02em}#s64 figure{margin:0 0 2.2em}#s64 img{width:100%;display:block;border-radius:6px}#s64 figcaption{margin:.6em 0 0;color:#666;font-size:13px;line-height:1.6;text-align:center}#s64 table{width:100%;border-collapse:collapse;margin:0 0 2.2em;font-size:15.5px}#s64 th,#s64 td{border:1px solid #e3e3e3;padding:10px 12px;text-align:left;vertical-align:top}#s64 th{background:#f6f4ef;width:26%;font-weight:600}#s64 .sg-spoiler div{padding-bottom:0 !important}</style>
+<div id="s64">
+<div style="padding-bottom:2.2em;">일요일 밤 9시 20분은 요즘 이 드라마 때문에 한 주가 정리됩니다. 어젯밤 10회를 보고 나서 잠이 잘 안 왔습니다. 반란이 진압됐는데도 끝난 느낌이 아니라, 이제 진짜 전쟁이 시작된 느낌이라서요. KBS 2TV 대하드라마 〈문무〉 이야기입니다.</div>
+<div style="padding-bottom:2.2em;">이 글은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">10회 줄거리·명대사·시청률·넷플릭스 순위·11회 예고</mark>를 한 번에 정리했습니다. 아직 10회를 안 보신 분은 중간의 줄거리 부분만 건너뛰고 읽으시면 됩니다. 스포일러가 있는 대목은 따로 표시해 두었습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-poster.jpg" alt="KBS 2TV 대하드라마 문무 공식 포스터 이현욱 장혁 김강우 박성웅"><figcaption>KBS 2TV 대하드라마 〈문무〉 공식 포스터. 이현욱(김법민), 장혁(연개소문), 김강우(김춘추), 박성웅(김유신)이 차례로 서 있습니다. (자료 · KBS)</figcaption></figure>
+<h2>문무 몇부작·방송시간·OTT — 한 표로 정리</h2>
+<div style="padding-bottom:2.2em;">검색이 가장 많은 것부터 정리했습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">28부작</mark>이고 2026년 11월 14일 첫 방송, 매주 토·일 밤 9시 20분에 KBS 2TV에서 방송 중입니다. 본방송과 동시에 넷플릭스·티빙·웨이브에서도 공개되고, 넷플릭스 해외 제목은 〈Sword &amp; Silence〉입니다.</div>
+<table>
+<tbody>
+<tr><th>방송</th><td>KBS 2TV · 토·일 밤 9시 20분 · 28부작 (첫 방송 2026년 11월 14일)</td></tr>
+<tr><th>연출·극본</th><td>김영조·구성준 / 김리헌·홍진이</td></tr>
+<tr><th>제작</th><td>키이스트·몬스터유니온 · 제작비 약 300억 원(KBS 대하드라마 최대 규모)</td></tr>
+<tr><th>출연</th><td>이현욱(김법민), 장혁(연개소문), 김강우(김춘추), 박성웅(김유신), 최수린(선덕여왕), 이지훈(비담), 정웅인(김진주), 고영빈(의자왕), 김도현(설오유), 김대종(염종)</td></tr>
+<tr><th>10회 시청률</th><td><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">5.1%</mark> (닐슨코리아 전국 가구 · 자체 최고는 8회 5.3%)</td></tr>
+<tr><th>OTT</th><td>넷플릭스 · 티빙 · 웨이브 동시 공개</td></tr>
+<tr><th>11회</th><td>2026년 12월 19일(토) 밤 9시 20분</td></tr>
+</tbody>
+</table>
+<div style="padding-bottom:2.2em;">참고로 KBS가 배포한 보도자료를 인용한 기사 중에는 전국 가구 전체 기준으로 1회 5.1%, 8회 5.8%처럼 조금 다른 숫자를 쓰는 곳도 있습니다. 여기 적은 값은 닐슨코리아 전국 가구 기준으로 모든 회차를 같은 기준으로 집계한 수치입니다.</div>
+<h2>10회, 반란은 끝났는데 나라가 더 위험해졌다</h2>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-bidam.jpg" alt="문무 10회 비담 이지훈 왕좌 앞 칼날"><figcaption>10회, 칼날에 둘러싸인 비담(이지훈). 스스로를 왕으로 세우려던 사람의 마지막 얼굴입니다. (자료 · KBS)</figcaption></figure>
+<div style="padding-bottom:2.2em;">9회에서 김춘추가 왜국으로 떠나고, 선덕여왕의 병세가 위독해지면서 서라벌은 흔들리기 시작했습니다. 그 틈에 비담이 난을 일으킵니다. 명분은 그럴듯했습니다. 후계자인 승만 공주도 노쇠하니 다시 혼란이 올 것이라는 판단이었습니다. 10회는 그 반란을 정면으로 받아내는 회차였습니다.</div>
+<div style="padding-bottom:2.2em;">김법민은 유인 작전으로 비담을 도당산성 쪽으로 끌어냅니다. 김유신이 곧 온다는 거짓 정보를 흘려 반란군을 흔든 뒤, 그 사이 승만 공주를 말에 태워 피신시켰습니다. 이때 가마 대신 말을 고른 사람이 김자윤이었습니다. "가마는 늦다"는 한마디로 판이 바뀌는 장면이었습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-yusin.jpg" alt="문무 10회 김유신 박성웅 도당산성 도착"><figcaption>도당산성에 도착한 김유신(박성웅). 백제 국경을 비우고 서라벌로 돌아온 이유는 설오유 부대의 화공 덕분이었습니다. (자료 · KBS)</figcaption></figure>
+<div style="padding-bottom:2.2em;">김유신은 백제 전선을 비울 수 없는 자리에 있었습니다. 그가 서라벌에 올 수 있었던 건 설오유 일행이 목숨을 걸고 백제 군영에 불을 질러 혼란을 만든 덕분입니다. 김유신의 군대가 성문을 열고 들어오자 반란군은 순식간에 무너졌습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-confront.jpg" alt="문무 비담과 김춘추 칼을 겨눈 대립"><figcaption>칼을 겨눈 두 사람. 8회에서 김춘추가 상대등 자리를 내밀었던 상대가 비담이었습니다. (자료 · KBS)</figcaption></figure>
+<div style="padding-bottom:2.2em;">가장 아픈 건 이 대목입니다. 김춘추는 8회에서 비담에게 손을 내밀었습니다. 진골들이 나라의 정책을 이끌고 왕은 상징적인 자리에 서는 그림, 그 그림을 함께 그리자고요. 그 제안을 받아든 사람이 두 회 만에 반란을 일으켰습니다. 배신이라기보다, 꿈을 먼저 놓아버린 사람의 선택처럼 보였습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-throne.jpg" alt="문무 10회 선덕여왕이 떠난 월성 왕좌"><figcaption>선덕여왕이 떠난 월성. 비담이 왕좌에 닿았을 때 그 자리에는 아무도 없었습니다. (자료 · KBS)</figcaption></figure>
+<div style="padding-bottom:2.2em;">비담이 월성에 닿았을 때 선덕여왕은 이미 숨을 거둔 뒤였습니다. 여왕은 자신의 죽음을 예감하고, 자기를 지키려는 김법민을 일부러 월성 밖으로 내보냈습니다. 마지막까지 나라를 지키려고 혼자 남은 사람이었습니다. 이 회차에서 가장 조용하고 가장 무거운 장면입니다.</div>
+<h2>비담의 최후, 그리고 염종의 마지막 선택</h2>
+<div style="padding-bottom:2.2em;">비담 곁에 남은 사람은 염종 하나였습니다. 진골 귀족들은 김진주의 저지에 막혀 움직이지 않았습니다. 모든 것이 끝났음을 안 비담은 염종에게 가서 목숨을 부지하라고 권했습니다. 염종의 대답은 거절이 아니라 작별이었습니다.</div>
+<div style="margin:0 0 2.2em;padding:16px 20px;border-left:3px solid #d8c9a3;background:#faf8f2;"><div><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"나는 공을 내 마지막 임금으로 기억하고 갈 것이오."</mark><br><span style="font-size:14px;color:#777;">— 염종(김대종), 10회</span></div></div>
+<div style="padding-bottom:2.2em;">비담에게 왕관을 씌운 뒤 스스로 목숨을 끊는 장면입니다. 이 드라마가 반란을 다루는 방식이 여기서 드러납니다. 반란을 일으킨 사람을 악인으로만 그리지 않고, 그를 끝까지 임금으로 섬긴 사람의 마지막까지 보여줍니다. 그래서 다음 장면이 더 아픕니다.</div>
+<div style="margin:0 0 2.2em;padding:16px 20px;border-left:3px solid #d8c9a3;background:#faf8f2;"><div><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"쟁기를 쥐어 밭을 갈고 칼을 들어 싸우고 폐하를 충심으로 모시는 순간, 이 나라는 나에게 조국이 된다. 그런데 넌 대체 이 땅에 무슨 짓을 한 것이냐. 사람들이 죽었다. 너 때문에."</mark><br><span style="font-size:14px;color:#777;">— 김유신(박성웅), 비담 앞에서</span></div></div>
+<div style="padding-bottom:2.2em;">박성웅의 이 대사는 고함이 아니라 확인에 가깝습니다. 자기 조국이 어떻게 만들어지는지를 한 문장으로 정의하고, 그 정의로 상대를 심판합니다. 8회까지 쌓아온 김유신이라는 인물이 이 한 장면에서 완성됐다고 느꼈습니다.</div>
+<h2>그리고 김춘추의 선언 — 삼한일통</h2>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-army.jpg" alt="문무 주필산 전투 대군"><figcaption>신라는 사면초가였습니다. 백제는 감물성·동잠성을 가져갔고, 고구려군까지 신라 전선에 집결했습니다. (자료 · KBS)</figcaption></figure>
+<div style="padding-bottom:2.2em;">내부의 난을 정리했더니 밖이 더 나빠져 있었습니다. 백제는 요거성만 남기고 대부분의 성을 가져갔고, 고구려군이 남쪽으로 내려왔습니다. 전란에 희생된 아이들의 시신을 본 김춘추가 딸 고타소와 손주들을 떠올리는 장면은 대사 없이도 오래 남습니다.</div>
+<div style="padding-bottom:2.2em;">그 자리에서 김춘추가 꺼낸 말이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">삼한일통</mark>입니다. 지금까지는 버티며 살아남는 데 집중했다면, 이제는 백제와 고구려를 꺾어야 전쟁이 끝난다는 선언이었습니다. 대신들이 놀란 건 그다음 문장 때문이었습니다.</div>
+<div style="margin:0 0 2.2em;padding:16px 20px;border-left:3px solid #d8c9a3;background:#faf8f2;"><div><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"지금 이 순간부터 나 김춘추가 꾸는 꿈은 삼한일통이 될 것이오."</mark><br><span style="font-size:14px;color:#777;">— 김춘추(김강우), 10회 말미</span></div></div>
+<div style="margin:0 0 2.2em;padding:16px 20px;border-left:3px solid #d8c9a3;background:#faf8f2;"><div><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"당 황제 이세민을 만나, 그를 나의 칼로 이용할 것."</mark><br><span style="font-size:14px;color:#777;">— 김춘추(김강우), 10회 말미</span></div></div>
+<div style="padding-bottom:2.2em;">당나라는 방금 고구려에 진 장면입니다. 그 나라 황제를 칼로 쓰겠다는 말은, 신라가 스스로를 당의 도구로 내주는 대신 당을 신라의 도구로 쓰겠다는 뜻으로 들립니다. 김강우가 이 대사를 거의 낮은 목소리로 던지는데, 그래서 더 무섭습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-yeon.jpg" alt="문무 연개소문 장혁 요동 성주 설득"><figcaption>요동 성주들을 설득하는 연개소문(장혁). "걸어 다니는 고구려의 혼"이 되겠다는 말로 전선을 다시 묶었습니다. (자료 · KBS)</figcaption></figure>
+<div style="padding-bottom:2.2em;">반대편도 움직였습니다. 연개소문은 요동 성주들을 직접 찾아가 물자와 군량을 대겠다며 당과의 소모전에 나서 달라고 설득했습니다. 장혁의 연개소문은 화를 내는 대신 약속하는 방식으로 카리스마를 보여줍니다. 이 장면이 있어서 11회의 '당의 창과 신라의 방패'가 훨씬 무겁게 다가옵니다.</div>
+<h2>시청률 5.1%인데 왜 화제인가</h2>
+<div style="padding-bottom:2.2em;">10회 시청률은 5.1%로 9회와 같았고, 8회(5.3%)를 넘지는 못했습니다. 지상파 시청률만 보면 큰 숫자가 아닙니다. 그런데 OTT에서는 이야기가 다릅니다. 첫 주에 넷플릭스 대한민국 톱10 시리즈 1위까지 올랐던 작품이고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 14일 집계에서 다시 톱10 5위로 올라왔습니다</mark>. 웨이브 2위, 티빙 8위에도 함께 이름을 올렸습니다.</div>
+<div style="padding-bottom:2.2em;">같은 시간대 tvN 〈100일의 거짓말〉이 두 자릿수 시청률을 찍는 판이라 아쉬운 비교가 나오기도 합니다. 다만 4회 3.9%를 바닥으로 7회 4.9%, 8회 5.3%까지 두 회 연속 자체 최고를 새로 썼고, 9·10회도 5%대를 지켰습니다. 28부작인 만큼 후반부에 판이 커질 여지가 남아 있습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/w64/sg64-field.jpg" alt="문무 김춘추와 김유신 들판"><figcaption>김춘추와 김유신. 신라의 두 기둥이 김법민에게 남긴 것이 이 드라마의 축입니다. (자료 · KBS)</figcaption></figure>
+<h2>11회 예고 — 12월 19일, 당과의 밀약</h2>
+<div style="padding-bottom:2.2em;">KBS 공식 페이지에 올라온 11회 예고는 이렇습니다. 당나라 이세민을 만난 춘추가 뛰어난 계책으로 백제를 함께 공격하자는 밀약을 끌어낸다는 내용입니다. 한편 법민은 수품을 죽이고 비담의 난을 부추긴 범인을 쫓습니다. 내부의 진실과 외부의 동맹이 동시에 움직이는 회차가 됩니다.</div>
+<div style="padding-bottom:2.2em;">여기서 한 가지 짚어둘 게 있습니다. 28부작이라 결방이 없으면 2027년 2월 14일에 끝나지만, 12월 26일(토)에는 KBS 연예대상이 같은 시간대에 편성돼 있어 13회 방송 여부는 편성표를 확인해야 합니다. 종영일을 미리 달력에 적어두셨다면 그 주는 한 번 더 확인하시는 편이 안전합니다.</div>
+<h2>아직 확인하지 못한 것</h2>
+<div style="padding-bottom:2.2em;">넷플릭스 순위는 전일 시청분을 다음 날 오전에 집계하는 방식이라, 글을 보시는 시점과 숫자가 다를 수 있습니다. 넷플릭스 공식 주간 순위는 매주 화요일에 따로 발표되니 더 정확한 값은 그쪽을 보시는 게 좋습니다. 11회 이후 전개는 예고편과 공식 예고 문구까지만 확인했고, 원작 소설은 없는 오리지널 각본이라는 것도 제작발표 자료 기준입니다.</div>
+<div style="padding-bottom:2.2em;">한 줄로 줄이면 이렇습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">10회는 반란을 끝낸 회차가 아니라, 신라가 스스로를 걸고 당이라는 칼을 빌리기로 결정한 회차</mark>입니다. 그 결정이 옳았는지는 28부작이 끝나야 알 수 있겠죠.</div>
+<div style="padding-bottom:2.2em;">보신 분들은 어떻게 보셨나요. 저는 염종의 마지막 장면이 가장 오래 남았는데, 김춘추의 삼한일통 선언이 더 강하게 남았다는 분도 계실 것 같습니다. 어느 쪽인지 한 줄만 남겨 주세요.</div>
+<div style="padding-bottom:2.2em;">이 글에서 소개한 작품 관련 굿즈와 추천 아이템은 네이버 크리에이터샵(https://cshop.naver.com/sim0369)에 모아 두었습니다.</div>
+<div style="padding-bottom:2.2em;font-size:14px;color:#777;">이 포스팅은 네이버 크리에이터샵 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 드라마 스틸과 포스터는 KBS가 공개한 공식 자료를 사용했습니다.</div>
+</div>
