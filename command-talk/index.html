@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#07090D">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="COMMAND TALK">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://openrouter.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>COMMAND TALK · 지휘통제 AI 채팅</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+/* ===== COMMAND TALK — Tesla / SpaceX cockpit dark theme ===== */
+:root{
+  --bg:#07090D; --card:#10141D; --sub:#171D2A;
+  --cyan:#38BDF8; --cyan-d:#0EA5E9; --gold:#D4AF37; --gold-d:#9C7C1E;
+  --txt:#E6EDF7; --dim:#8B97A8; --dim2:#5C6675;
+  --line:rgba(255,255,255,.07); --line-s:rgba(255,255,255,.10);
+  --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#07090D;color:var(--txt);height:100%;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SamsungOne","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Helvetica,Arial,system-ui,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{overscroll-behavior:none}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:var(--txt)}
+button{cursor:pointer;border:0;background:none}
+::-webkit-scrollbar{width:0;height:0}
+
+#app{
+  max-width:520px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;
+  background:
+    radial-gradient(1000px 460px at 50% -14%, rgba(56,189,248,.10), rgba(56,189,248,0) 62%),
+    radial-gradient(760px 380px at 92% 108%, rgba(212,175,55,.055), rgba(212,175,55,0) 60%),
+    #07090D;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;padding:calc(var(--safe-t) + 10px) 14px 10px;
+  background:linear-gradient(180deg, rgba(7,9,13,.98) 62%, rgba(7,9,13,.90));
+  border-bottom:1px solid var(--line);backdrop-filter:blur(10px);
+  display:flex;align-items:center;gap:10px;min-height:58px}
+.tb-main{flex:1;min-width:0}
+.tb-title{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+.tb-sub{font-size:11.5px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--sub);
+  border:1px solid var(--line-s);color:#CBD5E1;font-size:16px;flex:0 0 auto}
+.tb-btn:active{transform:translateY(1px)}
+.dotlive{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(52,211,153,.9);flex:0 0 auto}
+.mark{width:30px;height:30px;flex:0 0 auto}
+
+/* ---------- main / tabs ---------- */
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(76px + var(--safe-b));-webkit-overflow-scrolling:touch}
+.view{padding:0 0 8px}
+.pad{padding:0 14px}
+.tabbar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  padding:6px 8px calc(6px + var(--safe-b));
+  background:linear-gradient(180deg, rgba(12,16,23,.92), rgba(8,11,16,.99));
+  border-top:1px solid var(--line-s);backdrop-filter:blur(14px)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;border-radius:13px;color:var(--dim2);font-size:10.5px;font-weight:700;letter-spacing:.01em}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--cyan);background:rgba(56,189,248,.09)}
+.tab.on svg{filter:drop-shadow(0 0 6px rgba(56,189,248,.55))}
+.tab:active{transform:translateY(1px)}
+
+/* ---------- generic ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:18px 14px 9px}
+.sec h3{margin:0;font-size:12.5px;font-weight:800;color:var(--dim);letter-spacing:.06em}
+.sec .hint{font-size:11.5px;color:var(--dim2)}
+.row{display:flex;align-items:center;gap:10px}
+.spacer{flex:1}
+.muted{color:var(--dim)}
+.tiny{font-size:11.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:12px;
+  background:var(--sub);border:1px solid var(--line-s);color:#D7E1EE;font-weight:700;font-size:14px;line-height:1.2;
+  transition:transform .06s ease, filter .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,#38BDF8,#0EA5E9);color:#04141E;border:1px solid #7DD3FC;
+  box-shadow:0 3px 0 #075d85, 0 8px 18px rgba(56,189,248,.18)}
+.btn.gold{background:linear-gradient(180deg,#E8C55A,#C9A227);color:#1A1405;border:1px solid #F0DB94;
+  box-shadow:0 3px 0 #7d621a}
+.btn.ghost{background:transparent}
+.btn.sm{padding:8px 11px;font-size:12.5px;border-radius:10px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:rgba(56,189,248,.10);color:#9BDBFB;border:1px solid rgba(56,189,248,.22)}
+.chip.gold{background:rgba(212,175,55,.10);color:#E8CE7C;border-color:rgba(212,175,55,.28)}
+.chip.gray{background:rgba(255,255,255,.05);color:#A9B4C4;border-color:var(--line-s)}
+.chip.ok{background:rgba(52,211,153,.10);color:#8EEBC9;border-color:rgba(52,211,153,.25)}
+.chip.warn{background:rgba(251,191,36,.10);color:#F7D488;border-color:rgba(251,191,36,.25)}
+.chip.bad{background:rgba(248,113,113,.10);color:#F7A3A3;border-color:rgba(248,113,113,.25)}
+.divider{height:1px;background:var(--line);margin:12px 0}
+.avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;
+  background:linear-gradient(160deg,#1B2536,#0F1622);border:1px solid var(--line-s);color:#BFE9FC}
+.avatar.gold{background:linear-gradient(160deg,#2A2410,#16130A);color:#F0D98D;border-color:rgba(212,175,55,.35)}
+.avatar.cy{background:linear-gradient(160deg,#0E2C40,#0A1B28);color:#8FE3FF;border-color:rgba(56,189,248,.32)}
+.empty{padding:34px 18px;text-align:center;color:var(--dim2);font-size:13px}
+.empty b{display:block;color:#B9C6D6;font-size:14.5px;margin-bottom:6px}
+
+/* ---------- chat ---------- */
+.roomstrip{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+.roomstrip .rt{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--sub);color:#B6C2D1;border:1px solid var(--line-s)}
+.roomstrip .rt.on{background:rgba(56,189,248,.13);color:#9BDBFB;border-color:rgba(56,189,248,.4)}
+.msgs{padding:12px 12px 4px;display:flex;flex-direction:column;gap:9px}
+.daysep{align-self:center;font-size:11px;color:var(--dim2);background:rgba(255,255,255,.04);border:1px solid var(--line);
+  padding:3px 10px;border-radius:999px;margin:6px 0 3px}
+.msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+.msg.me{flex-direction:row-reverse}
+.msg .body{min-width:0;max-width:calc(100% - 54px);display:flex;flex-direction:column;gap:3px}
+.msg.me .body{align-items:flex-end}
+.who{font-size:11.5px;font-weight:800;color:#9BDBFB;display:flex;gap:5px;align-items:center;padding-left:2px}
+.who .t{color:var(--gold);font-weight:800}
+.bubble{padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
+  background:#10141D;border:1px solid var(--line);border-top-left-radius:5px;color:#E8EEF7}
+.msg.me .bubble{background:linear-gradient(165deg,#11344B,#0C2131);border:1px solid rgba(56,189,248,.30);
+  border-top-left-radius:14px;border-top-right-radius:5px;color:#E9F7FF}
+.meta{font-size:10.5px;color:var(--dim2);display:flex;gap:5px;align-items:center;padding:0 3px}
+.meta .rd{color:#7FD9C2;font-weight:700}
+.sysmsg{align-self:center;font-size:11.5px;color:#93A0B1;background:rgba(255,255,255,.035);border:1px solid var(--line);
+  padding:4px 11px;border-radius:999px;max-width:92%;text-align:center;line-height:1.45}
+.mcard{align-self:stretch;background:linear-gradient(180deg,rgba(212,175,55,.07),rgba(16,20,29,.9));
+  border:1px solid rgba(212,175,55,.28);border-left:3px solid var(--gold);border-radius:13px;padding:10px 12px}
+.mcard .mt{font-size:12px;font-weight:800;color:#EBD48C;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mcard .mb{font-size:13.5px;color:#D6DEEA;margin-top:4px}
+.typing{display:flex;align-items:center;gap:9px;padding:2px 2px}
+.typing .dots{display:flex;gap:3px}
+.typing .dots i{width:6px;height:6px;border-radius:50%;background:#4E7E96;display:block;animation:bl 1.05s infinite}
+.typing .dots i:nth-child(2){animation-delay:.15s}.typing .dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+.bridge{align-self:stretch;background:linear-gradient(180deg,rgba(56,189,248,.06),rgba(16,20,29,.92));
+  border:1px dashed rgba(56,189,248,.35);border-radius:13px;padding:10px 12px}
+.bridge .bt{font-size:12px;font-weight:800;color:#8FE3FF;display:flex;gap:6px;align-items:center}
+.bridge .bd{font-size:12px;color:var(--dim);margin:3px 0 8px;line-height:1.45}
+.bridge .bb{display:flex;gap:7px;flex-wrap:wrap}
+
+/* composer */
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;z-index:35;
+  padding:8px 10px calc(70px + var(--safe-b));background:linear-gradient(180deg,rgba(7,9,13,.55),rgba(7,9,13,.98) 46%);
+  border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.mentionbar{display:flex;gap:6px;overflow-x:auto;padding:0 2px 7px}
+.mentionbar .mtag{flex:0 0 auto;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#16202E;color:#A9C7DA;border:1px solid rgba(56,189,248,.22)}
+.mentionbar .mtag.all{background:rgba(212,175,55,.12);color:#EBD48C;border-color:rgba(212,175,55,.32)}
+.inputrow{display:flex;gap:8px;align-items:flex-end}
+.inputbox{flex:1;display:flex;align-items:flex-end;gap:6px;background:var(--sub);border:1px solid var(--line-s);border-radius:15px;padding:6px 8px 6px 12px}
+.inputbox textarea{flex:1;resize:none;border:0;background:transparent;outline:none;max-height:104px;min-height:26px;padding:5px 0;font-size:15px;line-height:1.45}
+.inputbox textarea::placeholder{color:#5F6B7C}
+.iconbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#8FA3B7;font-size:16px;flex:0 0 auto}
+.iconbtn:active{background:rgba(255,255,255,.06)}
+.send{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(180deg,#38BDF8,#0EA5E9);color:#03121B;font-size:17px;font-weight:900;
+  box-shadow:0 3px 0 #075d85, 0 8px 16px rgba(56,189,248,.22);border:1px solid #7DD3FC}
+.send:active{transform:translateY(1px)}
+
+/* ---------- org ---------- */
+.commander{margin:12px 14px 0;padding:14px;border-radius:18px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,rgba(212,175,55,.16),rgba(16,20,29,.96) 58%);
+  border:1px solid rgba(212,175,55,.40)}
+.commander:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.18),transparent 70%)}
+.commander .ct{font-size:11px;letter-spacing:.14em;color:#C9AE62;font-weight:800}
+.commander .cn{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.commander .cr{font-size:12px;color:#B9C3D1;margin-top:3px}
+.treewrap{padding:0 14px}
+.treeline{height:16px;margin-left:26px;border-left:1px solid rgba(212,175,55,.35);border-bottom:1px solid rgba(212,175,55,.25);
+  width:26px;border-bottom-left-radius:9px}
+.staff{margin:9px 0;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);position:relative}
+.staff .sh{display:flex;align-items:center;gap:10px}
+.staff .nm{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.staff .ti{font-size:11.5px;color:var(--gold);font-weight:800;letter-spacing:.03em}
+.staff .rl{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.staff .sf{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.staff .bar{position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--cyan),transparent)}
+.staff.bridge .bar{background:linear-gradient(180deg,var(--gold),transparent)}
+
+/* ---------- mission ---------- */
+.mfilter{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 4px}
+.mfilter .mf{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--sub);color:#B6C2D1;border:1px solid var(--line-s)}
+.mfilter .mf.on{background:rgba(56,189,248,.13);color:#9BDBFB;border-color:rgba(56,189,248,.4)}
+.mission{margin:10px 14px 0;padding:13px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mission .mh{display:flex;gap:8px;align-items:flex-start}
+.mission .mtitle{font-size:15px;font-weight:800;flex:1;line-height:1.4}
+.mission .mdet{font-size:13px;color:#C3CDDA;margin-top:7px;line-height:1.55;white-space:pre-wrap}
+.mission .mm{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.logrow{font-size:11.5px;color:#96A3B4;padding:5px 0 0;display:flex;gap:7px;line-height:1.45}
+.logrow b{color:#C9D5E3;font-weight:700;flex:0 0 auto}
+.logbox{margin-top:9px;border-top:1px dashed var(--line-s);padding-top:7px}
+.noterow{display:flex;gap:6px;margin-top:9px}
+.noterow input{flex:1;background:var(--sub);border:1px solid var(--line-s);border-radius:10px;padding:9px 11px;outline:none;font-size:13px}
+.noterow input::placeholder{color:#5F6B7C}
+
+/* ---------- settings / guide ---------- */
+.setrow{display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .sl{flex:1;min-width:0}
+.setrow .sn{font-size:14px;font-weight:700}
+.setrow .sd{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.45}
+.sw{width:50px;height:30px;border-radius:999px;background:#232C3A;border:1px solid var(--line-s);position:relative;flex:0 0 auto;transition:background .15s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#46505E;transition:.15s;display:block}
+.sw.on{background:rgba(56,189,248,.28);border-color:rgba(56,189,248,.55)}
+.sw.on i{left:25px;background:var(--cyan);box-shadow:0 0 10px rgba(56,189,248,.7)}
+.field{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.field:last-child{border-bottom:0}
+.field label{font-size:11.5px;font-weight:800;color:var(--dim);letter-spacing:.03em}
+.field input,.field select,.field textarea{width:100%;background:var(--sub);border:1px solid var(--line-s);border-radius:11px;
+  padding:11px 12px;outline:none;font-size:14.5px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(56,189,248,.55)}
+.field .fl{font-size:11px;color:var(--dim2);line-height:1.4}
+.guide{padding:13px 14px;border-bottom:1px solid var(--line)}
+.guide:last-child{border-bottom:0}
+.guide .gh{display:flex;gap:9px;align-items:center}
+.guide .gn{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;font-weight:900;
+  background:rgba(56,189,248,.12);color:#8FE3FF;border:1px solid rgba(56,189,248,.28);flex:0 0 auto}
+.guide .gt{font-size:14px;font-weight:800}
+.guide .gb{font-size:12.5px;color:#B7C2D0;line-height:1.62;margin-top:7px}
+.guide .gb b{color:#E4EEF8}
+.kbd{display:inline-block;padding:1px 6px;border-radius:6px;background:#1B2331;border:1px solid var(--line-s);font-size:11.5px;font-weight:700;color:#CFE3EF}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
+.stat{padding:12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
+.stat .v{font-size:19px;font-weight:900;color:#9BDBFB;letter-spacing:-.01em}
+.stat .k{font-size:10.5px;color:var(--dim);margin-top:2px;font-weight:700}
+
+/* ---------- sheet / modal ---------- */
+#sheetRoot{position:fixed;inset:0;z-index:80;display:none}
+#sheetRoot.on{display:block}
+.sheetbk{position:absolute;inset:0;background:rgba(2,4,7,.68);backdrop-filter:blur(2px);animation:fade .16s ease}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;
+  background:#0B0F15;border-top-left-radius:20px;border-top-right-radius:20px;border:1px solid var(--line-s);border-bottom:0;
+  padding:8px 0 calc(20px + var(--safe-b));animation:up .18s cubic-bezier(.2,.9,.3,1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translate(-50%,26px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+.sheet .grab{width:38px;height:4px;border-radius:4px;background:#2C3646;margin:6px auto 4px}
+.sheet .stt{display:flex;align-items:center;padding:8px 16px 10px;gap:10px}
+.sheet .stt h2{margin:0;font-size:16.5px;font-weight:800;flex:1}
+.sheet .sbd{padding:0 16px}
+.sheet .sft{padding:14px 16px 0;display:flex;gap:8px}
+.optline{display:flex;gap:7px;flex-wrap:wrap}
+.optline .op{padding:8px 11px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--sub);border:1px solid var(--line-s);color:#B6C2D1}
+.optline .op.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.45);color:#9BDBFB}
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%) translateY(10px);
+  background:#18212E;border:1px solid var(--line-s);color:#E6EDF7;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
+  z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;word-break:break-all}
+
+/* ---------- lock gate ---------- */
+.gate-wrap{flex:1;min-height:0;height:100%;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:34px 18px 40px;
+  background:radial-gradient(720px 420px at 50% 4%, rgba(56,189,248,.13), rgba(56,189,248,0) 62%),
+             radial-gradient(520px 320px at 78% 100%, rgba(212,175,55,.09), rgba(212,175,55,0) 60%), #07090D}
+.gate{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gate-mark{filter:drop-shadow(0 0 16px rgba(56,189,248,.28))}
+.gate-name{font-size:20px;font-weight:900;letter-spacing:.18em;margin-top:12px;color:#EAF4FF}
+.gate-tag{font-size:11.5px;color:#8B97A8;letter-spacing:.10em;margin-top:5px}
+.gate-card{width:100%;margin-top:24px;padding:18px 16px 14px;text-align:left;border-radius:18px}
+.gate-h{font-size:14.5px;font-weight:800}
+.gate-d{font-size:11.5px;color:#8B97A8;line-height:1.55;margin:5px 0 12px}
+.gate-field{margin-bottom:8px}
+.gate-field input{width:100%;background:#0B0F15;border:1px solid var(--line-s);border-radius:12px;padding:13px 13px;font-size:15px;outline:none;letter-spacing:.06em}
+.gate-field input:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.10)}
+.gate-check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#93A0B1;line-height:1.5;margin:2px 0 12px}
+.gate-check input{margin-top:2px;width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;
+  border:1px solid rgba(56,189,248,.45);border-radius:4px;background:#0B0F15;position:relative}
+.gate-check input:checked{background:var(--cyan);border-color:var(--cyan)}
+.gate-check input:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #03121B;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.gate-card .btn{margin-top:2px}
+.gate-msg{font-size:12px;color:#9BDBFB;min-height:16px;margin-top:9px;text-align:center;line-height:1.45}
+.gate-msg.bad{color:#F7A3A3}
+.chk{width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid rgba(56,189,248,.45);border-radius:4px;background:#0B0F15;position:relative}
+.chk:checked{background:var(--cyan);border-color:var(--cyan)}
+.chk:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #03121B;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.gate-foot{font-size:10.5px;color:#5C6675;line-height:1.7;margin-top:18px}
+.gate-foot2{font-size:10.5px;color:#46505E;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar" id="topbar"></header>
+  <main id="main"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div id="composerHost"></div>
+</div>
+<div id="sheetRoot"></div>
+<div id="toast"></div>
+<script>
+/* ================= COMMAND TALK — core ================= */
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const uid = (p = 'x') => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad2 = n => (n < 10 ? '0' + n : '' + n);
+const fmtTime = ts => { const d = new Date(ts); let h = d.getHours(); const ap = h < 12 ? '오전' : '오후'; h = h % 12; if (!h) h = 12; return ap + ' ' + h + ':' + pad2(d.getMinutes()); };
+const fmtDate = ts => { const d = new Date(ts); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); };
+const fmtDT = ts => { const d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+const dayLabel = ts => {
+  if (dayKey(ts) === dayKey(Date.now())) return '오늘';
+  if (dayKey(ts) === dayKey(Date.now() - 864e5)) return '어제';
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + '요일';
+};
+const nf = n => Number(n || 0).toLocaleString('ko-KR');
+function toast(m) { const el = $('#toast'); if (!el) return; el.textContent = m; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
+function copyText(t) {
+  return new Promise(res => {
+    try {
+      if (window.CommandTalkClip && window.CommandTalkClip.copy) { window.CommandTalkClip.copy(t); return res(true); }
+    } catch (e) { }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(() => res(true)).catch(() => res(fallbackCopy(t))); }
+    else res(fallbackCopy(t));
+  });
+}
+function fallbackCopy(t) {
+  try {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+
+/* ================= storage + crypto ================= */
+const B64 = {
+  enc: (buf) => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); },
+  dec: (str) => { const bin = atob(str); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; },
+  encStr: (str) => B64.enc(new TextEncoder().encode(str))
+};
+const ITER = 210000;
+
+const Store = {
+  key: 'commandtalk.secure.v1',
+  native: null,
+  init() { try { this.native = (window.CommandTalkStore && window.CommandTalkStore.save) ? window.CommandTalkStore : null; } catch (e) { this.native = null; } },
+  read() {
+    if (this.native) { try { const v = this.native.load(this.key); if (v) return String(v); } catch (e) { } }
+    try { return localStorage.getItem(this.key) || ''; } catch (e) { return ''; }
+  },
+  write(str) {
+    let ok = false;
+    if (this.native) { try { this.native.save(this.key, str); ok = true; } catch (e) { } }
+    try { localStorage.setItem(this.key, str); ok = true; } catch (e) { }
+    return ok;
+  },
+  wipe() {
+    if (this.native) { try { this.native.remove(this.key); } catch (e) { } }
+    try { localStorage.removeItem(this.key); } catch (e) { }
+  }
+};
+
+const CryptoBox = {
+  native: null, mode: 'none', key: null, saltB64: null, pending: Promise.resolve(),
+  init() { try { this.native = (window.CommandTalkCrypto && window.CommandTalkCrypto.create) ? window.CommandTalkCrypto : null; } catch (e) { this.native = null; } },
+  available() { return !!(this.native || (window.crypto && crypto.subtle && crypto.subtle.deriveKey)); },
+  async derive(pw, saltBytes) {
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: saltBytes, iterations: ITER, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  },
+  async create(pw, plain) {
+    if (this.native) {
+      const r = JSON.parse(this.native.create(pw, plain));
+      if (!r || !r.ok) throw new Error((r && r.error) || '암호화에 실패했습니다');
+      this.mode = 'native'; return r.sealed;
+    }
+    if (!this.available()) throw new Error('이 브라우저는 암호화 저장을 지원하지 않습니다');
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const key = await this.derive(pw, salt);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plain));
+    this.key = key; this.saltB64 = B64.enc(salt); this.mode = 'web';
+    return JSON.stringify({ v: 1, it: ITER, s: this.saltB64, i: B64.enc(iv), c: B64.enc(ct) });
+  },
+  async unlock(pw, sealed) {
+    if (this.native) {
+      const r = JSON.parse(this.native.unlock(pw, sealed));
+      if (!r || !r.ok) throw new Error((r && r.error) || '비밀번호가 맞지 않습니다');
+      this.mode = 'native'; return r.plain;
+    }
+    const obj = JSON.parse(sealed);
+    const salt = B64.dec(obj.s);
+    const key = await this.derive(pw, salt);
+    let pt;
+    try { pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: B64.dec(obj.i) }, key, B64.dec(obj.c)); }
+    catch (e) { throw new Error('비밀번호가 맞지 않습니다'); }
+    this.key = key; this.saltB64 = obj.s; this.mode = 'web';
+    return new TextDecoder().decode(pt);
+  },
+  async seal(plain) {
+    if (this.native) {
+      const r = JSON.parse(this.native.seal(plain));
+      if (!r || !r.ok) throw new Error((r && r.error) || '저장 암호화에 실패했습니다');
+      return r.sealed;
+    }
+    if (!this.key) throw new Error('잠금이 해제되지 않았습니다');
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, new TextEncoder().encode(plain));
+    return JSON.stringify({ v: 1, it: ITER, s: this.saltB64, i: B64.enc(iv), c: B64.enc(ct) });
+  },
+  forget() {
+    try { if (this.native && this.native.forget) this.native.forget(); } catch (e) { }
+    this.key = null; this.saltB64 = null; this.mode = 'none';
+  }
+};
+
+/* ================= state ================= */
+const TABS = [
+  { id: 'chat', label: '채팅방', icon: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>' },
+  { id: 'org', label: '조직도', icon: '<rect x="9" y="2" width="6" height="5" rx="1.4"/><rect x="2" y="17" width="6" height="5" rx="1.4"/><rect x="16" y="17" width="6" height="5" rx="1.4"/><path d="M12 7v5M5 17v-3h14v3"/>' },
+  { id: 'mission', label: '임무관리', icon: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
+  { id: 'settings', label: '설정·가이드', icon: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 5.6 1.7 1.7 0 0 0 10 4.05V4a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V11a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/>' }
+];
+const PROVIDERS = {
+  gemini: { label: 'Gemini', mark: 'G', models: ['gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-pro'] },
+  openai: { label: 'OpenAI', mark: 'O', models: ['gpt-4.1-mini', 'gpt-4.1', 'gpt-5-mini', 'o4-mini'] },
+  claude: { label: 'Claude', mark: 'C', models: ['claude-sonnet-4-5', 'claude-haiku-4-5', 'claude-opus-4-1'] },
+  openrouter: { label: 'OpenRouter', mark: 'R', models: ['google/gemini-2.5-flash', 'openai/gpt-4.1-mini', 'anthropic/claude-sonnet-4.5', 'deepseek/deepseek-chat'] },
+  bridge: { label: '외부 AI 앱', mark: '↗', models: [] }
+};
+const STATUS = {
+  '대기': { chip: 'gray', next: ['진행중'] },
+  '진행중': { chip: 'cyan', next: ['보고완료', '반려'] },
+  '보고완료': { chip: 'ok', next: ['반려'] },
+  '반려': { chip: 'bad', next: ['진행중'] }
+};
+const ui = { tab: 'chat', roomId: null, mfilter: '전체', locked: true, lastAct: Date.now(), fail: 0, cooldownUntil: 0, gate: 'setup', draft: '', keyEditing: {}, bkKeys: false, hiddenAt: 0 };
+let state = null;
+let typing = {};   // roomId -> Set(staffId)
+let saveTimer = null;
+
+function nowMs() { return Date.now(); }
+
+function defaultStaff() {
+  const t = nowMs();
+  return [
+    { id: 'st_pk1', name: '피클1', title: '1군단장', role: '작전 지휘·부대 통제. 간결한 군 용어로 상황판단과 조치를 보고한다.', provider: 'bridge', model: '', created: t },
+    { id: 'st_gem', name: '제미나이', title: '총무', role: '인사·행정·예산·일정 관리. 꼼꼼하고 정확하게 보고한다.', provider: 'gemini', model: 'gemini-3-flash-preview', created: t },
+    { id: 'st_gpt', name: 'GPT', title: '기획실장', role: '계획 수립·문서 작성·대안 비교. 구조화된 기획안을 낸다.', provider: 'openai', model: 'gpt-4.1-mini', created: t },
+    { id: 'st_cld', name: '클로드', title: '전략참모', role: '장기 전략·위험 분석·비판적 검토. 근거와 한계를 함께 제시한다.', provider: 'claude', model: 'claude-sonnet-4-5', created: t }
+  ];
+}
+function makeToken() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  const rnd = crypto.getRandomValues(new Uint8Array(12));
+  for (let i = 0; i < 12; i++) s += A[rnd[i] % A.length];
+  return 'CT-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8, 12);
+}
+function defaultState() {
+  const t = nowMs();
+  const staff = defaultStaff();
+  const rooms = [
+    { id: 'rm_main', name: '전군 지휘본부', memberIds: staff.map(s => s.id), created: t },
+    { id: 'rm_gen', name: '총무·기획실', memberIds: ['st_gem', 'st_gpt'], created: t },
+    { id: 'rm_ops', name: '작전참모실', memberIds: ['st_pk1', 'st_cld'], created: t }
+  ];
+  const k1 = { id: 'ak_' + uid('k'), label: '외부 AI 브릿지 (기본)', scope: 'bridge', token: makeToken(), created: t, revoked: false, uses: 0, lastUsedAt: 0 };
+  return {
+    v: 1,
+    commander: { name: '심상국', title: '회장 / 지휘관' },
+    staff, rooms, accessKeys: [k1],
+    messages: { rm_main: seedMain(t), rm_gen: seedGen(t), rm_ops: seedOps(t) },
+    missions: seedMissions(t),
+    settings: {
+      eco: false, contextLines: 12,
+      keys: { gemini: '', openai: '', claude: '', openrouter: '' },
+      bridgeRequireKey: true, autoLockSec: 180, screenGuard: false,
+      calls: 0, tokens: 0, chainDepth: 1, lastBackupAt: 0,
+      lastUnlockAt: 0, createdAt: t
+    }
+  };
+}
+function seedMain(t) {
+  const base = t - 3600e3;
+  const gem = { id: 'm_seed1', from: 'staff', staffId: 'st_gem', fromName: '제미나이', fromTitle: '총무', ts: base + 62e3, text: '총무 보고드립니다. 인원·행정 상황 정상입니다. 09:00까지 예하 보고를 취합해 올리겠습니다.' };
+  const cld = { id: 'm_seed2', from: 'staff', staffId: 'st_cld', fromName: '클로드', fromTitle: '전략참모', ts: base + 121e3, text: '전략참모 보고. 오늘 핵심은 보고체계 단일화입니다. 행정 취합은 총무로 일원화하고, 작전 사항은 1군단장 직보로 분리할 것을 건의드립니다.' };
+  return [
+    { id: 'm_seed0', type: 'sys', room: 'rm_main', ts: base, text: 'COMMAND TALK 개설 · 지휘관 전용 암호화 채널' },
+    { id: 'm_seedA', from: 'me', room: 'rm_main', ts: base + 5e3, text: '오늘 06:00부로 전군 지휘본부 채널을 개설한다. 각 실·참모실은 오늘 조치계획을 09:00까지 보고하라.', readBy: ['st_gem', 'st_cld'] },
+    gem, cld,
+    { id: 'm_seedB', from: 'me', room: 'rm_main', ts: base + 200e3, text: '@1군단장 경계작전 준비 상황과 통신 점검 결과를 보고하라. 필요하면 외부 AI로 받아도 된다.', readBy: ['st_gem', 'st_cld'] },
+    { id: 'm_seedC', type: 'bridge', room: 'rm_main', staffId: 'st_pk1', fromName: '피클1', fromTitle: '1군단장', ts: base + 201e3, text: '@1군단장 경계작전 준비 상황과 통신 점검 결과를 보고하라. 필요하면 외부 AI로 받아도 된다.' }
+  ];
+}
+function seedGen(t) {
+  const base = t - 7200e3;
+  return [
+    { id: 'm_g1', type: 'sys', room: 'rm_gen', ts: base, text: '총무·기획실 채널' },
+    { id: 'm_g2', from: 'me', room: 'rm_gen', ts: base + 3e3, text: '@전체 이번 주 실내 점검과 문서 정리 계획을 각각 정리해 두라.', readBy: [] }
+  ];
+}
+function seedOps(t) {
+  const base = t - 9000e3;
+  return [
+    { id: 'm_o1', type: 'sys', room: 'rm_ops', ts: base, text: '작전참모실 채널' }
+  ];
+}
+function seedMissions(t) {
+  return [
+    { id: 'ms_1', title: '09:00 전군 조치계획 보고 취합', detail: '각 실·참모실 보고를 취합해 지휘관 보고용 1장으로 정리', assigneeId: 'st_gem', roomId: 'rm_main', status: '진행중', created: t - 3500e3, updated: t - 1200e3, logs: [{ ts: t - 3500e3, status: '대기', note: '임무 부여' }, { ts: t - 1200e3, status: '진행중', note: '취합 착수' }] },
+    { id: 'ms_2', title: '경계작전 준비 상황 점검', detail: '통신 점검 결과와 초소 근무 편성 확인 후 보고', assigneeId: 'st_pk1', roomId: 'rm_main', status: '대기', created: t - 3300e3, updated: t - 3300e3, logs: [{ ts: t - 3300e3, status: '대기', note: '임무 부여' }] },
+    { id: 'ms_3', title: '지휘통제 절차 개선안', detail: '보고체계 단일화·직보 분리안 작성', assigneeId: 'st_cld', roomId: 'rm_ops', status: '보고완료', created: t - 9000e3, updated: t - 4000e3, logs: [{ ts: t - 9000e3, status: '대기', note: '임무 부여' }, { ts: t - 6000e3, status: '진행중', note: '' }, { ts: t - 4000e3, status: '보고완료', note: '개선안 2종 제출' }] }
+  ];
+}
+
+/* ================= save ================= */
+function save(immediate) {
+  if (!state || ui.locked) return;
+  clearTimeout(saveTimer);
+  const run = async () => {
+    try {
+      const sealed = await CryptoBox.seal(JSON.stringify(state));
+      Store.write(sealed);
+    } catch (e) { toast('저장 실패 — ' + e.message); }
+  };
+  if (immediate) return run();
+  saveTimer = setTimeout(run, 260);
+}
+
+/* ================= security: sensitive scan ================= */
+const SENS = [
+  { k: 'API 키', re: /\bAIza[0-9A-Za-z_\-]{30,}\b/g },
+  { k: 'API 키', re: /\bsk-(?:ant-)?[A-Za-z0-9_\-]{20,}\b/g },
+  { k: 'API 키', re: /\bsk-or-v1-[A-Za-z0-9]{20,}\b/g },
+  { k: 'API 키', re: /\b(?:ghp|gho|ghs)_[A-Za-z0-9]{20,}\b/g },
+  { k: 'API 키', re: /\bxox[abp]-[A-Za-z0-9\-]{10,}\b/g },
+  { k: '주민등록번호', re: /\b\d{6}[- ]?[1-4]\d{6}\b/g },
+  { k: '카드번호', re: /\b(?:\d[ -]?){13,18}\d\b/g },
+  { k: '계좌번호', re: /\b\d{2,6}-\d{2,6}-\d{4,8}\b/g },
+  { k: '비밀번호', re: /(?:비밀번호|비번|패스워드|password|passwd|pwd|pin)\s*[:=]?\s*\S{4,}/gi }
+];
+function scanSensitive(text) {
+  const hits = [];
+  for (const s of SENS) {
+    const m = String(text).match(s.re);
+    if (m) m.forEach(v => { if (!hits.some(h => h.val === v)) hits.push({ kind: s.k, val: v }); });
+  }
+  return hits;
+}
+function maskSensitive(text) {
+  let out = String(text);
+  for (const s of SENS) out = out.replace(s.re, '[보안 가림]');
+  return out;
+}
+
+/* ================= crypto http (native bridge first) ================= */
+let httpSeq = 0;
+const httpPending = {};
+window.__ctHttpDone = function (id, ok, status, text) {
+  const p = httpPending[id]; if (!p) return; delete httpPending[id];
+  if (ok) p.res({ status: +status || 200, text: String(text || '') });
+  else p.rej(new Error('HTTP ' + status + ' ' + String(text || '').slice(0, 260)));
+};
+function httpPost(url, headers, body) {
+  return new Promise((res, rej) => {
+    let native = null;
+    try { native = (window.CommandTalkHttp && window.CommandTalkHttp.post) ? window.CommandTalkHttp : null; } catch (e) { }
+    if (native) {
+      const id = 'h' + (++httpSeq);
+      httpPending[id] = { res, rej };
+      try { native.post(id, url, JSON.stringify(headers || {}), body || ''); }
+      catch (e) { delete httpPending[id]; rej(new Error('요청 실패: ' + e.message)); return; }
+      setTimeout(() => { if (httpPending[id]) { delete httpPending[id]; rej(new Error('응답 시간 초과(45초)')); } }, 45000);
+      return;
+    }
+    fetch(url, { method: 'POST', headers: headers || {}, body: body || '' })
+      .then(async r => { const t = await r.text(); if (!r.ok) rej(new Error('HTTP ' + r.status + ' ' + t.slice(0, 240))); else res({ status: r.status, text: t }); })
+      .catch(e => rej(new Error(e.message + ' — 브라우저 보안(CORS)에서 막혔을 수 있습니다. APK에서 다시 시도해 주세요.')));
+  });
+}
+/* ================= sheet ================= */
+const Sheet = {
+  open(opt) {
+    const root = $('#sheetRoot');
+    root.innerHTML = '<div class="sheetbk" data-sc></div><div class="sheet"><div class="grab"></div>' +
+      '<div class="stt"><h2>' + esc(opt.title || '') + '</h2><button class="tb-btn" data-sc>✕</button></div>' +
+      '<div class="sbd">' + (opt.body || '') + '</div>' +
+      (opt.footer ? '<div class="sft">' + opt.footer + '</div>' : '') + '</div>';
+    root.classList.add('on');
+    root.querySelectorAll('[data-sc]').forEach(el => el.onclick = () => Sheet.close());
+    if (opt.onMount) opt.onMount(root);
+    return root;
+  },
+  close() { const r = $('#sheetRoot'); r.classList.remove('on'); r.innerHTML = ''; }
+};
+function askText(title, label, value, cb, placeholder) {
+  Sheet.open({
+    title, body: '<div class="field"><label>' + esc(label) + '</label><input id="askInput" value="' + esc(value || '') + '" placeholder="' + esc(placeholder || '') + '"></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="askOk">확인</button>',
+    onMount(root) {
+      const inp = $('#askInput', root);
+      setTimeout(() => { inp.focus(); inp.select(); }, 120);
+      $('#askOk', root).onclick = () => { const v = inp.value.trim(); if (!v) { toast('내용을 입력해 주세요'); return; } Sheet.close(); cb(v); };
+      inp.onkeydown = e => { if (e.key === 'Enter') $('#askOk', root).click(); };
+    }
+  });
+}
+
+/* ================= lock gate ================= */
+function lockMarkup(mode, err) {
+  const setup = mode === 'setup';
+  return '<div class="gate">' +
+    '<div class="gate-mark">' + logoSvg(46) + '</div>' +
+    '<div class="gate-name">COMMAND TALK</div>' +
+    '<div class="gate-tag">지휘통제 AI 채팅 · 지휘관 전용</div>' +
+    '<div class="gate-card card">' +
+    '<div class="gate-h">' + (setup ? '지휘관 인증 설정' : '지휘관 인증') + '</div>' +
+    '<div class="gate-d">' + (setup ? '마스터 비밀번호를 새로 만듭니다. 이 비밀번호로 대화·조직도·임무·API 키 전체가 암호화됩니다.' : '비밀번호를 입력하면 지휘관 기록이 열립니다.') + '</div>' +
+    '<div class="gate-field"><input id="pw" type="password" inputmode="text" autocomplete="off" placeholder="' + (setup ? '새 비밀번호 (6자 이상)' : '비밀번호') + '"></div>' +
+    (setup ? '<div class="gate-field"><input id="pw2" type="password" autocomplete="off" placeholder="비밀번호 확인"></div>' : '') +
+    (setup ? '<label class="gate-check"><input type="checkbox" id="pwAgree"><span>지휘관 전용 기기임을 확인하며, 비밀번호 분실 시 복구할 수 없음에 동의합니다.</span></label>' : '') +
+    '<button class="btn primary block" id="gateBtn">' + (setup ? '보안 채널 개설' : '잠금 해제') + '</button>' +
+    '<div class="gate-msg" id="gateMsg">' + esc(err || '') + '</div>' +
+    '</div>' +
+    '<div class="gate-foot">🔒 AES-256-GCM · PBKDF2 ' + nf(ITER) + '회 · 기기 내 암호화 저장<br>대화·API 키·조직도는 외부 서버로 전송되지 않습니다</div>' +
+    '<div class="gate-foot2">' + (setup ? '초기 설정은 지휘관 1회만 진행됩니다' : '지휘관 외에는 어떤 내용도 볼 수 없습니다') + '</div>' +
+    '</div>';
+}
+function renderGate(err) {
+  ui.locked = true;
+  const tb = $('#topbar'), nav = $('#tabbar'), main = $('#main'), ch = $('#composerHost');
+  if (tb) tb.style.display = 'none';
+  if (nav) nav.style.display = 'none';
+  if (ch) ch.innerHTML = '';
+  const body = $('#app');
+  body.querySelectorAll('.gate').forEach(e => e.remove());
+  main.style.display = 'none';
+  const wrap = document.createElement('div');
+  wrap.className = 'gate-wrap';
+  wrap.innerHTML = lockMarkup(ui.gate, err);
+  body.appendChild(wrap);
+  const pw = $('#pw');
+  if (pw) setTimeout(() => pw.focus(), 200);
+  const btn = $('#gateBtn');
+  if (btn) btn.onclick = () => { ui.gate === 'setup' ? doSetup() : doUnlock(); };
+  ['pw', 'pw2'].forEach(id => { const el = $('#' + id); if (el) el.onkeydown = e => { if (e.key === 'Enter') $('#gateBtn').click(); }; });
+  const msg = $('#gateMsg');
+  if (msg) msg.onclick = null;
+}
+function gateErr(m) { const el = $('#gateMsg'); if (el) { el.textContent = m; el.classList.add('bad'); } }
+function hideGate() {
+  const body = $('#app');
+  body.querySelectorAll('.gate-wrap').forEach(e => e.remove());
+  $('#main').style.display = '';
+  $('#topbar').style.display = '';
+  $('#tabbar').style.display = '';
+}
+async function doSetup() {
+  const pw = $('#pw').value.trim(), pw2 = $('#pw2').value.trim();
+  if (pw.length < 6) return gateErr('비밀번호는 6자 이상으로 정해 주세요');
+  if (pw !== pw2) return gateErr('두 번 입력한 비밀번호가 다릅니다');
+  if (!$('#pwAgree').checked) return gateErr('지휘관 전용 기기 확인에 동의해 주세요');
+  const btn = $('#gateBtn'); btn.disabled = true; btn.textContent = '암호화 준비 중…';
+  try {
+    state = defaultState();
+    state.settings.lastUnlockAt = nowMs();
+    const sealed = await CryptoBox.create(pw, JSON.stringify(state));
+    if (!Store.write(sealed)) throw new Error('기기 저장에 실패했습니다 — 저장 공간을 확인해 주세요');
+    ui.locked = false; ui.gate = 'unlock';
+    enterApp(true);
+  } catch (e) {
+    btn.disabled = false; btn.textContent = '보안 채널 개설';
+    gateErr(e.message || '설정에 실패했습니다');
+  }
+}
+async function doUnlock() {
+  if (Date.now() < ui.cooldownUntil) return gateErr('잠시 후 다시 시도해 주세요 (' + Math.ceil((ui.cooldownUntil - Date.now()) / 1000) + '초)');
+  const pw = $('#pw').value;
+  if (!pw) return gateErr('비밀번호를 입력해 주세요');
+  const btn = $('#gateBtn'); btn.disabled = true; btn.textContent = '복호화 중…';
+  try {
+    const sealed = Store.read();
+    const plain = await CryptoBox.unlock(pw, sealed);
+    const s = JSON.parse(plain);
+    if (!s || !s.staff) throw new Error('저장 데이터를 읽을 수 없습니다');
+    state = s; migrate();
+    state.settings.lastUnlockAt = nowMs();
+    ui.fail = 0;
+    ui.locked = false;
+    enterApp(false);
+    save();
+  } catch (e) {
+    ui.fail++;
+    if (ui.fail >= 5) { ui.cooldownUntil = Date.now() + 30000; ui.fail = 0; }
+    btn.disabled = false; btn.textContent = '잠금 해제';
+    gateErr((e.message || '비밀번호가 맞지 않습니다') + (ui.cooldownUntil > Date.now() ? ' · 30초 대기' : ''));
+    const el = $('#pw'); if (el) { el.value = ''; el.focus(); }
+  }
+}
+function migrate() {
+  const d = defaultState();
+  state.commander = Object.assign({}, d.commander, state.commander || {});
+  state.settings = Object.assign({}, d.settings, state.settings || {});
+  state.settings.keys = Object.assign({ gemini: '', openai: '', claude: '', openrouter: '' }, state.settings.keys || {});
+  state.staff = Array.isArray(state.staff) ? state.staff : [];
+  state.rooms = Array.isArray(state.rooms) && state.rooms.length ? state.rooms : d.rooms;
+  state.missions = Array.isArray(state.missions) ? state.missions : [];
+  state.accessKeys = Array.isArray(state.accessKeys) ? state.accessKeys : [];
+  state.messages = state.messages || {};
+  state.rooms.forEach(r => { if (!state.messages[r.id]) state.messages[r.id] = []; r.memberIds = r.memberIds || []; });
+  if (!ui.roomId || !state.rooms.some(r => r.id === ui.roomId)) ui.roomId = state.rooms[0].id;
+}
+function lockNow(reason) {
+  if (ui.locked) return;
+  state = null; typing = {};
+  CryptoBox.forget();
+  ui.locked = true; ui.gate = 'unlock';
+  $('#main').innerHTML = '';
+  $('#topbar').innerHTML = '';
+  $('#tabbar').innerHTML = '';
+  $('#composerHost').innerHTML = '';
+  Sheet.close();
+  renderGate(reason || '');
+}
+function enterApp(fresh) {
+  hideGate();
+  if (ui.tab !== 'chat') ui.tab = 'chat';
+  migrate();
+  if (state.settings.screenGuard) setScreenGuard(true);
+  render();
+  if (fresh) {
+    setTimeout(() => toast('보안 채널이 개설되었습니다 — 설정 탭에서 API 키를 연결하세요'), 400);
+  }
+}
+function setScreenGuard(v) {
+  try { if (window.CommandTalkSecure && CommandTalkSecure.setScreenGuard) CommandTalkSecure.setScreenGuard(!!v); } catch (e) { }
+}
+function logoSvg(sz) {
+  return '<svg class="mark" style="width:' + sz + 'px;height:' + sz + 'px" viewBox="0 0 32 32" fill="none">' +
+    '<path d="M16 2.6 28 9.3v13.4L16 29.4 4 22.7V9.3z" stroke="#38BDF8" stroke-width="1.6" fill="rgba(56,189,248,.10)"/>' +
+    '<path d="M20.6 11.6a6 6 0 1 0 0 8.8" stroke="#D4AF37" stroke-width="2.1" stroke-linecap="round"/>' +
+    '<circle cx="16" cy="16" r="1.7" fill="#38BDF8"/></svg>';
+}
+
+/* ================= shell ================= */
+function render() {
+  if (ui.locked || !state) return;
+  renderTop(); renderTabs();
+  const main = $('#main');
+  if (ui.lastTab !== ui.tab) { main.scrollTop = 0; ui.lastTab = ui.tab; }
+  if (ui.tab === 'chat') { main.style.paddingBottom = 'calc(188px + var(--safe-b))'; main.innerHTML = chatHtml(); renderComposer(); scrollBottom(); }
+  else if (ui.tab === 'org') { main.style.paddingBottom = 'calc(76px + var(--safe-b))'; main.innerHTML = orgHtml(); renderComposer(true); }
+  else if (ui.tab === 'mission') { main.style.paddingBottom = 'calc(76px + var(--safe-b))'; main.innerHTML = missionHtml(); renderComposer(true); }
+  else { main.style.paddingBottom = 'calc(76px + var(--safe-b))'; main.innerHTML = settingsHtml(); renderComposer(true); }
+}
+function renderTop() {
+  const room = currentRoom();
+  const t = $('#topbar');
+  if (ui.tab === 'chat') {
+    const n = roomStaff(room).length;
+    const kc = ['gemini', 'openai', 'claude', 'openrouter'].filter(p => (state.settings.keys[p] || '').trim()).length;
+    t.innerHTML = '<div class="mark">' + logoSvg(30) + '</div>' +
+      '<div class="tb-main"><div class="tb-title">' + esc(room.name) + (state.settings.eco ? ' <span class="chip gold" style="padding:2px 7px;font-size:10px">⚡절약</span>' : '') + '</div>' +
+      '<div class="tb-sub">구성원 ' + n + '명 · 키 ' + kc + '/4 · 호출 ' + nf(state.settings.calls) + '회</div></div>' +
+      '<button class="tb-btn" data-act="rooms" title="채팅방 목록">☰</button>' +
+      '<button class="tb-btn" data-act="eco-top" title="초절약 모드">⚡</button>' +
+      '<button class="tb-btn" data-act="lock" title="잠금">🔒</button>';
+  } else if (ui.tab === 'org') {
+    t.innerHTML = '<div class="mark">' + logoSvg(30) + '</div>' +
+      '<div class="tb-main"><div class="tb-title">조직도 · 직원관리</div><div class="tb-sub">직원 ' + state.staff.length + '명 · 직책 변경은 채팅에 즉시 반영</div></div>' +
+      '<button class="tb-btn" data-act="staff-new">＋</button>' +
+      '<button class="tb-btn" data-act="lock">🔒</button>';
+  } else if (ui.tab === 'mission') {
+    const run = state.missions.filter(m => m.status === '진행중').length;
+    const wait = state.missions.filter(m => m.status === '대기').length;
+    t.innerHTML = '<div class="mark">' + logoSvg(30) + '</div>' +
+      '<div class="tb-main"><div class="tb-title">임무관리 · 조치</div><div class="tb-sub">진행중 ' + run + ' · 대기 ' + wait + ' · 완료 ' + state.missions.filter(m => m.status === '보고완료').length + '</div></div>' +
+      '<button class="tb-btn" data-act="mission-new">＋</button>' +
+      '<button class="tb-btn" data-act="lock">🔒</button>';
+  } else {
+    t.innerHTML = '<div class="mark">' + logoSvg(30) + '</div>' +
+      '<div class="tb-main"><div class="tb-title">설정 · 보안 · 가이드</div><div class="tb-sub">기기 내 암호화 · 지휘관 전용</div></div>' +
+      '<button class="tb-btn" data-act="lock">🔒</button>';
+  }
+}
+function renderTabs() {
+  $('#tabbar').innerHTML = TABS.map(t =>
+    '<button class="tab' + (ui.tab === t.id ? ' on' : '') + '" data-act="tab" data-tab="' + t.id + '">' +
+    '<svg viewBox="0 0 24 24">' + t.icon + '</svg><span>' + t.label + '</span></button>').join('');
+}
+
+/* ================= helpers ================= */
+function currentRoom() {
+  if (!state) return null;
+  let r = state.rooms.find(x => x.id === ui.roomId);
+  if (!r) { r = state.rooms[0]; ui.roomId = r.id; }
+  return r;
+}
+function roomStaff(room) { return state.staff.filter(s => room.memberIds.indexOf(s.id) >= 0); }
+function staffById(id) { return state.staff.find(s => s.id === id); }
+function roomMsgs(roomId) { return state.messages[roomId] || []; }
+function pushMsg(roomId, m) { (state.messages[roomId] = state.messages[roomId] || []).push(m); }
+function addSys(roomId, text) { pushMsg(roomId, { id: uid('m'), type: 'sys', room: roomId, ts: nowMs(), text }); }
+function scrollBottom() {
+  const m = $('#main'); if (!m) return;
+  const go = () => { m.scrollTop = m.scrollHeight; };
+  requestAnimationFrame(go); setTimeout(go, 90);
+}
+function markReadFor(roomId, staffId) {
+  roomMsgs(roomId).forEach(m => { if (m.from === 'me' && Array.isArray(m.readBy) && m.readBy.indexOf(staffId) < 0) m.readBy.push(staffId); });
+}
+function unreadCount(m, room) {
+  if (m.from !== 'me') return 0;
+  const all = roomStaff(room).map(s => s.id);
+  const read = (m.readBy || []).filter(id => all.indexOf(id) >= 0);
+  return Math.max(0, all.length - read.length);
+}
+function titleOf(s) { return s ? (s.title ? s.title + ' ' + s.name : s.name) : '알 수 없음'; }
+function excerpt(s, n) { s = String(s || '').replace(/\s+/g, ' '); return s.length > n ? s.slice(0, n) + '…' : s; }
+
+/* ================= chat ================= */
+function chatHtml() {
+  const room = currentRoom();
+  const msgs = roomMsgs(room.id);
+  const staff = roomStaff(room);
+  let out = '<div class="roomstrip">' + state.rooms.map(r =>
+    '<button class="rt' + (r.id === room.id ? ' on' : '') + '" data-act="room" data-id="' + r.id + '">' + esc(r.name) +
+    (r.id === room.id ? ' ·' + roomStaff(r).length : '') + '</button>').join('') +
+    '<button class="rt" data-act="room-new">＋ 방</button></div>';
+  out += '<div class="msgs" id="msgs">';
+  if (!msgs.length) out += '<div class="empty"><b>아직 지시가 없습니다</b>아래 입력창에서 <span class="kbd">@' + esc(staff[0] ? (staff[0].title || staff[0].name) : '직책') + '</span> 처럼 호출하면 직원이 보고합니다.</div>';
+  let lastDay = '';
+  let lastTyping = null;
+  msgs.forEach(m => {
+    const dk = dayKey(m.ts);
+    if (dk !== lastDay) { out += '<div class="daysep">' + dayLabel(m.ts) + '</div>'; lastDay = dk; }
+    if (m.type === 'sys') { out += '<div class="sysmsg">' + esc(m.text) + '</div>'; return; }
+    if (m.type === 'bridge') { out += bridgeCardHtml(m, room); return; }
+    if (m.type === 'mission') { out += missionCardHtml(m); return; }
+    if (m.from === 'me') {
+      const un = unreadCount(m, room);
+      out += '<div class="msg me"><div class="body"><div class="bubble">' + esc(m.text) + '</div>' +
+        '<div class="meta"><span class="rd">' + (un ? un : '읽음') + '</span><span>' + fmtTime(m.ts) + '</span></div></div></div>';
+    } else {
+      const st = staffById(m.staffId);
+      const initial = (m.fromTitle || m.fromName || '?').slice(0, 1);
+      out += '<div class="msg"><div class="avatar' + (m.type === 'report' ? ' gold' : '') + '">' + esc(initial) + '</div>' +
+        '<div class="body"><div class="who"><span class="t">' + esc(m.fromTitle || '') + '</span><span>' + esc(m.fromName || '') + '</span>' + (st ? '' : '<span class="chip gray" style="padding:1px 6px;font-size:9.5px">퇴사</span>') + '</div>' +
+        '<div class="bubble">' + esc(m.text) + '</div>' +
+        '<div class="meta"><span>' + fmtTime(m.ts) + '</span>' + (m.verified ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">키 인증</span>' : '') + '</div></div></div>';
+    }
+  });
+  Object.keys(typing).forEach(rid => { if (rid === room.id) typing[rid].forEach(sid => { lastTyping = sid; }); });
+  if (lastTyping) {
+    const st = staffById(lastTyping);
+    out += '<div class="msg"><div class="avatar cy">' + esc((st && st.title || '?').slice(0, 1)) + '</div><div class="body"><div class="who"><span class="t">' + esc(st ? st.title : '') + '</span><span>' + esc(st ? st.name : '') + '</span></div>' +
+      '<div class="bubble typing"><span class="dots"><i></i><i></i><i></i></span><span style="font-size:12.5px;color:#8A98A8">보고 작성 중…</span></div></div></div>';
+  }
+  out += '</div>';
+  return out;
+}
+function bridgeCardHtml(m, room) {
+  const st = staffById(m.staffId);
+  if (!st) return '<div class="sysmsg">' + esc(m.fromTitle) + ' ' + esc(m.fromName) + ' — 외부 AI로 보고(퇴사한 직원)</div>';
+  const hasKey = !!(state.settings.keys[st.provider] || '').trim();
+  return '<div class="bridge"><div class="bt">📋 ' + esc(titleOf(st)) + ' · ' + (hasKey ? 'API 키 연결됨' : '외부 AI 브릿지') + '</div>' +
+    '<div class="bd">' + (hasKey ? '이 직원은 API 키가 연결되어 있습니다. 필요하면 외부 앱으로도 받을 수 있습니다.' : 'API 키가 없어 외부 AI 앱(챗GPT·제미나이·피클 등)으로 임무를 넘깁니다. 명령을 복사해 붙여넣고, 받은 보고를 다시 올리세요.') + '</div>' +
+    '<div class="bb"><button class="btn sm primary" data-act="br-copy" data-id="' + m.id + '">📋 임무 명령 복사</button>' +
+    '<button class="btn sm gold" data-act="br-paste" data-id="' + m.id + '">📥 보고 붙여넣기</button></div></div>';
+}
+function missionCardHtml(m) {
+  const ms = state.missions.find(x => x.id === m.missionId);
+  const st = STATUS[(ms && ms.status) || '대기'] || STATUS['대기'];
+  return '<div class="mcard"><div class="mt">🎯 임무 ' + esc(ms ? ms.title : m.title || '') +
+    ' <span class="chip ' + st.chip + '" style="padding:1px 7px;font-size:9.5px">' + esc(ms ? ms.status : '') + '</span></div>' +
+    '<div class="mb">' + esc(m.text) + '</div>' +
+    '<div class="row" style="margin-top:8px;gap:6px"><button class="btn sm" data-act="mission-open" data-id="' + (ms ? ms.id : '') + '">임무 보기</button></div></div>';
+}
+function renderComposer(clear) {
+  const host = $('#composerHost');
+  if (clear || ui.tab !== 'chat') { host.innerHTML = ''; return; }
+  const room = currentRoom();
+  const staff = roomStaff(room);
+  host.innerHTML = '<div class="composer">' +
+    '<div class="mentionbar"><button class="mtag all" data-act="mention" data-who="전체">@전체 지시</button>' +
+    staff.map(s => '<button class="mtag" data-act="mention" data-who="' + esc(s.title || s.name) + '">@' + esc(s.title || s.name) + '</button>').join('') +
+    '</div>' +
+    '<div class="inputrow"><div class="inputbox">' +
+    '<textarea id="ta" rows="1" placeholder="지시 입력 — @직책 으로 호출">' + esc(ui.draft || '') + '</textarea>' +
+    '<button class="iconbtn" data-act="compose-mission" title="임무 부여"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#9DB2C6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.4"/></svg></button></div>' +
+    '<button class="send" data-act="send" title="전송">↑</button></div></div>';
+  const ta = $('#ta');
+  ta.style.height = 'auto'; ta.style.height = Math.min(104, ta.scrollHeight) + 'px';
+  ta.addEventListener('input', () => { ui.draft = ta.value; ta.style.height = 'auto'; ta.style.height = Math.min(104, ta.scrollHeight) + 'px'; });
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); doSend(); }
+  });
+}
+function appendMention(who) {
+  const ta = $('#ta'); if (!ta) return;
+  const add = '@' + who + ' ';
+  if (ta.value.indexOf(add) < 0) ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + add;
+  ta.focus();
+  ta.style.height = 'auto'; ta.style.height = Math.min(104, ta.scrollHeight) + 'px';
+}
+function doSend() {
+  const ta = $('#ta'); if (!ta) return;
+  const text = ta.value.trim();
+  if (!text) return;
+  const hits = scanSensitive(text);
+  if (hits.length) { openSensitiveGate(text, hits, 'chat'); return; }
+  commitSend(text);
+}
+function commitSend(text) {
+  ui.draft = '';
+  const ta = $('#ta'); if (ta) { ta.value = ''; ta.style.height = 'auto'; }
+  sendText(text);
+}
+function sendText(text) {
+  const room = currentRoom();
+  const targets = resolveTargets(text, room);
+  const readBy = roomStaff(room).filter(s => targets.indexOf(s.id) < 0).map(s => s.id);
+  pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, readBy });
+  render();
+  if (!targets.length) {
+    addSys(room.id, '지시가 기록되었습니다 — @직책 으로 직원을 호출하면 AI가 보고합니다.');
+    render();
+  } else {
+    targets.forEach(s => dispatch(s, room, text, 0));
+  }
+  save();
+}
+function resolveTargets(text, room) {
+  const staff = roomStaff(room);
+  if (/@\s?(전체|모두|all)\b/i.test(text) || text.indexOf('@전체') >= 0) return staff.slice();
+  const hit = staff.filter(s => (s.title && text.indexOf('@' + s.title) >= 0) || (s.name && text.indexOf('@' + s.name) >= 0));
+  return hit;
+}
+function addBridge(room, staff, instruction) {
+  pushMsg(room.id, { id: uid('m'), type: 'bridge', room: room.id, staffId: staff.id, fromName: staff.name, fromTitle: staff.title, ts: nowMs(), text: instruction });
+}
+function addStaffMsg(room, staff, text, extra) {
+  const m = { id: uid('m'), from: 'staff', room: room.id, staffId: staff.id, fromName: staff.name, fromTitle: staff.title, ts: nowMs(), text };
+  Object.assign(m, extra || {});
+  pushMsg(room.id, m);
+  markReadFor(room.id, staff.id);
+  return m;
+}
+async function dispatch(staff, room, instruction, depth) {
+  const key = (state.settings.keys[staff.provider] || '').trim();
+  if (staff.provider === 'bridge' || !key) { addBridge(room, staff, instruction); render(); return; }
+  typing[room.id] = typing[room.id] || new Set();
+  typing[room.id].add(staff.id);
+  if (ui.tab === 'chat' && currentRoom().id === room.id) render();
+  try {
+    const r = await callProvider(staff, room, instruction, depth);
+    typing[room.id].delete(staff.id);
+    addStaffMsg(room, staff, r.text);
+    state.settings.calls++;
+    state.settings.tokens += r.tokens || estimateTokens(r.text);
+    if (ui.tab === 'chat' && currentRoom().id === room.id) render();
+    save();
+    if (!state.settings.eco && depth < (state.settings.chainDepth || 1)) {
+      const next = resolveTargets(r.text, room).filter(s => s.id !== staff.id);
+      next.slice(0, 2).forEach(s => dispatch(s, room, '연쇄 보고: ' + r.text.slice(0, 300), depth + 1));
+    }
+  } catch (e) {
+    if (typing[room.id]) typing[room.id].delete(staff.id);
+    addSys(room.id, '⚠️ ' + titleOf(staff) + ' 호출 실패 — ' + (e.message || '알 수 없는 오류'));
+    render(); save();
+  }
+}
+function estimateTokens(t) { return Math.max(1, Math.round(String(t || '').length / 3)); }
+
+/* ---- AI providers ---- */
+function buildPrompt(staff, room, instruction, depth) {
+  const eco = !!state.settings.eco;
+  const lines = state.settings.eco ? 6 : Math.max(6, Math.min(24, state.settings.contextLines || 12));
+  const hist = roomMsgs(room.id).slice(-lines).map(m => {
+    if (m.type === 'sys') return null;
+    const who = m.from === 'me' ? '지휘관' : ((m.fromTitle || '') + ' ' + (m.fromName || '')).trim();
+    let t = String(m.text || '').replace(/\s+/g, ' ');
+    if (eco && t.length > 110) t = t.slice(0, 110) + '…';
+    return who + ': ' + t;
+  }).filter(Boolean).join('\n');
+  const sys = '당신은 ' + state.commander.title + ' ' + state.commander.name + ' 직할 조직의 ' + staff.title + ' ' + staff.name + '입니다.\n' +
+    '역할: ' + (staff.role || '부하 참모') + '\n' +
+    '원칙: ' + (eco ? '핵심만 3문장 이내로 보고. 서론·인사말 없이 본론부터.' : '결론 → 조치 → 건의 순서로 6문장 이내로 보고. 서론·인사말 없이 본론부터.') + '\n' +
+    '한국어 존댓말. 상대는 지휘관 1명이며 "지휘관님"으로 부릅니다. 자기소개·설명조 금지, 보고만 합니다.';
+  const user = '[방: ' + room.name + ']\n[최근 대화]\n' + (hist || '(없음)') +
+    '\n\n[지휘관의 지시]\n' + instruction +
+    '\n\n위 지시에 대해 ' + staff.title + ' ' + staff.name + '으로서 보고하세요.' + (depth ? ' (연쇄 보고)' : '');
+  return { sys, user, eco };
+}
+async function callProvider(staff, room, instruction, depth) {
+  const p = staff.provider;
+  const key = (state.settings.keys[p] || '').trim();
+  if (!key) throw new Error(PROVIDERS[p].label + ' API 키가 없습니다 · 설정 탭에서 연결하거나 브릿지를 쓰세요');
+  const model = (staff.model || (PROVIDERS[p].models[0] || '')).trim();
+  const { sys, user } = buildPrompt(staff, room, instruction, depth);
+  const maxTok = state.settings.eco ? 260 : 760;
+  let text = '', tokens = 0;
+  if (p === 'gemini') {
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+    const body = { system_instruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { temperature: 0.7, maxOutputTokens: maxTok } };
+    const r = await httpPost(url, { 'Content-Type': 'application/json' }, JSON.stringify(body));
+    const j = JSON.parse(r.text);
+    if (j.error) throw new Error(j.error.message || 'Gemini 오류');
+    const c = (j.candidates && j.candidates[0]) || {};
+    text = ((c.content && c.content.parts) || []).map(x => x.text || '').join('\n').trim();
+    tokens = (j.usageMetadata && j.usageMetadata.totalTokenCount) || 0;
+  } else if (p === 'openai' || p === 'openrouter') {
+    const url = p === 'openai' ? 'https://api.openai.com/v1/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
+    const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
+    if (p === 'openrouter') { headers['HTTP-Referer'] = 'https://simsangguk-jpg.github.io/command-talk/'; headers['X-Title'] = 'COMMAND TALK'; }
+    const body = { model, max_tokens: maxTok, temperature: 0.7, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] };
+    const r = await httpPost(url, headers, JSON.stringify(body));
+    const j = JSON.parse(r.text);
+    if (j.error) throw new Error(j.error.message || 'API 오류');
+    text = (((j.choices || [])[0] || {}).message || {}).content || '';
+    tokens = (j.usage && j.usage.total_tokens) || 0;
+  } else if (p === 'claude') {
+    const url = 'https://api.anthropic.com/v1/messages';
+    const headers = { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' };
+    const body = { model, max_tokens: maxTok, system: sys, messages: [{ role: 'user', content: user }] };
+    const r = await httpPost(url, headers, JSON.stringify(body));
+    const j = JSON.parse(r.text);
+    if (j.error) throw new Error(j.error.message || 'Claude 오류');
+    text = (j.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n').trim();
+    tokens = j.usage ? ((j.usage.input_tokens || 0) + (j.usage.output_tokens || 0)) : 0;
+  } else {
+    throw new Error('지원하지 않는 AI입니다');
+  }
+  if (!text) throw new Error('응답이 비어 있습니다 (모델 이름을 확인하세요: ' + model + ')');
+  return { text, tokens };
+}
+
+/* ---- bridge ---- */
+function buildCommand(staff, room, instruction) {
+  const key = activeKeyFor(staff);
+  return '[COMMAND TALK · 임무 명령]\n' +
+    '지휘관: ' + state.commander.title + ' ' + state.commander.name + '\n' +
+    '수신: ' + titleOf(staff) + '\n' +
+    '방: ' + room.name + '\n' +
+    '시각: ' + fmtDT(nowMs()) + '\n' +
+    (key ? '접근 키: ' + key.token + ' (' + key.label + ')\n' : '') +
+    '\n[역할] ' + (staff.role || '부하 참모') + '\n' +
+    '\n[지휘관 지시]\n' + instruction + '\n' +
+    '\n[요청] 위 지시를 ' + staff.title + ' ' + staff.name + '으로서 보고하세요. 결론 → 조치 → 건의 순서, 5문장 이내, 존댓말.\n' +
+    '[회신] 이 답변을 COMMAND TALK의 「📥 보고 붙여넣기」에 붙여넣으면 지휘관 방에 보고로 기록됩니다.\n' +
+    '[보안] 이 대화에는 비밀번호·카드번호·API 키를 적지 마세요.';
+}
+function activeKeyFor(staff) {
+  const keys = state.accessKeys.filter(k => !k.revoked);
+  if (!keys.length) return null;
+  const scoped = keys.find(k => k.scope === 'staff' && k.staffId === staff.id);
+  return scoped || keys.find(k => k.scope === 'bridge') || keys[0];
+}
+function maskToken(t) { return t ? t.slice(0, 3) + '-••••-••••-' + t.slice(-4) : ''; }
+function openPasteSheet(staff, preText) {
+  const room = currentRoom();
+  const keys = state.accessKeys.filter(k => !k.revoked);
+  const needKey = !!state.settings.bridgeRequireKey;
+  Sheet.open({
+    title: '📥 보고 붙여넣기',
+    body: '<div class="field"><label>보고한 AI</label><select id="psStaff">' +
+      state.staff.map(s => '<option value="' + s.id + '"' + (s.id === staff.id ? ' selected' : '') + '>' + esc(titleOf(s)) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label>보고 내용</label><textarea id="psText" rows="6" placeholder="외부 AI가 준 답변을 그대로 붙여넣으세요">' + esc(preText || '') + '</textarea></div>' +
+      (needKey ? '<div class="field"><label>접근 키 (지휘관 발급)</label><select id="psKey">' +
+        (keys.length ? keys.map(k => '<option value="' + k.id + '">' + esc(k.label) + ' · ' + maskToken(k.token) + '</option>').join('') : '<option value="">발급된 키가 없습니다</option>') +
+        '</select><div class="fl">' + (keys.length ? '유효한 키만 보고가 접수됩니다. 폐기한 키는 목록에서 사라집니다.' : '설정 → 접근 키 관리에서 먼저 키를 발급하세요.') + '</div></div>' : '') +
+      '<div class="fl" style="padding:4px 0 0;color:#8B97A8">방: ' + esc(room.name) + ' · 붙여넣은 내용은 이 기기에만 저장됩니다.</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="psGo">방에 올리기</button>',
+    onMount(root) {
+      $('#psGo', root).onclick = () => {
+        const text = $('#psText', root).value.trim();
+        if (!text) { toast('보고 내용을 붙여넣어 주세요'); return; }
+        const hits = scanSensitive(text);
+        if (hits.length) { Sheet.close(); openSensitiveGate(text, hits, 'report'); return; }
+        const sid = $('#psStaff', root).value;
+        const s = staffById(sid);
+        let keyObj = null, verified = false;
+        if (needKey) {
+          const kid = $('#psKey', root).value;
+          keyObj = state.accessKeys.find(k => k.id === kid && !k.revoked);
+          if (!keyObj) { toast('유효한 접근 키가 필요합니다'); return; }
+          keyObj.uses = (keyObj.uses || 0) + 1; keyObj.lastUsedAt = nowMs();
+          verified = true;
+        }
+        Sheet.close();
+        addStaffMsg(room, s, text, { type: 'report', verified });
+        addSys(room.id, '📥 ' + titleOf(s) + ' 보고 접수' + (verified ? ' · 접근 키 ' + keyObj.label + ' 인증' : ''));
+        render(); save();
+        toast('보고를 방에 올렸습니다');
+      };
+    }
+  });
+}
+/* ================= org ================= */
+function orgHtml() {
+  const staff = state.staff;
+  const byTitle = staff.slice().sort((a, b) => (a.created || 0) - (b.created || 0));
+  let out = '<div class="commander"><div class="ct">최고 지휘관</div>' +
+    '<div class="cn">' + esc(state.commander.name) + ' <span style="font-size:13px;color:#D8C076;font-weight:800">' + esc(state.commander.title) + '</span></div>' +
+    '<div class="cr">직할 AI 참모 ' + staff.length + '명 · 명령 체계 단일화</div>' +
+    '<div class="row" style="margin-top:11px;gap:7px"><span class="chip gold">🔒 지휘관 전용</span><span class="chip gray">AI 직원 ' + staff.length + '</span>' +
+    '<button class="btn sm" style="margin-left:auto" data-act="cmd-edit">명칭 수정</button></div></div>';
+  out += '<div class="treewrap"><div class="treeline"></div>';
+  if (!staff.length) out += '<div class="empty"><b>직원이 없습니다</b>우측 상단 ＋ 로 AI 직원을 추가하세요.</div>';
+  staff.forEach(s => {
+    const hasKey = !!(state.settings.keys[s.provider] || '').trim();
+    const isBridge = s.provider === 'bridge';
+    const badge = isBridge ? '↗ 외부 브릿지' : (hasKey ? PROVIDERS[s.provider].label + ' 연결' : PROVIDERS[s.provider].label + ' · 키 필요');
+    const badgeCls = isBridge ? 'gold' : (hasKey ? '' : 'warn');
+    const active = state.missions.filter(m => m.assigneeId === s.id && (m.status === '진행중' || m.status === '대기')).length;
+    out += '<div class="staff' + (isBridge ? ' bridge' : '') + '"><div class="bar"></div><div class="sh">' +
+      '<div class="avatar' + (isBridge ? ' gold' : ' cy') + '">' + esc((s.title || s.name).slice(0, 1)) + '</div>' +
+      '<div style="flex:1;min-width:0"><div class="nm">' + esc(s.name) + '</div><div class="ti">' + esc(s.title || '직책 없음') + '</div></div>' +
+      '<span class="chip ' + badgeCls + '" style="font-size:10px">' + badge + '</span></div>' +
+      '<div class="rl">' + esc(s.role || '역할 미지정') + '</div>' +
+      '<div class="sf"><span class="chip gray">' + (s.model ? esc(s.model) : '모델 미지정') + '</span>' +
+      (active ? '<span class="chip warn">임무 ' + active + '</span>' : '') +
+      '<button class="btn sm" style="margin-left:auto" data-act="staff-edit" data-id="' + s.id + '">수정</button>' +
+      '<button class="btn sm" data-act="staff-del" data-id="' + s.id + '">내보내기</button></div></div>';
+  });
+  out += '</div>';
+  out += '<div class="pad" style="margin-top:12px"><button class="btn primary block" data-act="staff-new">＋ AI 직원 추가</button></div>';
+  out += '<div class="pad" style="margin-top:10px"><div class="card" style="padding:12px 14px"><div class="tiny" style="color:#9BDBFB;font-weight:800">직책·이름을 바꾸면 바로 반영됩니다</div>' +
+    '<div class="tiny muted" style="margin-top:4px">채팅 말풍선 이름 · @멘션 · AI 시스템 프롬프트가 동시에 갱신됩니다. 지난 대화는 당시 이름으로 남습니다.</div></div></div>';
+  return out;
+}
+function openStaffSheet(id) {
+  const s = id ? staffById(id) : null;
+  const isNew = !s;
+  const cur = s || { name: '', title: '', role: '', provider: 'gemini', model: '' };
+  const provOpts = Object.keys(PROVIDERS).map(p => '<option value="' + p + '"' + (cur.provider === p ? ' selected' : '') + '>' + PROVIDERS[p].label + '</option>').join('');
+  Sheet.open({
+    title: isNew ? 'AI 직원 추가' : '직원 수정 · ' + titleOf(s),
+    body:
+      '<div class="field"><label>이름</label><input id="sfName" value="' + esc(cur.name) + '" placeholder="예: 제미나이"></div>' +
+      '<div class="field"><label>직책</label><input id="sfTitle" value="' + esc(cur.title) + '" placeholder="예: 총무 · 1군단장 · 전략참모"></div>' +
+      '<div class="field"><label>역할 · 성격</label><textarea id="sfRole" rows="3" placeholder="예: 인사·행정·예산 관리. 꼼꼼하고 정확하게 보고한다.">' + esc(cur.role) + '</textarea>' +
+      '<div class="fl">AI에게 그대로 전달되는 지시문입니다. 말투·전문분야를 적으면 보고가 달라집니다.</div></div>' +
+      '<div class="field"><label>AI 연결</label><select id="sfProv">' + provOpts + '</select>' +
+      '<div class="fl" id="sfProvHint"></div></div>' +
+      '<div class="field"><label>모델 이름</label><input id="sfModel" value="' + esc(cur.model) + '" placeholder="예: gemini-3-flash-preview" list="modelList">' +
+      '<datalist id="modelList">' + Object.values(PROVIDERS).flatMap(p => p.models).map(m => '<option value="' + esc(m) + '">').join('') + '</datalist>' +
+      '<div class="fl">비워 두면 해당 AI의 기본 모델을 씁니다. 새 모델이 나오면 직접 적어도 됩니다.</div></div>' +
+      '<div class="field"><label>참여 채팅방</label><div class="optline" id="sfRooms">' +
+      state.rooms.map(r => '<button type="button" class="op' + (!isNew && r.memberIds.indexOf(cur.id) >= 0 ? ' on' : isNew ? '' : '') + '" data-room="' + r.id + '">' + esc(r.name) + '</button>').join('') +
+      '</div></div>',
+    footer: (isNew ? '' : '<button class="btn ghost" style="flex:0 0 auto" id="sfDel">내보내기</button>') +
+      '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.3" id="sfSave">' + (isNew ? '추가' : '저장') + '</button>',
+    onMount(root) {
+      const hint = $('#sfProvHint', root);
+      const prov = $('#sfProv', root), model = $('#sfModel', root);
+      const syncHint = () => {
+        const p = prov.value;
+        hint.innerHTML = p === 'bridge'
+          ? '외부 AI 앱(챗GPT·제미나이·피클 등)으로 임무를 넘깁니다. API 키가 필요 없습니다.'
+          : 'API 키는 설정 → AI 연결에서 입력합니다. 키가 없으면 자동으로 브릿지 카드가 뜹니다.';
+        if (PROVIDERS[p].models.length) model.setAttribute('list', 'modelList');
+      };
+      prov.onchange = () => { if (!model.value) model.value = (PROVIDERS[prov.value].models[0] || ''); syncHint(); };
+      syncHint();
+      $$('#sfRooms .op', root).forEach(b => b.onclick = () => b.classList.toggle('on'));
+      if (!isNew) $('#sfDel', root).onclick = () => { Sheet.close(); delStaff(s.id); };
+      $('#sfSave', root).onclick = () => {
+        const name = $('#sfName', root).value.trim();
+        const title = $('#sfTitle', root).value.trim();
+        if (!name) { toast('이름을 입력해 주세요'); return; }
+        if (!title) { toast('직책을 입력해 주세요'); return; }
+        const provider = $('#sfProv', root).value;
+        const modelV = $('#sfModel', root).value.trim();
+        const role = $('#sfRole', root).value.trim();
+        const rooms = $$('#sfRooms .op.on', root).map(b => b.getAttribute('data-room'));
+        if (isNew) {
+          const ns = { id: uid('st'), name, title, role, provider, model: modelV, created: nowMs() };
+          state.staff.push(ns);
+          rooms.forEach(rid => { const r = state.rooms.find(x => x.id === rid); if (r && r.memberIds.indexOf(ns.id) < 0) r.memberIds.push(ns.id); });
+          if (!rooms.length) state.rooms[0].memberIds.push(ns.id);
+          addSys(state.rooms[0].id, '👤 ' + title + ' ' + name + ' 입장 — 조직도에 추가되었습니다.');
+        } else {
+          s.name = name; s.title = title; s.role = role; s.provider = provider; s.model = modelV;
+          state.rooms.forEach(r => {
+            const i = r.memberIds.indexOf(s.id);
+            const should = rooms.indexOf(r.id) >= 0;
+            if (should && i < 0) r.memberIds.push(s.id);
+            if (!should && i >= 0) r.memberIds.splice(i, 1);
+          });
+          addSys(state.rooms[0].id, '✏️ ' + title + ' ' + name + ' — 직책·역할 변경 (채팅·멘션·AI 프롬프트 동기화)');
+        }
+        Sheet.close(); render(); save(); toast(isNew ? '직원을 추가했습니다' : '저장했습니다 — 채팅에 즉시 반영');
+      };
+    }
+  });
+}
+function delStaff(id) {
+  const s = staffById(id); if (!s) return;
+  const open = state.missions.filter(m => m.assigneeId === id && m.status !== '보고완료').length;
+  Sheet.open({
+    title: '직원 내보내기',
+    body: '<div class="card" style="padding:13px;margin-bottom:4px"><div style="font-size:14.5px;font-weight:800">' + esc(titleOf(s)) + '</div>' +
+      '<div class="tiny muted" style="margin-top:6px">조직도와 채팅방에서 제외됩니다. 지난 대화 기록은 그대로 남습니다' + (open ? ' · 진행 중 임무 ' + open + '건은 담당자 없음으로 남습니다' : '') + '.</div></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1;background:linear-gradient(180deg,#F87171,#DC2626);border-color:#FCA5A5;box-shadow:0 3px 0 #7f1d1d" id="delGo">내보내기</button>',
+    onMount(root) {
+      $('#delGo', root).onclick = () => {
+        state.staff = state.staff.filter(x => x.id !== id);
+        state.rooms.forEach(r => { r.memberIds = r.memberIds.filter(x => x !== id); });
+        Sheet.close(); render(); save(); toast(titleOf(s) + ' 내보냄 — 기록은 유지됩니다');
+      };
+    }
+  });
+}
+
+/* ================= mission ================= */
+function missionHtml() {
+  const fl = ui.mfilter;
+  const list = state.missions.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).filter(m => fl === '전체' || m.status === fl);
+  let out = '<div class="mfilter">' + ['전체', '대기', '진행중', '보고완료', '반려'].map(f =>
+    '<button class="mf' + (fl === f ? ' on' : '') + '" data-act="mfilter" data-f="' + f + '">' + f +
+    (f === '전체' ? ' ' + state.missions.length : ' ' + state.missions.filter(m => m.status === f).length) + '</button>').join('') + '</div>';
+  out += '<div class="pad" style="margin-top:10px"><button class="btn primary block" data-act="mission-new">🎯 새 임무 부여</button></div>';
+  if (!list.length) out += '<div class="empty"><b>해당 상태의 임무가 없습니다</b>채팅에서 지시하며 🎯 버튼으로 바로 임무를 만들 수 있습니다.</div>';
+  list.forEach(m => {
+    const st = STATUS[m.status] || STATUS['대기'];
+    const s = staffById(m.assigneeId);
+    const room = state.rooms.find(r => r.id === m.roomId);
+    out += '<div class="mission"><div class="mh"><div class="mtitle">' + esc(m.title) + '</div>' +
+      '<span class="chip ' + st.chip + '" style="flex:0 0 auto">' + esc(m.status) + '</span></div>' +
+      '<div class="mm"><span class="chip gray">담당 ' + esc(s ? titleOf(s) : '없음') + '</span>' + (room ? '<span class="chip gray">' + esc(room.name) + '</span>' : '') +
+      '<span class="tiny muted">' + fmtDate(m.updated || m.created) + '</span></div>' +
+      (m.detail ? '<div class="mdet">' + esc(m.detail) + '</div>' : '') +
+      '<div class="logbox">' + (m.logs || []).slice(-3).map(l => '<div class="logrow"><b>' + esc(l.status) + '</b><span>' + fmtDT(l.ts) + '</span>' + (l.note ? '<span>· ' + esc(l.note) + '</span>' : '') + '</div>').join('') +
+      '<div class="noterow"><input id="note_' + m.id + '" placeholder="조치 내역 입력"><button class="btn sm" data-act="mnote" data-id="' + m.id + '">기록</button></div></div>' +
+      '<div class="mm" style="margin-top:9px;gap:6px">' +
+      (STATUS[m.status] || { next: [] }).next.map(n => '<button class="btn sm ' + (n === '보고완료' ? 'primary' : n === '반려' ? '' : 'gold') + '" data-act="mstat" data-id="' + m.id + '" data-st="' + n + '">' + ({ '진행중': '▶ 진행중', '보고완료': '✓ 보고완료', '반려': '↺ 반려' }[n] || n) + '</button>').join('') +
+      (m.roomId ? '<button class="btn sm ghost" data-act="mgo" data-id="' + m.id + '">방 열기</button>' : '') +
+      '<button class="btn sm ghost" style="margin-left:auto;color:#F7A3A3" data-act="mdel" data-id="' + m.id + '">삭제</button></div></div>';
+  });
+  return out;
+}
+function openMissionSheet(pre) {
+  pre = pre || {};
+  const staff = state.staff;
+  if (!staff.length) { toast('먼저 직원을 추가하세요'); return; }
+  Sheet.open({
+    title: '🎯 임무 부여',
+    body: '<div class="field"><label>임무 제목</label><input id="msTitle" value="' + esc(pre.title || '') + '" placeholder="예: 경계작전 준비 상황 점검"></div>' +
+      '<div class="field"><label>지시 내용</label><textarea id="msDetail" rows="3" placeholder="무엇을 언제까지 어떻게">' + esc(pre.detail || '') + '</textarea></div>' +
+      '<div class="field"><label>담당 직원</label><select id="msWho">' + staff.map(s => '<option value="' + s.id + '"' + (pre.staffId === s.id ? ' selected' : '') + '>' + esc(titleOf(s)) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label>연결 채팅방</label><select id="msRoom">' + state.rooms.map(r => '<option value="' + r.id + '"' + ((pre.roomId || ui.roomId) === r.id ? ' selected' : '') + '>' + esc(r.name) + '</option>').join('') + '</select>' +
+      '<div class="fl">임무 상태 변화와 조치 내역이 이 방에 함께 기록됩니다.</div></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="msGo">부여</button>',
+    onMount(root) {
+      $('#msGo', root).onclick = () => {
+        const title = $('#msTitle', root).value.trim();
+        if (!title) { toast('임무 제목을 입력해 주세요'); return; }
+        const detail = $('#msDetail', root).value.trim();
+        const aid = $('#msWho', root).value, rid = $('#msRoom', root).value;
+        const t = nowMs();
+        const m = { id: uid('ms'), title, detail, assigneeId: aid, roomId: rid, status: '대기', created: t, updated: t, logs: [{ ts: t, status: '대기', note: '임무 부여' }] };
+        state.missions.push(m);
+        const s = staffById(aid);
+        if (rid && state.messages[rid]) {
+          pushMsg(rid, { id: uid('m'), type: 'mission', room: rid, missionId: m.id, ts: t, title, text: titleOf(s) + ' · ' + detail });
+        }
+        Sheet.close();
+        ui.tab = 'mission'; ui.mfilter = '전체';
+        render(); save();
+        toast('임무를 부여했습니다 — ' + titleOf(s));
+      };
+    }
+  });
+}
+function setMissionStatus(id, st, note) {
+  const m = state.missions.find(x => x.id === id); if (!m) return;
+  m.status = st; m.updated = nowMs();
+  m.logs = m.logs || []; m.logs.push({ ts: m.updated, status: st, note: note || '' });
+  if (m.roomId && state.messages[m.roomId]) {
+    addSys(m.roomId, '🎯 임무 [' + m.title + '] → ' + st + (note ? ' · ' + note : ''));
+  }
+  render(); save();
+}
+/* ================= settings / guide ================= */
+function keyRow(p) {
+  const v = (state.settings.keys[p] || '').trim();
+  const editing = ui.keyEditing && ui.keyEditing[p];
+  if (editing || !v) {
+    return '<div class="field"><label>' + PROVIDERS[p].label + ' API 키</label>' +
+      '<div class="row" style="gap:7px"><input id="key_' + p + '" type="password" autocomplete="off" spellcheck="false" placeholder="' + (p === 'gemini' ? 'AIza…' : p === 'claude' ? 'sk-ant-…' : 'sk-…') + '" style="flex:1">' +
+      '<button class="btn sm primary" data-act="key-save" data-p="' + p + '">저장</button>' + (v ? '<button class="btn sm ghost" data-act="key-cancel" data-p="' + p + '">취소</button>' : '') + '</div></div>';
+  }
+  return '<div class="field"><label>' + PROVIDERS[p].label + ' API 키</label>' +
+    '<div class="row" style="gap:8px"><span class="mono" style="flex:1;color:#9BDBFB">••••••••</span><span class="chip ok">등록됨</span>' +
+    '<button class="btn sm" data-act="key-change" data-p="' + p + '">변경</button><button class="btn sm ghost" data-act="key-clear" data-p="' + p + '">삭제</button></div></div>';
+}
+function keyCardHtml(k) {
+  const revoked = !!k.revoked;
+  return '<div style="padding:12px 14px;border-bottom:1px solid var(--line)">' +
+    '<div class="row" style="gap:7px"><div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:800">' + esc(k.label) + '</div>' +
+    '<div class="mono" style="color:#8B97A8;margin-top:2px">' + esc(maskToken(k.token)) + '</div></div>' +
+    '<span class="chip ' + (revoked ? 'bad' : 'ok') + '">' + (revoked ? '폐기됨' : '유효') + '</span></div>' +
+    '<div class="tiny muted" style="margin-top:6px">' + esc(scopeLabel(k)) + ' · 사용 ' + nf(k.uses || 0) + '회' + (k.lastUsedAt ? ' · 최근 ' + fmtDate(k.lastUsedAt) : '') + '</div>' +
+    '<div class="row" style="gap:6px;margin-top:8px">' +
+    (revoked ? '<button class="btn sm gold" data-act="key-reissue" data-id="' + k.id + '">재발급</button>'
+      : '<button class="btn sm" data-act="key-copy" data-id="' + k.id + '">키 복사</button><button class="btn sm gold" data-act="key-reissue" data-id="' + k.id + '">재발급</button><button class="btn sm ghost" style="color:#F7A3A3" data-act="key-revoke" data-id="' + k.id + '">폐기</button>') +
+    '</div></div>';
+}
+function scopeLabel(k) {
+  if (k.scope === 'staff') { const s = staffById(k.staffId); return '전용 · ' + (s ? titleOf(s) : '직원'); }
+  if (k.scope === 'room') { const r = state.rooms.find(x => x.id === k.roomId); return '방 공유 · ' + (r ? r.name : '방'); }
+  return '외부 AI 브릿지';
+}
+function settingsHtml() {
+  const s = state.settings;
+  const keys = state.accessKeys || [];
+  let out = '';
+  /* security summary */
+  out += '<div class="pad" style="padding-top:12px"><div class="card" style="padding:13px 14px;background:linear-gradient(150deg,rgba(56,189,248,.10),rgba(16,20,29,.96))">' +
+    '<div class="row"><div style="flex:1"><div style="font-size:14.5px;font-weight:800">🔒 지휘관 전용 보안 채널</div>' +
+    '<div class="tiny muted" style="margin-top:3px">잠금 해제한 사람만 대화·조직도·임무·키를 볼 수 있습니다</div></div></div>' +
+    '<div class="optline" style="margin-top:10px"><span class="chip ok">AES-256-GCM</span><span class="chip">PBKDF2 ' + nf(ITER) + '회</span><span class="chip">기기 내 저장</span><span class="chip gray">로봇 색인 차단</span></div>' +
+    '<div class="tiny muted" style="margin-top:8px">최근 잠금 해제 ' + (s.lastUnlockAt ? fmtDT(s.lastUnlockAt) : '기록 없음') + '</div></div></div>';
+
+  /* stats */
+  out += '<div class="statgrid" style="margin-top:12px"><div class="stat"><div class="v">' + nf(s.calls) + '</div><div class="k">AI 호출</div></div>' +
+    '<div class="stat"><div class="v">' + (s.tokens > 999 ? (s.tokens / 1000).toFixed(1) + 'k' : nf(s.tokens)) + '</div><div class="k">추정 토큰</div></div>' +
+    '<div class="stat"><div class="v">' + state.missions.filter(m => m.status === '진행중').length + '</div><div class="k">진행 임무</div></div></div>';
+
+  /* security */
+  out += '<div class="sec"><h3>보안 · 잠금</h3><span class="hint">지휘관 인증</span></div>';
+  out += '<div class="card" style="margin:0 14px">';
+  out += '<div class="setrow"><div class="avatar gold" style="width:34px;height:34px;font-size:13px">🔑</div><div class="sl"><div class="sn">마스터 비밀번호 변경</div><div class="sd">변경하면 전체 데이터가 새 키로 다시 암호화됩니다</div></div><button class="btn sm" data-act="pw-change">변경</button></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">자동 잠금</div><div class="sd">화면을 벗어나면 정한 시간 뒤 자동으로 잠깁니다</div></div>' +
+    '<select data-act="autolock" style="width:112px;background:var(--sub);border:1px solid var(--line-s);border-radius:10px;padding:8px">' +
+    [[60, '1분'], [180, '3분'], [600, '10분'], [1800, '30분'], [0, '사용 안 함']].map(o => '<option value="' + o[0] + '"' + (s.autoLockSec === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">화면 캡처 차단</div><div class="sd">APK에서 최근 앱 미리보기·캡처를 막습니다(스크린샷 불가)</div></div>' +
+    '<div class="sw' + (s.screenGuard ? ' on' : '') + '" data-act="guard"><i></i></div></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">지금 잠금</div><div class="sd">메모리에서 즉시 지우고 인증 화면으로 돌아갑니다</div></div><button class="btn sm gold" data-act="lock">잠금</button></div>';
+  out += '</div>';
+
+  /* eco */
+  out += '<div class="sec"><h3>데이터 · 사용량 절약</h3><span class="hint">' + (s.eco ? 'ON' : 'OFF') + '</span></div>';
+  out += '<div class="card" style="margin:0 14px">';
+  out += '<div class="setrow"><div class="sl"><div class="sn">⚡ 초절약 모드</div><div class="sd">최근 6줄만 전송 · 3문장 강제 · 자동 연쇄 호출 차단 · 수동 @호출만</div></div><div class="sw' + (s.eco ? ' on' : '') + '" data-act="eco"><i></i></div></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">기본 대화 기억 줄수</div><div class="sd">절약 모드가 꺼져 있을 때 AI에게 함께 보내는 대화 줄 수</div></div>' +
+    '<select data-act="ctx" style="width:96px;background:var(--sub);border:1px solid var(--line-s);border-radius:10px;padding:8px">' +
+    [6, 12, 18, 24].map(n => '<option value="' + n + '"' + (s.contextLines === n ? ' selected' : '') + '>' + n + '줄</option>').join('') + '</select></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">자동 연쇄 호출</div><div class="sd">보고에 다른 직책이 언급되면 이어서 호출(절약 모드에서는 항상 꺼짐)</div></div>' +
+    '<select data-act="chain" style="width:96px;background:var(--sub);border:1px solid var(--line-s);border-radius:10px;padding:8px">' +
+    [[0, '사용 안 함'], [1, '1단계'], [2, '2단계']].map(o => '<option value="' + o[0] + '"' + ((s.chainDepth || 0) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">누적 사용량</div><div class="sd">호출 ' + nf(s.calls) + '회 · 추정 ' + nf(s.tokens) + ' 토큰</div></div><button class="btn sm ghost" data-act="stats-reset">초기화</button></div>';
+  out += '</div>';
+
+  /* api keys */
+  out += '<div class="sec"><h3>AI 연결 (API 직결)</h3><span class="hint">키는 암호화 저장</span></div>';
+  out += '<div class="card" style="margin:0 14px">' + Object.keys(PROVIDERS).filter(p => p !== 'bridge').map(keyRow).join('') + '</div>';
+  out += '<div class="pad" style="margin-top:8px"><div class="tiny muted">Gemini 키 발급: aistudio.google.com/apikey · 직원별 모델은 조직도 → 직원 수정에서 바꿉니다.<br>입력한 키는 마스터 비밀번호로 암호화되어 이 기기에만 저장되고, 화면에는 <b style="color:#9BDBFB">••••••••</b> 만 표시됩니다.</div></div>';
+
+  /* access keys */
+  out += '<div class="sec"><h3>접근 키 관리</h3><span class="hint">허용 대상 통제</span></div>';
+  out += '<div class="card" style="margin:0 14px">';
+  out += '<div class="setrow"><div class="sl"><div class="sn">외부 보고에 키 요구</div><div class="sd">브릿지로 받은 보고는 유효한 접근 키를 골라야 접수됩니다</div></div><div class="sw' + (s.bridgeRequireKey ? ' on' : '') + '" data-act="requirekey"><i></i></div></div>';
+  out += (keys.length ? keys.map(keyCardHtml).join('') : '<div class="empty" style="padding:20px">발급된 접근 키가 없습니다</div>');
+  out += '</div>';
+  out += '<div class="pad" style="margin-top:9px"><button class="btn primary block" data-act="key-issue">＋ 접근 키 발급</button></div>';
+  out += '<div class="pad" style="margin-top:7px"><div class="tiny muted">키를 폐기하면 그 키로는 더 이상 보고·공유가 접수되지 않습니다. 재발급은 새 키를 만들고 기존 키를 즉시 폐기합니다.</div></div>';
+
+  /* backup */
+  out += '<div class="sec"><h3>백업 · 복구</h3><span class="hint">' + (s.lastBackupAt ? '최근 ' + fmtDate(s.lastBackupAt) : '아직 없음') + '</span></div>';
+  out += '<div class="card" style="margin:0 14px">';
+  out += '<div class="setrow"><div class="sl"><div class="sn">JSON 내보내기</div><div class="sd">조직도·대화·임무·설정 전체. API 키와 접근 키는 기본 제외</div></div></div>';
+  out += '<div class="setrow" style="gap:7px;flex-wrap:wrap"><label class="row tiny" style="gap:7px;color:#B7C2D0"><input class="chk" type="checkbox" id="bkKeys" ' + (ui.bkKeys ? 'checked' : '') + '> API 키·접근 키도 포함(권장하지 않음)</label>' +
+    '<div class="row" style="gap:6px;margin-left:auto"><button class="btn sm" data-act="backup-copy">복사</button><button class="btn sm primary" data-act="backup-file">파일 저장</button></div></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">JSON 불러오기</div><div class="sd">백업 파일로 조직도·대화·임무를 복원합니다(현재 데이터 교체)</div></div><button class="btn sm" data-act="backup-import">불러오기</button></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn" style="color:#F7A3A3">전체 초기화</div><div class="sd">기기에서 모든 데이터를 삭제합니다(복구 불가)</div></div><button class="btn sm ghost" style="color:#F7A3A3" data-act="reset">초기화</button></div>';
+  out += '</div>';
+
+  /* guide */
+  out += '<div class="sec"><h3>1분 사용 안내</h3><span class="hint">처음 보는 사람도 이대로</span></div>';
+  out += '<div class="card" style="margin:0 14px">' + guideCards() + '</div>';
+
+  out += '<div class="pad" style="margin:14px 0 6px;text-align:center"><div class="tiny" style="color:#5C6675">COMMAND TALK v1.0.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '<br>서버 없음 · 외부 수집 없음 · 대화는 기기에만</div></div>';
+  return out;
+}
+function guideCards() {
+  const G = [
+    ['1', '직원(부하 AI) 만들기', '조직도 탭 우측 상단 <b>＋</b> → 이름·직책·역할을 적고 AI를 고릅니다. 예: 이름 <span class="kbd">제미나이</span> 직책 <span class="kbd">총무</span>.'],
+    ['2', '지시하고 호출하기', '채팅방에서 <span class="kbd">@총무 오늘 인원 보고하라</span> 처럼 부르면 그 직원이 보고합니다. 전체는 <span class="kbd">@전체</span>. 호출하지 않은 지시는 기록만 됩니다.'],
+    ['3', '직책·이름 바꾸기', '조직도 → <b>수정</b>. 말풍선 이름·멘션·AI 프롬프트가 <b>동시에</b> 바뀝니다. 지난 대화는 당시 이름으로 남습니다.'],
+    ['4', 'API 직결 연결', '설정 → AI 연결에 Gemini·OpenAI·Claude·OpenRouter 키를 넣으면 실제 응답이 옵니다. 키는 <b>마스터 비밀번호로 암호화</b>되어 화면에는 <b>••••</b>만 보입니다.'],
+    ['5', '외부 AI 브릿지', '키가 없는 앱(챗GPT·제미나이·피클)은 <b>[📋 임무 명령 복사]</b> → 그 앱에 붙여넣기 → 받은 답을 <b>[📥 보고 붙여넣기]</b>로 올립니다. 접근 키가 있어야 접수됩니다.'],
+    ['6', '⚡ 초절약 모드', '상단 ⚡ 또는 설정에서 켭니다. 최근 6줄만 보내고 3문장으로 제한, 자동 연쇄 호출을 막습니다. 호출 횟수·토큰은 상단과 설정에 표시됩니다.'],
+    ['7', '임무 관리', '채팅 입력창 🎯 또는 임무관리 탭에서 담당·기한을 정해 부여합니다. <b>대기 → 진행중 → 보고완료 / 반려</b>로 바꾸고 조치 내역을 남기면 방에 함께 기록됩니다.'],
+    ['8', '보안 수칙', '앱을 나가면 자동 잠금. 비밀번호·카드번호·API 키가 보이면 전송 전에 차단합니다. 백업 파일은 암호화되지 않으니 안전한 곳에만 두세요.']
+  ];
+  return G.map(g => '<div class="guide"><div class="gh"><div class="gn">' + g[0] + '</div><div class="gt">' + g[1] + '</div></div><div class="gb">' + g[2] + '</div></div>').join('');
+}
+
+/* ================= sensitive gate ================= */
+function openSensitiveGate(text, hits, kind, meta) {
+  const list = hits.map(h => '<div class="row" style="gap:8px;padding:5px 0"><span class="chip bad" style="flex:0 0 auto">' + esc(h.kind) + '</span><span class="mono" style="flex:1;color:#F7C6C6">' + esc(String(h.val).slice(0, 26)) + '</span></div>').join('');
+  Sheet.open({
+    title: '⚠️ 민감정보 감지 — 전송 차단',
+    body: '<div class="card" style="padding:12px;margin-bottom:8px;background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.3)">' +
+      '<div style="font-size:13.5px;font-weight:800;color:#FCA5A5">비밀번호·키·번호로 보이는 내용이 있습니다</div>' +
+      '<div class="tiny" style="color:#D9B4B4;margin-top:4px">외부 AI로 나가면 되돌릴 수 없습니다. 기본은 전송 차단입니다.</div></div>' +
+      '<div class="mono">' + list + '</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>수정하기</button>' +
+      '<button class="btn primary" style="flex:1.2" id="sgMask">가림 후 전송</button>' +
+      '<button class="btn" style="flex:0 0 auto;background:#2A1416;border-color:#7f1d1d;color:#F7A3A3" id="sgRaw">그대로</button>',
+    onMount(root) {
+      let armed = false;
+      $('#sgMask', root).onclick = () => {
+        Sheet.close();
+        const masked = maskSensitive(text);
+        if (kind === 'chat') { commitSend(masked); toast('민감정보를 가리고 전송했습니다'); }
+        else if (kind === 'report') openPasteSheet(staffById(meta.staffId), masked);
+      };
+      const raw = $('#sgRaw', root);
+      raw.onclick = () => {
+        if (!armed) { armed = true; raw.textContent = '한 번 더'; raw.style.background = '#7f1d1d'; toast('한 번 더 누르면 그대로 전송됩니다'); setTimeout(() => { if (document.body.contains(raw)) { armed = false; raw.textContent = '그대로'; raw.style.background = ''; } }, 5000); return; }
+        Sheet.close();
+        if (kind === 'chat') commitSend(text);
+        else if (kind === 'report') openPasteSheet(staffById(meta.staffId), text);
+      };
+    }
+  });
+}
+
+/* ================= backup ================= */
+function buildBackup(includeKeys) {
+  const d = JSON.parse(JSON.stringify(state));
+  if (!includeKeys) {
+    d.settings.keys = { gemini: '', openai: '', claude: '', openrouter: '' };
+    (d.accessKeys || []).forEach(k => { k.token = ''; });
+  }
+  return JSON.stringify({ app: 'COMMAND TALK', ver: 1, exportedAt: nowMs(), redacted: !includeKeys, data: d }, null, 1);
+}
+function backupName() { const d = new Date(); return 'commandtalk-backup-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.json'; }
+function saveFile(name, text) {
+  try { if (window.CommandTalkFile && CommandTalkFile.save) { const p = CommandTalkFile.save(name, text); toast('저장됨: ' + p); return; } } catch (e) { }
+  try {
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('백업 파일을 내려받았습니다');
+  } catch (e) { toast('저장 실패 — 복사 버튼을 이용해 주세요'); }
+}
+function doExport(includeKeys) {
+  const text = buildBackup(includeKeys);
+  state.settings.lastBackupAt = nowMs(); save();
+  return text;
+}
+function openImportSheet() {
+  Sheet.open({
+    title: 'JSON 불러오기',
+    body: '<div class="field"><label>백업 파일 선택</label><input type="file" id="impFile" accept=".json,application/json" style="padding:9px"></div>' +
+      '<div class="field"><label>또는 JSON 붙여넣기</label><textarea id="impText" rows="6" class="mono" placeholder=\'{"app":"COMMAND TALK", ...}\'></textarea></div>' +
+      '<div class="tiny" style="color:#F7D488;padding:6px 0">현재 조직도·대화·임무가 백업 내용으로 교체됩니다. 먼저 내보내기로 백업해 두세요.</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="impGo">불러오기</button>',
+    onMount(root) {
+      $('#impFile', root).onchange = e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { $('#impText', root).value = String(r.result || ''); toast('파일을 읽었습니다 — 불러오기를 누르세요'); };
+        r.readAsText(f);
+      };
+      $('#impGo', root).onclick = () => {
+        const raw = $('#impText', root).value.trim();
+        if (!raw) { toast('파일을 고르거나 JSON을 붙여넣어 주세요'); return; }
+        let j;
+        try { j = JSON.parse(raw); } catch (e) { toast('JSON 형식이 아닙니다'); return; }
+        const d = j.data || j;
+        if (!d || !Array.isArray(d.staff) || !Array.isArray(d.rooms)) { toast('COMMAND TALK 백업 파일이 아닙니다'); return; }
+        const oldKeys = state.settings.keys;
+        state = Object.assign(defaultState(), d);
+        state.messages = d.messages || {};
+        state.settings = Object.assign(defaultState().settings, d.settings || {});
+        if (!d.settings || !d.settings.keys || !d.settings.keys.gemini) state.settings.keys = oldKeys;
+        migrate();
+        Sheet.close(); ui.tab = 'chat'; render(); save(true);
+        toast('불러왔습니다 — ' + state.staff.length + '명 · 방 ' + state.rooms.length + '개');
+      };
+    }
+  });
+}
+
+/* ================= actions ================= */
+function onAct(e) {
+  const el = e.target.closest('[data-act]');
+  ui.lastAct = Date.now();
+  if (!el) return;
+  const act = el.getAttribute('data-act');
+  const id = el.getAttribute('data-id');
+  const room = state ? currentRoom() : null;
+  switch (act) {
+    case 'tab': ui.tab = el.getAttribute('data-tab'); Sheet.close(); render(); break;
+    case 'room': ui.roomId = id; ui.tab = 'chat'; Sheet.close(); render(); break;
+    case 'rooms': openRoomsSheet(); break;
+    case 'room-new': askText('새 채팅방', '방 이름', '', v => {
+      const r = { id: uid('rm'), name: v, memberIds: state.staff.map(s => s.id), created: nowMs() };
+      state.rooms.push(r); state.messages[r.id] = [];
+      addSys(r.id, '채널 개설 · ' + v);
+      ui.roomId = r.id; ui.tab = 'chat'; Sheet.close(); render(); save(); toast('방을 만들었습니다');
+    }, '예: 작전참모실'); break;
+    case 'room-rename': {
+      const r = state.rooms.find(x => x.id === id);
+      askText('방 이름 변경', '새 이름', r ? r.name : '', v => { r.name = v; Sheet.close(); render(); save(); });
+      break;
+    }
+    case 'room-del': {
+      const r = state.rooms.find(x => x.id === id);
+      if (state.rooms.length <= 1) { toast('방은 최소 1개가 필요합니다'); break; }
+      Sheet.open({
+        title: '방 삭제', body: '<div class="card" style="padding:13px">' + esc(r.name) + ' 의 대화가 함께 삭제됩니다.<div class="tiny muted" style="margin-top:6px">되돌릴 수 없습니다.</div></div>',
+        footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn" style="flex:1;background:#DC2626;border-color:#FCA5A5;color:#fff" id="rdGo">삭제</button>',
+        onMount(root) { $('#rdGo', root).onclick = () => { state.rooms = state.rooms.filter(x => x.id !== id); delete state.messages[id]; ui.roomId = state.rooms[0].id; Sheet.close(); render(); save(); }; }
+      });
+      break;
+    }
+    case 'mention': appendMention(el.getAttribute('data-who')); break;
+    case 'send': doSend(); break;
+    case 'lock': lockNow(); break;
+    case 'eco-top': case 'eco': state.settings.eco = !state.settings.eco; render(); save(); toast(state.settings.eco ? '⚡ 초절약 모드 ON — 최근 6줄 · 3문장 · 연쇄 차단' : '절약 모드 OFF'); break;
+    case 'guard': state.settings.screenGuard = !state.settings.screenGuard; setScreenGuard(state.settings.screenGuard); render(); save(); toast(state.settings.screenGuard ? '화면 캡처 차단 ON' : '화면 캡처 차단 OFF'); break;
+    case 'requirekey': state.settings.bridgeRequireKey = !state.settings.bridgeRequireKey; render(); save(); break;
+    case 'staff-new': openStaffSheet(null); break;
+    case 'staff-edit': openStaffSheet(id); break;
+    case 'staff-del': delStaff(id); break;
+    case 'cmd-edit': askText('지휘관 명칭', '지휘관 표기', state.commander.name + '|' + state.commander.title, v => {
+      const parts = v.split('|');
+      state.commander.name = (parts[0] || '').trim() || state.commander.name;
+      state.commander.title = (parts[1] || '').trim() || state.commander.title;
+      Sheet.close(); render(); save();
+    }, '이름|직책 형식'); break;
+    case 'mission-new': openMissionSheet({ roomId: ui.roomId }); break;
+    case 'mfilter': ui.mfilter = el.getAttribute('data-f'); render(); break;
+    case 'mission-open': ui.tab = 'mission'; ui.mfilter = '전체'; render(); break;
+    case 'mstat': setMissionStatus(id, el.getAttribute('data-st'), ''); break;
+    case 'mnote': {
+      const inp = $('#note_' + id); const v = inp ? inp.value.trim() : '';
+      if (!v) { toast('조치 내역을 입력해 주세요'); break; }
+      const m = state.missions.find(x => x.id === id);
+      if (m) { m.logs.push({ ts: nowMs(), status: m.status, note: v }); m.updated = nowMs(); }
+      render(); save(); toast('조치 내역을 기록했습니다');
+      break;
+    }
+    case 'mgo': { const m = state.missions.find(x => x.id === id); if (m && m.roomId) { ui.roomId = m.roomId; ui.tab = 'chat'; render(); } break; }
+    case 'mdel': {
+      const m = state.missions.find(x => x.id === id);
+      Sheet.open({
+        title: '임무 삭제', body: '<div class="card" style="padding:13px">' + esc(m.title) + '<div class="tiny muted" style="margin-top:6px">조치 내역도 함께 삭제됩니다.</div></div>',
+        footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn" style="flex:1;background:#DC2626;border-color:#FCA5A5;color:#fff" id="mdGo">삭제</button>',
+        onMount(root) { $('#mdGo', root).onclick = () => { state.missions = state.missions.filter(x => x.id !== id); Sheet.close(); render(); save(); }; }
+      });
+      break;
+    }
+    case 'compose-mission': {
+      const ta = $('#ta'); const text = ta ? ta.value.trim() : '';
+      const room = currentRoom();
+      const tgt = text ? resolveTargets(text, room) : [];
+      openMissionSheet({ title: excerpt(text, 40), detail: text, staffId: tgt[0] ? tgt[0].id : undefined, roomId: room.id });
+      break;
+    }
+    case 'br-copy': {
+      const m = roomMsgs(currentRoom().id).find(x => x.id === id);
+      if (!m) break;
+      const s = staffById(m.staffId); if (!s) { toast('퇴사한 직원입니다'); break; }
+      copyText(buildCommand(s, currentRoom(), m.text)).then(ok => toast(ok ? '임무 명령을 복사했습니다 — 외부 AI 앱에 붙여넣으세요' : '복사 실패 — 다시 시도해 주세요'));
+      break;
+    }
+    case 'br-paste': {
+      const m = roomMsgs(currentRoom().id).find(x => x.id === id);
+      const s = m ? staffById(m.staffId) : null;
+      if (!s) { toast('퇴사한 직원입니다'); break; }
+      openPasteSheet(s, '');
+      break;
+    }
+    case 'key-save': {
+      const p = el.getAttribute('data-p');
+      const inp = $('#key_' + p);
+      const v = inp ? inp.value.trim() : '';
+      if (!v) { toast('키를 입력해 주세요'); break; }
+      state.settings.keys[p] = v;
+      if (ui.keyEditing) ui.keyEditing[p] = false;
+      inp.value = '';
+      render(); save(true); toast(PROVIDERS[p].label + ' 키를 암호화 저장했습니다');
+      break;
+    }
+    case 'key-change': ui.keyEditing = ui.keyEditing || {}; ui.keyEditing[el.getAttribute('data-p')] = true; render(); break;
+    case 'key-cancel': ui.keyEditing = ui.keyEditing || {}; ui.keyEditing[el.getAttribute('data-p')] = false; render(); break;
+    case 'key-clear': {
+      const p = el.getAttribute('data-p');
+      state.settings.keys[p] = ''; render(); save(true); toast(PROVIDERS[p].label + ' 키를 삭제했습니다');
+      break;
+    }
+    case 'key-issue': openKeySheet(); break;
+    case 'key-copy': {
+      const k = state.accessKeys.find(x => x.id === id);
+      if (!k || !k.token) { toast('재발급이 필요합니다'); break; }
+      copyText(k.token).then(ok => toast(ok ? '접근 키를 복사했습니다' : '복사 실패'));
+      break;
+    }
+    case 'key-revoke': {
+      const k = state.accessKeys.find(x => x.id === id);
+      Sheet.open({
+        title: '접근 키 폐기', body: '<div class="card" style="padding:13px">' + esc(k.label) + ' · ' + esc(maskToken(k.token)) + '<div class="tiny" style="color:#F7A3A3;margin-top:6px">폐기하면 이 키로는 보고가 접수되지 않습니다.</div></div>',
+        footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn" style="flex:1;background:#DC2626;border-color:#FCA5A5;color:#fff" id="krGo">폐기</button>',
+        onMount(root) { $('#krGo', root).onclick = () => { k.revoked = true; k.revokedAt = nowMs(); Sheet.close(); render(); save(); toast('키를 폐기했습니다'); }; }
+      });
+      break;
+    }
+    case 'key-reissue': {
+      const k = state.accessKeys.find(x => x.id === id);
+      k.revoked = true; k.revokedAt = nowMs();
+      const nk = { id: uid('ak'), label: k.label + ' (재발급)', scope: k.scope, staffId: k.staffId, roomId: k.roomId, token: makeToken(), created: nowMs(), revoked: false, uses: 0, lastUsedAt: 0 };
+      state.accessKeys.push(nk);
+      render(); save(true);
+      Sheet.open({
+        title: '새 접근 키', body: '<div class="card" style="padding:14px"><div class="tiny muted">한 번만 전체가 표시됩니다. 지금 복사하세요.</div><div class="mono" style="margin-top:8px;font-size:15px;color:#9BDBFB;font-weight:800">' + esc(nk.token) + '</div></div>',
+        footer: '<button class="btn primary" style="flex:1" id="nkCopy">복사</button>',
+        onMount(root) { $('#nkCopy', root).onclick = () => copyText(nk.token).then(() => toast('복사했습니다')); }
+      });
+      break;
+    }
+    case 'backup-copy': {
+      const t = doExport(!!(ui.bkKeys));
+      copyText(t).then(ok => toast(ok ? '백업 JSON을 복사했습니다 (' + Math.round(t.length / 1024) + 'KB)' : '복사 실패 — 파일 저장을 이용하세요'));
+      render();
+      break;
+    }
+    case 'backup-file': saveFile(backupName(), doExport(!!ui.bkKeys)); render(); break;
+    case 'backup-import': openImportSheet(); break;
+    case 'stats-reset': state.settings.calls = 0; state.settings.tokens = 0; render(); save(); break;
+    case 'pw-change': openPwChange(); break;
+    case 'reset': {
+      Sheet.open({
+        title: '전체 초기화',
+        body: '<div class="card" style="padding:13px;background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.3)">대화·조직도·임무·API 키가 모두 삭제됩니다. 되돌릴 수 없습니다.</div>' +
+          '<div class="field"><label>확인을 위해 "초기화"를 입력하세요</label><input id="rsWord" placeholder="초기화"></div>',
+        footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn" style="flex:1;background:#DC2626;border-color:#FCA5A5;color:#fff" id="rsGo">삭제</button>',
+        onMount(root) {
+          $('#rsGo', root).onclick = () => {
+            if ($('#rsWord', root).value.trim() !== '초기화') { toast('"초기화"를 정확히 입력해 주세요'); return; }
+            Store.wipe(); CryptoBox.forget();
+            state = null; ui.locked = true; ui.gate = 'setup'; ui.tab = 'chat';
+            Sheet.close(); renderGate(''); toast('모든 데이터를 삭제했습니다');
+          };
+        }
+      });
+      break;
+    }
+    default: break;
+  }
+}
+function onChange(e) {
+  const el = e.target;
+  if (el.id === 'bkKeys') { ui.bkKeys = el.checked; return; }
+  const act = el.getAttribute && el.getAttribute('data-act');
+  if (!act) return;
+  if (act === 'autolock') { state.settings.autoLockSec = parseInt(el.value, 10) || 0; save(); toast('자동 잠금 ' + el.options[el.selectedIndex].text); }
+  if (act === 'ctx') { state.settings.contextLines = parseInt(el.value, 10) || 6; save(); }
+  if (act === 'chain') { state.settings.chainDepth = parseInt(el.value, 10) || 0; save(); }
+}
+function openRoomsSheet() {
+  const body = state.rooms.map(r => '<div class="row" style="padding:11px 0;border-bottom:1px solid var(--line);gap:8px">' +
+    '<div class="avatar cy" style="width:32px;height:32px;font-size:12px">' + esc(r.name.slice(0, 1)) + '</div>' +
+    '<button style="flex:1;text-align:left" data-act="room" data-id="' + r.id + '"><div style="font-weight:800;font-size:14px">' + esc(r.name) + '</div>' +
+    '<div class="tiny muted">' + roomStaff(r).length + '명 · ' + roomMsgs(r.id).length + '건</div></button>' +
+    '<button class="tb-btn" style="width:32px;height:32px" data-act="room-rename" data-id="' + r.id + '">✏️</button>' +
+    '<button class="tb-btn" style="width:32px;height:32px;color:#F7A3A3" data-act="room-del" data-id="' + r.id + '">🗑</button></div>').join('');
+  Sheet.open({ title: '채팅방', body: body + '<div style="height:6px"></div>', footer: '<button class="btn primary block" data-act="room-new">＋ 새 채팅방 만들기</button>' });
+}
+function openKeySheet() {
+  Sheet.open({
+    title: '접근 키 발급',
+    body: '<div class="field"><label>이름표</label><input id="akLabel" placeholder="예: 챗GPT 앱 · 지율 피클 · 작전 공유"></div>' +
+      '<div class="field"><label>용도</label><select id="akScope"><option value="bridge">외부 AI 브릿지 보고</option><option value="staff">특정 직원 전용</option><option value="room">방 공유</option></select></div>' +
+      '<div class="field" id="akStaffWrap" style="display:none"><label>대상 직원</label><select id="akStaff">' + state.staff.map(s => '<option value="' + s.id + '">' + esc(titleOf(s)) + '</option>').join('') + '</select></div>' +
+      '<div class="field" id="akRoomWrap" style="display:none"><label>대상 방</label><select id="akRoom">' + state.rooms.map(r => '<option value="' + r.id + '">' + esc(r.name) + '</option>').join('') + '</select></div>' +
+      '<div class="tiny muted" style="padding:6px 0">발급한 키는 이 화면에서 한 번만 전체가 보입니다. 폐기·재발급은 설정 → 접근 키 관리에서.</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="akGo">발급</button>',
+    onMount(root) {
+      $('#akScope', root).onchange = e => {
+        $('#akStaffWrap', root).style.display = e.target.value === 'staff' ? '' : 'none';
+        $('#akRoomWrap', root).style.display = e.target.value === 'room' ? '' : 'none';
+      };
+      $('#akGo', root).onclick = () => {
+        const label = $('#akLabel', root).value.trim() || '접근 키';
+        const scope = $('#akScope', root).value;
+        const k = { id: uid('ak'), label, scope, token: makeToken(), created: nowMs(), revoked: false, uses: 0, lastUsedAt: 0 };
+        if (scope === 'staff') k.staffId = $('#akStaff', root).value;
+        if (scope === 'room') k.roomId = $('#akRoom', root).value;
+        state.accessKeys.push(k); Sheet.close(); render(); save(true);
+        Sheet.open({
+          title: '발급 완료 · 접근 키',
+          body: '<div class="card" style="padding:14px"><div class="tiny muted">이 키는 지금만 전체가 표시됩니다.</div><div class="mono" style="margin-top:8px;font-size:15px;color:#9BDBFB;font-weight:800">' + esc(k.token) + '</div><div class="tiny muted" style="margin-top:8px">' + esc(label) + ' · ' + esc(scopeLabel(k)) + '</div></div>',
+          footer: '<button class="btn primary" style="flex:1" id="nkCopy2">복사</button>',
+          onMount(r2) { $('#nkCopy2', r2).onclick = () => copyText(k.token).then(() => toast('복사했습니다')); }
+        });
+      };
+    }
+  });
+}
+function openPwChange() {
+  Sheet.open({
+    title: '마스터 비밀번호 변경',
+    body: '<div class="field"><label>현재 비밀번호</label><input id="pcOld" type="password" autocomplete="off"></div>' +
+      '<div class="field"><label>새 비밀번호 (6자 이상)</label><input id="pcNew" type="password" autocomplete="off"></div>' +
+      '<div class="field"><label>새 비밀번호 확인</label><input id="pcNew2" type="password" autocomplete="off"></div>' +
+      '<div class="tiny muted" style="padding:6px 0">변경하면 전체 데이터를 새 키로 다시 암호화합니다. 백업 권장.</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="pcGo">변경</button>',
+    onMount(root) {
+      $('#pcGo', root).onclick = async () => {
+        const old = $('#pcOld', root).value, nw = $('#pcNew', root).value.trim(), nw2 = $('#pcNew2', root).value.trim();
+        if (nw.length < 6) { toast('새 비밀번호는 6자 이상'); return; }
+        if (nw !== nw2) { toast('새 비밀번호가 서로 다릅니다'); return; }
+        const btn = $('#pcGo', root); btn.disabled = true; btn.textContent = '암호화 중…';
+        try {
+          const plain = await CryptoBox.unlock(old, Store.read());
+          const sealed = await CryptoBox.create(nw, plain);
+          if (!Store.write(sealed)) throw new Error('저장 실패');
+          state = JSON.parse(plain); migrate();
+          Sheet.close(); render(); toast('비밀번호를 변경했습니다');
+        } catch (e) {
+          btn.disabled = false; btn.textContent = '변경';
+          toast(e.message || '현재 비밀번호가 맞지 않습니다');
+        }
+      };
+    }
+  });
+}
+
+/* ================= boot ================= */
+function bindGlobal() {
+  document.addEventListener('click', onAct, false);
+  document.addEventListener('change', onChange, false);
+  const tick = () => { ui.lastAct = Date.now(); };
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, tick, { passive: true }));
+  document.addEventListener('scroll', tick, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (!ui.locked) ui.hiddenAt = Date.now();
+    } else {
+      if (!ui.locked && state && state.settings.autoLockSec > 0 && ui.hiddenAt && (Date.now() - ui.hiddenAt) >= state.settings.autoLockSec * 1000) lockNow('자동 잠금');
+      ui.hiddenAt = 0;
+    }
+  });
+  setInterval(() => {
+    if (ui.locked || !state) return;
+    const sec = state.settings.autoLockSec || 0;
+    if (sec > 0 && Date.now() - ui.lastAct > sec * 1000) lockNow('자동 잠금');
+  }, 15000);
+  window.addEventListener('error', e => {
+    try {
+      const b = document.createElement('div');
+      b.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#2A1416;border:1px solid #7f1d1d;color:#FCA5A5;font-size:11px;padding:8px;border-radius:10px';
+      b.textContent = '스크립트 오류: ' + (e.message || '');
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 6000);
+    } catch (_) { }
+  });
+}
+async function boot() {
+  Store.init(); CryptoBox.init();
+  bindGlobal();
+  let sealed = '';
+  try { sealed = Store.read(); } catch (e) { sealed = ''; }
+  if (!sealed) {
+    if (!CryptoBox.available()) { ui.gate = 'unlock'; renderGate('이 환경에서는 암호화 저장을 지원하지 않습니다 — 최신 크롬/삼성 인터넷 또는 APK로 열어 주세요'); return; }
+    ui.gate = 'setup'; renderGate(''); return;
+  }
+  ui.gate = 'unlock'; renderGate('');
+  if (!CryptoBox.available()) gateErr('이 환경에서는 암호화 저장을 지원하지 않습니다 — APK로 열어 주세요');
+}
+document.addEventListener('DOMContentLoaded', boot);
+
+</script>
+</body>
+</html>
