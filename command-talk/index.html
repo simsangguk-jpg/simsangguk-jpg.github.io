@@ -1214,7 +1214,7 @@ function missionHtml() {
   let out = '<div class="mfilter">' + ['전체', '대기', '진행중', '보고완료', '반려'].map(f =>
     '<button class="mf' + (fl === f ? ' on' : '') + '" data-act="mfilter" data-f="' + f + '">' + f +
     (f === '전체' ? ' ' + state.missions.length : ' ' + state.missions.filter(m => m.status === f).length) + '</button>').join('') + '</div>';
-  out += '<div class="pad" style="margin-top:10px"><button class="btn primary block" data-act="mission-new">🎯 새 임무 부여</button></div>';
+  out += '<div class="pad" style="margin-top:10px"><button class="btn primary block" data-act="mission-new">＋ 새 임무 부여</button></div>';
   if (!list.length) out += '<div class="empty"><b>해당 상태의 임무가 없습니다</b>채팅에서 지시하며 🎯 버튼으로 바로 임무를 만들 수 있습니다.</div>';
   list.forEach(m => {
     const st = STATUS[m.status] || STATUS['대기'];
@@ -1770,6 +1770,11 @@ function bindGlobal() {
 async function boot() {
   Store.init(); CryptoBox.init();
   bindGlobal();
+  try {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { });
+    }
+  } catch (e) { }
   let sealed = '';
   try { sealed = Store.read(); } catch (e) { sealed = ''; }
   if (!sealed) {
