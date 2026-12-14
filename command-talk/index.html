@@ -742,7 +742,7 @@ function render() {
   renderTop(); renderTabs();
   const main = $('#main');
   if (ui.lastTab !== ui.tab) { main.scrollTop = 0; ui.lastTab = ui.tab; }
-  if (ui.tab === 'chat') { main.style.paddingBottom = 'calc(188px + var(--safe-b))'; main.innerHTML = chatHtml(); renderComposer(); scrollBottom(); }
+  if (ui.tab === 'chat') { main.style.paddingBottom = 'calc(174px + var(--safe-b))'; main.innerHTML = chatHtml(); renderComposer(); scrollBottom(); }
   else if (ui.tab === 'org') { main.style.paddingBottom = 'calc(76px + var(--safe-b))'; main.innerHTML = orgHtml(); renderComposer(true); }
   else if (ui.tab === 'mission') { main.style.paddingBottom = 'calc(76px + var(--safe-b))'; main.innerHTML = missionHtml(); renderComposer(true); }
   else { main.style.paddingBottom = 'calc(76px + var(--safe-b))'; main.innerHTML = settingsHtml(); renderComposer(true); }
