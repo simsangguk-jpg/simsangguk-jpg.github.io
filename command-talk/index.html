@@ -41,7 +41,8 @@ button,input,select,textarea{font-family:inherit;font-size:15px;color:var(--txt)
 button{cursor:pointer;border:0;background:none}
 ::-webkit-scrollbar{width:0;height:0}
 
-#app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+#app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;background:var(--bg);
+  padding-bottom:var(--kb,0px)}
 
 /* ---------- 상단 헤더 (카톡 채팅방 헤더) ---------- */
 .topbar{position:sticky;top:0;z-index:30;padding:calc(var(--safe-t) + 8px) 10px 8px 14px;
@@ -60,16 +61,20 @@ button{cursor:pointer;border:0;background:none}
 .dotlive{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(74,222,128,.9);flex:0 0 auto}
 .mark{width:30px;height:30px;flex:0 0 auto}
 
-/* ---------- main / tabs ---------- */
-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(76px + var(--safe-b));-webkit-overflow-scrolling:touch}
+/* ---------- main / tabs ----------
+   v1.3.0 — 키보드가 올라와도 하단 탭바(채팅·조직도·상황판·설정)가 가려지지 않게
+   화면 전체를 flex 세로 기둥으로 두고 [헤더][대화][입력줄][탭바] 순서로 쌓는다. */
+main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;padding-bottom:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .view{padding:0 0 8px}
 .pad{padding:0 14px}
-.tabbar{position:fixed;bottom:var(--kb,0px);left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;
-  display:grid;grid-template-columns:repeat(2,1fr);gap:0;
-  padding:6px 10px calc(6px + var(--safe-b));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
-.tab{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:10px 6px;border-radius:12px;
-  color:#5F6067;font-size:12.5px;font-weight:800}
-.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#composerHost{order:2;flex:0 0 auto}
+.tabbar{position:relative;order:3;flex:0 0 auto;left:auto;bottom:auto;transform:none;width:100%;max-width:520px;margin:0 auto;z-index:40;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  padding:6px 6px calc(6px + var(--safe-b));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;
+  color:#5F6067;font-size:11.5px;font-weight:800;letter-spacing:-.01em;min-width:0}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab span{white-space:nowrap}
 .tab.on{color:var(--kakao)}
 .tab:active{background:rgba(255,255,255,.05)}
 
@@ -190,10 +195,8 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .msg.pending .bubble{opacity:.55}
 
 /* ---------- 입력바 (카톡 다크) ---------- */
-.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--kb,0px);width:100%;max-width:520px;z-index:35;
-  padding:8px 10px calc(62px + var(--safe-b));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
-body.typing .tabbar{display:none}
-body.typing .composer{padding-bottom:calc(8px + 0px)}
+.composer{position:relative;left:auto;transform:none;bottom:auto;order:2;width:100%;max-width:520px;margin:0 auto;z-index:35;
+  padding:8px 10px calc(8px + max(0px, var(--safe-b) - 20px));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
 .mentionbar{display:flex;gap:6px;overflow-x:auto;padding:0 2px 7px}
 .mentionbar .mtag{flex:0 0 auto;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
   background:var(--card2);color:#C8CAD0;border:1px solid var(--line-s)}
@@ -216,6 +219,99 @@ body.typing .composer{padding-bottom:calc(8px + 0px)}
   background:var(--kakao);color:#141400;font-size:18px;font-weight:900;border:0}
 .send:active{transform:scale(.95);background:var(--kakao-d)}
 .send svg{width:20px;height:20px;stroke:#141400;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== v1.3.0 · 프로필 배지 (직책 + AI 종류 · 지휘관 SIM) =====
+   한 글자 동그라미 대신 직책과 AI 를 두 줄로 보여 준다. 다크 카톡 바탕에서 또렷하게 읽힌다. */
+.pbg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:0 0 auto;
+  min-width:52px;max-width:64px;padding:4px 5px;border-radius:11px;
+  background:linear-gradient(165deg,#33333A,#1C1C20);border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5);line-height:1.05}
+.pbg .r{font-size:10px;font-weight:900;color:#FFE95C;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pbg .k{font-size:9px;font-weight:800;color:#E9EAEE;background:rgba(255,255,255,.12);border-radius:5px;padding:1px 4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pbg.sim{background:linear-gradient(165deg,#FEE500,#D9C200);border-color:#FFEF7A;min-width:46px}
+.pbg.sim .r{color:#1A1A00;font-size:13px;letter-spacing:.06em}
+.pbg.sim .k{background:rgba(0,0,0,.16);color:#2A2A00}
+.pbg.sm{min-width:44px;max-width:56px;padding:3px 4px;border-radius:9px}
+.pbg.sm .r{font-size:9px}.pbg.sm .k{font-size:8px;padding:0 3px}
+.msg .pbg{margin-top:1px}
+.msg.me .pbg{order:0}
+
+/* ===== v1.3.0 · 통합 상황판 배너 (채팅 상단 · 접기/퍼기) ===== */
+.sbwrap{position:sticky;top:0;z-index:12;padding:8px 12px 7px;background:var(--bg);border-bottom:1px solid rgba(255,255,255,.05)}
+.sbb{background:linear-gradient(160deg,rgba(254,229,0,.10),rgba(26,26,29,.98) 58%);border:1px solid rgba(254,229,0,.28);border-radius:14px;overflow:hidden}
+.sbb-h{display:flex;align-items:center;gap:7px;width:100%;padding:9px 11px;text-align:left;color:#F3F3F5}
+.sbb-t{font-size:12.5px;font-weight:900;color:#FFE95C;white-space:nowrap}
+.sbb-c{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;flex:1;min-width:0}
+.sbb-c .c{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.07);color:#C9CBD2;white-space:nowrap}
+.sbb-c .c.w{background:rgba(251,191,36,.16);color:#F7D488}
+.sbb-c .c.g{background:rgba(74,222,128,.16);color:#8BE8B4}
+.sbb-c .c.k{background:rgba(96,165,250,.16);color:#9EC5FF}
+.sbb-ar{font-size:10px;color:#8A8B92;flex:0 0 auto}
+.sbb-b{display:none;padding:0 11px 11px;border-top:1px solid rgba(255,255,255,.06)}
+.sbb.open .sbb-b{display:block}
+.sbb-row{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.sbb-row:last-child{border-bottom:0}
+.sbb-row .st{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:7px;flex:0 0 auto}
+.sbb-row .st.p{background:rgba(251,191,36,.16);color:#F7D488}
+.sbb-row .st.i{background:rgba(96,165,250,.18);color:#9EC5FF}
+.sbb-row .st.d{background:rgba(74,222,128,.16);color:#8BE8B4}
+.sbb-row .tx{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:#E6E7EA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbb-row .wh{font-size:9.5px;color:#9A9CA4;flex:0 0 auto;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbb-f{display:flex;align-items:center;gap:6px;padding-top:8px}
+.sbb-f .sync{font-size:9.5px;color:#7E8088;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== v1.3.0 · 카톡식 드래그 답장 ===== */
+.msg{position:relative;touch-action:pan-y;will-change:transform}
+.msg .swip{position:absolute;left:-13px;top:12px;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;
+  background:rgba(254,229,0,.18);color:#FFE95C;font-size:11px;font-weight:900;opacity:0;pointer-events:none;transition:opacity .1s}
+.msg.me .swip{left:auto;right:-13px}
+.msg.sw .swip{opacity:1}
+.msg.sw.ready .swip{background:var(--kakao);color:#141400;box-shadow:0 0 10px rgba(254,229,0,.6)}
+.replybar{display:flex;align-items:center;gap:7px;margin:0 2px 7px;padding:7px 9px;border-radius:11px;
+  background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.34)}
+.replybar .ra{font-size:11px;font-weight:900;color:#FFE95C;flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replybar .rt{flex:1;min-width:0;font-size:11px;color:#C9CBD2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replybar .rx{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);color:#E6E7EA;font-size:12px;font-weight:900;flex:0 0 auto}
+.quote{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;margin:0 0 5px;padding:5px 8px;border-radius:9px;
+  background:rgba(255,255,255,.10);border-left:3px solid rgba(255,255,255,.42);overflow:hidden}
+.quote .qa{font-size:10px;font-weight:900;color:#E4E6EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote .qt{font-size:11px;color:#C3C5CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg.me .quote{background:rgba(0,0,0,.12);border-left-color:rgba(0,0,0,.42)}
+.msg.me .quote .qa{color:#241F00}.msg.me .quote .qt{color:#3B3500}
+.msg.hl .bubble{box-shadow:0 0 0 2px var(--kakao),0 0 18px rgba(254,229,0,.45)}
+.msg.hl .quote{background:rgba(254,229,0,.22)}
+.rbtn{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07);
+  color:#B9BBC2;font-size:11px;flex:0 0 auto;opacity:0;transition:opacity .12s}
+.msg:hover .rbtn,.msg:focus-within .rbtn{opacity:1}
+
+/* ===== v1.3.0 · 상황판 탭 (지시·부대원 상황·쿼터) ===== */
+.bstat{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 14px 0}
+.bstat .b{padding:10px 8px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-align:center}
+.bstat .b .v{font-size:19px;font-weight:900;line-height:1.1}
+.bstat .b .k{font-size:10px;color:var(--dim);font-weight:800;margin-top:2px}
+.bstat .b.p .v{color:#F7D488}.bstat .b.i .v{color:#9EC5FF}.bstat .b.d .v{color:#8BE8B4}
+.dir{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--dim2);border-radius:13px;padding:10px 11px;margin-bottom:8px}
+.dir.p{border-left-color:#FBBF24}.dir.i{border-left-color:#60A5FA}.dir.d{border-left-color:#4ADE80;opacity:.82}
+.dir .dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dir .dn{flex:1;min-width:0;font-size:13.5px;font-weight:800;color:#F2F2F4;word-break:keep-all}
+.dir .st{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:7px;flex:0 0 auto}
+.dir .st.p{background:rgba(251,191,36,.16);color:#F7D488}
+.dir .st.i{background:rgba(96,165,250,.18);color:#9EC5FF}
+.dir .st.d{background:rgba(74,222,128,.16);color:#8BE8B4}
+.dir .dd{font-size:11.5px;color:#B7B9C0;line-height:1.55;margin-top:4px;word-break:keep-all}
+.dir .dp{font-size:11px;color:#9EC5FF;margin-top:4px;line-height:1.5}
+.dir .dm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.dir .dm .tiny{font-size:10px;color:#7E8088}
+.team{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;background:var(--card);border:1px solid var(--line);border-radius:13px;margin-bottom:8px}
+.team .tb{flex:1;min-width:0}
+.team .tn{font-size:12.5px;font-weight:800;color:#F0F0F2;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.team .tn em{font-style:normal;font-size:10.5px;color:#9A9CA4;font-weight:600}
+.team .cur{font-size:11.5px;color:#DDE0E6;margin-top:3px;line-height:1.45;word-break:keep-all}
+.team .cur b{color:#9EC5FF;font-weight:800}
+.team .q{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+.team .q .qq{font-size:10px;font-weight:800;color:#FFE95C;background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.26);border-radius:7px;padding:1px 6px}
+.team .q .qn{font-size:9.5px;color:#8A8B92}
+.team .idle{color:#7E8088;font-weight:600}
 
 /* ---------- 조직도 (다단계 위계 트리) ---------- */
 .troot{padding:12px 14px 2px}
@@ -682,7 +778,10 @@ const CryptoBox = {
 /* ================= state ================= */
 const TABS = [
   { id: 'chat', label: '채팅', icon: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>' },
-  { id: 'org', label: '조직도', icon: '<circle cx="12" cy="4.6" r="2.3"/><circle cx="6" cy="19.4" r="2.3"/><circle cx="18" cy="19.4" r="2.3"/><path d="M12 6.9v4.3M6 17.1v-2.9h12v2.9"/>' }
+  { id: 'org', label: '조직도', icon: '<circle cx="12" cy="4.6" r="2.3"/><circle cx="6" cy="19.4" r="2.3"/><circle cx="18" cy="19.4" r="2.3"/><path d="M12 6.9v4.3M6 17.1v-2.9h12v2.9"/>' },
+  /* v1.3.0 — 통합 상황판 탭 */
+  { id: 'board', label: '상황판', icon: '<rect x="3.4" y="4.2" width="17.2" height="15.6" rx="2.4"/><path d="M7.4 9h9.2M7.4 12.5h9.2M7.4 16h5.4"/>' },
+  { id: 'settings', label: '설정', icon: '<circle cx="12" cy="12" r="3.1"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3.8a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3.8a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1.1Z"/>' }
 ];
 
 /* AI 앱 종류 — 이름 자동 번호(피클1·피클2…)에 쓰는 접두어 */
@@ -810,7 +909,9 @@ function bindRoleBox(scope, getSel, onPick) {
 
 const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail: 0, cooldownUntil: 0, gate: 'setup', draft: '', addKind: 'pickle', hiddenAt: 0, lastTab: '',
   autoLogin: true, autoProbe: false, kb: 0, sheetRoleSel: '', pwMem: '', poll: null,
-  silent: false, resuming: false, pwSaved: false };
+  silent: false, resuming: false, pwSaved: false,
+  /* v1.3.0 — 통합 상황판 배너 펼침 · 드래그 답장 대상 */
+  sbOpen: false, reply: null, dirDelArm: null };
 let state = null;
 let saveTimer = null;
 
@@ -827,6 +928,8 @@ function defaultState() {
     messages: { rm_main: [] },
     relay: { url: 'https://commandtalk.simsangguk.workers.dev', roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false },
     relayMsgs: [], relayMembers: [],
+    /* v1.3.0 — 통합 상황판 캐시(지시·부대원 상황) */
+    situation: { directives: [], teamBoard: [], at: 0 },
     settings: { autoRefresh: true, autoLockSec: 180, screenGuard: false, lastUnlockAt: 0, createdAt: t, refreshSec: 20 }
   };
 }
@@ -1221,6 +1324,8 @@ function migrate() {
   });
   state.relayMsgs = Array.isArray(state.relayMsgs) ? state.relayMsgs : [];
   state.relayMembers = Array.isArray(state.relayMembers) ? state.relayMembers : [];
+  /* v1.3.0 — 상황판 캐시 기본값 */
+  if (!state.situation || typeof state.situation !== 'object') state.situation = { directives: [], teamBoard: [], at: 0 };
   /* 예전 로컬 직원 중 서버와 연결된 것만 남긴다 */
   const oldStaff = Array.isArray(state.staff) ? state.staff : [];
   state.staff = state.v === 2 ? oldStaff : oldStaff.filter(x => x && x.relayId).map(x => ({
@@ -1315,6 +1420,9 @@ function enterApp(fresh) {
   hideGate();
   ui.tab = 'chat';
   migrate();
+  /* v1.3.0 — 상황판 배너 펼침 상태 · 답장 대상 복원 초기화 */
+  ui.sbOpen = !!(state.settings && state.settings.sbOpen);
+  ui.reply = null;
   if (state.settings.screenGuard) setScreenGuard(true);
   render();
   relayAutoConnect().catch(() => { });
@@ -1347,12 +1455,15 @@ function render() {
   renderTop(); renderTabs();
   const main = $('#main');
   if (ui.lastTab !== ui.tab) { main.scrollTop = 0; ui.lastTab = ui.tab; }
+  main.style.paddingBottom = '';
   if (ui.tab === 'chat') {
-    main.style.paddingBottom = 'calc(174px + var(--safe-b))';
     main.innerHTML = chatHtml(); renderComposer();
     if (!ui.keepScroll) scrollBottom();
+  } else if (ui.tab === 'board') {
+    main.innerHTML = boardHtml(); renderComposer(true);
+  } else if (ui.tab === 'settings') {
+    main.innerHTML = settingsHtml(); renderComposer(true);
   } else {
-    main.style.paddingBottom = 'calc(76px + var(--safe-b))';
     main.innerHTML = orgHtml(); renderComposer(true);
   }
   ui.keepScroll = false;
@@ -1365,18 +1476,24 @@ function renderTop() {
   const n = state.staff.length;
   const sub = '심톡 · 부대원 ' + n + '명' + (relayReady() ? (relay().ok ? ' · 서버 연결' : ' · 서버 확인') : ' · 서버 미연결');
   const cnt = '<span class="cnt">' + n + '</span>';
+  const lock = '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
+  const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
   if (ui.tab === 'chat') {
     t.innerHTML = '<div class="tb-main"><div class="tb-title">' + esc(room.name) + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
       '<button class="tb-btn" data-act="tab" data-tab="org" title="조직도">' + ICON.org + '</button>' +
-      '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>' +
-      '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
+      gear + lock;
+  } else if (ui.tab === 'board') {
+    t.innerHTML = '<div class="tb-main"><div class="tb-title">상황판' + cnt + '</div>' +
+      '<div class="tb-sub">' + esc(situationLine()) + '</div></div>' +
+      '<button class="tb-btn" data-act="dir-new" title="지시 추가">' + ICON.plus + '</button>' + gear + lock;
+  } else if (ui.tab === 'settings') {
+    t.innerHTML = '<div class="tb-main"><div class="tb-title">설정</div>' +
+      '<div class="tb-sub">' + esc(sub) + '</div></div>' + lock;
   } else {
     t.innerHTML = '<div class="tb-main"><div class="tb-title">조직도' + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
-      '<button class="tb-btn" data-act="add-open" title="AI 추가">' + ICON.plus + '</button>' +
-      '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>' +
-      '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
+      '<button class="tb-btn" data-act="add-open" title="AI 추가">' + ICON.plus + '</button>' + gear + lock;
   }
 }
 function renderTabs() {
@@ -1449,16 +1566,54 @@ function richText(text, mine) {
   out += esc(raw.slice(last));
   return out;
 }
-function meBubbleHtml(text, ts, un, pending) {
-  return '<div class="msg me' + (pending ? ' pending' : '') + '"><div class="body">' +
-    '<div class="linerow"><div class="bubble">' + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
-    '</div></div>';
+/* ---------- v1.3.0 · 프로필 배지 (직책 + AI 종류 · 지휘관 SIM) ---------- */
+function kindShortOf(kind) {
+  const k = kindInfo(kind);
+  return String(k.label || '').replace(/\([^)]*\)/g, '').trim() || 'AI';
 }
-function aiBubbleHtml(role, name, mark, text, ts, un, chips) {
-  return '<div class="msg"><div class="avatar">' + esc(mark || (role || name || '?').slice(0, 1)) + '</div>' +
+function pbgHtml(role, kind, cls) {
+  const r = String(role || '').trim() || '부대원';
+  const k = kindShortOf(kind);
+  return '<div class="pbg' + (cls ? ' ' + cls : '') + '" title="' + esc(r + ' · ' + k) + '">' +
+    '<span class="r">' + esc(r.length > 6 ? r.slice(0, 6) : r) + '</span>' +
+    '<span class="k">' + esc(k) + '</span></div>';
+}
+function simBadgeHtml(cls) {
+  return '<div class="pbg sim' + (cls ? ' ' + cls : '') + '" title="지휘관 SIM"><span class="r">SIM</span><span class="k">지휘관</span></div>';
+}
+/* 답장 인용 블록 — 누르면 원문으로 이동해 잠깐 강조한다 */
+function quoteHtml(q) {
+  if (!q) return '';
+  return '<button class="quote" data-act="jump" data-mid="' + esc(String(q.id || '')) + '" title="원문 보기">' +
+    '<span class="qa">' + esc(q.author || '원문') + '</span>' +
+    '<span class="qt">' + esc(excerpt(q.preview || '', 70)) + '</span></button>';
+}
+/* 
+ * 말풍선마다 자기 메시지 id 를 달아 둔다 — 드래그 답장·원문 이동이 이 id 로 찾는다.
+ */
+function msgAttr(m) {
+  m = m || {};
+  return ' data-mid="' + esc(String(m.id == null ? '' : m.id)) + '"' +
+    ' data-author="' + esc(m.author || (m.from === 'me' ? 'SIM' : '')) + '"' +
+    ' data-role="' + esc(m.role || '') + '"';
+}
+function meBubbleHtml(text, ts, un, pending, m) {
+  m = m || {};
+  return '<div class="msg me' + (pending ? ' pending' : '') + '"' + msgAttr(m) + '>' +
+    '<span class="swip">↩</span>' +
+    '<div class="body">' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, true) + '</div>' + metaHtml(ts, un) +
+    '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button></div>' +
+    '</div>' + simBadgeHtml('sm') + '</div>';
+}
+function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind) {
+  m = m || {};
+  return '<div class="msg"' + msgAttr(m) + '><span class="swip">↩</span>' +
+    pbgHtml(role || name || mark, kind || '') +
     '<div class="body"><div class="who"><span class="t">' + esc(role || '') + '</span>' +
     (name && name !== role ? '<span>' + esc(name) + '</span>' : '') + (chips || '') + '</div>' +
-    '<div class="linerow"><div class="bubble">' + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, false) + '</div>' + metaHtml(ts, un) +
+    '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button></div>' +
     '</div></div>';
 }
 function chatHtml() {
@@ -1466,7 +1621,7 @@ function chatHtml() {
   const msgs = roomMsgs(room.id);
   const rmsgs = relayMsgsFor(room.id);
   const relayOn = relayReady();
-  let out = '<div class="relaybar">' + relayStatusChip() +
+  let out = situationBannerHtml() + '<div class="relaybar">' + relayStatusChip() +
     '<button class="btn sm ghost" data-act="add-open" style="padding:4px 9px;font-size:11.5px;margin-left:auto">＋ AI 추가</button>' +
     '<button class="btn sm ghost" data-act="relay-pull" style="padding:4px 9px;font-size:11.5px">↻</button></div>';
   out += '<div class="msgs" id="msgs">';
@@ -1485,7 +1640,7 @@ function chatHtml() {
     if (m.type === 'sys') { items.push({ ts: m.ts, html: '<div class="sysmsg">' + esc(m.text) + '</div>' }); return; }
     if (m.from !== 'me') return;
     if (!relayOn || (m.temp && sentTexts[String(m.text || '').trim()])) return;
-    items.push({ ts: m.ts, html: meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp) });
+    items.push({ ts: m.ts, html: meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp, m) });
   });
   rmsgs.forEach(rm => items.push({ ts: rm.at, html: relayMsgHtml(rm) }));
   items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
@@ -1523,12 +1678,10 @@ function bindViewport() {
   document.addEventListener('focusin', e => { if (e.target && e.target.id === 'ta') setTimeout(h, 30); }, true);
   document.addEventListener('focusout', e => { if (e.target && e.target.id === 'ta') setTimeout(h, 140); }, true);
 }
-/* 대화 영역 아래 여백 = 입력줄 높이(+키보드 높이) → 마지막 글이 입력줄에 가려지지 않는다 */
+/* v1.3.0 — 레이아웃이 flex 기둥이라 입력줄이 대화 영역을 밀어 올린다. 여백을 따로 계산하지 않는다. */
 function syncComposerLayout() {
-  const c = $('#composerHost .composer'), main = $('#main');
-  if (!c || !main || ui.tab !== 'chat') return;
-  const h = Math.round(c.getBoundingClientRect().height);
-  if (h > 0) main.style.paddingBottom = (h + 12 + (ui.kb || 0)) + 'px';
+  const main = $('#main');
+  if (main) main.style.paddingBottom = '';
 }
 function autosizeTa() {
   const ta = $('#ta');
@@ -1545,12 +1698,27 @@ function mentionHtml() {
   const go = staff.length ? '<span class="mtdiv"></span><button class="mtag go" data-act="launch-open" title="AI 앱 바로 열기">🚀 앱 열기</button>' : '';
   return chips + go;
 }
+/* ---------- v1.3.0 · 드래그 답장 미리보기 줄 ---------- */
+function replyBarHtml() {
+  const r = ui.reply;
+  if (!r) return '';
+  const who = String(r.author || '상대');
+  return '<div class="replybar" id="replyBar">' +
+    '<span class="ra">↩ ' + esc(who) + ' 에게 답장</span>' +
+    '<span class="rt">' + esc(excerpt(r.preview || '', 60)) + '</span>' +
+    '<button class="rx" data-act="reply-cancel" title="답장 취소">✕</button></div>';
+}
+function syncReplyBar() {
+  const slot = $('#replySlot');
+  if (slot) slot.innerHTML = replyBarHtml();
+}
 function composerHtml() {
   const staff = state.staff;
   return '<div class="composer">' +
+    '<div id="replySlot">' + replyBarHtml() + '</div>' +
     '<div class="mentionbar">' + mentionHtml() + '</div>' +
     '<div class="inputrow"><div class="inputbox">' +
-    '<textarea id="ta" rows="1" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
+    '<textarea id="ta" rows="1" enterkeyhint="enter" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
     (staff.length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요') + '">' + esc(ui.draft || '') + '</textarea>' +
     '</div>' +
     '<button class="send" data-act="send" title="전송"><svg viewBox="0 0 24 24"><path d="M12 19.5V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>';
@@ -1565,14 +1733,18 @@ function renderComposer(clear) {
     const ta = $('#ta');
     if (ta) {
       ta.addEventListener('input', () => { ui.draft = ta.value; autosizeTa(); });
+      /* v1.3.0 — Enter 는 줄바꿈만. 보내기는 오직 전송 버튼(#221). */
       ta.addEventListener('keydown', e => {
-        /* 한글 조합 중 Enter 는 전송하지 않는다(조합 마무리) */
-        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); doSend(); }
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+          /* 기본 동작(줄바꿈)을 그대로 둔다 */
+          setTimeout(() => { ui.draft = ta.value; autosizeTa(); }, 0);
+        }
       });
       ta.addEventListener('focus', () => applyViewport());
     }
   } else {
     /* 입력 중에는 입력칸을 다시 만들지 않는다 — 포커스·커서·키보드가 유지되어 글이 계속 보인다 */
+    syncReplyBar();
     const mb = c.querySelector('.mentionbar');
     if (mb) mb.innerHTML = mentionHtml();
     const ta = $('#ta');
@@ -1604,12 +1776,16 @@ function commitSend(text) {
 }
 function sendText(text) {
   const room = currentRoom();
+  /* v1.3.0 — 답장 대상은 한 번만 쓰이고 사라진다(보내는 순간 해제) */
+  const rep = ui.reply ? { id: ui.reply.id, author: ui.reply.author, preview: ui.reply.preview } : null;
+  ui.reply = null;
+  syncReplyBar();
   if (relayReady()) {
     /* 서버가 진짜 기록 — 기기에는 '전송 중' 표시만 잠깐 둔다 */
-    pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, temp: true });
+    pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, temp: true, replyTo: rep });
     ui.keepScroll = true;
     render(); scrollBottom();
-    relaySendOrder(text, 'order', null)
+    relaySendOrder(text, 'order', null, rep)
       .then(() => relayPull(true))
       .then(() => pruneTemps(room.id))
       .then(() => { if (ui.tab === 'chat') { ui.keepScroll = true; render(); scrollBottom(); } })
@@ -1617,10 +1793,96 @@ function sendText(text) {
     save();
     return;
   }
-  pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text });
-  addSys(room.id, '서버 미연결 — 이 기기에만 기록했습니다.');
+  pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, replyTo: rep });
+  addSys(room.id, '서버 미연결 — 이 기기에만 기록했습니다');
   ui.keepScroll = true; render(); scrollBottom();
   save();
+}
+
+/* ================= v1.3.0 · 카톡식 드래그 답장 ================= */
+/* 화면에 그린 메시지 id 로 원래 메시지를 찾는다(서버·기기 둘 다) */
+function findMsgById(mid) {
+  const key = String(mid == null ? '' : mid);
+  if (!key) return null;
+  const rm = (state.relayMsgs || []).find(x => String(x.id) === key);
+  if (rm) return { id: rm.id, author: rm.author || (isMine(rm) ? 'SIM' : '부대원'), role: rm.role || '', text: rm.text || '', replyTo: rm.replyTo || null, from: isMine(rm) ? 'me' : 'ai' };
+  const lm = roomMsgs(currentRoom() ? currentRoom().id : '').find(x => String(x.id) === key);
+  if (lm) return { id: lm.id, author: lm.from === 'me' ? 'SIM' : (lm.author || '부대원'), role: lm.role || '', text: lm.text || '', replyTo: lm.replyTo || null, from: lm.from || 'me' };
+  return null;
+}
+function setReply(m) {
+  if (!m) return;
+  ui.reply = { id: m.id, author: m.author || '상대', role: m.role || '', preview: excerpt(String(m.text || ''), 60) };
+  syncReplyBar();
+  const ta = $('#ta'); if (ta) { try { ta.focus(); } catch (e) { } }
+  toast('↩ ' + ui.reply.author + ' 에게 답장');
+}
+function replyToMsgId(mid) {
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  setReply(m);
+}
+function cancelReply() {
+  if (!ui.reply) return;
+  ui.reply = null;
+  syncReplyBar();
+  toast('답장을 취소했습니다');
+}
+/* 인용 블록을 누르면 원문으로 이동해 잠깐 강조 */
+function jumpToMsg(mid) {
+  const key = String(mid == null ? '' : mid);
+  if (!key) return;
+  const el = document.querySelector('#msgs .msg[data-mid="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]');
+  if (!el) { toast('원문이 화면에 없습니다 — 위로 올려 확인해 주세요'); return; }
+  try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+  el.classList.add('hl');
+  setTimeout(() => el.classList.remove('hl'), 1700);
+}
+/* 손가락·마우스로 말풍선을 오른쪽으로 끌면 답장(카카오톡) — 길게 눌러도 답장 */
+let swipeSt = null;
+const SWIPE_DONE = 56;
+function bindSwipe() {
+  document.addEventListener('pointerdown', e => {
+    if (ui.locked || ui.tab !== 'chat') return;
+    const el = e.target && e.target.closest ? e.target.closest('#msgs .msg') : null;
+    if (!el) return;
+    if (e.target.closest('button.quote') || e.target.closest('button.rbtn')) return;
+    const mid = el.getAttribute('data-mid');
+    if (!mid) return;
+    swipeSt = { el, mid, x: e.clientX, y: e.clientY, dx: 0, on: false, moved: false, dead: false, lp: null };
+    swipeSt.lp = setTimeout(() => {
+      if (!swipeSt || swipeSt.dead || swipeSt.moved) return;
+      swipeSt.dead = true;
+      replyToMsgId(swipeSt.mid);
+    }, 520);
+  }, { passive: true });
+  document.addEventListener('pointermove', e => {
+    const s = swipeSt;
+    if (!s || s.dead) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (!s.moved && (Math.abs(dx) > 7 || Math.abs(dy) > 7)) { s.moved = true; clearTimeout(s.lp); }
+    if (!s.on) {
+      if (dx > 13 && Math.abs(dx) > Math.abs(dy) * 1.25) s.on = true;
+      else return;
+    }
+    if (dx <= 0) { s.dx = 0; s.el.classList.remove('sw', 'ready'); s.el.style.transform = ''; return; }
+    s.dx = Math.min(72, dx);
+    s.el.classList.add('sw');
+    s.el.classList.toggle('ready', s.dx >= SWIPE_DONE);
+    s.el.style.transform = 'translateX(' + s.dx + 'px)';
+  }, { passive: true });
+  const finish = () => {
+    const s = swipeSt;
+    swipeSt = null;
+    if (!s) return;
+    clearTimeout(s.lp);
+    s.el.classList.remove('sw', 'ready');
+    s.el.style.transform = '';
+    if (!s.dead && s.on && s.dx >= SWIPE_DONE) replyToMsgId(s.mid);
+  };
+  document.addEventListener('pointerup', finish, { passive: true });
+  document.addEventListener('pointercancel', finish, { passive: true });
+  window.addEventListener('blur', finish);
 }
 /* 서버에 올라간 발언과 같은 임시 기록은 지운다(말풍선이 두 번 보이지 않게) */
 function pruneTemps(roomId) {
@@ -1701,7 +1963,7 @@ function orgNodeHtml(s, map, idx, total) {
   const dnDis = idx >= total - 1 ? ' disabled' : '';
   return '<div class="nrow">' +
     '<button class="ncard" data-act="node-open" data-id="' + s.id + '">' +
-    '<div class="avatar">' + esc(k.mark) + '</div>' +
+    pbgHtml(s.title || s.name, s.kind, 'sm') +
     '<div style="flex:1;min-width:0">' +
     '<div class="nm">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em></div>' +
     '<div class="ti">' + esc(k.label) + (s.called ? ' · 호명 대기' : '') +
@@ -1736,7 +1998,7 @@ function orgHtml() {
   const roots = kidsOf(map, '');
   const depthMax = staff.reduce((m, s) => Math.max(m, depthOf(s)), 0);
   let out = '<div class="troot"><div class="rootcard">' +
-    '<div class="row" style="gap:9px"><div class="avatar gold" style="width:34px;height:34px;font-size:15px">★</div>' +
+    '<div class="row" style="gap:9px">' + simBadgeHtml() +
     '<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:900">' + esc(state.commander.name) + '</div>' +
     '<div style="font-size:11.5px;color:#E8D466;font-weight:800">' + esc(state.commander.title) + ' · 최상급 지휘</div></div>' +
     '<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#FEE500">' + staff.length + '</div>' +
@@ -2095,7 +2357,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.4 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -2155,6 +2417,42 @@ function onAct(e) {
   const id = el.getAttribute('data-id');
   switch (act) {
     case 'tab': ui.tab = el.getAttribute('data-tab'); Sheet.close(); render(); break;
+    /* v1.3.0 — 통합 상황판 · 드래그 답장 */
+    case 'sb-toggle': {
+      ui.sbOpen = !ui.sbOpen;
+      try { if (state.settings) state.settings.sbOpen = ui.sbOpen; save(); } catch (e) { }
+      render();
+      break;
+    }
+    case 'reply': replyToMsgId(el.getAttribute('data-mid')); break;
+    case 'reply-cancel': cancelReply(); break;
+    case 'jump': jumpToMsg(el.getAttribute('data-mid')); break;
+    case 'dir-new': openDirectiveSheet(); break;
+    case 'dir-assign': openAssignSheet(el.getAttribute('data-id')); break;
+    case 'quota-open': openQuotaSheet(el.getAttribute('data-id')); break;
+    case 'dir-status': (async () => {
+      const did = el.getAttribute('data-id');
+      const st = el.getAttribute('data-st') || 'pending';
+      try {
+        await relayDirective({ id: did, status: st });
+        render();
+        toast('지시 상태 — ' + dirStatusLabel(st));
+      } catch (e) { toast('변경 실패: ' + (e.message || '')); }
+    })(); break;
+    case 'dir-del': (async () => {
+      const did = el.getAttribute('data-id');
+      const now = Date.now();
+      if (!ui.dirDelArm || ui.dirDelArm.id !== did || now - ui.dirDelArm.at > 4000) {
+        ui.dirDelArm = { id: did, at: now };
+        el.textContent = '정말 삭제?';
+        toast('한 번 더 누르면 지시가 삭제됩니다');
+        setTimeout(() => { if (document.body.contains(el)) el.textContent = '삭제'; }, 4200);
+        return;
+      }
+      ui.dirDelArm = null;
+      try { await relayDirective({ id: did, action: 'delete' }); render(); toast('지시를 삭제했습니다'); }
+      catch (e) { toast('삭제 실패: ' + (e.message || '')); }
+    })(); break;
     case 'settings-open': openSettingsSheet(); break;
     case 'lock': lockNow(); break;
     case 'autologin': {
@@ -2401,6 +2699,8 @@ async function boot() {
   Store.init(); CryptoBox.init(); AutoLogin.init();
   bindGlobal();
   bindViewport();
+  /* v1.3.0 — 카톡식 드래그 답장(손가락·마우스) 결선 */
+  try { bindSwipe(); } catch (e) { }
   try { applyViewport(); } catch (e) { }
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
@@ -2494,6 +2794,13 @@ function relayApplyRoster(members) {
     s.note = m.note || '';
     s.account = m.account || '';        /* v1.4.0 — 어느 계정으로 그 AI 앱에 들어가는지 */
     s.duty = m.duty || '';              /* v1.4.0 — 담당 임무 목록(줄바꿈) */
+    /* v1.6.0 — 상황판: 지금 하는 일·대기 일·마지막 활동·AI 쿼터 */
+    s.currentTask = m.currentTask || '';
+    s.pendingTasks = m.pendingTasks || '';
+    s.lastActiveAt = m.lastActiveAt || m.lastSeen || 0;
+    s.quotaRemaining = m.quotaRemaining || '';
+    s.quotaResetAt = m.quotaResetAt || '';
+    s.quotaNote = m.quotaNote || '';
     /* v1.2.3 — 📱 로 골라 둔 앱 패키지는 부대원 객체가 새로 만들어져도 살아남게 따로 보관한다 */
     if (!s.appPkg && state.appPkgs && state.appPkgs[m.id]) s.appPkg = state.appPkgs[m.id];
     s.parentId = m.superior || '';          /* '' = 지휘관 직속 */
@@ -2553,6 +2860,9 @@ async function relayPull(force) {
     if (state.relayMsgs.length > 400) state.relayMsgs = state.relayMsgs.slice(-400);
     if (d.lastId) { r.since = d.lastId; r.lastId = d.lastId; }
     if (d.members) relayApplyRoster(d.members);
+    /* v1.6.0 — 지시·부대원 상황을 기기에 캐시한다(상황판 탭·배너) */
+    if (d.directives) state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, at: nowMs() });
+    if (d.teamBoard) state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() });
     if (d.room) applyServerRoomName(d.room);
     r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false;
     save();
@@ -2615,11 +2925,17 @@ async function relayAutoConnect() {
 }
 
 /* ---- 지휘관 → 서버 ---- */
-async function relaySendOrder(text, kind, missionId) {
+async function relaySendOrder(text, kind, missionId, reply) {
   if (!relayReady()) return false;
   try {
-    const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/send',
-      { text, kind: kind || 'order', missionId: missionId || null }, masterHeaders());
+    const body = { text, kind: kind || 'order', missionId: missionId || null };
+    /* v1.6.0 — 답장이면 원문 id 를 같이 보낸다 */
+    if (reply && reply.id != null && reply.id !== '') {
+      body.replyToId = reply.id;
+      if (reply.author) body.replyToAuthor = reply.author;
+      if (reply.preview) body.replyToPreview = reply.preview;
+    }
+    const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/send', body, masterHeaders());
     return !!(d && d.ok);
   } catch (e) { return false; }
 }
@@ -2658,9 +2974,10 @@ function relayMsgHtml(m) {
   const chips = m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
     : m.kind === 'question' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">질문</span>'
       : '';
-  const k = kindInfo(staffByRelayId(m.memberId) ? staffByRelayId(m.memberId).kind : 'etc');
-  if (isMine(m)) return meBubbleHtml(m.text, m.at, m.unreadCount, false);
-  return aiBubbleHtml(m.role || '', m.author || '', k.mark, m.text, m.at, m.unreadCount, chips);
+  const st = staffByRelayId(m.memberId);
+  const k = kindInfo(st ? st.kind : 'etc');
+  if (isMine(m)) return meBubbleHtml(m.text, m.at, m.unreadCount, false, m);
+  return aiBubbleHtml(m.role || '', m.author || '', k.mark, m.text, m.at, m.unreadCount, chips, m, st ? st.kind : '');
 }
 function staffByRelayId(id) { return (state.staff || []).find(s => s.relayId === id); }
 function relayStatusChip() {
@@ -3044,6 +3361,246 @@ function openLaunchSheet() {
       '<div class="tiny muted" style="padding:10px 4px 0;line-height:1.7">누르면 <b>' + esc((currentRoom() || { name: '지휘본부' }).name) +
       '</b>의 최근 지시를 클립보드에 넣고 그 AI 앱을 바로 띄웁니다.<br>앱이 없으면 웹으로 열립니다.</div>',
     footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
+}
+
+/* ============================================================================
+ * v1.3.0 — 통합 상황판 (지시 · 부대원 상황 · AI 쿼터)
+ *  - 채팅 상단 접이식 배너: 대기/진행 지시 수 · 작업중 AI 수 · 마지막 동기화
+ *  - 상황판 탭: 지시 카드(대기/진행중/완료 · 담당 · 진행 메모) + 부대원 상황 + 쿼터/재출전
+ *  - 지휘관은 앱에서 바로 지시를 내리고, 담당·쿼터·재출전 일정을 고친다.
+ * ==========================================================================*/
+function situationData() {
+  const s = (state && state.situation) || {};
+  return { directives: Array.isArray(s.directives) ? s.directives : [], at: s.at || 0 };
+}
+function dirsOf() { return situationData().directives; }
+function openDirsOf() { return dirsOf().filter(d => d.status !== 'done'); }
+function dirStatusLabel(st) { return st === 'in_progress' ? '진행중' : st === 'done' ? '완료' : '대기'; }
+function dirStatusClass(st) { return st === 'in_progress' ? 'i' : st === 'done' ? 'd' : 'p'; }
+function activeTaskCount() { return (state.staff || []).filter(s => String(s.currentTask || '').trim()).length; }
+function staffByRelay(id) { return (state.staff || []).find(s => s.relayId === id); }
+function dirWho(d) {
+  const m = d.targetMemberId ? staffByRelay(d.targetMemberId) : null;
+  return d.assignedTo || (m ? ((m.title || '') + ' ' + (m.name || '')).trim() : '') || d.targetRole || '';
+}
+function situationLine() {
+  const open = openDirsOf().length, w = activeTaskCount(), n = (state.staff || []).length;
+  const at = situationData().at || (relay().lastAt || 0);
+  return '지시 ' + open + '건 진행 · ' + w + '/' + n + '명 작업중' + (at ? ' · ' + fmtTime(at) + ' 동기화' : '');
+}
+
+/* ---------- 채팅 상단 접이식 배너 ---------- */
+function situationBannerHtml() {
+  const ds = dirsOf(), open = ds.filter(d => d.status !== 'done');
+  const p = ds.filter(d => d.status === 'pending').length;
+  const i = ds.filter(d => d.status === 'in_progress').length;
+  const w = activeTaskCount(), n = (state.staff || []).length;
+  const at = relay().lastAt || situationData().at || 0;
+  const rows = open.slice(0, 3).map(d =>
+    '<div class="sbb-row"><span class="st ' + dirStatusClass(d.status) + '">' + dirStatusLabel(d.status) + '</span>' +
+    '<span class="tx">' + esc(d.title || '') + '</span>' +
+    '<span class="wh">' + esc(dirWho(d) || '담당 없음') + '</span></div>').join('');
+  return '<div class="sbwrap"><div class="sbb' + (ui.sbOpen ? ' open' : '') + '" id="sbBanner">' +
+    '<button class="sbb-h" data-act="sb-toggle" title="상황판 접기/펼치기">' +
+    '<span class="sbb-t">📋 상황판</span>' +
+    '<span class="sbb-c"><span class="c w">대기 ' + p + '</span><span class="c k">진행 ' + i + '</span><span class="c g">작업 ' + w + '/' + n + '</span></span>' +
+    '<span class="sbb-ar">' + (ui.sbOpen ? '▴' : '▾') + '</span></button>' +
+    (ui.sbOpen
+      ? '<div class="sbb-b">' + (rows || '<div class="sbb-row"><span class="tx" style="color:#8A8B92">내려진 지시가 없습니다 — ＋ 로 지시를 내리세요</span></div>') +
+      '<div class="sbb-f"><span class="sync">' + (at ? '동기화 ' + fmtTime(at) : '동기화 전') + ' · 부대원 ' + n + '명</span>' +
+      '<button class="btn sm" data-act="tab" data-tab="board" style="padding:5px 10px;font-size:11px">상황판 열기</button></div></div>'
+      : '') +
+    '</div></div>';
+}
+
+/* ---------- 지시 카드 ---------- */
+function dirCardHtml(d) {
+  const st = d.status || 'pending';
+  const who = dirWho(d);
+  const when = d.updatedAt || d.createdAt || 0;
+  const btns = [];
+  if (st !== 'in_progress') btns.push('<button class="btn sm" data-act="dir-status" data-id="' + esc(d.id) + '" data-st="in_progress">▶ 시작</button>');
+  if (st !== 'done') btns.push('<button class="btn sm primary" data-act="dir-status" data-id="' + esc(d.id) + '" data-st="done">✓ 완료</button>');
+  else btns.push('<button class="btn sm" data-act="dir-status" data-id="' + esc(d.id) + '" data-st="pending">↺ 되돌리기</button>');
+  btns.push('<button class="btn sm ghost" data-act="dir-assign" data-id="' + esc(d.id) + '">담당 지정</button>');
+  btns.push('<button class="btn sm ghost" data-act="dir-del" data-id="' + esc(d.id) + '" style="color:#F7A3A3">삭제</button>');
+  return '<div class="dir ' + dirStatusClass(st) + '">' +
+    '<div class="dt"><span class="dn">' + esc(d.title || '') + '</span>' +
+    '<span class="st ' + dirStatusClass(st) + '">' + dirStatusLabel(st) + '</span></div>' +
+    (d.detail ? '<div class="dd">' + esc(d.detail) + '</div>' : '') +
+    (d.progressNote ? '<div class="dp">↳ ' + esc(d.progressNote) + '</div>' : '') +
+    '<div class="dm">' + (who ? '<span class="chip gray" style="padding:1px 7px;font-size:9.5px">담당 ' + esc(who) + '</span>' : '<span class="chip gray" style="padding:1px 7px;font-size:9.5px">담당 미지정</span>') +
+    (when ? '<span class="tiny">' + esc(fmtDT(when)) + '</span>' : '') + '<span class="spacer"></span>' + btns.join('') + '</div></div>';
+}
+
+/* ---------- 부대원 상황 한 줄 ---------- */
+function teamRowHtml(s) {
+  const cur = String(s.currentTask || '').trim();
+  const pend = String(s.pendingTasks || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
+  const q = String(s.quotaRemaining || '').trim();
+  const reset = String(s.quotaResetAt || '').trim();
+  const last = s.lastActiveAt || s.lastSeen || 0;
+  return '<div class="team">' + pbgHtml(s.title || s.name, s.kind) +
+    '<div class="tb"><div class="tn">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em>' +
+    (s.called ? '<span class="chip warn" style="padding:0 6px;font-size:9px">🔔 호명</span>' : '') + '</div>' +
+    '<div class="cur">' + (cur ? '<b>지금</b> ' + esc(cur) : '<span class="idle">대기 중 — 배정된 일 없음</span>') + '</div>' +
+    (pend ? '<div class="cur"><b>다음</b> ' + esc(pend) + '</div>' : '') +
+    '<div class="q">' + (q ? '<span class="qq">쿼터 ' + esc(q) + '</span>' : '<span class="qq" style="color:#8A8B92;background:rgba(255,255,255,.06);border-color:var(--line-s)">쿼터 미보고</span>') +
+    (reset ? '<span class="qn">재출전 ' + esc(reset) + '</span>' : '') +
+    (last ? '<span class="qn">· ' + esc(fmtTime(last)) + ' 활동</span>' : '<span class="qn">· 접속 기록 없음</span>') + '</div>' +
+    (s.quotaNote ? '<div class="qn" style="margin-top:3px;color:#9A9CA4">' + esc(s.quotaNote) + '</div>' : '') +
+    '</div>' +
+    '<button class="btn sm ghost" data-act="quota-open" data-id="' + esc(s.relayId || '') + '" title="상태·쿼터 수정" style="padding:5px 8px;font-size:11px">✏️</button></div>';
+}
+
+/* ---------- 상황판 탭 ---------- */
+function boardHtml() {
+  const ds = dirsOf();
+  const p = ds.filter(d => d.status === 'pending').length;
+  const i = ds.filter(d => d.status === 'in_progress').length;
+  const dn = ds.filter(d => d.status === 'done').length;
+  const staff = state.staff || [];
+  const at = relay().lastAt || situationData().at || 0;
+  let out = '<div class="bstat">' +
+    '<div class="b p"><div class="v">' + p + '</div><div class="k">대기</div></div>' +
+    '<div class="b i"><div class="v">' + i + '</div><div class="k">진행중</div></div>' +
+    '<div class="b d"><div class="v">' + dn + '</div><div class="k">완료</div></div></div>';
+  out += '<div class="pad" style="margin-top:10px"><button class="btn primary block" data-act="dir-new">＋ 지시 내리기</button></div>';
+  out += '<div class="sec"><h3>📌 지휘관 지시</h3><span class="hint">' + openDirsOf().length + '건 남음</span></div>';
+  out += '<div class="pad">' + (ds.length ? ds.map(dirCardHtml).join('')
+    : '<div class="empty" style="padding:16px 4px"><b>내려진 지시가 없습니다</b><span>＋ 지시 내리기로 부대원에게 일을 맡기면<br>모두가 접속할 때 상황판에서 먼저 확인합니다.</span></div>') + '</div>';
+  out += '<div class="sec"><h3>👥 부대원 상황 · AI 쿼터</h3><span class="hint">' + activeTaskCount() + '/' + staff.length + '명 작업중</span></div>';
+  out += '<div class="pad">' + (staff.length ? staff.map(teamRowHtml).join('')
+    : '<div class="empty" style="padding:16px 4px"><b>부대원이 없습니다</b><span>조직도에서 AI를 먼저 추가해 주세요.</span></div>') + '</div>';
+  out += '<div class="pad" style="margin:6px 0 14px"><div class="row" style="gap:8px">' +
+    '<button class="btn sm" data-act="relay-pull">↻ 지금 동기화</button>' +
+    '<span class="tiny muted">' + (at ? '마지막 ' + esc(fmtDT(at)) : '아직 동기화 전') + '</span></div>' +
+    '<div class="tiny muted" style="margin-top:7px;line-height:1.65">AI가 <b>POST /room/main/status</b> 로 지금 하는 일·쿼터를 올리고, ' +
+    '<b>POST /room/main/directive</b> 로 시작/완료를 남깁니다. 지휘관은 여기서 담당·쿼터·재출전 일정을 바로 고칩니다.</div></div>';
+  return out;
+}
+
+/* ---------- 서버 반영 ---------- */
+function applySituation(d) {
+  if (!d) return;
+  const cur = Object.assign({}, state.situation || {});
+  if (d.directives) cur.directives = d.directives;
+  if (d.teamBoard) cur.teamBoard = d.teamBoard;
+  cur.at = nowMs();
+  state.situation = cur;
+  save();
+}
+async function relayDirective(body) {
+  if (!relayReady()) throw new Error('서버에 연결되면 지시를 내릴 수 있습니다');
+  const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/directive', body, masterHeaders());
+  if (!d || !d.ok) throw new Error((d && d.error) || '지시 처리 실패');
+  applySituation(d);
+  return d;
+}
+async function relayStatus(body) {
+  if (!relayReady()) throw new Error('서버에 연결되면 상태를 올릴 수 있습니다');
+  const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/status', body, masterHeaders());
+  if (!d || !d.ok) throw new Error((d && d.error) || '상태 보고 실패');
+  applySituation(d);
+  return d;
+}
+
+/* ---------- 지시 내리기 시트 ---------- */
+function openDirectiveSheet() {
+  if (!relayReady()) { toast('서버에 연결되면 지시를 내릴 수 있습니다'); return; }
+  const staff = state.staff || [];
+  const opts = ['<option value="">전체 (담당 미지정)</option>'].concat(
+    staff.map(s => '<option value="' + esc(s.relayId || '') + '">' + esc(((s.title || '') + ' ' + (s.name || '')).trim()) + '</option>')).join('');
+  Sheet.open({
+    title: '📌 지시 내리기',
+    body: '<div class="field"><label>지시 제목</label><input id="dirTitle" placeholder="예: 오늘 저녁 보고 전수 점검"></div>' +
+      '<div class="field"><label>세부 내용 (선택)</label><textarea id="dirDetail" rows="3" placeholder="무엇을 어떤 기준으로 끝내면 되는지"></textarea></div>' +
+      '<div class="field"><label>대상</label><select id="dirTarget">' + opts + '</select>' +
+      '<div class="fl">대상을 고르면 그 부대원에게 지시가 먼저 보입니다. 비우면 담당이 빈 지시가 되어 먼저 집는 AI가 맡습니다.</div></div>' +
+      '<div class="field"><label>상태</label><select id="dirState"><option value="pending">대기</option><option value="in_progress">진행중</option></select></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.3" id="dirGo">지시 내리기</button>',
+    onMount(root) {
+      const go = $('#dirGo', root);
+      go.onclick = async () => {
+        const title = ($('#dirTitle', root).value || '').trim();
+        if (!title) { toast('지시 제목을 적어 주세요'); return; }
+        const mid = $('#dirTarget', root).value || '';
+        const m = mid ? staffByRelay(mid) : null;
+        go.disabled = true; go.textContent = '올리는 중…';
+        try {
+          await relayDirective({
+            title, detail: ($('#dirDetail', root).value || '').trim(),
+            targetMemberId: mid, targetRole: m ? (m.title || '') : '',
+            status: $('#dirState', root).value || 'pending'
+          });
+          Sheet.close(); render(); toast('지시를 내렸습니다 — 부대원이 접속하면 상황판에서 확인합니다');
+        } catch (e) {
+          go.disabled = false; go.textContent = '지시 내리기';
+          toast('지시 실패: ' + (e.message || ''));
+        }
+      };
+    }
+  });
+}
+
+/* ---------- 담당 지정 시트 ---------- */
+function openAssignSheet(dirId) {
+  const d = dirsOf().find(x => x.id === dirId);
+  if (!d) return;
+  const staff = state.staff || [];
+  const rows = ['<button class="pickchip' + (!d.assignedTo ? ' on' : '') + '" data-assign="">미지정</button>']
+    .concat(staff.map(s => {
+      const who = ((s.title || '') + ' ' + (s.name || '')).trim();
+      return '<button class="pickchip' + (d.assignedTo === who || d.assignedTo === s.name ? ' on' : '') + '" data-assign="' + esc(who) + '">' + esc(who) + '</button>';
+    })).join('');
+  Sheet.open({
+    title: '👤 담당 지정',
+    body: '<div class="tiny muted" style="padding:2px 0 8px">' + esc(d.title || '') + '</div><div class="pickbox" id="assignBox">' + rows + '</div>',
+    footer: '<button class="btn ghost block" data-sc>닫기</button>',
+    onMount(root) {
+      $$('#assignBox .pickchip', root).forEach(b => {
+        b.onclick = async () => {
+          const who = b.getAttribute('data-assign') || '';
+          try {
+            await relayDirective({ id: d.id, assignedTo: who, status: who && d.status === 'pending' ? 'in_progress' : d.status });
+            Sheet.close(); render(); toast(who ? ('담당 — ' + who) : '담당을 비웠습니다');
+          } catch (e) { toast('실패: ' + e.message); }
+        };
+      });
+    }
+  });
+}
+
+/* ---------- 부대원 상태·쿼터 수정 시트 (지휘관) ---------- */
+function openQuotaSheet(relayId) {
+  const s = staffByRelay(relayId);
+  if (!s) { toast('부대원을 찾지 못했습니다'); return; }
+  Sheet.open({
+    title: '✏️ ' + ((s.title || '') + ' ' + (s.name || '')).trim(),
+    body: '<div class="field"><label>지금 하는 일 (currentTask)</label><input id="qCur" value="' + esc(s.currentTask || '') + '" placeholder="예: 티스토리 #240 작성"></div>' +
+      '<div class="field"><label>대기 중인 일 (pendingTasks)</label><textarea id="qPend" rows="2" placeholder="줄바꿈으로 구분">' + esc(s.pendingTasks || '') + '</textarea></div>' +
+      '<div class="field"><label>남은 AI 사용량 (quotaRemaining)</label><input id="qRem" value="' + esc(s.quotaRemaining || '') + '" placeholder="예: 72% · 1,024 토큰"></div>' +
+      '<div class="field"><label>재출전·리셋 일정 (quotaResetAt)</label><input id="qReset" value="' + esc(s.quotaResetAt || '') + '" placeholder="예: 매일 09:00 · 12/17 06:00"></div>' +
+      '<div class="field"><label>메모 (quotaNote)</label><input id="qNote" value="' + esc(s.quotaNote || '') + '" placeholder="예: 무료 한도 · 충전 필요"></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.3" id="qGo">저장</button>',
+    onMount(root) {
+      const go = $('#qGo', root);
+      go.onclick = async () => {
+        go.disabled = true; go.textContent = '저장 중…';
+        try {
+          await relayStatus({
+            memberId: s.relayId,
+            currentTask: $('#qCur', root).value, pendingTasks: $('#qPend', root).value,
+            quotaRemaining: $('#qRem', root).value, quotaResetAt: $('#qReset', root).value, quotaNote: $('#qNote', root).value
+          });
+          Sheet.close(); render(); toast('상황판에 반영했습니다');
+        } catch (e) {
+          go.disabled = false; go.textContent = '저장';
+          toast('저장 실패: ' + (e.message || ''));
+        }
+      };
+    }
   });
 }
 
