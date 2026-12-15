@@ -638,7 +638,7 @@ function roleBoxInner(selected) {
     '<div class="roleaddrow" id="roleAddRow" style="display:none">' +
     '<input id="roleNew" maxlength="24" placeholder="새 직책 (예: 정보참모)" autocomplete="off">' +
     '<button type="button" class="btn primary sm" data-roleok="1">추가</button></div>' +
-    (list.length ? '' : '<div class="tiny muted" style="margin-top:7px;line-height:1.5">직책이 없습니다. <b>＋ 직책</b>을 눌러 직접 만드세요.</div>');
+    (list.length ? '' : '<div class="tiny muted" style="margin-top:7px;line-height:1.5">직책 칩이 아직 없습니다 — <b>＋ 직책</b>으로 만들어 두면 다음부터 한 번에 고릅니다.</div>');
 }
 /* 상자 다시 그리기(직책 입력칸에 직접 쓴 글자를 칩 선택과 맞출 때) */
 function refreshRoleBox(scope, sel) {
@@ -1418,9 +1418,9 @@ function hierarchyFlat(excludeId) {
   const map = staffByParent();
   const out = [];
   const walk = (pid, d) => kidsOf(map, pid).forEach(s => {
-    if (excludeId && s.relayId === excludeId) return;
-    out.push({ s, depth: d });
-    walk(s.relayId, d + 1);
+    const skip = !!(excludeId && s.relayId === excludeId);   /* 자기 자신만 빼고, 그 부하들은 그대로 보여 준다 */
+    if (!skip) out.push({ s, depth: d });
+    walk(s.relayId, skip ? d : d + 1);
   });
   walk('', 0);
   return out;
