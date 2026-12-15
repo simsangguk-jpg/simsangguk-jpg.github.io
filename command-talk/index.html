@@ -229,6 +229,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .tree{display:block}
 .treekids{position:relative;margin-left:14px;padding-left:14px;border-left:1px solid rgba(56,189,248,.30);display:flex;flex-direction:column;gap:8px}
 .treekids.top{margin-left:2px;padding-left:12px;border-left-color:rgba(212,175,55,.34)}
+.treekids.top::before{content:'';position:absolute;left:-1px;top:-12px;height:12px;border-left:1px solid rgba(212,175,55,.42)}
 .tnode{position:relative}
 .tnode::before{content:'';position:absolute;left:-14px;top:23px;width:13px;border-top:1px solid rgba(56,189,248,.30)}
 .treekids.top > .tnode::before{left:-12px;border-top-color:rgba(212,175,55,.34);width:11px}
@@ -1482,7 +1483,7 @@ function settingsHtml() {
   out += '<div class="sec"><h3>1분 사용 안내</h3><span class="hint">처음 보는 사람도 이대로</span></div>';
   out += '<div class="card" style="margin:0 14px">' + guideCards() + '</div>';
 
-  out += '<div class="pad" style="margin:14px 0 6px;text-align:center"><div class="tiny" style="color:#5C6675">COMMAND TALK v1.0.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '<br>서버 없음 · 외부 수집 없음 · 대화는 기기에만</div></div>';
+  out += '<div class="pad" style="margin:14px 0 6px;text-align:center"><div class="tiny" style="color:#5C6675">COMMAND TALK v1.1.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '<br>기기 내 AES-256-GCM 암호화 · 중계 서버는 선택(마스터 키를 넣을 때만 연결)</div></div>';
   return out;
 }
 function guideCards() {
@@ -1494,7 +1495,8 @@ function guideCards() {
     ['5', '외부 AI 브릿지', '키가 없는 앱(챗GPT·제미나이·피클)은 <b>[📋 임무 명령 복사]</b> → 그 앱에 붙여넣기 → 받은 답을 <b>[📥 보고 붙여넣기]</b>로 올립니다. 접근 키가 있어야 접수됩니다.'],
     ['6', '⚡ 초절약 모드', '상단 ⚡ 또는 설정에서 켭니다. 최근 6줄만 보내고 3문장으로 제한, 자동 연쇄 호출을 막습니다. 호출 횟수·토큰은 상단과 설정에 표시됩니다.'],
     ['7', '임무 관리', '채팅 입력창 🎯 또는 임무관리 탭에서 담당·기한을 정해 부여합니다. <b>대기 → 진행중 → 보고완료 / 반려</b>로 바꾸고 조치 내역을 남기면 방에 함께 기록됩니다.'],
-    ['8', '보안 수칙', '앱을 나가면 자동 잠금. 비밀번호·카드번호·API 키가 보이면 전송 전에 차단합니다. 백업 파일은 암호화되지 않으니 안전한 곳에만 두세요.']
+    ['8', '보안 수칙', '앱을 나가면 자동 잠금. 비밀번호·카드번호·API 키가 보이면 전송 전에 차단합니다. 백업 파일은 암호화되지 않으니 안전한 곳에만 두세요.'],
+    ['9', '중앙 중계 서버 · AI 초대', '설정 → 중앙 중계 서버에 주소·방·마스터 키를 넣으면 <b>[＋ AI 초대하기]</b>로 AI별 전용 토큰과 초대 문장이 만들어집니다. 그 문장을 피클·뮤즈·챗GPT 등에 <b>한 번만</b> 붙여넣으면 그 AI가 방에 들어와 진행 임무를 파악하고 첫 보고를 올립니다.']
   ];
   return G.map(g => '<div class="guide"><div class="gh"><div class="gn">' + g[0] + '</div><div class="gt">' + g[1] + '</div></div><div class="gb">' + g[2] + '</div></div>').join('');
 }
@@ -1995,7 +1997,7 @@ async function relayTest() {
   const d = await relayJson('GET', '/api/room/' + encodeURIComponent(r.roomId) + '/info', null, masterHeaders());
   if (!d || !d.ok) throw new Error(d && d.error ? d.error : '연결 실패');
   r.ok = true; r.err = ''; r.lastAt = nowMs();
-  state.relayMembers = d.members || [];
+  state.relayMembers = (d.members || []).filter(m => m.active !== false);
   return d;
 }
 async function relayPull(force) {
@@ -2012,7 +2014,7 @@ async function relayPull(force) {
     incoming.forEach(m => { if (!state.relayMsgs.some(x => x.id === m.id)) state.relayMsgs.push(m); });
     if (state.relayMsgs.length > 300) state.relayMsgs = state.relayMsgs.slice(-300);
     if (d.lastId) r.since = d.lastId;
-    r.members = d.members || r.members;
+    if (d.members) state.relayMembers = d.members.filter(m => m.active !== false);
     r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false;
     save();
     return incoming;
