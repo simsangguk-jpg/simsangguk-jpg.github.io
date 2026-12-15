@@ -1568,12 +1568,18 @@ function showTicket(staff, joinUrl, kind, opts) {
       '<textarea id="ivText" readonly style="margin-top:9px;width:100%;height:240px;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:11.5px;line-height:1.55;color:#CFE3EF">' + esc(text) + '</textarea>' +
       '<div class="row" style="gap:7px;margin-top:9px;flex-wrap:wrap"><button class="btn sm primary" id="ivCopy">📋 문장 복사</button>' +
       '<button class="btn sm" id="ivLink">🔗 접속 링크만</button>' +
+      '<button class="btn sm" id="ivMore">＋ 같은 AI 하나 더</button>' +
       '<button class="btn sm ghost" id="ivRotate">토큰 재발급</button></div>' +
       '</div>',
     footer: '<button class="btn ghost block" data-sc>닫기</button>',
     onMount(root) {
       $('#ivCopy', root).onclick = () => copyText(text).then(ok => toast(ok ? '초대 문구를 복사했습니다' : '복사 실패 — 길게 눌러 복사해 주세요'));
       $('#ivLink', root).onclick = () => copyText(joinUrl).then(ok => toast(ok ? '접속 링크를 복사했습니다' : '복사 실패'));
+      $('#ivMore', root).onclick = () => {
+        Sheet.close();
+        ui.addKind = staff.kind || 'pickle';
+        openAddSheet();
+      };
       $('#ivRotate', root).onclick = async () => {
         try { const d = await relayRotateToken(staff); toast('토큰을 재발급했습니다'); showTicket(staff, d.joinUrl || (relayBase() + '/j/' + staff.relayToken), kind); }
         catch (e) { toast('재발급 실패: ' + e.message); }
