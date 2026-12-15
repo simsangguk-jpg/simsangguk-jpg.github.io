@@ -1288,6 +1288,8 @@ function render() {
     main.innerHTML = orgHtml(); renderComposer(true);
   }
   ui.keepScroll = false;
+  /* v1.2.2 — 지금 화면이 '지휘본부 채팅'인지 알림 서비스에 알린다(보고 있으면 소리 생략) */
+  try { notifySyncForeground(); } catch (e) { }
 }
 function renderTop() {
   const room = currentRoom();
@@ -1844,6 +1846,73 @@ function delMember(s) {
 /* ================= settings (사용량·보안 포함) ================= */
 const POLL_OPTS = [{ m: 0, label: '수동' }, { m: 5, label: '5분' }, { m: 15, label: '15분' }, { m: 30, label: '30분' }, { m: 60, label: '1시간' }];
 const REFRESH_OPTS = [{ s: 20, label: '20초' }, { s: 60, label: '1분' }, { s: 0, label: '수동' }];
+
+/* ================= v1.2.2 · 새 메시지 알림 (카카오톡식) =================
+ * 실제 확인·알림은 APK 의 네이티브 감시 서비스가 한다. 화면은 켜기/끄기·시험·상태 표시만 한다. */
+function notifyBridge() { try { return window.CommandTalkNotify || null; } catch (e) { return null; } }
+function notifyAvailable() { const b = notifyBridge(); return !!(b && typeof b.status === 'function'); }
+function notifyStatus(force) {
+  const b = notifyBridge();
+  if (!b) { ui.notify = null; return null; }
+  if (ui.notify && !force) return ui.notify;
+  try { ui.notify = JSON.parse(b.status() || '{}'); } catch (e) { ui.notify = null; }
+  return ui.notify;
+}
+function notifyStateText() {
+  if (!notifyAvailable()) return 'APK에서만 켜집니다 (웹은 알림 불가)';
+  const n = notifyStatus() || {};
+  if (!n.enabled) return '꺼짐 — 새 보고가 와도 알리지 않습니다';
+  if (!n.permission) return '권한 필요 — Android 13+ 는 알림 허용이 필요합니다';
+  const iv = n.intervalSec ? n.intervalSec + '초' : '1분';
+  const bits = [iv + '마다 지휘본부 확인'];
+  if (n.running) bits.push('감시 중');
+  if (n.lastPollText) bits.push('마지막 ' + n.lastPollText);
+  if (!n.batteryOk) bits.push('배터리 최적화 주의');
+  return bits.join(' · ');
+}
+function notifyCardHtml() {
+  const avail = notifyAvailable();
+  const n = notifyStatus() || {};
+  const on = avail && n.enabled !== false;
+  const permOk = !avail || n.permission !== false;
+  const badge = !avail ? 'gray' : (!n.enabled ? 'gray' : (permOk ? 'ok' : 'warn'));
+  const badgeTxt = !avail ? '웹' : (!n.enabled ? '꺼짐' : (permOk ? '켜짐' : '권한 필요'));
+  return '' +
+    '<div class="sec"><h3>🔔 새 메시지 알림</h3><span class="hint" id="notifyHint">카카오톡처럼</span></div>' +
+    '<div class="card" style="margin:0 14px">' +
+    '<div class="setrow"><div class="avatar gold" style="width:32px;height:32px;font-size:13px">🔔</div>' +
+    '<div class="sl"><div class="sn">새 메시지 푸시 알림 <span class="chip ' + badge + '" style="margin-left:4px;padding:2px 7px;font-size:10px">' + badgeTxt + '</span></div>' +
+    '<div class="sd" id="notifyState">' + esc(notifyStateText()) + '</div></div>' +
+    '<div class="sw' + (on ? ' on' : '') + '" data-act="notify-toggle"><i></i></div></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">지금 알림 테스트</div>' +
+    '<div class="sd">소리·진동·알림바를 바로 확인합니다</div></div>' +
+    '<button class="btn sm primary" data-act="notify-test">테스트</button></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">알림 권한</div>' +
+    '<div class="sd">' + (permOk ? '허용됨 — 잠금화면에도 표시됩니다' : '허용해 주셔야 알림이 뜹니다') + '</div></div>' +
+    (permOk ? '<span class="chip ok">OK</span>' : '<button class="btn sm primary" data-act="notify-perm">허용</button>') + '</div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">지금 한 번 확인</div>' +
+    '<div class="sd">' + (n.lastErr ? '⚠️ ' + esc(n.lastErr) : '서버를 바로 확인해 알림 상태를 점검합니다') + '</div></div>' +
+    '<button class="btn sm" data-act="notify-check">지금</button></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">배터리 최적화</div>' +
+    '<div class="sd">' + (n.batteryOk === false ? '예외로 등록하면 알림이 끊기지 않습니다' : '알림이 늦으면 예외로 등록해 두세요') + '</div></div>' +
+    '<button class="btn sm" data-act="notify-battery">설정</button></div>' +
+    '</div>';
+}
+/* 앱이 지휘본부 채팅을 보고 있는지 네이티브에 알려 준다(보고 있으면 소리로 방해하지 않음) */
+function notifySyncForeground() {
+  const b = notifyBridge();
+  if (!b || typeof b.foregroundChat !== 'function') return;
+  try { b.foregroundChat(!!(typeof state !== 'undefined' && state && !ui.locked && !document.hidden && ui.tab === 'chat')); } catch (e) { }
+}
+function openChatScreen() {
+  try {
+    if (!state || ui.locked) return false;
+    Sheet.close();
+    if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); }
+    scrollBottom();
+    return true;
+  } catch (e) { return false; }
+}
 function pollChipsHtml() {
   const cur = ui.poll ? (ui.poll.manual ? 0 : ui.poll.minutes) : 15;
   return POLL_OPTS.map(o => '<button class="chip ' + (cur === o.m ? 'gold' : 'gray') + '" data-act="poll-set" data-min="' + o.m + '"' +
@@ -1862,6 +1931,7 @@ function settingsHtml() {
     '<button class="setrow" style="width:100%;text-align:left" data-act="lock"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">🔒</div>' +
     '<div class="sl"><div class="sn">지금 잠금</div><div class="sd">즉시 지우고 인증 화면으로 돌아갑니다</div></div><span style="color:#6E6F74;font-size:15px">›</span></button>' +
     '</div>' +
+    notifyCardHtml() +
     '<div class="sec"><h3>🤖 AI 확인 주기 — 사용량 아끼기</h3><span class="hint" id="pollHint">' +
     (ui.poll ? esc(ui.poll.label) : '불러오는 중') + '</span></div>' +
     '<div class="card" style="margin:0 14px;padding:13px">' +
@@ -1908,10 +1978,11 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.1 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.2 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
+  notifyStatus(true);
   Sheet.open({ title: '⚙️ 설정', body: settingsHtml(), footer: '<button class="btn ghost block" data-sc>닫기</button>' });
   /* 서버에 저장된 AI 확인 주기를 실제로 읽어온다 */
   if (relayReady()) {
@@ -1986,8 +2057,7 @@ function onAct(e) {
       break;
     }
     /* v1.2.1 — 저장된 열쇠를 다시 저장 / 저장소 진단 */
-    case 'autologin-save': {
-      const pw = ui.pwMem || '';
+    case 'autologin-save': {      const pw = ui.pwMem || '';
       if (!pw) { toast('먼저 잠금을 한 번 풀어 주세요'); break; }
       ui.autoLogin = true;
       if (AutoLogin.save(pw)) { ui.pwSaved = true; toast('자동 로그인 저장됨 — 다음부터 바로 열립니다'); }
@@ -2015,6 +2085,49 @@ function onAct(e) {
       break;
     }
     case 'pw-change': openPwChange(); break;
+    /* v1.2.2 — 새 메시지 알림: 켜기/끄기 · 시험 · 권한 · 지금 확인 · 배터리 최적화 */
+    case 'notify-toggle': {
+      if (!notifyAvailable()) { toast('새 메시지 알림은 APK에서 켜집니다'); break; }
+      const n = notifyStatus() || {};
+      const want = !(n.enabled !== false);
+      try { ui.notify = JSON.parse(notifyBridge().setEnabled(want) || '{}'); } catch (e) { ui.notify = null; }
+      notifySyncForeground();
+      openSettingsSheet();
+      toast(want ? '🔔 새 보고 알림 ON — 새 보고가 오면 알려 드립니다' : '🔕 새 보고 알림 OFF');
+      break;
+    }
+    case 'notify-test': {
+      if (!notifyAvailable()) { toast('테스트 알림은 APK에서만 됩니다'); break; }
+      let r = {};
+      try { r = JSON.parse(notifyBridge().test() || '{}'); } catch (e) { r = {}; }
+      if (r.ok) toast('🔔 테스트 알림을 띄웠습니다 · ' + (r.title || ''));
+      else toast('알림 실패: ' + (r.error || '알 수 없음'));
+      notifyStatus(true);
+      openSettingsSheet();
+      break;
+    }
+    case 'notify-perm': {
+      if (!notifyAvailable()) { toast('알림 권한은 APK에서만 요청합니다'); break; }
+      try { ui.notify = JSON.parse(notifyBridge().permission() || '{}'); } catch (e) { ui.notify = null; }
+      toast('알림 권한을 요청했습니다 — 허용을 눌러 주세요');
+      openSettingsSheet();
+      break;
+    }
+    case 'notify-check': {
+      if (!notifyAvailable()) { toast('지금 확인은 APK에서만 됩니다'); break; }
+      let r = {};
+      try { r = JSON.parse(notifyBridge().checkNow() || '{}'); } catch (e) { r = { ok: false, error: '응답을 읽지 못했습니다' }; }
+      if (r.ok) toast(r.notified ? ('새 메시지 ' + (r.newCount || 1) + '건 — 알림 발송') : ('확인 완료 · ' + (r.reason || '새 메시지 없음')));
+      else toast('확인 실패: ' + (r.error || '알 수 없음'));
+      notifyStatus(true);
+      openSettingsSheet();
+      break;
+    }
+    case 'notify-battery': {
+      if (!notifyAvailable()) { toast('배터리 설정은 APK에서만 열립니다'); break; }
+      try { notifyBridge().batterySettings(); } catch (e) { }
+      break;
+    }
     /* v1.2.0 — AI 확인 주기(사용량 절약) — 서버 방 설정에 저장 */
     case 'poll-set': (async () => {
       const min = parseInt(el.getAttribute('data-min'), 10) || 0;
@@ -2125,6 +2238,7 @@ function bindGlobal() {
       if (ui.locked && ui.silent) resumeUnlock();
       if (!ui.locked) dutyMorningCheck();
     }
+    notifySyncForeground();
   });
   /* v1.2.1 — 흐리게 잠긴 화면은 '화면을 누르면' 바로 열린다(버튼·입력란 제외) */
   document.addEventListener('pointerdown', e => {
@@ -2145,6 +2259,15 @@ function bindGlobal() {
       if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); return true; }
     } catch (e) { }
     return false;
+  };
+  /* v1.2.2 — 알림을 누르면 앱이 이 함수를 부른다: 바로 지휘본부 채팅으로 */
+  window.__ctOpenChat = openChatScreen;
+  /* 알림 권한을 허용/거부한 직후 네이티브가 알려 준다 → 설정 화면 상태를 다시 읽는다 */
+  window.__ctNotifyChanged = function () {
+    notifyStatus(true);
+    const hs = document.getElementById('notifyState');
+    if (hs) hs.textContent = notifyStateText();
+    notifySyncForeground();
   };
   window.addEventListener('error', e => {
     try {
