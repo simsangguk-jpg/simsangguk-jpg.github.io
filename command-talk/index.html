@@ -285,7 +285,10 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .sbb-f .sync{font-size:9.5px;color:#7E8088;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ===== v1.3.0 · 카톡식 드래그 답장 ===== */
-.msg{position:relative;touch-action:pan-y;will-change:transform}
+/* v1.3.1 — 메시지마다 will-change:transform 을 걸면 안드로이드 WebView 에서 레이어가 수백 개 생겨
+   스크롤·입력이 멈춘 것처럼 느려진다. 끌고 있는 말풍선에만 건다. */
+.msg{position:relative;touch-action:pan-y}
+.msg.sw{will-change:transform}
 .msg .swip{position:absolute;left:-13px;top:12px;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;
   background:rgba(254,229,0,.18);color:#FFE95C;font-size:11px;font-weight:900;opacity:0;pointer-events:none;transition:opacity .1s}
 .msg.me .swip{left:auto;right:-13px}
@@ -1013,6 +1016,10 @@ window.__ctHttpDone = function (id, ok, status, text) {
   if (ok) p.res({ status: +status || 200, text: String(text || '') });
   else p.rej(new Error('HTTP ' + status + ' ' + String(text || '').slice(0, 260)));
 };
+/* v1.3.1 — 요청은 반드시 끝난다. 응답이 없으면 12초에 끊고 오류로 돌려준다.
+   (예전에는 웹 fetch 에 시간 제한이 없어, 한 번 멈춘 요청이 relay.busy 를 영원히 잡고
+    '서버 확인' 상태로 새 메시지가 영영 안 들어오는 일이 있었다.) */
+const HTTP_TIMEOUT_MS = 12000;
 function httpFetch(url, method, headers, body) {
   return new Promise((res, rej) => {
     let native = null;
@@ -1027,12 +1034,33 @@ function httpFetch(url, method, headers, body) {
         else if (typeof native.del === 'function') native.del(id, url, JSON.stringify(headers || {}));
         else native.get(id, url, JSON.stringify(headers || {}));
       } catch (e) { delete httpPending[id]; rej(new Error('요청 실패: ' + e.message)); return; }
-      setTimeout(() => { if (httpPending[id]) { delete httpPending[id]; rej(new Error('응답 시간 초과(45초)')); } }, 45000);
+      setTimeout(() => { if (httpPending[id]) { delete httpPending[id]; rej(new Error('응답 시간 초과(' + Math.round(HTTP_TIMEOUT_MS / 1000) + '초)')); } }, HTTP_TIMEOUT_MS);
       return;
     }
-    fetch(url, { method, headers: headers || {}, body: method === 'GET' ? undefined : (body || '') })
-      .then(async r => { const t = await r.text(); if (!r.ok) rej(new Error('HTTP ' + r.status + ' ' + t.slice(0, 240))); else res({ status: r.status, text: t }); })
-      .catch(e => rej(new Error(e.message + ' — 브라우저 보안(CORS)에서 막혔을 수 있습니다. APK에서 다시 시도해 주세요.')));
+    let ctl = null;
+    try { ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null; } catch (e) { ctl = null; }
+    let done = false;
+    const timer = setTimeout(() => {
+      if (done) return;
+      done = true;
+      try { if (ctl) ctl.abort(); } catch (e) { }
+      rej(new Error('응답 시간 초과(' + Math.round(HTTP_TIMEOUT_MS / 1000) + '초) — ↻ 로 다시 시도해 주세요'));
+    }, HTTP_TIMEOUT_MS);
+    const opts = { method, headers: headers || {}, body: method === 'GET' ? undefined : (body || ''), cache: 'no-store' };
+    if (ctl) opts.signal = ctl.signal;
+    fetch(url, opts)
+      .then(async r => {
+        const t = await r.text();
+        if (done) return;
+        done = true; clearTimeout(timer);
+        if (!r.ok) rej(new Error('HTTP ' + r.status + ' ' + t.slice(0, 240))); else res({ status: r.status, text: t });
+      })
+      .catch(e => {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        const msg = (e && e.name === 'AbortError') ? '응답 시간 초과 — ↻ 로 다시 시도해 주세요' : (e.message + ' — 브라우저 보안(CORS)에서 막혔을 수 있습니다. APK에서 다시 시도해 주세요.');
+        rej(new Error(msg));
+      });
   });
 }
 /* ================= sheet ================= */
@@ -1498,7 +1526,11 @@ function renderTop() {
   const room = currentRoom();
   const t = $('#topbar');
   const n = state.staff.length;
-  const sub = '심톡 · 부대원 ' + n + '명' + (relayReady() ? (relay().ok ? ' · 서버 연결' : ' · 서버 확인') : ' · 서버 미연결');
+  /* v1.3.1 — 상태를 숨기지 않는다: 연결됨 / 확인 중 / 오류(↻ 다시 시도) */
+  const rr = relayReady() ? relay() : null;
+  const sub = '심톡 · 부대원 ' + n + '명' + (!rr ? ' · 서버 미연결'
+    : rr.ok ? ' · 서버 연결'
+      : (rr.err ? ' · 서버 오류 — ↻ 다시 시도' : ' · 서버 확인 중…'));
   const cnt = '<span class="cnt">' + n + '</span>';
   const lock = '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
@@ -1541,6 +1573,13 @@ function scrollBottom() {
   const m = $('#main'); if (!m) return;
   const go = () => { m.scrollTop = m.scrollHeight; };
   requestAnimationFrame(go); setTimeout(go, 90);
+}
+/* v1.3.1 — 지금 화면이 맨 아래(새 메시지 자리)에 있는지. 위로 올려 옛 대화를 읽는 중이면
+   자동 동기화가 화면을 아래로 끌어내리지 않는다(멈춘 것처럼 느껴지던 원인). */
+function nearBottom() {
+  const m = $('#main');
+  if (!m) return true;
+  return (m.scrollHeight - m.scrollTop - m.clientHeight) < 140;
 }
 function titleOf(s) { return s ? (s.title ? s.title + ' ' + s.name : s.name) : '알 수 없음'; }
 function excerpt(s, n) { s = String(s || '').replace(/\s+/g, ' '); return s.length > n ? s.slice(0, n) + '…' : s; }
@@ -1933,6 +1972,17 @@ function bindSwipe() {
   document.addEventListener('pointerup', finish, { passive: true });
   document.addEventListener('pointercancel', finish, { passive: true });
   window.addEventListener('blur', finish);
+  /* v1.3.1 — 목록을 위아래로 굴리는 동안에는 길게 누르기·끌기 판정을 취소한다.
+     (스크롤 중에 길게 누르기가 생겨 답장 모드로 들어가며 키보드가 올라 오는 현상 방지) */
+  const cancelSwipe = () => {
+    const s = swipeSt;
+    if (!s) return;
+    swipeSt = null;
+    clearTimeout(s.lp);
+    try { s.el.classList.remove('sw', 'ready'); s.el.style.transform = ''; } catch (e) { }
+  };
+  document.addEventListener('scroll', cancelSwipe, { capture: true, passive: true });
+  window.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) cancelSwipe(); }, { passive: true });
 }
 /* 서버에 올라간 발언과 같은 임시 기록은 지운다(말풍선이 두 번 보이지 않게) */
 function pruneTemps(roomId) {
@@ -2633,7 +2683,14 @@ function onAct(e) {
       try { const d = await relayTest(); relayApplyRoster(d.members || []); await relayPull(true); render(); toast('서버 확인 완료 · 부대원 ' + state.staff.length + '명'); }
       catch (e) { toast('서버 확인 실패: ' + e.message); }
     })(); break;
-    case 'relay-pull': (async () => { try { const got = await relayPull(true); render(); toast('새 보고 ' + (got ? got.length : 0) + '건'); } catch (e) { toast('서버 연결 실패: ' + e.message); } })(); break;
+    case 'relay-pull': (async () => {
+      /* v1.3.1 — 멈춘 요청이 있어도 ↻ 는 반드시 돈다 */
+      try {
+        const got = await relayKick('manual');
+        if (relay().ok) toast('새 보고 ' + (got ? got.length : 0) + '건 · 동기화 완료');
+        else toast('서버 다시 연결 중… ' + (relay().err || '↻ 를 다시 눌러 주세요'));
+      } catch (e) { toast('서버 연결 실패: ' + e.message); }
+    })(); break;
     case 'mention': appendMention(el.getAttribute('data-who')); break;
     /* v1.2.1 — 🚀 앱 열기: 지시를 복사하고 그 AI 앱(없으면 웹)을 바로 띄운다 */
     case 'launch-open': openLaunchSheet(); break;
@@ -2704,9 +2761,18 @@ function bindGlobal() {
       /* v1.2.1 — 흐리게 잠긴 화면이면 돌아오는 순간 저장된 열쇠로 스스로 풀린다 */
       if (ui.locked && ui.silent) resumeUnlock();
       if (!ui.locked) dutyMorningCheck();
+      /* v1.3.1 — 화면에 돌아 오면 바로 한 번 동기화(놓친 보고를 바로 받는다) */
+      if (!ui.locked) setTimeout(() => { relayKick('visible').catch(() => { }); }, 60);
     }
     notifySyncForeground();
   });
+  /* v1.3.1 — 포커스·네트워크 복구·APK onResume 에서도 즉시 동기화 */
+  window.addEventListener('focus', () => { if (!ui.locked && state) relayKick('focus').catch(() => { }); });
+  window.addEventListener('online', () => { if (!ui.locked && state) relayKick('online').catch(() => { }); });
+  window.__ctResume = function () {
+    try { if (!ui.locked && state) { relayKick('resume').catch(() => { }); return true; } } catch (e) { }
+    return false;
+  };
   /* v1.2.1 — 흐리게 잠긴 화면은 '화면을 누르면' 바로 열린다(버튼·입력란 제외) */
   document.addEventListener('pointerdown', e => {
     if (!ui.silent || !ui.locked || ui.resuming) return;
@@ -2891,8 +2957,10 @@ function applyServerRoomName(room) {
 async function relayPull(force) {
   const r = relay();
   if (!relayReady()) return null;
+  /* v1.3.1 — 20초 넘게 busy 면 죽은 요청으로 보고 버린다(영원히 잠기는 일 방지) */
+  if (r.busy && (!r.busyAt || (nowMs() - r.busyAt) > 20000)) { r.busy = false; r.busyAt = 0; }
   if (r.busy && !force) return null;
-  r.busy = true;
+  r.busy = true; r.busyAt = nowMs();
   try {
     /* v1.2.0 — 매번 최근 120건을 통째로 받아 읽음 숫자(unreadCount)를 늘 최신으로 맞춘다 */
     const q = '/api/room/' + encodeURIComponent(r.roomId) + '/msgs?since=0&limit=120';
@@ -2919,11 +2987,11 @@ async function relayPull(force) {
       if (r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
     } catch (e) { }
     if (d.room) applyServerRoomName(d.room);
-    r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false;
+    r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     save();
     return fresh;
   } catch (e) {
-    r.busy = false; r.ok = false; r.err = e.message || '연결 실패';
+    r.busy = false; r.busyAt = 0; r.ok = false; r.err = e.message || '연결 실패';
     return null;
   }
 }
@@ -2939,23 +3007,60 @@ function relayStartPoll() {
   const loop = async () => {
     relayTimer = null;
     const sec = relayRefreshSec();
-    if (!sec) return;                        /* 수동 — ↻ 를 누를 때만 */
-    if (!ui.locked && state && relayReady() && relay().auto && !document.hidden) {
-      const got = await relayPull();
-      if ((got && got.length) || relay().boardChanged) {
-        relay().boardChanged = false;
-        pruneTemps(ui.roomId || 'rm_main');
-        ui.keepScroll = ui.tab === 'chat';
-        render();
-        if (ui.keepScroll) scrollBottom();
-        ui.keepScroll = false;
+    if (!sec) return;
+    let got = null;
+    /* v1.3.1 — 한 번 삐끗해도 폴링은 반드시 다시 선다(예전에는 render 오류 한 번에 폴링이 죽어
+       '서버 확인' 상태로 새 메시지가 영영 안 들어왔다). */
+    try {
+      if (!ui.locked && state && relayReady() && relay().auto && !document.hidden) {
+        const atBottom = nearBottom();
+        const typing = isTaFocused();
+        got = await relayPull();
+        if ((got && got.length) || relay().boardChanged) {
+          relay().boardChanged = false;
+          /* 입력 중이면 화면을 다시 그리지 않는다 — 키보드·커서가 튀지 않게 다음 차례에 그린다 */
+          if (!typing) {
+            try { pruneTemps(ui.roomId || 'rm_main'); } catch (e) { }
+            ui.keepScroll = true;
+            render();
+            if (ui.tab === 'chat' && atBottom) scrollBottom();
+            ui.keepScroll = false;
+          } else {
+            relay().boardChanged = true;
+          }
+        }
       }
+    } catch (e) {
+      try { relay().err = '화면 갱신 오류: ' + (e.message || e); relay().ok = false; } catch (_) { }
+    } finally {
+      relayTimer = setTimeout(loop, relayRefreshSec() ? relayRefreshSec() * 1000 : 20000);
     }
-    relayTimer = setTimeout(loop, relayRefreshSec() ? relayRefreshSec() * 1000 : 20000);
   };
   const first = relayRefreshSec();
   if (!first) return;
   relayTimer = setTimeout(loop, first * 1000);
+}
+/* v1.3.1 — '지금 동기화': 화면 복귀·포커스·네트워크 복구·↻ 버튼이 부른다.
+   멈춘 요청(busy)이 있으면 버리고 새로 가며, 끝나면 폴링을 다시 세운다. */
+async function relayKick(reason) {
+  if (!state || ui.locked || !relayReady()) return null;
+  const r = relay();
+  r.busy = false; r.busyAt = 0;                 /* 이전 요청이 멈춰 있어도 새 요청을 보낸다 */
+  let got = null;
+  try { got = await relayPull(true); } catch (e) { got = null; }
+  try {
+    if (!ui.locked) {
+      const atBottom = nearBottom();
+      ui.keepScroll = true;
+      render();
+      if (ui.tab === 'chat' && atBottom) scrollBottom();
+      ui.keepScroll = false;
+    }
+  } catch (e) {
+    try { toast('화면 갱신 오류: ' + (e.message || e)); } catch (_) { }
+  }
+  try { relayStartPoll(); } catch (e) { }        /* 폴링이 죽어 있었으면 다시 살린다 */
+  return got;
 }
 let relayAutoBusy = false;
 async function relayAutoConnect() {
@@ -2973,7 +3078,12 @@ async function relayAutoConnect() {
     return d;
   } catch (e) {
     r.ok = false; r.err = e.message || '연결 실패';
-    render();
+    r.busy = false; r.busyAt = 0;
+    try { render(); } catch (_) { }
+    /* v1.3.1 — 첫 연결이 실패해도 멈추지 않는다: 10초 뒤 스스로 다시 시도하고,
+       폴링을 켜 두어 다음 차례에 회복되면 새 보고가 바로 들어오게 둔다 */
+    try { relayStartPoll(); } catch (_) { }
+    setTimeout(() => { try { if (state && !ui.locked && !(relay().ok)) relayKick('retry').catch(() => { }); } catch (_) { } }, 10000);
     return null;
   } finally {
     relayAutoBusy = false;
