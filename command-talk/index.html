@@ -190,6 +190,8 @@ body.typing .composer{padding-bottom:calc(8px + 0px)}
 .mentionbar .mtag{flex:0 0 auto;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
   background:var(--card2);color:#C8CAD0;border:1px solid var(--line-s)}
 .mentionbar .mtag.all{background:rgba(254,229,0,.10);color:var(--kakao);border-color:rgba(254,229,0,.38)}
+.mentionbar .mtag.go{background:rgba(254,229,0,.14);color:#FEE500;border-color:rgba(254,229,0,.42)}
+.mentionbar .mtdiv{flex:0 0 auto;width:1px;background:var(--line-s);margin:5px 2px}
 .mentionbar .mtag:active{transform:scale(.96)}
 .inputrow{display:flex;gap:8px;align-items:flex-end}
 .inputbox{flex:1;display:flex;align-items:flex-end;gap:6px;background:var(--card2);border:1px solid rgba(255,255,255,.06);
@@ -232,6 +234,10 @@ body.typing .composer{padding-bottom:calc(8px + 0px)}
 .ncard .nm{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F0F0F2}
 .ncard .nm em{font-style:normal;font-weight:600;color:#9FA1A8;font-size:11px;margin-left:3px}
 .ncard .ti{font-size:10.5px;color:var(--dim2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .acc{color:#E8D466;font-weight:700}
+.ncard .duty{display:flex;flex-direction:column;gap:1px;margin-top:3px}
+.ncard .duty span{font-size:10px;color:#B7B9C0;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profilebox{margin-top:9px;padding:9px 10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px}
 .ncard .avatar{width:30px;height:30px;font-size:12px}
 .nord{display:flex;flex-direction:column;flex:0 0 auto;gap:2px}
 .nord button{width:26px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--card2);
@@ -483,26 +489,72 @@ const RECOVERY = {
 
 /* ================= 자동 로그인 (기기 전용 안전 저장소) =================
  * APK: CommandTalkVault (Android Keystore 로 암호화) 에 비밀번호를 보관한다.
- * 웹: 안전 저장소가 없어 저장하지 않고 안내만 한다(공개 웹에 비밀번호를 남기지 않는다). */
+ * 웹: 안전 저장소가 없어 저장하지 않고 안내만 한다(공개 웹에 비밀번호를 남기지 않는다).
+ *
+ * v1.2.1 — '저장했다고 믿는데 실제로는 안 된' 상태를 없앤다.
+ *   · save() 는 저장 직후 반드시 다시 읽어 값이 같을 때만 성공으로 본다(왕복 검증).
+ *   · 실패 사유를 lastErr 에 남겨 설정 화면에 그대로 보여 준다.
+ *   · 시동 때 복호화가 '비밀번호 불일치'가 아닌 이유로 실패하면 저장된 열쇠를 지우지 않는다. */
 const AutoLogin = {
   NAME: 'autologin',
   vault: null,
-  init() { try { this.vault = (window.CommandTalkVault && typeof window.CommandTalkVault.get === 'function') ? window.CommandTalkVault : null; } catch (e) { this.vault = null; } },
+  lastErr: '',
+  lastCheckAt: 0,
+  init() {
+    try { this.vault = (window.CommandTalkVault && typeof window.CommandTalkVault.get === 'function') ? window.CommandTalkVault : null; }
+    catch (e) { this.vault = null; }
+  },
   available() { return !!this.vault; },
   load() {
     let raw = '';
-    if (this.vault) { try { raw = this.vault.get(this.NAME) || ''; } catch (e) { raw = ''; } }
-    if (!raw) return { on: false, pw: '', at: 0 };
-    try { const o = JSON.parse(raw); return { on: !!o.on, pw: String(o.pw || ''), at: o.at || 0 }; }
-    catch (e) { return { on: false, pw: '', at: 0 }; }
+    if (!this.vault) return { on: false, pw: '', at: 0, err: 'no-vault' };
+    try { raw = this.vault.get(this.NAME) || ''; } catch (e) { return { on: false, pw: '', at: 0, err: 'read-failed' }; }
+    if (!raw) return { on: false, pw: '', at: 0, err: '' };
+    try {
+      const o = JSON.parse(raw);
+      return { on: !!o.on, pw: String(o.pw || ''), at: o.at || 0, err: '' };
+    } catch (e) { return { on: false, pw: '', at: 0, err: 'broken' }; }
   },
+  /* 저장 → 곧바로 읽어 확인. 성공했을 때만 true */
   save(pw) {
-    if (!this.vault) return false;
-    try { return String(this.vault.put(this.NAME, JSON.stringify({ on: true, pw: String(pw || ''), at: nowMs() }))) === '1'; }
-    catch (e) { return false; }
+    this.lastErr = '';
+    if (!this.vault) { this.lastErr = 'no-vault'; return false; }
+    const val = String(pw == null ? '' : pw);
+    if (!val) { this.lastErr = 'empty'; return false; }
+    const payload = JSON.stringify({ on: true, pw: val, at: nowMs() });
+    try {
+      const r = String(this.vault.put(this.NAME, payload));
+      if (r !== '1') { this.lastErr = 'store-failed'; return false; }
+    } catch (e) { this.lastErr = 'store-error'; return false; }
+    const back = this.load();
+    this.lastCheckAt = nowMs();
+    if (!back.on || !back.pw || back.pw !== val) { this.lastErr = 'verify-failed'; return false; }
+    return true;
   },
-  clear() { try { if (this.vault) this.vault.remove(this.NAME); } catch (e) { } },
-  enabled() { return this.load().on; }
+  clear() { try { if (this.vault) this.vault.remove(this.NAME); } catch (e) { } this.lastErr = ''; },
+  enabled() { return this.load().on; },
+  at() { return this.load().at || 0; },
+  /* 설정 화면에 보여 줄 한 줄 상태 — 사용자가 '왜 안 되는지'를 바로 안다 */
+  statusText() {
+    if (!this.available()) return 'APK에서 켜집니다 — 공개 웹에는 비밀번호를 남기지 않습니다';
+    const rec = this.load();
+    if (rec.err === 'read-failed' || rec.err === 'broken') return '저장된 열쇠를 읽지 못했습니다 — 다시 저장해 주세요';
+    if (!rec.on || !rec.pw) return '꺼짐 — 다음 실행 때 비밀번호를 묻습니다';
+    return '켜짐 · 이 기기에 저장됨' + (rec.at ? ' · ' + fmtDT(rec.at) : '');
+  },
+  /* 저장소 자체가 동작하는지 즉시 확인(진단) */
+  selfTest() {
+    if (!this.vault) return { ok: false, err: 'no-vault' };
+    let extra = null;
+    try { if (typeof this.vault.diag === 'function') extra = this.vault.diag(); } catch (e) { extra = null; }
+    const probe = '__ct_probe__' + nowMs();
+    let wrote = false;
+    try { wrote = String(this.vault.put('selftest', probe)) === '1'; } catch (e) { wrote = false; }
+    let back = '';
+    try { back = String(this.vault.get('selftest') || ''); } catch (e) { back = ''; }
+    try { this.vault.remove('selftest'); } catch (e) { }
+    return { ok: wrote && back === probe, wrote: wrote, read: back === probe, vault: extra };
+  }
 };
 
 const Store = {
@@ -596,9 +648,26 @@ const AI_KINDS = [
   { k: 'chatgpt', label: '챗GPT', prefix: '챗GPT', mark: 'O', tip: '챗GPT 앱·웹.' },
   { k: 'claude', label: '클로드', prefix: '클로드', mark: 'C', tip: '클로드 앱·웹.' },
   { k: 'hark', label: '하크', prefix: '하크', mark: 'H', tip: '하크 앱.' },
+  { k: 'perplexity', label: '퍼플렉시티', prefix: '퍼플렉시티', mark: 'P', tip: '퍼플렉시티 앱·웹.' },
   { k: 'custom', label: '직접입력', prefix: '', mark: '+', tip: '목록에 없는 AI 앱.' }
 ];
 function kindInfo(k) { return AI_KINDS.find(x => x.k === k) || AI_KINDS[AI_KINDS.length - 1]; }
+
+/* v1.2.1 — '🚀 앱 열기' 대상: 안드로이드 패키지 후보(위에서부터 시도) + 앱이 없을 때 열 웹 주소.
+ * 안드로이드 보안상 다른 앱의 '계정'을 골라 줄 수는 없다. 그래서 계정은 화면에 보여 주고 메모로 남긴다. */
+const AI_APP_TARGETS = {
+  pickle: { label: '피클', pkgs: ['ai.pickle.app', 'com.pickle.app', 'com.mippeul.pickle', 'app.pickle.android'], url: '' },
+  queue: { label: '큐(Cue)', pkgs: ['com.cue.app', 'ai.cue.app', 'com.cueai.app'], url: '' },
+  muse: { label: '뮤즈(Muse)', pkgs: ['com.muse.app', 'ai.muse.app'], url: '' },
+  bui: { label: '부이(Vooy)', pkgs: ['com.vooy.app', 'ai.vooy.app'], url: '' },
+  keyring: { label: '키링', pkgs: ['com.keyring.app', 'ai.keyring.app'], url: '' },
+  gemini: { label: '제미나이', pkgs: ['com.google.android.apps.bard', 'com.google.android.googlequicksearchbox'], url: 'https://gemini.google.com/app' },
+  chatgpt: { label: '챗GPT', pkgs: ['com.openai.chatgpt'], url: 'https://chatgpt.com/' },
+  claude: { label: '클로드', pkgs: ['com.anthropic.claude'], url: 'https://claude.ai/new' },
+  perplexity: { label: '퍼플렉시티', pkgs: ['ai.perplexity.app.android'], url: 'https://www.perplexity.ai/' },
+  hark: { label: '하크', pkgs: ['com.hark.app', 'ai.hark.app'], url: '' },
+  etc: { label: 'AI 앱', pkgs: [], url: '' }
+};
 
 /* 직책은 미리 넣지 않는다 — 지휘관이 ＋ 로 만들고 × 로 지우는 자기 목록(state.roles)만 쓴다. */
 function roleList() {
@@ -691,7 +760,8 @@ function bindRoleBox(scope, getSel, onPick) {
 /* v1.1.3 — 기본 직책 8종(ROLE_CHIPS)은 삭제했다. 직책은 state.roles 에 지휘관이 직접 만든다. */
 
 const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail: 0, cooldownUntil: 0, gate: 'setup', draft: '', addKind: 'pickle', hiddenAt: 0, lastTab: '',
-  autoLogin: true, autoProbe: false, kb: 0, sheetRoleSel: '', pwMem: '', poll: null };
+  autoLogin: true, autoProbe: false, kb: 0, sheetRoleSel: '', pwMem: '', poll: null,
+  silent: false, resuming: false, pwSaved: false };
 let state = null;
 let saveTimer = null;
 
@@ -702,7 +772,7 @@ function defaultState() {
   return {
     v: 2,
     commander: { name: '심상국', title: '회장 / 지휘관' },
-    rooms: [{ id: 'rm_main', name: '전군 지휘본부', created: t }],
+    rooms: [{ id: 'rm_main', name: '지휘본부', created: t }],
     staff: [],                       /* 서버 조직도에서 그대로 채운다 — 미리 채우지 않는다 */
     roles: [],                       /* 지휘관이 직접 만든 직책 목록 — 기본 직책은 넣지 않는다 */
     messages: { rm_main: [] },
@@ -870,12 +940,20 @@ function renderGate(err) {
 }
 function gateErr(m) { const el = $('#gateMsg'); if (el) { el.textContent = m; el.classList.add('bad'); } }
 
-/* 잠금 해제에 성공했을 때 비밀번호를 기기 안전 저장소(Keystore)에 둔다 */
+/* 잠금 해제에 성공했을 때 비밀번호를 기기 안전 저장소(Keystore)에 둔다
+ * v1.2.1 — 저장은 왕복 검증까지 통과해야 성공. 실패하면 사용자에게 바로 알린다(조용한 실패 금지). */
 function rememberPassword(pw) {
   ui.pwMem = String(pw || '');
-  if (ui.autoLogin !== false && AutoLogin.available()) { AutoLogin.save(pw); return true; }
-  AutoLogin.clear();
-  return false;
+  if (ui.autoLogin === false) { AutoLogin.clear(); ui.pwSaved = false; return false; }
+  if (!AutoLogin.available()) { ui.pwSaved = false; return false; }
+  const ok = AutoLogin.save(pw);
+  ui.pwSaved = ok;
+  return ok;
+}
+function warnIfNotSaved() {
+  if (ui.autoLogin === false || !AutoLogin.available()) return;
+  if (ui.pwSaved) return;
+  toast('자동 로그인 저장 실패 — 설정에서 진단해 주세요');
 }
 function hideGate() {
   const body = $('#app');
@@ -898,6 +976,7 @@ async function doSetup() {
     rememberPassword(pw);
     ui.locked = false; ui.gate = 'unlock';
     enterApp(true);
+    warnIfNotSaved();
   } catch (e) {
     btn.disabled = false; btn.textContent = '보안 채널 개설';
     gateErr(e.message || '설정에 실패했습니다');
@@ -920,6 +999,7 @@ async function doUnlock() {
     rememberPassword(pw);
     enterApp(false);
     save();
+    warnIfNotSaved();
   } catch (e) {
     ui.fail++;
     if (ui.fail >= 5) { ui.cooldownUntil = Date.now() + 30000; ui.fail = 0; }
@@ -1025,21 +1105,25 @@ async function openResetSheet() {
 async function tryAutoLogin() {
   const rec = AutoLogin.load();
   if (!rec.on || !rec.pw) return false;
+  let sealed = '';
+  try { sealed = Store.read(); } catch (e) { sealed = ''; }
+  if (!sealed) return false;
   try {
-    const sealed = Store.read();
-    if (!sealed) return false;
     const plain = await CryptoBox.unlock(rec.pw, sealed);
-    const s = JSON.parse(plain);
-    if (!s || !s.commander) return false;
+    const s = JSON.parse(plain || '');
+    if (!s || !s.commander) throw new Error('저장 데이터를 읽을 수 없습니다');
     state = s; migrate();
     state.settings.lastUnlockAt = nowMs();
     ui.locked = false; ui.fail = 0; ui.gate = 'unlock';
-    ui.pwMem = rec.pw;
+    ui.pwMem = rec.pw; ui.pwSaved = true;
     enterApp(false);
     return true;
   } catch (e) {
+    /* v1.2.1 — '비밀번호가 틀렸다'는 확실한 경우에만 저장된 열쇠를 버린다.
+       메모리 부족·저장소 일시 오류로 열쇠를 지워 버리면 그때부터 영영 자동 로그인이 안 된다. */
     const m = String((e && e.message) || '');
-    if (/맞지 않|비밀번호|password/i.test(m)) AutoLogin.clear();
+    if (/맞지 않|비밀번호가 틀/i.test(m)) { AutoLogin.clear(); ui.pwSaved = false; }
+    else { AutoLogin.lastErr = 'open-failed'; }
     return false;
   }
 }
@@ -1057,12 +1141,18 @@ function migrate() {
     screenGuard: !!s.screenGuard,
     lastUnlockAt: s.lastUnlockAt || 0,
     createdAt: s.createdAt || nowMs(),
-    refreshSec: (typeof s.refreshSec === 'number' && s.refreshSec >= 0) ? s.refreshSec : 20
+    refreshSec: (typeof s.refreshSec === 'number' && s.refreshSec >= 0) ? s.refreshSec : 20,
+    /* v1.2.1 — 아침 임무 최신화 기록은 잠금 해제 때도 살려 둔다 */
+    dutyCheckDate: s.dutyCheckDate || '',
+    dutyCheckedAt: s.dutyCheckedAt || 0
   };
   if (!Array.isArray(state.rooms) || !state.rooms.length) state.rooms = d.rooms;
   if (!Array.isArray(state.roles)) state.roles = [];
   state.roles = state.roles.filter(r => typeof r === 'string' && r.trim()).map(r => r.trim());
-  state.rooms = [{ id: 'rm_main', name: (state.rooms[0] && state.rooms[0].name) || '전군 지휘본부', created: (state.rooms[0] && state.rooms[0].created) || nowMs() }];
+  /* v1.2.1 — 방 이름은 '지휘본부' 하나로 통일한다(예전 이름은 옮긴다) */
+  const rn = (state.rooms[0] && state.rooms[0].name) || '';
+  const legacy = rn && /^\s*전군\s*지휘본부\s*$/.test(rn);
+  state.rooms = [{ id: 'rm_main', name: (!rn || legacy) ? '지휘본부' : rn, created: (state.rooms[0] && state.rooms[0].created) || nowMs() }];
   const oldMsgs = (state.messages && (state.messages.rm_main || state.messages[state.rooms[0].id])) || [];
   if (state.v !== 2) {
     /* v1 은 서버 대화가 진짜 기록이다 — 기기 안의 테스트 시드는 버린다 */
@@ -1096,6 +1186,8 @@ function migrate() {
 
 function lockNow(reason) {
   if (ui.locked) return;
+  const auto = (reason === '자동 잠금');
+  const rec = auto && AutoLogin.available() ? AutoLogin.load() : { on: false, pw: '' };
   state = null;
   ui.pwMem = '';
   CryptoBox.forget();
@@ -1105,7 +1197,50 @@ function lockNow(reason) {
   $('#tabbar').innerHTML = '';
   $('#composerHost').innerHTML = '';
   Sheet.close();
+  /* v1.2.1 — '자동 잠금'은 화면만 가린다. 자동 로그인이 켜져 있으면 비밀번호 화면을 띄우지 않고,
+     화면을 다시 볼 때(탭·재진입) 저장된 열쇠로 스스로 풀린다.
+     비밀번호 화면은 지휘관이 직접 🔒 지금 잠금을 눌렀을 때만 나온다. */
+  if (auto && rec.on && rec.pw) { ui.silent = true; renderSilentLock(); return; }
+  ui.silent = false;
   renderGate(reason || '');
+}
+/* 화면만 가린 잠금 — 탭하면 저장된 열쇠로 바로 풀린다 */
+function renderSilentLock() {
+  const body = $('#app');
+  body.querySelectorAll('.gate-wrap').forEach(e => e.remove());
+  const wrap = document.createElement('div');
+  wrap.className = 'gate-wrap';
+  wrap.innerHTML = '<div class="gate">' +
+    '<div class="gate-mark">' + logoSvg(46) + '</div>' +
+    '<div class="gate-name">심톡</div>' +
+    '<div class="gate-latin">SIM TALK</div>' +
+    '<div class="gate-card card" style="text-align:center">' +
+    '<div class="gate-h">🔒 화면 잠김</div>' +
+    '<div class="gate-d" style="margin-bottom:4px">화면을 누르면 저장된 자동 로그인으로 바로 열립니다.<br>' +
+    '<span class="tiny muted">비밀번호를 다시 물으려면 아래를 누르세요.</span></div>' +
+    '<button class="btn primary block" id="silentOpen">바로 열기</button>' +
+    '<button class="gate-link" id="silentPw">비밀번호 입력</button>' +
+    '</div>' +
+    '<div class="gate-foot2">지휘관 외에는 어떤 내용도 볼 수 없습니다</div>' +
+    '</div>';
+  body.appendChild(wrap);
+  const go = () => resumeUnlock();
+  const open = $('#silentOpen'); if (open) open.onclick = go;
+  wrap.onclick = e => { if (e.target === wrap) go(); };
+  const pw = $('#silentPw');
+  if (pw) pw.onclick = () => { ui.silent = false; renderGate(''); };
+}
+/* 저장된 열쇠로 조용히 다시 열기 — 실패하면 비밀번호 화면으로 */
+async function resumeUnlock() {
+  if (!ui.locked || ui.resuming) return;
+  if (!AutoLogin.available() || !AutoLogin.enabled()) { ui.silent = false; renderGate(''); return; }
+  ui.resuming = true;
+  let ok = false;
+  try { ok = await tryAutoLogin(); } catch (e) { ok = false; }
+  ui.resuming = false;
+  if (ok) { ui.silent = false; return; }
+  ui.silent = false;
+  renderGate('자동 로그인으로 열지 못했습니다 — 비밀번호를 입력해 주세요');
 }
 function enterApp(fresh) {
   hideGate();
@@ -1114,6 +1249,8 @@ function enterApp(fresh) {
   if (state.settings.screenGuard) setScreenGuard(true);
   render();
   relayAutoConnect().catch(() => { });
+  /* v1.2.1 — 하루 한 번(오전 5시 이후 첫 진입) 부대원 임무·계정을 서버에서 최신으로 맞춘다 */
+  setTimeout(() => { try { dutyMorningCheck().catch(() => { }); } catch (e) { } }, 1200);
   if (fresh) {
     setTimeout(() => toast(relayBuiltIn() ? '지휘 서버에 자동 연결되었습니다 — + AI 추가로 부대원을 부르세요' : '보안 채널이 개설되었습니다 — APK에서 서버에 자동 연결됩니다'), 500);
   }
@@ -1300,7 +1437,11 @@ function autosizeTa() {
 }
 function mentionHtml() {
   const staff = state.staff;
-  return (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
+  /* v1.2.1 — 급할 때 바로 그 AI 앱으로: 🚀 칩을 앞에 두고 @호명 칩과 구분선으로 나눈다 */
+  const go = staff.map(s => '<button class="mtag go" data-act="launch" data-id="' + s.id + '" title="앱 열기">🚀 ' + esc(mentionLabel(s)) + '</button>').join('');
+  const div = go ? '<span class="mtdiv"></span>' : '';
+  return go + div +
+    (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
     staff.map(s => '<button class="mtag" data-act="mention" data-who="' + esc(mentionLabel(s)) + '">@' + esc(mentionLabel(s)) + '</button>').join('');
 }
 function composerHtml() {
@@ -1440,7 +1581,13 @@ function depthOf(s) {
   return d;
 }
 
-/* ---------- 한 줄(카드 + 서열 + 수정) ---------- */
+/* ---------- 한 줄(카드 + 서열 + 앱 열기 + 수정) ---------- */
+function dutyLines(s) {
+  const raw = String((s && s.duty) || '').trim();
+  if (!raw) return '';
+  const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 5);
+  return '<div class="duty">' + lines.map(l => '<span>' + esc(l) + '</span>').join('') + '</div>';
+}
 function orgNodeHtml(s, map, idx, total) {
   const k = kindInfo(s.kind);
   const badge = s.called
@@ -1453,12 +1600,15 @@ function orgNodeHtml(s, map, idx, total) {
     '<div class="avatar">' + esc(k.mark) + '</div>' +
     '<div style="flex:1;min-width:0">' +
     '<div class="nm">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em></div>' +
-    '<div class="ti">' + esc(k.label) + (s.called ? ' · 호명 대기' : '') + '</div>' +
+    '<div class="ti">' + esc(k.label) + (s.called ? ' · 호명 대기' : '') +
+    (s.account ? ' · <b class="acc">' + esc(s.account) + '</b>' : '') + '</div>' +
+    dutyLines(s) +
     '</div>' + badge + '</button>' +
     '<div class="nord">' +
     '<button data-act="node-up" data-id="' + s.id + '" title="위로"' + upDis + '>▲</button>' +
     '<button data-act="node-down" data-id="' + s.id + '" title="아래로"' + dnDis + '>▼</button>' +
     '</div>' +
+    '<button class="ninv2" data-act="launch" data-id="' + s.id + '" title="앱 열기">🚀</button>' +
     '<button class="ninv" data-act="node-open" data-id="' + s.id + '" title="직책·서열 수정">✏️</button>' +
     '</div>';
 }
@@ -1541,11 +1691,22 @@ function openNodeSheet(s) {
     '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' <span style="font-weight:600;color:#9A9BA2;font-size:12px">' + esc(s.name) + '</span></div>' +
     '<div class="tiny muted" style="margin-top:2px">' + esc(k.label) + ' · 직속 상관 <b style="color:#E8E8EA">' + esc(staffSuperiorLabel(s)) + '</b>' +
     (s.called ? ' · 🔔 호명 대기' : '') + '</div></div></div></div>' +
+    (s.account || s.duty ? '<div class="profilebox">' +
+      (s.account ? '<div class="row" style="gap:6px;align-items:center"><span class="chip gray" style="padding:1px 7px;font-size:9.5px">계정</span><b style="font-size:11.5px;color:#E8E8EA">' + esc(s.account) + '</b></div>' : '') +
+      (s.duty ? '<div style="margin-top:6px"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:3px">담당 임무</div>' +
+        String(s.duty).split(/\r?\n/).map(x => x.trim()).filter(Boolean).map(x => '<div class="tiny" style="color:#DCDDE1;line-height:1.65">' + esc(x) + '</div>').join('') + '</div>' : '') +
+      '</div>' : '') +
     '<div class="field" style="margin-top:10px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
     '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="직책을 쓰거나 아래에서 고르세요"></div>' +
     '<div style="margin:-2px 0 10px">' + roleBoxHtml(s.title || '') + '</div>' +
     '<div class="field" style="border-top:1px solid var(--line)"><label>이름 (같은 AI를 여러 개 쓸 때 구분)</label>' +
     '<input id="ndName" value="' + esc(s.name || '') + '" placeholder="예: 피클1"></div>' +
+    '<div class="field"><label>사용 계정 (선택) — 어느 계정으로 이 AI에 들어가는지</label>' +
+    '<input id="ndAcc" value="' + esc(s.account || '') + '" placeholder="예: simsangguk@gmail.com"></div>' +
+    '<div class="field"><label>담당 임무 (선택) — 한 줄에 하나씩</label>' +
+    '<textarea id="ndDuty" rows="4" style="width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1" placeholder="* 네이버 블로그 소통의 살림 (계정: ...)&#10;* 유튜브 채널 운영&#10;* 릴스 제작">' + esc(s.duty || '') + '</textarea></div>' +
+    '<div class="field"><label>앱 패키지 (선택) — 🚀 앱 열기가 다른 앱을 못 찾을 때</label>' +
+    '<input id="ndPkg" value="' + esc(s.appPkg || '') + '" placeholder="예: com.google.android.apps.bard"></div>' +
     '<div class="pad" style="padding:12px 0 0"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:7px">직속 상관 — 누구 밑으로 넣을지</div>' +
     '<div class="pickbox" id="ndSup" data-sel="' + esc(s.parentId || '') + '">' + superiorPickerHtml(s.parentId || '', s.relayId) + '</div></div>' +
     '<div class="pad" style="padding:12px 0 0"><div class="row"><div class="tiny" style="font-weight:800;color:var(--dim);flex:1">서열 — 같은 상관 아래 순서 <b id="ndPos" style="color:#FEE500">' + pos + '</b></div>' +
@@ -1555,6 +1716,7 @@ function openNodeSheet(s) {
     title: '✏️ 직책·서열 · ' + (s.title || s.name),
     body,
     footer: '<button class="btn ghost" style="flex:0 0 auto;color:#F7A3A3" id="ndDel">🗑</button>' +
+      '<button class="btn" style="flex:0 0 auto" id="ndLaunch">🚀</button>' +
       '<button class="btn" style="flex:1" id="ndInvite">📋 초대 문구</button>' +
       '<button class="btn primary" style="flex:1.2" id="ndSave">저장 · 즉시 전환</button>',
     onMount(root) {
@@ -1578,9 +1740,13 @@ function openNodeSheet(s) {
         const role = ($('#ndRole', root).value || '').trim();
         const name = ($('#ndName', root).value || '').trim() || s.name;
         const sup = $('#ndSup', root) ? ($('#ndSup', root).getAttribute('data-sel') || '') : '';
+        const acc = ($('#ndAcc', root).value || '').trim();
+        const duty = ($('#ndDuty', root).value || '').replace(/\r/g, '').trim();
+        const pkg = ($('#ndPkg', root).value || '').trim();
         if (!role) { toast('직책을 입력하거나 칩을 골라 주세요'); return; }
         const btn = $('#ndSave', root); btn.disabled = true; btn.textContent = '저장 중…';
-        const res = await saveMemberEdit(s, name, role, sup);
+        s.appPkg = pkg;
+        const res = await saveMemberEdit(s, name, role, sup, acc, duty);
         btn.disabled = false; btn.textContent = '저장 · 즉시 전환';
         if (res && res.ok) {
           addRole(role); Sheet.close(); render();
@@ -1593,27 +1759,31 @@ function openNodeSheet(s) {
         if (!relayReady()) { toast('서버에 연결되면 초대 문구를 만들 수 있습니다'); return; }
         showTicket(s, relayBase() + '/j/' + s.relayToken, s.kind);
       };
+      const lq = $('#ndLaunch', root);
+      if (lq) lq.onclick = () => { Sheet.close(); launchAiApp(s); };
       $('#ndDel', root).onclick = () => { Sheet.close(); delMember(s); };
     }
   });
 }
 
-/* 직책·이름·직속 상관 변경 → 로컬 반영 + 서버 members/update + 전환 명령 */
-async function saveMemberEdit(s, name, role, parentId) {
+/* 직책·이름·직속 상관·계정·담당 임무 변경 → 로컬 반영 + 서버 members/update + 전환 명령 */
+async function saveMemberEdit(s, name, role, parentId, account, duty) {
   const oldRole = s.title || '';
   const oldName = s.name || '';
   const oldSup = s.parentId || '';
   const sup = (parentId === undefined) ? oldSup : (parentId || '');
+  const acc = (account === undefined) ? (s.account || '') : account;
+  const dty = (duty === undefined) ? (s.duty || '') : duty;
   if (!relayReady() || !s.relayId) {
-    s.name = name; s.title = role; s.parentId = sup; save();
+    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty; save();
     toast('서버 미연결 — 이 기기에만 저장했습니다');
     return { ok: true };
   }
   try {
     const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/update',
-      { id: s.relayId, name, role, kind: s.kind || 'etc', superior: sup }, masterHeaders());
+      { id: s.relayId, name, role, kind: s.kind || 'etc', superior: sup, account: acc, duty: dty }, masterHeaders());
     if (!d || !d.ok) throw new Error((d && d.error) || '서버 반영 실패');
-    s.name = name; s.title = role; s.parentId = sup;
+    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty;
     save();
     if (oldRole !== role || oldName !== name) {
       await relaySendOrder('[직책 변경] ' + name + ': 이전 직책「' + (oldRole || '없음') + '」 → 새 직책「' + role + '」. '
@@ -1626,7 +1796,7 @@ async function saveMemberEdit(s, name, role, parentId) {
     }
     await relayPull(true).catch(() => { });
     const m = (state.relayMembers || []).find(x => x.id === s.relayId);
-    if (m) { m.name = name; m.role = role; m.superior = sup; }
+    if (m) { m.name = name; m.role = role; m.superior = sup; m.account = acc; m.duty = dty; }
     return { ok: true, fixed: d.fixed || null };
   } catch (e) {
     return { ok: false, error: '저장 실패: ' + e.message };
@@ -1714,10 +1884,14 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">화면 캡처 차단</div><div class="sd">' + (AutoLogin.available() ? '다른 앱이 화면을 읽지 못하게 막습니다' : 'APK에서 켜집니다') + '</div></div>' +
     '<div class="sw' + (state.settings.screenGuard ? ' on' : '') + '" data-act="screen-guard"><i></i></div></div>' +
     '<div class="setrow"><div class="sl"><div class="sn">자동 로그인</div>' +
-    '<div class="sd">' + (AutoLogin.available()
-      ? (AutoLogin.enabled() ? '이 기기에 비밀번호가 저장돼 있어 다음 실행 때 바로 열립니다' : '꺼짐 — 다음 실행 때 비밀번호를 묻습니다')
-      : 'APK에서 켜집니다 — 공개 웹에는 비밀번호를 남기지 않습니다') + '</div></div>' +
+    '<div class="sd">' + esc(AutoLogin.statusText()) + '</div></div>' +
     '<div class="sw' + (AutoLogin.enabled() ? ' on' : '') + '" data-act="autologin"><i></i></div></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">자동 로그인 진단</div>' +
+    '<div class="sd">' + (AutoLogin.available() ? '기기 안전 저장소에 저장되는지 바로 확인합니다' : 'APK에서만 확인됩니다') + '</div></div>' +
+    '<button class="btn sm" data-act="autologin-test">지금 확인</button></div>' +
+    (AutoLogin.available() && !AutoLogin.enabled() && ui.pwMem ?
+      '<div class="setrow"><div class="sl"><div class="sn">지금 저장</div><div class="sd">지금 입력한 비밀번호로 자동 로그인을 바로 켭니다</div></div>' +
+      '<button class="btn sm primary" data-act="autologin-save">저장</button></div>' : '') +
     '<div class="setrow"><div class="sl"><div class="sn">복구 휴대폰 번호</div>' +
     '<div class="sd">비밀번호를 잃으면 이 번호로만 다시 만듭니다</div></div>' +
     '<span class="chip gold">' + esc(RECOVERY.phoneText()) + ' 고정</span></div>' +
@@ -1728,10 +1902,13 @@ function settingsHtml() {
     '<div class="sd">' + esc(host) + ' · 방 ' + esc(r.roomId) + '</div></div><span class="chip ' + stChip + '">' + stTxt + '</span></div>' +
     '<div class="setrow"><div class="sl"><div class="sn">부대원</div><div class="sd">' + state.staff.length + '명 · 호명 대기 ' + state.staff.filter(s => s.called).length + '명</div></div>' +
     '<button class="btn sm" data-act="status-refresh">지금 확인</button></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">부대원 임무·계정 최신화</div><div class="sd">매일 아침 5시 이후 한 번 자동으로 맞춥니다' +
+    (state.settings.dutyCheckedAt ? ' · 마지막 ' + fmtDT(state.settings.dutyCheckedAt) : '') + '</div></div>' +
+    '<button class="btn sm" data-act="duty-refresh">지금</button></div>' +
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.1 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -1796,15 +1973,45 @@ function onAct(e) {
       if (!AutoLogin.available()) { toast('자동 로그인은 APK에서 켜집니다'); break; }
       const on = AutoLogin.enabled();
       if (on) {
-        AutoLogin.clear(); ui.autoLogin = false;
+        AutoLogin.clear(); ui.autoLogin = false; ui.pwSaved = false;
         toast('자동 로그인 OFF — 다음 실행 때 비밀번호를 묻습니다');
       } else {
         ui.autoLogin = true;
         const pw = ui.pwMem || '';
-        if (pw) { AutoLogin.save(pw); toast('자동 로그인 ON — 다음부터 바로 열립니다'); }
+        if (pw && AutoLogin.save(pw)) { ui.pwSaved = true; toast('자동 로그인 ON — 다음부터 바로 열립니다'); }
+        else if (pw) { toast('저장 실패 — 아래 진단을 눌러 원인을 확인해 주세요'); }
         else { toast('자동 로그인 ON — 한 번 더 잠금 해제하면 저장됩니다'); }
       }
       openSettingsSheet();
+      break;
+    }
+    /* v1.2.1 — 저장된 열쇠를 다시 저장 / 저장소 진단 */
+    case 'autologin-save': {
+      const pw = ui.pwMem || '';
+      if (!pw) { toast('먼저 잠금을 한 번 풀어 주세요'); break; }
+      ui.autoLogin = true;
+      if (AutoLogin.save(pw)) { ui.pwSaved = true; toast('자동 로그인 저장됨 — 다음부터 바로 열립니다'); }
+      else toast('저장 실패: ' + (AutoLogin.lastErr || '원인 미상'));
+      openSettingsSheet();
+      break;
+    }
+    case 'autologin-test': {
+      const r = AutoLogin.selfTest();
+      Sheet.open({
+        title: '🔐 자동 로그인 진단',
+        body: '<div class="card" style="padding:13px">' +
+          '<div style="font-size:14px;font-weight:900;color:' + (r.ok ? '#7EE0A8' : '#F7A3A3') + '">' + (r.ok ? '✅ 저장소 정상' : '⚠️ 저장소에 저장되지 않습니다') + '</div>' +
+          '<div class="tiny muted" style="margin-top:8px;line-height:1.8">' +
+          '저장 시도: <b>' + (r.wrote ? '성공' : '실패') + '</b><br>' +
+          '다시 읽기: <b>' + (r.read ? '일치' : '실패') + '</b><br>' +
+          '현재 상태: <b>' + esc(AutoLogin.statusText()) + '</b><br>' +
+          '마지막 오류: <b>' + esc(AutoLogin.lastErr || '없음') + '</b>' +
+          (r.vault ? '<br>보관소: <b>' + esc(typeof r.vault === 'string' ? r.vault : JSON.stringify(r.vault)) + '</b>' : '') +
+          '</div></div>' +
+          '<div class="tiny muted" style="padding:8px 4px;line-height:1.7">기기가 잠금 화면·보안 정책을 바꾸면 키가 무효가 될 수 있습니다. ' +
+          '그때는 <b>지금 확인</b>을 다시 눌러 주세요 — 앱이 키를 새로 만들고 비밀번호를 다시 저장합니다.</div>',
+        footer: '<button class="btn primary block" data-sc>확인</button>'
+      });
       break;
     }
     case 'pw-change': openPwChange(); break;
@@ -1850,6 +2057,9 @@ function onAct(e) {
     })(); break;
     case 'relay-pull': (async () => { try { const got = await relayPull(true); render(); toast('새 보고 ' + (got ? got.length : 0) + '건'); } catch (e) { toast('서버 연결 실패: ' + e.message); } })(); break;
     case 'mention': appendMention(el.getAttribute('data-who')); break;
+    /* v1.2.1 — 🚀 앱 열기: 지시를 복사하고 그 AI 앱(없으면 웹)을 바로 띄운다 */
+    case 'launch': launchAiApp(staffById(id)); break;
+    case 'duty-refresh': (async () => { await dutyMorningCheck(true); })(); break;
     case 'send': doSend(); break;
     case 'node-open': openNodeSheet(staffById(id)); break;
     case 'node-up': (async () => {
@@ -1910,8 +2120,17 @@ function bindGlobal() {
     } else {
       if (!ui.locked && state && state.settings.autoLockSec > 0 && ui.hiddenAt && (Date.now() - ui.hiddenAt) >= state.settings.autoLockSec * 1000) lockNow('자동 잠금');
       ui.hiddenAt = 0;
+      /* v1.2.1 — 흐리게 잠긴 화면이면 돌아오는 순간 저장된 열쇠로 스스로 풀린다 */
+      if (ui.locked && ui.silent) resumeUnlock();
+      if (!ui.locked) dutyMorningCheck();
     }
   });
+  /* v1.2.1 — 흐리게 잠긴 화면은 '화면을 누르면' 바로 열린다(버튼·입력란 제외) */
+  document.addEventListener('pointerdown', e => {
+    if (!ui.silent || !ui.locked || ui.resuming) return;
+    try { if (e.target.closest('button, a, input, textarea')) return; } catch (err) { }
+    resumeUnlock();
+  }, true);
   setInterval(() => {
     if (ui.locked || !state) return;
     const sec = state.settings.autoLockSec || 0;
@@ -2031,6 +2250,8 @@ function relayApplyRoster(members) {
     s.title = m.role || '';
     s.kind = m.kind || s.kind || 'etc';
     s.note = m.note || '';
+    s.account = m.account || '';        /* v1.4.0 — 어느 계정으로 그 AI 앱에 들어가는지 */
+    s.duty = m.duty || '';              /* v1.4.0 — 담당 임무 목록(줄바꿈) */
     s.parentId = m.superior || '';          /* '' = 지휘관 직속 */
     s.order = m.sortOrder || 0;             /* 같은 상관 아래 서열 */
     s.lastRead = m.lastRead || 0;
@@ -2051,7 +2272,20 @@ async function relayTest() {
   const d = await relayJson('GET', '/api/room/' + encodeURIComponent(r.roomId) + '/info', null, masterHeaders());
   if (!d || !d.ok) throw new Error((d && d.error) || '연결 실패');
   r.ok = true; r.err = ''; r.lastAt = nowMs();
+  applyServerRoomName(d.room);
   return d;
+}
+/* v1.2.1 — 서버가 가진 방 이름을 화면 이름으로 맞춘다(서버가 진짜 이름) */
+function applyServerRoomName(room) {
+  try {
+    const nm = room && String(room.name || '').trim();
+    if (!nm || !state || !state.rooms || !state.rooms.length) return false;
+    if (state.rooms[0].name === nm) return false;
+    state.rooms[0].name = nm;
+    save();
+    if (!ui.locked) render();
+    return true;
+  } catch (e) { return false; }
 }
 async function relayPull(force) {
   const r = relay();
@@ -2075,6 +2309,7 @@ async function relayPull(force) {
     if (state.relayMsgs.length > 400) state.relayMsgs = state.relayMsgs.slice(-400);
     if (d.lastId) { r.since = d.lastId; r.lastId = d.lastId; }
     if (d.members) relayApplyRoster(d.members);
+    if (d.room) applyServerRoomName(d.room);
     r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false;
     save();
     return fresh;
@@ -2286,7 +2521,7 @@ function inviteText(staff, joinUrl, kind) {
   const role = staff.title || name;
   const room = relay().roomId;
   const token = staff.relayToken || '';
-  const roomName = (currentRoom() || { name: '전군 지휘본부' }).name;
+  const roomName = (currentRoom() || { name: '지휘본부' }).name;
   const cmd = state.commander.name + ' ' + state.commander.title;
   const sup = staffSuperiorLabel(staff);
   const L = [];
@@ -2294,6 +2529,8 @@ function inviteText(staff, joinUrl, kind) {
   L.push('지휘관: ' + cmd + ' / 방: ' + roomName);
   L.push('너의 직책: 「' + role + '」 · 이름: 「' + name + '」');
   L.push('직속 상관: ' + sup);
+  if (staff.account) L.push('사용 계정: ' + staff.account);
+  if (staff.duty) L.push('담당 임무: ' + String(staff.duty).split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(' / '));
   L.push('');
   L.push('지금부터 너는 이 방의 ' + role + ' ' + name + '이다.');
   L.push('네가 원래 알고 있던 이름(흰둥이·피클·챗GPT 등)은 잊어라. 모든 답과 보고는 반드시 "[' + role + ']" 머리말로 시작하고,');
@@ -2350,6 +2587,95 @@ function showTicket(staff, joinUrl, kind, opts) {
       };
     }
   });
+}
+
+/* ================= v1.2.1 · 🚀 앱 열기 (급할 때 바로 그 AI 앱으로) =================
+ * 안드로이드 보안상 다른 앱의 '계정'을 골라 줄 수는 없다(앱 실행까지가 한계).
+ * 그래서 ① 지휘관의 최근 지시(또는 호명 내용)를 클립보드에 넣고 ② 계정을 화면에 띄운 뒤
+ * ③ 그 AI 앱을 바로 띄운다. 앱이 없으면 웹 주소로 넘긴다. */
+function appTargetOf(s) {
+  const k = (s && s.kind) || 'etc';
+  const base = AI_APP_TARGETS[k] || AI_APP_TARGETS.etc;
+  const out = { label: base.label, pkgs: (base.pkgs || []).slice(), url: base.url || '' };
+  if (s && s.appPkg) out.pkgs.unshift(String(s.appPkg).trim());
+  if (s && s.appUrl) out.url = String(s.appUrl).trim();
+  return out;
+}
+/* 방금 지휘관이 보낸 지시 → 없으면 호명 → 없으면 초대/확인 안내 */
+function launchMemo(s) {
+  const mine = (state.relayMsgs || []).filter(m => isMine(m) && String(m.text || '').trim());
+  const last = mine.length ? String(mine[mine.length - 1].text).trim() : '';
+  const call = (s && s.calls && s.calls.length) ? String(s.calls[s.calls.length - 1].text || '').trim() : '';
+  const room = (currentRoom() || { name: '지휘본부' }).name;
+  const head = '[' + room + '] ' + (s ? (s.title || '') + ' ' + (s.name || '') : '').trim();
+  const body = call || last;
+  if (body) return head + '\n지휘관 지시: ' + body + '\n\n→ 확인 즉시 심톡에 보고하라.';
+  return head + '\n→ 심톡에 접속해 새 지시·호명을 확인하고, 없으면 아무것도 올리지 마라.';
+}
+async function launchAiApp(s) {
+  const t = appTargetOf(s);
+  const memo = launchMemo(s);
+  const copied = await copyText(memo);
+  const who = s ? ((s.title || '') + ' ' + (s.name || '')).trim() : t.label;
+  const acc = (s && s.account) ? String(s.account).trim() : '';
+  /* 네이티브 브리지(APK) — 패키지 실행 → 없으면 웹 */
+  let res = null;
+  try {
+    if (window.CommandTalkLaunch && typeof window.CommandTalkLaunch.open === 'function') {
+      res = JSON.parse(window.CommandTalkLaunch.open((s && s.kind) || 'etc', JSON.stringify(t.pkgs), t.url, acc) || '{}');
+    }
+  } catch (e) { res = null; }
+  if (res && res.ok) {
+    toast('🚀 ' + who + (acc ? ' · 계정 ' + acc : '') + ' 앱을 열었습니다' + (copied ? ' · 지시 복사됨' : ''));
+    return true;
+  }
+  /* 웹/PC — 주소가 있으면 새 창 */
+  if (!res && t.url) { try { window.open(t.url, '_blank'); } catch (e) { } toast('🌐 ' + t.label + ' 웹을 열었습니다' + (copied ? ' · 지시 복사됨' : '')); return true; }
+  if (!window.CommandTalkLaunch) {
+    if (t.url) { try { window.open(t.url, '_blank'); } catch (e) { } toast('🌐 ' + t.label + ' 웹으로 엽니다' + (copied ? ' · 지시 복사됨' : '')); return true; }
+    toast('앱 실행은 APK에서 됩니다 · 지시는 복사해 두었습니다');
+    return false;
+  }
+  Sheet.open({
+    title: '🚀 앱을 찾지 못했습니다',
+    body: '<div class="card" style="padding:13px"><div style="font-size:14px;font-weight:800">' + esc(who) + ' 앱이 이 폰에 없습니다</div>' +
+      '<div class="tiny muted" style="margin-top:7px;line-height:1.7">지시 문구는 이미 복사해 두었습니다. 앱을 설치한 뒤 다시 눌러 주세요.<br>' +
+      '앱 이름이 다르면 <b>✏️ 직책·서열</b>에서 <b>앱 패키지</b>를 직접 적어 두면 정확히 열립니다.</div></div>',
+    footer: '<button class="btn primary block" data-sc>확인</button>'
+  });
+  return false;
+}
+function launchSheet(s) { if (s) { launchAiApp(s); } }
+
+/* ================= v1.2.1 · 아침 임무 최신화 =================
+ * 하루 한 번(05시 이후 첫 실행/복귀) 서버에서 부대원 프로필(계정·담당 임무)을 다시 받아 화면을 맞춘다. */
+function kstDateKey(t) {
+  try {
+    const d = new Date(t);
+    const k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + '-' + (k.getUTCMonth() + 1) + '-' + k.getUTCDate();
+  } catch (e) { return ''; }
+}
+async function dutyMorningCheck(force) {
+  if (!state || ui.locked || !relayReady()) return false;
+  const now = nowMs();
+  const hour = new Date(now + 9 * 3600 * 1000).getUTCHours();
+  const today = kstDateKey(now);
+  const last = state.settings.dutyCheckedAt || 0;
+  if (!force) {
+    if (state.settings.dutyCheckDate === today) return false;
+    if (hour < 5) return false;
+  }
+  try {
+    await relayPull(true);
+    state.settings.dutyCheckDate = today;
+    state.settings.dutyCheckedAt = now;
+    save();
+    if (ui.tab === 'org' || ui.tab === 'chat') render();
+    const n = (state.staff || []).filter(s => s.duty).length;
+    if (force) toast('임무 최신화 완료 · 담당 임무 ' + n + '명');
+    return true;
+  } catch (e) { return false; }
 }
 
 </script>
