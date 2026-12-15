@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-/* ===== 심톡 v1.2.0 — 완전 블랙 · 카카오톡 다크 테마 ===== */
+/* ===== 심톡 v1.3.1 — 완전 블랙 · 카카오톡 다크 테마 ===== */
 :root{
   color-scheme:dark;
   /* 바탕 */
@@ -220,21 +220,45 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .send:active{transform:scale(.95);background:var(--kakao-d)}
 .send svg{width:20px;height:20px;stroke:#141400;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ===== v1.3.0 · 프로필 배지 (직책 + AI 종류 · 지휘관 SIM) =====
-   한 글자 동그라미 대신 직책과 AI 를 두 줄로 보여 준다. 다크 카톡 바탕에서 또렷하게 읽힌다. */
+/* ===== v1.3.1 · 카톡 프로필 (AI 종류별 그라데이션 스퀴클 + 아래 직책) =====
+   카톡 프로필 사진처럼 보이게: 테두리 14px 둥근 네모 안에 AI 표식, 그 아래 직책.
+   지휘관(내) 말풍선에는 달지 않는다 — 노란 말풍선·시간·안읽음 숫자만 남는다. */
+.pf{flex:0 0 auto;width:52px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pf .ava{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(160deg,#4A4A52,#26262B);border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 5px rgba(0,0,0,.45)}
+.pf .mk{font-size:18px;font-weight:900;color:#fff;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pf .cap{font-size:9px;font-weight:800;color:#C2C4CB;line-height:1.25;max-width:52px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* AI 종류별 색 — 피클 초록·청록, 뮤즈 보라·남색, 큐 하늘, 제미나이 호박·파랑, 키링 슬레이트 … */
+.pf.kd-pickle .ava{background:linear-gradient(155deg,#4AE5B4 0%,#12947A 100%)}
+.pf.kd-muse .ava{background:linear-gradient(155deg,#A78BFA 0%,#4F46E5 100%)}
+.pf.kd-queue .ava{background:linear-gradient(155deg,#5CC8FF 0%,#1B7FD6 100%)}
+.pf.kd-gemini .ava{background:linear-gradient(155deg,#FFD166 0%,#F59E0B 46%,#3B82F6 100%)}
+.pf.kd-keyring .ava{background:linear-gradient(155deg,#A8B6C8 0%,#475569 100%)}
+.pf.kd-bui .ava{background:linear-gradient(155deg,#F9A8D4 0%,#BE185D 100%)}
+.pf.kd-chatgpt .ava{background:linear-gradient(155deg,#34D399 0%,#0B6E56 100%)}
+.pf.kd-claude .ava{background:linear-gradient(155deg,#EFA387 0%,#A24A2F 100%)}
+.pf.kd-hark .ava{background:linear-gradient(155deg,#C4B5FD 0%,#6D28D9 100%)}
+.pf.kd-perplexity .ava{background:linear-gradient(155deg,#67E8F9 0%,#0E7490 100%)}
+.pf.kd-custom .ava{background:linear-gradient(155deg,#6B7280 0%,#374151 100%)}
+.pf.sm{width:44px}
+.pf.sm .ava{width:40px;height:40px;border-radius:13px}
+.pf.sm .mk{font-size:16px}
+.msg .pf{margin-top:1px}
+/* 이어 말한 줄(묶음 두 번째부터): 프로필·이름 없이 첫 말풍선 아래로 붙인다 */
+.msg.cont{padding-left:59px;margin-top:-3px}
+.msg.cont .swip{left:46px}
+.whoc{display:flex;gap:5px;align-items:center;padding-left:2px;min-height:0}
+.whoc .rbtn{opacity:.28}
+.msg.cont .body{max-width:calc(100% - 76px)}
+
+/* 지휘관 SIM 배지 — 조직도 최상급·설정에만 */
 .pbg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:0 0 auto;
-  min-width:52px;max-width:64px;padding:4px 5px;border-radius:11px;
-  background:linear-gradient(165deg,#33333A,#1C1C20);border:1px solid rgba(255,255,255,.16);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5);line-height:1.05}
-.pbg .r{font-size:10px;font-weight:900;color:#FFE95C;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pbg .k{font-size:9px;font-weight:800;color:#E9EAEE;background:rgba(255,255,255,.12);border-radius:5px;padding:1px 4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.pbg.sim{background:linear-gradient(165deg,#FEE500,#D9C200);border-color:#FFEF7A;min-width:46px}
-.pbg.sim .r{color:#1A1A00;font-size:13px;letter-spacing:.06em}
-.pbg.sim .k{background:rgba(0,0,0,.16);color:#2A2A00}
-.pbg.sm{min-width:44px;max-width:56px;padding:3px 4px;border-radius:9px}
-.pbg.sm .r{font-size:9px}.pbg.sm .k{font-size:8px;padding:0 3px}
-.msg .pbg{margin-top:1px}
-.msg.me .pbg{order:0}
+  min-width:46px;max-width:64px;padding:4px 5px;border-radius:11px;
+  background:linear-gradient(165deg,#FEE500,#D9C200);border:1px solid #FFEF7A;line-height:1.05}
+.pbg .r{font-size:13px;font-weight:900;color:#1A1A00;letter-spacing:.06em}
+.pbg .k{font-size:9px;font-weight:800;color:#2A2A00;background:rgba(0,0,0,.16);border-radius:5px;padding:1px 4px;white-space:nowrap}
 
 /* ===== v1.3.0 · 통합 상황판 배너 (채팅 상단 · 접기/퍼기) ===== */
 .sbwrap{position:sticky;top:0;z-index:12;padding:8px 12px 7px;background:var(--bg);border-bottom:1px solid rgba(255,255,255,.05)}
@@ -1566,17 +1590,29 @@ function richText(text, mine) {
   out += esc(raw.slice(last));
   return out;
 }
-/* ---------- v1.3.0 · 프로필 배지 (직책 + AI 종류 · 지휘관 SIM) ---------- */
-function kindShortOf(kind) {
-  const k = kindInfo(kind);
-  return String(k.label || '').replace(/\([^)]*\)/g, '').trim() || 'AI';
+/* ---------- v1.3.1 · 카톡 프로필 ----------
+   AI 는 종류별 색 그라데이션을 준 스퀴클(테두리 14px) 안에 AI 표식을 넣고, 그 아래에 직책을 적는다.
+   카톡 프로필 사진 + 이름처럼 보이게 하려는 것이고, 지휘관(내) 말풍선에는 프로필을 달지 않는다. */
+function kdCls(kind) {
+  const k = String(kind || '').trim();
+  return 'kd-' + (AI_KINDS.some(x => x.k === k) ? k : 'etc');
 }
+/* 말풍선 왼쪽 프로필: 스퀴클 + 아래 직책 캡션 */
+function avaHtml(kind, role, name, cap) {
+  const k = kindInfo(kind || '');
+  const r = String(role || '').trim();
+  const n = String(name || '').trim();
+  const label = cap === false ? '' : (r || n);
+  return '<div class="pf ' + kdCls(kind) + '" title="' + esc([r, n].filter(Boolean).join(' · ')) + '">' +
+    '<div class="ava"><span class="mk">' + esc(k.mark) + '</span></div>' +
+    (label ? '<div class="cap">' + esc(label.length > 6 ? label.slice(0, 6) : label) + '</div>' : '') + '</div>';
+}
+/* 조직도·상황판 카드용: 캡션 없이 스퀴클만(직책은 카드가 이미 적는다) */
 function pbgHtml(role, kind, cls) {
+  const k = kindInfo(kind || '');
   const r = String(role || '').trim() || '부대원';
-  const k = kindShortOf(kind);
-  return '<div class="pbg' + (cls ? ' ' + cls : '') + '" title="' + esc(r + ' · ' + k) + '">' +
-    '<span class="r">' + esc(r.length > 6 ? r.slice(0, 6) : r) + '</span>' +
-    '<span class="k">' + esc(k) + '</span></div>';
+  return '<div class="pf ' + (cls ? cls + ' ' : '') + kdCls(kind) + '" title="' + esc(r + ' · ' + k.label) + '">' +
+    '<div class="ava"><span class="mk">' + esc(k.mark) + '</span></div></div>';
 }
 function simBadgeHtml(cls) {
   return '<div class="pbg sim' + (cls ? ' ' + cls : '') + '" title="지휘관 SIM"><span class="r">SIM</span><span class="k">지휘관</span></div>';
@@ -1597,21 +1633,27 @@ function msgAttr(m) {
     ' data-author="' + esc(m.author || (m.from === 'me' ? 'SIM' : '')) + '"' +
     ' data-role="' + esc(m.role || '') + '"';
 }
+/* 내 말풍선: 카톡처럼 노란 말풍선 + 시간·안읽음 숫자만. 프로필(SIM)은 조직도·상황판·설정에만 남긴다. */
 function meBubbleHtml(text, ts, un, pending, m) {
   m = m || {};
-  return '<div class="msg me' + (pending ? ' pending' : '') + '"' + msgAttr(m) + '>' +
+  return '<div class="msg me' + (pending ? ' pending' : '') + '"' + msgAttr(m) + ' data-grp="1">' +
     '<span class="swip">↩</span>' +
     '<div class="body">' +
     '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
-    '</div>' + simBadgeHtml('sm') + '</div>';
+    '</div></div>';
 }
-function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind) {
+/* v1.3.1 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 프로필·이름을 단다. */
+function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
   m = m || {};
-  return '<div class="msg"' + msgAttr(m) + '><span class="swip">↩</span>' +
-    pbgHtml(role || name || mark, kind || '') +
-    '<div class="body"><div class="who"><span class="t">' + esc(role || '') + '</span>' +
-    (name && name !== role ? '<span>' + esc(name) + '</span>' : '') + (chips || '') +
-    '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button></div>' +
+  const cont = first === false;
+  const rbtn = '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button>';
+  return '<div class="msg' + (cont ? ' cont' : '') + '"' + msgAttr(m) + ' data-grp="' + (cont ? '0' : '1') + '">' +
+    '<span class="swip">↩</span>' +
+    (cont ? '' : avaHtml(kind || '', role || '', name || '', true)) +
+    '<div class="body">' +
+    (cont
+      ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
+      : '<div class="who"><span class="t">' + esc(name || role || '') + '</span>' + (chips || '') + rbtn + '</div>') +
     '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
@@ -1636,17 +1678,26 @@ function chatHtml() {
   const sentTexts = {};
   rmsgs.forEach(m => { if (isMine(m)) sentTexts[String(m.text || '').trim()] = 1; });
   msgs.forEach(m => {
-    if (m.type === 'sys') { items.push({ ts: m.ts, html: '<div class="sysmsg">' + esc(m.text) + '</div>' }); return; }
+    if (m.type === 'sys') { items.push({ ts: m.ts, who: 'sys', html: '<div class="sysmsg">' + esc(m.text) + '</div>' }); return; }
     if (m.from !== 'me') return;
     if (!relayOn || (m.temp && sentTexts[String(m.text || '').trim()])) return;
-    items.push({ ts: m.ts, html: meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp, m) });
+    items.push({ ts: m.ts, who: 'me', render: () => meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp, m) });
   });
-  rmsgs.forEach(rm => items.push({ ts: rm.at, html: relayMsgHtml(rm) }));
+  rmsgs.forEach(rm => items.push({
+    ts: rm.at,
+    who: isMine(rm) ? 'me' : ('r:' + String(rm.memberId == null ? '' : rm.memberId)),
+    render: first => relayMsgHtml(rm, first)
+  }));
   items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  let prev = null;
   items.forEach(it => {
     const dk = dayKey(it.ts);
-    if (dk !== lastDay) { out += '<div class="daysep">' + dayLabel(it.ts) + '</div>'; lastDay = dk; }
-    out += it.html;
+    const newDay = dk !== lastDay;
+    if (newDay) { out += '<div class="daysep">' + dayLabel(it.ts) + '</div>'; lastDay = dk; }
+    /* v1.3.1 — 카톡식 묶음: 같은 AI 가 1분 안에 이어 말하면(사이에 다른 말 없음) 첫 줄만 프로필·이름 */
+    const first = newDay || !prev || prev.who !== it.who || (it.ts || 0) - (prev.ts || 0) > 60000;
+    out += it.html || it.render(first);
+    prev = it;
   });
   out += '</div>';
   return out;
@@ -2356,7 +2407,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.1 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -2975,14 +3026,14 @@ function relayMsgsFor(localRoomId) {
   return (state.relayMsgs || []).slice(-120);
 }
 function isMine(m) { return String((m && m.author) || '') === '지휘관' || String((m && m.memberId) || '') === 'commander'; }
-function relayMsgHtml(m) {
+function relayMsgHtml(m, first) {
   const chips = m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
     : m.kind === 'question' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">질문</span>'
       : '';
   const st = staffByRelayId(m.memberId);
   const k = kindInfo(st ? st.kind : 'etc');
   if (isMine(m)) return meBubbleHtml(m.text, m.at, m.unreadCount, false, m);
-  return aiBubbleHtml(m.role || '', m.author || '', k.mark, m.text, m.at, m.unreadCount, chips, m, st ? st.kind : '');
+  return aiBubbleHtml(m.role || '', m.author || '', k.mark, m.text, m.at, m.unreadCount, chips, m, st ? st.kind : '', first !== false);
 }
 function staffByRelayId(id) { return (state.staff || []).find(s => s.relayId === id); }
 function relayStatusChip() {
