@@ -153,14 +153,14 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 
 /* 한 줄 = [아바타] [이름+말풍선] [시간/안읽음] */
 .msg{display:flex;align-items:flex-start;gap:7px;max-width:100%}
-.msg .body{min-width:0;max-width:calc(100% - 58px);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.msg .body{min-width:0;max-width:calc(100% - 76px);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .who{font-size:11.5px;font-weight:700;color:#A9ABB2;display:flex;gap:5px;align-items:center;padding-left:2px}
 .who .t{color:var(--kakao);font-weight:800}
 .bubble{padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;
   background:var(--ai-bg);border:0;border-top-left-radius:4px;color:var(--ai-tx)}
 /* 내 말풍선: 오른쪽 · 카톡 노랑 · 검정 글씨 */
 .msg.me{flex-direction:row-reverse;justify-content:flex-start}
-.msg.me .body{align-items:flex-end;max-width:calc(100% - 52px)}
+.msg.me .body{align-items:flex-end;max-width:calc(100% - 64px)}
 .msg.me .bubble{background:var(--me-bg);color:var(--me-tx);border-top-left-radius:16px;border-top-right-radius:4px;font-weight:500}
 /* v1.2.4 — @멘션으로 지목된 사람만 글자색·굵기로 강조 (카톡처럼)
    노란 말풍선 안 = 진한 네이비(#0B57D0, 대비 4.9:1) · 다크 말풍선 안 = 밝은 하늘색(#60A5FA, 대비 5.9:1) */
@@ -280,9 +280,9 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .msg.me .quote .qa{color:#241F00}.msg.me .quote .qt{color:#3B3500}
 .msg.hl .bubble{box-shadow:0 0 0 2px var(--kakao),0 0 18px rgba(254,229,0,.45)}
 .msg.hl .quote{background:rgba(254,229,0,.22)}
-.rbtn{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07);
-  color:#B9BBC2;font-size:11px;flex:0 0 auto;opacity:0;transition:opacity .12s}
-.msg:hover .rbtn,.msg:focus-within .rbtn{opacity:1}
+.rbtn{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.07);
+  color:#B9BBC2;font-size:9.5px;flex:0 0 auto;opacity:.55;padding:0;line-height:1}
+.msg:hover .rbtn,.msg:focus-within .rbtn{opacity:1;background:rgba(254,229,0,.18);color:#FFE95C}
 
 /* ===== v1.3.0 · 상황판 탭 (지시·부대원 상황·쿼터) ===== */
 .bstat{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 14px 0}
@@ -434,7 +434,7 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 #appPick .ap-n{display:block;font-size:13.5px;font-weight:800;color:#F4F4F6;line-height:1.3}
 #appPick .ap-p{display:block;font-size:10.5px;color:#8B8D95;margin-top:2px;word-break:break-all;line-height:1.35}
 #appPick .ap-empty{padding:18px 6px;text-align:center;font-size:12px;color:#8B8D95}
-#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
+#toast{position:fixed;left:50%;bottom:calc(152px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
   background:#2A2A30;border:1px solid var(--line-s);color:#F2F2F4;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
   z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -1602,8 +1602,7 @@ function meBubbleHtml(text, ts, un, pending, m) {
   return '<div class="msg me' + (pending ? ' pending' : '') + '"' + msgAttr(m) + '>' +
     '<span class="swip">↩</span>' +
     '<div class="body">' +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, true) + '</div>' + metaHtml(ts, un) +
-    '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button></div>' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div>' + simBadgeHtml('sm') + '</div>';
 }
 function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind) {
@@ -1611,9 +1610,9 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind) {
   return '<div class="msg"' + msgAttr(m) + '><span class="swip">↩</span>' +
     pbgHtml(role || name || mark, kind || '') +
     '<div class="body"><div class="who"><span class="t">' + esc(role || '') + '</span>' +
-    (name && name !== role ? '<span>' + esc(name) + '</span>' : '') + (chips || '') + '</div>' +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, false) + '</div>' + metaHtml(ts, un) +
+    (name && name !== role ? '<span>' + esc(name) + '</span>' : '') + (chips || '') +
     '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button></div>' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
 function chatHtml() {
@@ -2863,6 +2862,11 @@ async function relayPull(force) {
     /* v1.6.0 — 지시·부대원 상황을 기기에 캐시한다(상황판 탭·배너) */
     if (d.directives) state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, at: nowMs() });
     if (d.teamBoard) state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() });
+    /* v1.3.0 — 상황판 내용이 바뀌면 화면을 다시 그린다(탭·배너) */
+    try {
+      const sig = JSON.stringify([(state.situation || {}).directives, (d.members || []).map(m => [m.id, m.currentTask, m.pendingTasks, m.quotaRemaining, m.quotaResetAt, m.lastActiveAt])]);
+      if (r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
+    } catch (e) { }
     if (d.room) applyServerRoomName(d.room);
     r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false;
     save();
@@ -2887,7 +2891,8 @@ function relayStartPoll() {
     if (!sec) return;                        /* 수동 — ↻ 를 누를 때만 */
     if (!ui.locked && state && relayReady() && relay().auto && !document.hidden) {
       const got = await relayPull();
-      if (got && got.length) {
+      if ((got && got.length) || relay().boardChanged) {
+        relay().boardChanged = false;
         pruneTemps(ui.roomId || 'rm_main');
         ui.keepScroll = ui.tab === 'chat';
         render();
