@@ -1957,11 +1957,12 @@ function relayHttp(method, path, body, headers) {
   return new Promise((res, rej) => {
     let br = null;
     try { br = window.CommandTalkHttp || null; } catch (e) { br = null; }
-    if (br && method === 'GET' && typeof br.get === 'function') {
+    if (br && (method === 'GET' || method === 'DELETE') && typeof br.get === 'function') {
       const id = 'r' + (++httpSeq);
       const pend = { res: (r) => res(r), rej };
       httpPending[id] = pend;
-      try { br.get(id, url, JSON.stringify(h)); } catch (e) { delete httpPending[id]; rej(new Error('요청 실패: ' + e.message)); return; }
+      try { (method === 'GET' ? br.get : (br.del || br.get))(id, url, JSON.stringify(h)); }
+      catch (e) { delete httpPending[id]; rej(new Error('요청 실패: ' + e.message)); return; }
       setTimeout(() => { if (httpPending[id]) { delete httpPending[id]; rej(new Error('응답 시간 초과')); } }, 30000);
       return;
     }
