@@ -14,17 +14,19 @@
 <style>
 /* ===== COMMAND TALK — Tesla / SpaceX cockpit dark theme ===== */
 :root{
+  color-scheme:dark;
   --bg:#07090D; --card:#10141D; --sub:#171D2A;
   --cyan:#38BDF8; --cyan-d:#0EA5E9; --gold:#D4AF37; --gold-d:#9C7C1E;
   --txt:#E6EDF7; --dim:#8B97A8; --dim2:#5C6675;
   --line:rgba(255,255,255,.07); --line-s:rgba(255,255,255,.10);
   --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --kb:0px; /* 키보드가 올라온 높이(visualViewport 차이) — JS 가 채운다 */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#07090D;color:var(--txt);height:100%;overflow:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"SamsungOne","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Helvetica,Arial,system-ui,sans-serif;
-  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{overscroll-behavior:none}
 button,input,select,textarea{font-family:inherit;font-size:15px;color:var(--txt)}
 button{cursor:pointer;border:0;background:none}
@@ -58,7 +60,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .view{padding:0 0 8px}
 .pad{padding:0 14px}
 .tabbar{
-  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;
+  position:fixed;bottom:var(--kb,0px);left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;
   display:grid;grid-template-columns:repeat(2,1fr);gap:6px;
   padding:7px 14px calc(7px + var(--safe-b));
   background:linear-gradient(180deg, rgba(12,16,23,.92), rgba(8,11,16,.99));
@@ -117,6 +119,22 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .aik:active{transform:scale(.97)}
 .optline .op{padding:9px 12px;font-size:13px;border-radius:11px}
 .optline .op:active{transform:scale(.97)}
+/* ---------- 직책(내가 만든 직책만 · ＋로 추가 · ×로 지우기) ---------- */
+.roleline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rolechip{display:inline-flex;align-items:stretch;border-radius:11px;overflow:hidden;background:var(--sub);border:1px solid var(--line-s)}
+.rolechip.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.48)}
+.rolechip .rcl{padding:8px 6px 8px 12px;font-size:13px;font-weight:800;color:#B6C2D1;line-height:1.2;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rolechip.on .rcl{color:#BFEBFF}
+.rolechip .rcx{width:28px;display:grid;place-items:center;color:#6C7889;font-size:14px;font-weight:900;border-left:1px solid var(--line);line-height:1}
+.rolechip .rcx:active{background:rgba(248,113,113,.16);color:#F7A3A3}
+.roleadd{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:11px;font-size:13px;font-weight:800;
+  background:rgba(56,189,248,.10);border:1px dashed rgba(56,189,248,.5);color:#9BDBFB}
+.roleadd:active{transform:scale(.97);background:rgba(56,189,248,.2)}
+.roleadd b{font-size:14px;font-weight:900}
+.roleaddrow{display:flex;gap:7px;align-items:center;margin-top:8px}
+.roleaddrow input{flex:1;min-width:0;background:var(--sub);border:1px solid var(--line-s);border-radius:11px;padding:11px 12px;font-size:15px;outline:none;color:#F1F6FC}
+.roleaddrow input:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.10)}
+.roleaddrow input::placeholder{color:#6C7889}
 
 /* ---------- chat ---------- */
 .roomstrip{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
@@ -154,17 +172,25 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .bridge .bd{font-size:12px;color:var(--dim);margin:3px 0 8px;line-height:1.45}
 .bridge .bb{display:flex;gap:7px;flex-wrap:wrap}
 
-/* composer */
-.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;z-index:35;
+/* composer — 키보드가 올라오면 --kb 만큼 위로 올라와 입력한 글이 항상 보인다 */
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--kb,0px);width:100%;max-width:520px;z-index:35;
   padding:8px 10px calc(70px + var(--safe-b));background:linear-gradient(180deg,rgba(7,9,13,.55),rgba(7,9,13,.98) 46%);
   border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+/* 입력 중에는 탭바를 감추고 입력줄을 키보드 바로 위에 붙인다 */
+body.typing .tabbar{display:none}
+body.typing .composer{padding-bottom:calc(8px + 0px);background:linear-gradient(180deg,rgba(7,9,13,.86),rgba(7,9,13,.99) 40%)}
 .mentionbar{display:flex;gap:6px;overflow-x:auto;padding:0 2px 7px}
 .mentionbar .mtag{flex:0 0 auto;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#16202E;color:#A9C7DA;border:1px solid rgba(56,189,248,.22)}
 .mentionbar .mtag.all{background:rgba(212,175,55,.12);color:#EBD48C;border-color:rgba(212,175,55,.32)}
 .inputrow{display:flex;gap:8px;align-items:flex-end}
-.inputbox{flex:1;display:flex;align-items:flex-end;gap:6px;background:var(--sub);border:1px solid var(--line-s);border-radius:15px;padding:6px 8px 6px 12px}
-.inputbox textarea{flex:1;resize:none;border:0;background:transparent;outline:none;max-height:104px;min-height:26px;padding:5px 0;font-size:15px;line-height:1.45}
-.inputbox textarea::placeholder{color:#5F6B7C}
+.inputbox{flex:1;display:flex;align-items:flex-end;gap:6px;background:var(--sub);border:1px solid var(--line-s);border-radius:15px;padding:4px 8px 4px 12px;transition:border-color .12s, box-shadow .12s}
+.inputbox:focus-within{border-color:rgba(56,189,248,.60);background:#1B2331;box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+/* 작성 중인 글이 또렷이 보이도록: 밝은 글자·파란 커서·16px(모바일 확대 방지)·넉넉한 높이 */
+.inputbox textarea,.inputbox textarea:focus{flex:1;resize:none;border:0;outline:none;background:transparent;
+  max-height:120px;min-height:40px;padding:8px 0;font-size:16px;line-height:1.45;letter-spacing:-.01em;
+  color:#F8FAFC;-webkit-text-fill-color:#F8FAFC;caret-color:#38BDF8;font-weight:500}
+.inputbox textarea::placeholder{color:#6C7889;-webkit-text-fill-color:#6C7889;font-weight:500}
+.inputbox textarea:disabled{color:#8B97A8;-webkit-text-fill-color:#8B97A8}
 .iconbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#8FA3B7;font-size:16px;flex:0 0 auto}
 .iconbtn:active{background:rgba(255,255,255,.06)}
 .send{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
@@ -272,7 +298,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 #sheetRoot{position:fixed;inset:0;z-index:80;display:none}
 #sheetRoot.on{display:block}
 .sheetbk{position:absolute;inset:0;background:rgba(2,4,7,.68);backdrop-filter:blur(2px);animation:fade .16s ease}
-.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--kb,0px);width:100%;max-width:520px;max-height:calc(88vh - var(--kb,0px));overflow-y:auto;
   background:#0B0F15;border-top-left-radius:20px;border-top-right-radius:20px;border:1px solid var(--line-s);border-bottom:0;
   padding:8px 0 calc(20px + var(--safe-b));animation:up .18s cubic-bezier(.2,.9,.3,1)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -285,7 +311,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .optline{display:flex;gap:7px;flex-wrap:wrap}
 .optline .op{padding:8px 11px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--sub);border:1px solid var(--line-s);color:#B6C2D1}
 .optline .op.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.45);color:#9BDBFB}
-#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%) translateY(10px);
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
   background:#18212E;border:1px solid var(--line-s);color:#E6EDF7;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
   z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -304,7 +330,17 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .gate-h{font-size:14.5px;font-weight:800}
 .gate-d{font-size:11.5px;color:#8B97A8;line-height:1.55;margin:5px 0 12px}
 .gate-field{margin-bottom:8px}
-.gate-field input{width:100%;background:#0B0F15;border:1px solid var(--line-s);border-radius:12px;padding:13px 13px;font-size:15px;outline:none;letter-spacing:.06em}
+.gate-field input{width:100%;background:#0B0F15;border:1px solid var(--line-s);border-radius:12px;padding:13px 13px;font-size:16px;outline:none;letter-spacing:.06em;color:#F8FAFC;-webkit-text-fill-color:#F8FAFC;caret-color:#38BDF8}
+.gate-remember{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:700;color:#DCE6F2;line-height:1.35;
+  background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.22);border-radius:12px;padding:10px 11px;margin:2px 0 12px}
+.gate-remember input{width:18px;height:18px;flex:0 0 auto;appearance:none;-webkit-appearance:none;
+  border:1px solid rgba(56,189,248,.55);border-radius:5px;background:#0B0F15;position:relative}
+.gate-remember input:checked{background:var(--cyan);border-color:var(--cyan)}
+.gate-remember input:checked:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:10px;border:solid #03121B;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.gate-remember span small{display:block;font-size:10.5px;color:#8B97A8;font-weight:600;margin-top:2px;line-height:1.4}
+.gate-link{display:block;width:100%;text-align:center;margin-top:10px;padding:9px 8px;border-radius:11px;background:transparent;
+  border:1px dashed rgba(255,255,255,.14);color:#8FE3FF;font-size:12.5px;font-weight:800;text-decoration:none}
+.gate-link:active{background:rgba(56,189,248,.10)}
 .gate-field input:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.10)}
 .gate-check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#93A0B1;line-height:1.5;margin:2px 0 12px}
 .gate-check input{margin-top:2px;width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;
@@ -331,7 +367,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 <div id="sheetRoot"></div>
 <div id="toast"></div>
 <script>
-/* ================= COMMAND TALK — core (v1.1.2) ================= */
+/* ================= COMMAND TALK — core (v1.1.3) ================= */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -373,6 +409,109 @@ const B64 = {
   encStr: (str) => B64.enc(new TextEncoder().encode(str))
 };
 const ITER = 210000;
+
+/* ================= SHA-256 (crypto.subtle 이 없는 file:// WebView 에서도 동작) =================
+   복구 휴대폰 번호는 원문 대신 해시하고 이 해시로만 확인한다. */
+const Sha256 = {
+  k: [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ],
+  hex(msg) {
+    const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+    const bytes = new TextEncoder().encode(String(msg));
+    const len = bytes.length;
+    const total = (((len + 9) >> 6) + 1) << 6;
+    const buf = new Uint8Array(total);
+    buf.set(bytes); buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(total - 8, Math.floor((len * 8) / 4294967296));
+    dv.setUint32(total - 4, (len * 8) >>> 0);
+    let h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const w = new Array(64);
+    for (let off = 0; off < total; off += 64) {
+      for (let t = 0; t < 16; t++) w[t] = dv.getUint32(off + t * 4);
+      for (let t = 16; t < 64; t++) {
+        const x = w[t - 15], y = w[t - 2];
+        const s0 = rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3);
+        const s1 = rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+      let a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+      for (let t = 0; t < 64; t++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (hh + S1 + ch + this.k[t] + w[t]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const mj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + mj) >>> 0;
+        hh = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h = [(h[0] + a) >>> 0, (h[1] + b) >>> 0, (h[2] + c) >>> 0, (h[3] + d) >>> 0,
+           (h[4] + e) >>> 0, (h[5] + f) >>> 0, (h[6] + g) >>> 0, (h[7] + hh) >>> 0];
+    }
+    return h.map(x => ('00000000' + x.toString(16)).slice(-8)).join('');
+  }
+};
+
+/* 복구 확인은 지휘관 본인 휴대폰 번호 하나로만 — 원문은 코드·웹에 두지 않고 SHA-256 해시만 비교한다. */
+const RECOVERY = {
+  HASH: '9245804f1de3df09b61aca08a8a564b8967f0ca381d22788daa9c9f4d84a5f95',
+  HINT: '010-****-0369',
+  normalize(v) {
+    let d = String(v || '').replace(/[^0-9]/g, '');
+    if (d.length === 12 && d.slice(0, 2) === '82') d = '0' + d.slice(2);
+    if (d.length === 10 && d.slice(0, 1) === '1') d = '0' + d;
+    return d;
+  },
+  match(v) {
+    const d = this.normalize(v);
+    if (!d) return false;
+    return Sha256.hex(d) === this.HASH;
+  },
+  /* 설정·잠금 화면에 보여 줄 번호 — APK 는 빌드 시 심은 번호, 웹은 가린 번호 */
+  phoneText() {
+    try {
+      const b = window.CommandTalkBridge;
+      if (b && typeof b.defaults === 'function') {
+        const o = JSON.parse(b.defaults() || '{}');
+        if (o && o.recoveryPhone) return String(o.recoveryPhone);
+      }
+    } catch (e) { }
+    return this.HINT;
+  }
+};
+
+/* ================= 자동 로그인 (기기 전용 안전 저장소) =================
+ * APK: CommandTalkVault (Android Keystore 로 암호화) 에 비밀번호를 보관한다.
+ * 웹: 안전 저장소가 없어 저장하지 않고 안내만 한다(공개 웹에 비밀번호를 남기지 않는다). */
+const AutoLogin = {
+  NAME: 'autologin',
+  vault: null,
+  init() { try { this.vault = (window.CommandTalkVault && typeof window.CommandTalkVault.get === 'function') ? window.CommandTalkVault : null; } catch (e) { this.vault = null; } },
+  available() { return !!this.vault; },
+  load() {
+    let raw = '';
+    if (this.vault) { try { raw = this.vault.get(this.NAME) || ''; } catch (e) { raw = ''; } }
+    if (!raw) return { on: false, pw: '', at: 0 };
+    try { const o = JSON.parse(raw); return { on: !!o.on, pw: String(o.pw || ''), at: o.at || 0 }; }
+    catch (e) { return { on: false, pw: '', at: 0 }; }
+  },
+  save(pw) {
+    if (!this.vault) return false;
+    try { return String(this.vault.put(this.NAME, JSON.stringify({ on: true, pw: String(pw || ''), at: nowMs() }))) === '1'; }
+    catch (e) { return false; }
+  },
+  clear() { try { if (this.vault) this.vault.remove(this.NAME); } catch (e) { } },
+  enabled() { return this.load().on; }
+};
 
 const Store = {
   key: 'commandtalk.secure.v1',
@@ -469,10 +608,98 @@ const AI_KINDS = [
 ];
 function kindInfo(k) { return AI_KINDS.find(x => x.k === k) || AI_KINDS[AI_KINDS.length - 1]; }
 
-/* 자주 쓰는 직책 — 한 번에 고르는 칩 */
-const ROLE_CHIPS = ['1군단장', '2군단장', '3군단장', '정보참모', '작전참모', '총무', '인사참모', '군수참모'];
+/* 직책은 미리 넣지 않는다 — 지휘관이 ＋ 로 만들고 × 로 지우는 자기 목록(state.roles)만 쓴다. */
+function roleList() {
+  if (!state) return [];
+  if (!Array.isArray(state.roles)) state.roles = [];
+  return state.roles.filter(r => typeof r === 'string' && r.trim()).map(r => r.trim());
+}
+function addRole(v) {
+  const n = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+  if (!n) return false;
+  if (!state) return false;
+  if (!Array.isArray(state.roles)) state.roles = [];
+  if (state.roles.indexOf(n) >= 0) return false;
+  state.roles.push(n);
+  save();
+  return true;
+}
+function delRole(v) {
+  if (!state) return;
+  if (!Array.isArray(state.roles)) state.roles = [];
+  state.roles = state.roles.filter(r => r !== v);
+  save();
+}
 
-const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail: 0, cooldownUntil: 0, gate: 'setup', draft: '', addKind: 'pickle', hiddenAt: 0, lastTab: '' };
+/* 직책 고르기 상자 — 내가 만든 직책 칩(× 삭제) + "＋ 직책" 추가 버튼 */
+function roleBoxHtml(selected) {
+  return '<div id="roleBox">' + roleBoxInner(selected) + '</div>';
+}
+function roleBoxInner(selected) {
+  const list = roleList();
+  const chips = list.map(r =>
+    '<span class="rolechip' + (r === selected ? ' on' : '') + '">' +
+    '<button type="button" class="rcl" data-role="' + esc(r) + '">' + esc(r) + '</button>' +
+    '<button type="button" class="rcx" data-roledel="' + esc(r) + '" aria-label="직책 지우기">×</button></span>').join('');
+  return '<div class="roleline">' + chips +
+    '<button type="button" class="roleadd" data-roleadd="1"><b>＋</b>직책</button></div>' +
+    '<div class="roleaddrow" id="roleAddRow" style="display:none">' +
+    '<input id="roleNew" maxlength="24" placeholder="새 직책 (예: 정보참모)" autocomplete="off">' +
+    '<button type="button" class="btn primary sm" data-roleok="1">추가</button></div>' +
+    (list.length ? '' : '<div class="tiny muted" style="margin-top:7px;line-height:1.5">직책이 없습니다. <b>＋ 직책</b>을 눌러 직접 만드세요.</div>');
+}
+/* 상자 다시 그리기(직책 입력칸에 직접 쓴 글자를 칩 선택과 맞출 때) */
+function refreshRoleBox(scope, sel) {
+  const box = $('#roleBox', scope);
+  if (!box) return;
+  const row = $('#roleAddRow', box);
+  if (row && row.style.display !== 'none') return; /* 추가 입력줄이 열려 있으면 건드리지 않는다 */
+  box.innerHTML = roleBoxInner(sel || '');
+}
+/* 상자 안 클릭/엔터 처리 — getSel 은 지금 선택된 직책, onPick 은 직책을 골랐을 때 */
+function bindRoleBox(scope, getSel, onPick) {
+  const box = $('#roleBox', scope);
+  if (!box) return;
+  const refresh = () => { box.innerHTML = roleBoxInner(getSel ? getSel() : ''); };
+  box.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-role],[data-roledel],[data-roleadd],[data-roleok]');
+    if (!t || !box.contains(t)) return;
+    e.preventDefault();
+    const del = t.getAttribute('data-roledel');
+    const role = t.getAttribute('data-role');
+    if (del !== null) {
+      delRole(del);
+      if (getSel && getSel() === del && onPick) onPick('');
+      refresh();
+      return;
+    }
+    if (role !== null) { if (onPick) onPick(role); refresh(); return; }
+    if (t.hasAttribute('data-roleadd')) {
+      const row = $('#roleAddRow', box);
+      if (row) { row.style.display = 'flex'; const inp = $('#roleNew', box); if (inp) { inp.value = ''; inp.focus(); } }
+      return;
+    }
+    if (t.hasAttribute('data-roleok')) {
+      const inp = $('#roleNew', box);
+      const v = inp ? String(inp.value || '').trim() : '';
+      if (!v) { toast('직책 이름을 입력해 주세요'); if (inp) inp.focus(); return; }
+      addRole(v);
+      if (onPick) onPick(v);
+      refresh();
+    }
+  });
+  box.addEventListener('keydown', (e) => {
+    if (e.target && e.target.id === 'roleNew' && e.key === 'Enter') {
+      e.preventDefault(); e.stopPropagation();
+      const ok = box.querySelector('[data-roleok]'); if (ok) ok.click();
+    }
+  });
+}
+
+/* v1.1.3 — 기본 직책 8종(ROLE_CHIPS)은 삭제했다. 직책은 state.roles 에 지휘관이 직접 만든다. */
+
+const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail: 0, cooldownUntil: 0, gate: 'setup', draft: '', addKind: 'pickle', hiddenAt: 0, lastTab: '',
+  autoLogin: true, autoProbe: false, kb: 0, sheetRoleSel: '', pwMem: '' };
 let state = null;
 let saveTimer = null;
 
@@ -485,6 +712,7 @@ function defaultState() {
     commander: { name: '심상국', title: '회장 / 지휘관' },
     rooms: [{ id: 'rm_main', name: '전군 지휘본부', created: t }],
     staff: [],                       /* 서버 조직도에서 그대로 채운다 — 미리 채우지 않는다 */
+    roles: [],                       /* 지휘관이 직접 만든 직책 목록 — 기본 직책은 넣지 않는다 */
     messages: { rm_main: [] },
     relay: { url: 'https://commandtalk.simsangguk.workers.dev', roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false },
     relayMsgs: [], relayMembers: [],
@@ -600,6 +828,8 @@ function askText(title, label, value, cb, placeholder) {
 /* ================= lock gate ================= */
 function lockMarkup(mode, err) {
   const setup = mode === 'setup';
+  const remember = ui.autoLogin !== false;
+  const vaultOk = AutoLogin.available();
   return '<div class="gate">' +
     '<div class="gate-mark">' + logoSvg(46) + '</div>' +
     '<div class="gate-name">COMMAND TALK</div>' +
@@ -609,9 +839,14 @@ function lockMarkup(mode, err) {
     '<div class="gate-d">' + (setup ? '앱 잠금 비밀번호를 새로 만듭니다. 이 비밀번호로 조직도·대화가 이 기기에서 암호화됩니다.' : '비밀번호를 입력하면 지휘관 기록이 열립니다.') + '</div>' +
     '<div class="gate-field"><input id="pw" type="password" inputmode="text" autocomplete="off" placeholder="' + (setup ? '새 비밀번호 (6자 이상)' : '비밀번호') + '"></div>' +
     (setup ? '<div class="gate-field"><input id="pw2" type="password" autocomplete="off" placeholder="비밀번호 확인"></div>' : '') +
+    '<label class="gate-remember"><input type="checkbox" id="autoLogin"' + (remember ? ' checked' : '') + '>' +
+    '<span>자동 로그인 — 이 기기에 비밀번호 저장<small>' +
+    (vaultOk ? '한 번만 입력하면 다음부터 잠금 화면 없이 바로 채팅창이 열립니다' : '웹 화면에서는 저장하지 않습니다 — APK에서 켜집니다') +
+    '</small></span></label>' +
     (setup ? '<label class="gate-check"><input type="checkbox" id="pwAgree"><span>지휘관 전용 기기임을 확인하며, 비밀번호 분실 시 복구할 수 없음에 동의합니다.</span></label>' : '') +
     '<button class="btn primary block" id="gateBtn">' + (setup ? '보안 채널 개설' : '잠금 해제') + '</button>' +
     '<div class="gate-msg" id="gateMsg">' + esc(err || '') + '</div>' +
+    '<button class="gate-link" id="gateFind">비밀번호를 잊으셨나요?</button>' +
     '</div>' +
     '<div class="gate-foot">🔒 AES-256-GCM · PBKDF2 ' + nf(ITER) + '회 · 기기 내 암호화 저장<br>조직도·대화는 이 기기에만, AI 보고는 지휘관 전용 서버로만 오갑니다</div>' +
     '<div class="gate-foot2">' + (setup ? '초기 설정은 지휘관 1회만 진행됩니다' : '지휘관 외에는 어떤 내용도 볼 수 없습니다') + '</div>' +
@@ -634,9 +869,21 @@ function renderGate(err) {
   if (pw) setTimeout(() => pw.focus(), 200);
   const btn = $('#gateBtn');
   if (btn) btn.onclick = () => { ui.gate === 'setup' ? doSetup() : doUnlock(); };
+  const chk = $('#autoLogin');
+  if (chk) chk.onchange = () => { ui.autoLogin = !!chk.checked; };
+  const find = $('#gateFind');
+  if (find) find.onclick = () => openRecoverySheet();
   ['pw', 'pw2'].forEach(id => { const el = $('#' + id); if (el) el.onkeydown = e => { if (e.key === 'Enter') $('#gateBtn').click(); }; });
 }
 function gateErr(m) { const el = $('#gateMsg'); if (el) { el.textContent = m; el.classList.add('bad'); } }
+
+/* 잠금 해제에 성공했을 때 비밀번호를 기기 안전 저장소(Keystore)에 둔다 */
+function rememberPassword(pw) {
+  ui.pwMem = String(pw || '');
+  if (ui.autoLogin !== false && AutoLogin.available()) { AutoLogin.save(pw); return true; }
+  AutoLogin.clear();
+  return false;
+}
 function hideGate() {
   const body = $('#app');
   body.querySelectorAll('.gate-wrap').forEach(e => e.remove());
@@ -655,6 +902,7 @@ async function doSetup() {
     state.settings.lastUnlockAt = nowMs();
     const sealed = await CryptoBox.create(pw, JSON.stringify(state));
     if (!Store.write(sealed)) throw new Error('기기 저장에 실패했습니다 — 저장 공간을 확인해 주세요');
+    rememberPassword(pw);
     ui.locked = false; ui.gate = 'unlock';
     enterApp(true);
   } catch (e) {
@@ -676,6 +924,7 @@ async function doUnlock() {
     state.settings.lastUnlockAt = nowMs();
     ui.fail = 0;
     ui.locked = false;
+    rememberPassword(pw);
     enterApp(false);
     save();
   } catch (e) {
@@ -684,6 +933,121 @@ async function doUnlock() {
     btn.disabled = false; btn.textContent = '잠금 해제';
     gateErr((e.message || '비밀번호가 맞지 않습니다') + (ui.cooldownUntil > Date.now() ? ' · 30초 대기' : ''));
     const el = $('#pw'); if (el) { el.value = ''; el.focus(); }
+  }
+}
+
+/* ================= 비밀번호 찾기 — 지휘관 휴대폰 번호 하나로만 =================
+ * 별도 SMS 서버가 없으므로 번호가 맞으면 이 기기에서만 잠금을 다시 만든다.
+ * 조직도·대화는 서버(COMMANDTALK_MASTER_KEY)에 그대로 있으니 새 비밀번호로도 그대로 남는다. */
+function openRecoverySheet() {
+  Sheet.open({
+    title: '🔑 비밀번호 찾기',
+    body: '<div class="card" style="padding:13px">' +
+      '<div style="font-size:14px;font-weight:800">등록된 지휘관 휴대폰 번호로 확인합니다</div>' +
+      '<div class="tiny muted" style="margin-top:6px;line-height:1.65">번호가 맞으면 새 비밀번호를 만들 수 있습니다. 다른 번호는 받지 않습니다.<br>조직도·대화는 지휘 서버에 그대로 있어 잃지 않습니다.</div></div>' +
+      '<div class="field" style="margin-top:10px"><label>등록된 휴대폰 번호</label>' +
+      '<input id="rcPhone" inputmode="numeric" autocomplete="off" placeholder="' + RECOVERY.HINT + '"></div>' +
+      '<div class="tiny muted" style="padding:4px 2px 0;line-height:1.5">힌트 · ' + RECOVERY.HINT + '<br>번호는 저장하지 않고 확인에만 씁니다.</div>' +
+      '<div class="gate-msg" id="rcMsg"></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.2" id="rcOk">확인</button>',
+    onMount(root) {
+      const inp = $('#rcPhone', root);
+      const msg = $('#rcMsg', root);
+      const bad = m => { msg.textContent = m; msg.classList.add('bad'); };
+      const go = () => {
+        const v = (inp && inp.value) || '';
+        if (!String(v).replace(/[^0-9]/g, '')) return bad('휴대폰 번호를 입력해 주세요');
+        if (!RECOVERY.match(v)) {
+          bad('등록된 번호와 다릅니다 · ' + RECOVERY.HINT);
+          inp.value = ''; inp.focus();
+          return;
+        }
+        Sheet.close();
+        openResetSheet();
+      };
+      setTimeout(() => { try { inp.focus(); } catch (e) { } }, 160);
+      $('#rcOk', root).onclick = go;
+      if (inp) inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+    }
+  });
+}
+
+async function openResetSheet() {
+  const rec = AutoLogin.load();
+  let plain = null;
+  if (rec.on && rec.pw) {
+    try { const p = await CryptoBox.unlock(rec.pw, Store.read()); if (p && JSON.parse(p).commander) plain = p; }
+    catch (e) { plain = null; }
+  }
+  const recover = !!plain;
+  Sheet.open({
+    title: recover ? '🔑 새 비밀번호 설정' : '🔑 잠금 초기화 · 새 비밀번호',
+    body: '<div class="card" style="padding:13px">' +
+      '<div style="font-size:14px;font-weight:800">' + (recover ? '기록을 그대로 둔 채 새 비밀번호로 바꿉니다' : '이 기기의 잠금을 새로 만듭니다') + '</div>' +
+      '<div class="tiny muted" style="margin-top:6px;line-height:1.65">' +
+      (recover ? '이 기기에 저장된 자동 로그인 열쇠로 기록을 열었습니다. 새 비밀번호로 다시 잠급니다.'
+        : '저장된 열쇠가 없어 기기 안의 기록은 새로 시작합니다. 조직도·대화는 지휘 서버에서 그대로 다시 불러오므로 남습니다.') +
+      '</div></div>' +
+      '<div class="field" style="margin-top:10px"><label>새 비밀번호 (6자 이상)</label><input id="rcNew" type="password" autocomplete="off"></div>' +
+      '<div class="field"><label>새 비밀번호 확인</label><input id="rcNew2" type="password" autocomplete="off"></div>' +
+      '<label class="gate-remember" style="margin:10px 0 6px"><input type="checkbox" id="rcKeep"' + (rec.on || !recover ? ' checked' : '') + '>' +
+      '<span>자동 로그인 유지<small>다음 실행부터 잠금 화면 없이 열립니다</small></span></label>' +
+      '<div class="gate-msg" id="rcMsg2"></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.4" id="rcSet">설정하고 열기</button>',
+    onMount(root) {
+      $('#rcSet', root).onclick = async () => {
+        const nw = ($('#rcNew', root).value || '').trim();
+        const nw2 = ($('#rcNew2', root).value || '').trim();
+        const msg = $('#rcMsg2', root);
+        const bad = m => { msg.textContent = m; msg.classList.add('bad'); };
+        if (nw.length < 6) return bad('비밀번호는 6자 이상으로 정해 주세요');
+        if (nw !== nw2) return bad('두 번 입력한 비밀번호가 다릅니다');
+        const btn = $('#rcSet', root);
+        const keep = !!$('#rcKeep', root).checked;
+        btn.disabled = true; btn.textContent = '암호화 준비 중…';
+        try {
+          const base = plain ? JSON.parse(plain) : defaultState();
+          if (!Array.isArray(base.roles)) base.roles = [];
+          base.settings = base.settings || {};
+          base.settings.lastUnlockAt = nowMs();
+          const sealed = await CryptoBox.create(nw, JSON.stringify(base));
+          if (!Store.write(sealed)) throw new Error('기기 저장에 실패했습니다 — 저장 공간을 확인해 주세요');
+          state = base;
+          ui.autoLogin = keep;
+          ui.gate = 'unlock'; ui.fail = 0; ui.locked = false;
+          rememberPassword(nw);
+          Sheet.close();
+          enterApp(!plain);
+          toast(plain ? '새 비밀번호로 열었습니다 — 기록은 그대로입니다' : '잠금을 새로 만들었습니다 — 서버 기록을 다시 불러옵니다');
+        } catch (e) {
+          btn.disabled = false; btn.textContent = '설정하고 열기';
+          bad(e.message || '설정에 실패했습니다');
+        }
+      };
+    }
+  });
+}
+
+/* 앱을 열 때 저장된 비밀번호로 잠금 화면을 건너뛴다 (수동 🔒 로 잠그면 다시 묻는다) */
+async function tryAutoLogin() {
+  const rec = AutoLogin.load();
+  if (!rec.on || !rec.pw) return false;
+  try {
+    const sealed = Store.read();
+    if (!sealed) return false;
+    const plain = await CryptoBox.unlock(rec.pw, sealed);
+    const s = JSON.parse(plain);
+    if (!s || !s.commander) return false;
+    state = s; migrate();
+    state.settings.lastUnlockAt = nowMs();
+    ui.locked = false; ui.fail = 0; ui.gate = 'unlock';
+    ui.pwMem = rec.pw;
+    enterApp(false);
+    return true;
+  } catch (e) {
+    const m = String((e && e.message) || '');
+    if (/맞지 않|비밀번호|password/i.test(m)) AutoLogin.clear();
+    return false;
   }
 }
 
@@ -702,6 +1066,8 @@ function migrate() {
     createdAt: s.createdAt || nowMs()
   };
   if (!Array.isArray(state.rooms) || !state.rooms.length) state.rooms = d.rooms;
+  if (!Array.isArray(state.roles)) state.roles = [];
+  state.roles = state.roles.filter(r => typeof r === 'string' && r.trim()).map(r => r.trim());
   state.rooms = [{ id: 'rm_main', name: (state.rooms[0] && state.rooms[0].name) || '전군 지휘본부', created: (state.rooms[0] && state.rooms[0].created) || nowMs() }];
   const oldMsgs = (state.messages && (state.messages.rm_main || state.messages[state.rooms[0].id])) || [];
   if (state.v !== 2) {
@@ -737,6 +1103,7 @@ function migrate() {
 function lockNow(reason) {
   if (ui.locked) return;
   state = null;
+  ui.pwMem = '';
   CryptoBox.forget();
   ui.locked = true; ui.gate = 'unlock';
   $('#main').innerHTML = '';
@@ -869,32 +1236,92 @@ function localMsgHtml(m) {
     '<div class="body"><div class="who"><span class="t">' + esc(m.fromTitle || '') + '</span><span>' + esc(m.fromName || '') + '</span></div>' +
     '<div class="bubble">' + esc(m.text) + '</div><div class="meta"><span>' + fmtTime(m.ts) + '</span></div></div></div>';
 }
+/* ================= 입력줄 (키보드에 가려지지 않게) ================= */
+/* 레이아웃 화면과 보이는 화면(visualViewport)의 차이 = 키보드가 올라온 높이 */
+function kbOffset(vv) {
+  vv = vv || (window.visualViewport || null);
+  const ih = Math.round(window.innerHeight || 0);
+  if (!vv || !vv.height) return 0;
+  const kb = Math.round(ih - (vv.height + (vv.offsetTop || 0)));
+  return kb > 24 ? kb : 0;
+}
+function isTaFocused() { const a = document.activeElement; return !!(a && a.id === 'ta'); }
+/* 키보드 높이를 CSS(--kb)에 싣고, 입력 중이면 탭바를 감추고 입력줄을 키보드 바로 위에 붙인다 */
+function applyViewport(kb) {
+  const v = (typeof kb === 'number') ? Math.max(0, Math.round(kb)) : kbOffset();
+  ui.kb = v;
+  try { document.documentElement.style.setProperty('--kb', v + 'px'); } catch (e) { }
+  document.body.classList.toggle('typing', v > 60 || isTaFocused());
+  syncComposerLayout();
+}
+function bindViewport() {
+  const h = () => applyViewport();
+  try { const vv = window.visualViewport; if (vv) { vv.addEventListener('resize', h, { passive: true }); vv.addEventListener('scroll', h, { passive: true }); } } catch (e) { }
+  window.addEventListener('resize', h, { passive: true });
+  window.addEventListener('orientationchange', h, { passive: true });
+  document.addEventListener('focusin', e => { if (e.target && e.target.id === 'ta') setTimeout(h, 30); }, true);
+  document.addEventListener('focusout', e => { if (e.target && e.target.id === 'ta') setTimeout(h, 140); }, true);
+}
+/* 대화 영역 아래 여백 = 입력줄 높이(+키보드 높이) → 마지막 글이 입력줄에 가려지지 않는다 */
+function syncComposerLayout() {
+  const c = $('#composerHost .composer'), main = $('#main');
+  if (!c || !main || ui.tab !== 'chat') return;
+  const h = Math.round(c.getBoundingClientRect().height);
+  if (h > 0) main.style.paddingBottom = (h + 12 + (ui.kb || 0)) + 'px';
+}
+function autosizeTa() {
+  const ta = $('#ta');
+  if (!ta) return;
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(120, Math.max(42, ta.scrollHeight)) + 'px';
+  syncComposerLayout();
+}
+function mentionHtml() {
+  const staff = state.staff;
+  return (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
+    staff.map(s => '<button class="mtag" data-act="mention" data-who="' + esc(mentionLabel(s)) + '">@' + esc(mentionLabel(s)) + '</button>').join('');
+}
+function composerHtml() {
+  const staff = state.staff;
+  return '<div class="composer">' +
+    '<div class="mentionbar">' + mentionHtml() + '</div>' +
+    '<div class="inputrow"><div class="inputbox">' +
+    '<textarea id="ta" rows="1" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
+    (staff.length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요') + '">' + esc(ui.draft || '') + '</textarea>' +
+    '</div>' +
+    '<button class="send" data-act="send" title="전송">↑</button></div></div>';
+}
 function renderComposer(clear) {
   const host = $('#composerHost');
   if (clear || ui.tab !== 'chat') { host.innerHTML = ''; return; }
-  const staff = state.staff;
-  host.innerHTML = '<div class="composer">' +
-    '<div class="mentionbar">' +
-    (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
-    staff.map(s => '<button class="mtag" data-act="mention" data-who="' + esc(mentionLabel(s)) + '">@' + esc(mentionLabel(s)) + '</button>').join('') +
-    '</div>' +
-    '<div class="inputrow"><div class="inputbox">' +
-    '<textarea id="ta" rows="1" placeholder="' + (staff.length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요') + '">' + esc(ui.draft || '') + '</textarea>' +
-    '</div>' +
-    '<button class="send" data-act="send" title="전송">↑</button></div></div>';
-  const ta = $('#ta');
-  ta.style.height = 'auto'; ta.style.height = Math.min(104, ta.scrollHeight) + 'px';
-  ta.addEventListener('input', () => { ui.draft = ta.value; ta.style.height = 'auto'; ta.style.height = Math.min(104, ta.scrollHeight) + 'px'; });
-  ta.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); doSend(); }
-  });
+  let c = host.querySelector('.composer');
+  if (!c) {
+    host.innerHTML = composerHtml();
+    c = host.querySelector('.composer');
+    const ta = $('#ta');
+    if (ta) {
+      ta.addEventListener('input', () => { ui.draft = ta.value; autosizeTa(); });
+      ta.addEventListener('keydown', e => {
+        /* 한글 조합 중 Enter 는 전송하지 않는다(조합 마무리) */
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); doSend(); }
+      });
+      ta.addEventListener('focus', () => applyViewport());
+    }
+  } else {
+    /* 입력 중에는 입력칸을 다시 만들지 않는다 — 포커스·커서·키보드가 유지되어 글이 계속 보인다 */
+    const mb = c.querySelector('.mentionbar');
+    if (mb) mb.innerHTML = mentionHtml();
+    const ta = $('#ta');
+    if (ta && ta.value !== (ui.draft || '')) ta.value = ui.draft || '';
+  }
+  autosizeTa();
 }
 function appendMention(who) {
   const ta = $('#ta'); if (!ta) return;
   const add = '@' + who + ' ';
   if (ta.value.indexOf(add) < 0) ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + add;
   ta.focus();
-  ta.style.height = 'auto'; ta.style.height = Math.min(104, ta.scrollHeight) + 'px';
+  autosizeTa();
   ui.draft = ta.value;
 }
 function doSend() {
@@ -970,9 +1397,8 @@ function openNodeSheet(s) {
     '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' ' + esc(s.name) + '</div>' +
     '<div class="tiny muted" style="margin-top:2px">' + esc(k.label) + (s.called ? ' · 🔔 지휘관 호출 대기' : ' · 대기') + '</div></div></div></div>' +
     '<div class="field" style="margin-top:10px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
-    '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="예: 2군단장"></div>' +
-    '<div class="optline" id="ndChips" style="margin:-2px 0 10px">' + ROLE_CHIPS.map(r =>
-      '<button type="button" class="op' + (s.title === r ? ' on' : '') + '" data-role="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>' +
+    '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="직책을 쓰거나 아래에서 고르세요"></div>' +
+    '<div style="margin:-2px 0 10px">' + roleBoxHtml(s.title || '') + '</div>' +
     '<div class="field" style="border-top:1px solid var(--line)"><label>이름 (같은 AI를 여러 개 쓸 때 구분)</label>' +
     '<input id="ndName" value="' + esc(s.name || '') + '" placeholder="예: 피클1"></div>' +
     '<div class="pad" style="margin-top:4px"><div class="tiny muted">저장하면 서버에 바로 반영되고, 그 AI는 다음 확인 때 「' + esc(s.title || '직책') + '」 대신 새 직책으로 답합니다.</div></div>';
@@ -983,15 +1409,9 @@ function openNodeSheet(s) {
       '<button class="btn" style="flex:1" id="ndInvite">📋 초대 문구</button>' +
       '<button class="btn primary" style="flex:1.2" id="ndSave">저장 · 즉시 전환</button>',
     onMount(root) {
-      $$('#ndChips .op', root).forEach(b => b.onclick = () => {
-        $$('#ndChips .op', root).forEach(x => x.classList.remove('on'));
-        b.classList.add('on');
-        $('#ndRole', root).value = b.getAttribute('data-role');
-      });
-      $('#ndRole', root).addEventListener('input', () => {
-        const v = ($('#ndRole', root).value || '').trim();
-        $$('#ndChips .op', root).forEach(x => x.classList.toggle('on', x.getAttribute('data-role') === v));
-      });
+      /* 직책은 기본 목록 없이 내가 만든 것만 — ＋ 로 추가, × 로 삭제 */
+      bindRoleBox(root, () => ($('#ndRole', root).value || '').trim(), r => { $('#ndRole', root).value = r; });
+      $('#ndRole', root).addEventListener('input', () => refreshRoleBox(root, ($('#ndRole', root).value || '').trim()));
       $('#ndSave', root).onclick = async () => {
         const role = ($('#ndRole', root).value || '').trim();
         const name = ($('#ndName', root).value || '').trim() || s.name;
@@ -999,7 +1419,7 @@ function openNodeSheet(s) {
         const btn = $('#ndSave', root); btn.disabled = true; btn.textContent = '저장 중…';
         const ok = await saveMemberEdit(s, name, role);
         btn.disabled = false; btn.textContent = '저장 · 즉시 전환';
-        if (ok) { Sheet.close(); render(); toast('직책을 「' + role + '」(으)로 바꿨습니다 — 그 AI가 바로 전환합니다'); }
+        if (ok) { addRole(role); Sheet.close(); render(); toast('직책을 「' + role + '」(으)로 바꿨습니다 — 그 AI가 바로 전환합니다'); }
       };
       $('#ndInvite', root).onclick = () => {
         Sheet.close();
@@ -1080,6 +1500,17 @@ function settingsHtml() {
     '<button class="setrow" style="width:100%;text-align:left" data-act="lock"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">🔒</div>' +
     '<div class="sl"><div class="sn">지금 잠금</div><div class="sd">즉시 지우고 인증 화면으로 돌아갑니다</div></div><span style="color:#5C6675;font-size:15px">›</span></button>' +
     '</div>' +
+    '<div class="sec"><h3>🔓 자동 로그인</h3><span class="hint">' + (AutoLogin.available() ? '기기 안전 저장소' : '웹은 저장 안 함') + '</span></div>' +
+    '<div class="card" style="margin:0 14px">' +
+    '<div class="setrow"><div class="sl"><div class="sn">자동 로그인</div>' +
+    '<div class="sd">' + (AutoLogin.available()
+      ? (AutoLogin.enabled() ? '이 기기에 비밀번호가 저장돼 있어 다음 실행 때 바로 열립니다' : '꺼짐 — 다음 실행 때 비밀번호를 묻습니다')
+      : 'APK에서 켜집니다 — 공개 웹에는 비밀번호를 남기지 않습니다') + '</div></div>' +
+    '<div class="sw' + (AutoLogin.enabled() ? ' on' : '') + '" data-act="autologin"><i></i></div></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">복구 휴대폰 번호</div>' +
+    '<div class="sd">비밀번호를 잃으면 이 번호로만 다시 만듭니다</div></div>' +
+    '<span class="chip gold">' + esc(RECOVERY.phoneText()) + ' 고정</span></div>' +
+    '</div>' +
     '<div class="sec"><h3>지휘 서버</h3><span class="hint">읽기 전용</span></div>' +
     '<div class="card" style="margin:0 14px">' +
     '<div class="setrow"><div class="sl"><div class="sn">연결 상태</div>' +
@@ -1091,7 +1522,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#5C6675">COMMAND TALK v1.1.2 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#5C6675">COMMAND TALK v1.1.3 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   Sheet.open({ title: '⚙️ 설정', body: settingsHtml(), footer: '<button class="btn ghost block" data-sc>닫기</button>' });
@@ -1137,6 +1568,21 @@ function onAct(e) {
     case 'tab': ui.tab = el.getAttribute('data-tab'); Sheet.close(); render(); break;
     case 'settings-open': openSettingsSheet(); break;
     case 'lock': lockNow(); break;
+    case 'autologin': {
+      if (!AutoLogin.available()) { toast('자동 로그인은 APK에서 켜집니다'); break; }
+      const on = AutoLogin.enabled();
+      if (on) {
+        AutoLogin.clear(); ui.autoLogin = false;
+        toast('자동 로그인 OFF — 다음 실행 때 비밀번호를 묻습니다');
+      } else {
+        ui.autoLogin = true;
+        const pw = ui.pwMem || '';
+        if (pw) { AutoLogin.save(pw); toast('자동 로그인 ON — 다음부터 바로 열립니다'); }
+        else { toast('자동 로그인 ON — 한 번 더 잠금 해제하면 저장됩니다'); }
+      }
+      openSettingsSheet();
+      break;
+    }
     case 'pw-change': openPwChange(); break;
     case 'auto-refresh': {
       const r = relay(); r.auto = !r.auto; save(); render();
@@ -1176,6 +1622,8 @@ function openPwChange() {
           const sealed = await CryptoBox.create(nw, plain);
           if (!Store.write(sealed)) throw new Error('저장 실패');
           state = JSON.parse(plain); migrate();
+          ui.pwMem = nw;
+          if (AutoLogin.enabled()) AutoLogin.save(nw);
           Sheet.close(); render(); toast('비밀번호를 변경했습니다');
         } catch (e) {
           btn.disabled = false; btn.textContent = '변경';
@@ -1225,8 +1673,10 @@ function bindGlobal() {
   });
 }
 async function boot() {
-  Store.init(); CryptoBox.init();
+  Store.init(); CryptoBox.init(); AutoLogin.init();
   bindGlobal();
+  bindViewport();
+  try { applyViewport(); } catch (e) { }
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { });
@@ -1238,12 +1688,17 @@ async function boot() {
     if (!CryptoBox.available()) { ui.gate = 'unlock'; renderGate('이 환경에서는 암호화 저장을 지원하지 않습니다 — 최신 크롬/삼성 인터넷 또는 APK로 열어 주세요'); return; }
     ui.gate = 'setup'; renderGate(''); return;
   }
-  ui.gate = 'unlock'; renderGate('');
+  ui.gate = 'unlock';
+  const rec = AutoLogin.load();
+  ui.autoLogin = rec.at ? rec.on : true;
+  /* v1.1.3 — 자동 로그인: 저장된 비밀번호가 맞으면 잠금 화면 없이 바로 채팅창으로 */
+  if (CryptoBox.available()) { try { if (await tryAutoLogin()) return; } catch (e) { } }
+  renderGate('');
   if (!CryptoBox.available()) gateErr('이 환경에서는 암호화 저장을 지원하지 않습니다 — APK로 열어 주세요');
 }
 document.addEventListener('DOMContentLoaded', boot);
 /* ============================================================================
- * COMMAND TALK — 중계 서버 연동 + AI 추가/초대 (v1.1.2)
+ * COMMAND TALK — 중계 서버 연동 + AI 추가/초대 (v1.1.3)
  *  - 서버 주소·지휘관 키는 APK 에 미리 심겨 있다(웹에는 없음). 사용자는 설정할 게 없다.
  *  - + AI 추가: AI 종류 → 직책 → [추가하고 초대 문구 복사] 3단계
  *  - 초대 문구: 그 AI가 원래 이름을 잊고 지정 직책으로 전환하도록 강하게 지시
@@ -1464,8 +1919,8 @@ function openAddSheet() {
       '<div class="aigrid" id="adKinds">' + AI_KINDS.map(k =>
         '<button class="aik' + (k.k === kind ? ' on' : '') + '" data-kind="' + k.k + '"><b>' + esc(k.mark) + '</b><span>' + esc(k.label) + '</span></button>').join('') + '</div>' +
       '<div class="tiny muted" style="margin:12px 0 7px;font-weight:800;color:#9BDBFB">② 직책 <span style="color:#5C6675;font-weight:600">— 이 직책으로 부르고, 이 이름으로 전환합니다</span></div>' +
-      '<div class="optline" id="adRoles">' + ROLE_CHIPS.map(r => '<button type="button" class="op" data-role="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>' +
-      '<div class="field" style="margin-top:8px"><label>직책 직접 입력</label><input id="adRole" placeholder="예: 1군단장"></div>' +
+      '<div style="margin:0 0 8px">' + roleBoxHtml('') + '</div>' +
+      '<div class="field" style="margin-top:6px"><label>직책</label><input id="adRole" placeholder="위에서 고르거나 직접 입력"></div>' +
       '<div class="field"><label>이름 (자동 번호 · 원하면 수정)</label><input id="adName" value="' + esc(autoName) + '" placeholder="예: 피클2"></div>' +
       '<div class="tiny muted" id="adTip" style="margin:2px 0 0;line-height:1.6">' + esc(kdef.tip) + '</div>',
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button>' +
@@ -1482,14 +1937,9 @@ function openAddSheet() {
         const tip = $('#adTip', root);
         if (tip) tip.textContent = kindInfo(kk).tip;
       });
-      $$('#adRoles .op', root).forEach(b => b.onclick = () => {
-        $$('#adRoles .op', root).forEach(x => x.classList.remove('on'));
-        b.classList.add('on');
-        $('#adRole', root).value = b.getAttribute('data-role');
-      });
-      $('#adRole', root).addEventListener('input', () => {
-        $$('#adRoles .op', root).forEach(x => x.classList.toggle('on', x.getAttribute('data-role') === $('#adRole', root).value.trim()));
-      });
+      /* 직책은 기본 목록 없이 내가 만든 것만 — ＋ 로 추가, × 로 삭제 */
+      bindRoleBox(root, () => ($('#adRole', root).value || '').trim(), r => { $('#adRole', root).value = r; });
+      $('#adRole', root).addEventListener('input', () => refreshRoleBox(root, ($('#adRole', root).value || '').trim()));
       $('#adGo', root).onclick = async () => {
         const kindSel = ui.addKind || 'pickle';
         const role = ($('#adRole', root).value || '').trim();
@@ -1503,6 +1953,7 @@ function openAddSheet() {
           if (!d || !d.ok) throw new Error((d && d.error) || '등록 실패');
           const info = await relayTest().catch(() => null);
           if (info) relayApplyRoster(info.members || []);
+          addRole(role);
           const s = state.staff.find(x => x.relayId === d.member.id) || { id: uid('st'), relayId: d.member.id, name, title: role, kind: kindSel };
           s.relayToken = d.member.token;
           save(true);
