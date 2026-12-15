@@ -312,6 +312,24 @@ body.typing .composer{padding-bottom:calc(8px + 0px)}
 .sheet .sbd{padding:0 16px}
 .sheet .sft{padding:14px 16px 0;display:flex;gap:8px}
 .sheet .stt .tb-btn{background:var(--card2);border:1px solid var(--line-s)}
+/* ---------- v1.2.3 · 📱 내 폰에서 앱 고르기 (시트 위에 겹쳐 열린다) ---------- */
+#appPick{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;background:rgba(0,0,0,.66);animation:fade .16s ease}
+#appPick .ap-wrap{margin-top:auto;width:100%;max-width:520px;margin-left:auto;margin-right:auto;
+  background:#141416;border-top-left-radius:20px;border-top-right-radius:20px;border:1px solid var(--line-s);border-bottom:0;
+  max-height:90vh;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px calc(14px + var(--safe-b));animation:up2 .18s cubic-bezier(.2,.9,.3,1)}
+@keyframes up2{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+#appPick .ap-h{display:flex;align-items:center;gap:8px;padding:4px 2px 8px}
+#appPick .ap-h h2{margin:0;font-size:16px;font-weight:900;flex:1;color:#F4F4F6}
+#appPick .ap-x{width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line-s);color:#E8E8EB;font-size:15px;font-weight:800}
+#appPick .ap-q{width:100%;background:#0C0E12;border:1px solid var(--line-s);border-radius:12px;padding:12px 12px;font-size:15px;color:#F7F7F9;outline:none}
+#appPick .ap-list{margin-top:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;
+  height:calc(90vh - 250px);min-height:96px;overscroll-behavior:contain}
+#appPick .ap-row{display:flex;width:100%;text-align:left;gap:9px;align-items:center;margin-bottom:6px;padding:11px 12px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);color:#EDEDF0}
+#appPick .ap-row:active{background:var(--card2)}
+#appPick .ap-n{display:block;font-size:13.5px;font-weight:800;color:#F4F4F6;line-height:1.3}
+#appPick .ap-p{display:block;font-size:10.5px;color:#8B8D95;margin-top:2px;word-break:break-all;line-height:1.35}
+#appPick .ap-empty{padding:18px 6px;text-align:center;font-size:12px;color:#8B8D95}
 #toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
   background:#2A2A30;border:1px solid var(--line-s);color:#F2F2F4;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
   z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
@@ -678,9 +696,10 @@ function kindInfo(k) { return AI_KINDS.find(x => x.k === k) || AI_KINDS[AI_KINDS
 /* v1.2.1 — '🚀 앱 열기' 대상: 안드로이드 패키지 후보(위에서부터 시도) + 앱이 없을 때 열 웹 주소.
  * 안드로이드 보안상 다른 앱의 '계정'을 골라 줄 수는 없다. 그래서 계정은 화면에 보여 주고 메모로 남긴다. */
 const AI_APP_TARGETS = {
-  pickle: { label: '피클', pkgs: ['ai.pickle.app', 'com.pickle.app', 'com.mippeul.pickle', 'app.pickle.android'], url: '' },
-  queue: { label: '큐(Cue)', pkgs: ['com.cue.app', 'ai.cue.app', 'com.cueai.app'], url: '' },
-  muse: { label: '뮤즈(Muse)', pkgs: ['com.muse.app', 'ai.muse.app'], url: '' },
+  /* v1.2.3 — Google Play 공식 페이지에서 확인한 실제 패키지명을 가장 먼저 시도한다 */
+  pickle: { label: '피클', pkgs: ['com.pickle.client', 'ai.pickle.app', 'com.pickle.app', 'com.mippeul.pickle', 'app.pickle.android'], url: '' },
+  queue: { label: '큐(Cue)', pkgs: ['ai.manus.agents', 'com.cue.app', 'ai.cue.app', 'com.cueai.app'], url: '' },
+  muse: { label: '뮤즈(Meta Muse)', pkgs: ['com.facebook.aura', 'com.muse.app', 'ai.muse.app'], url: '' },
   bui: { label: '부이(Vooy)', pkgs: ['com.vooy.app', 'ai.vooy.app'], url: '' },
   keyring: { label: '키링', pkgs: ['com.keyring.app', 'ai.keyring.app'], url: '' },
   gemini: { label: '제미나이', pkgs: ['com.google.android.apps.bard', 'com.google.android.googlequicksearchbox'], url: 'https://gemini.google.com/app' },
@@ -1749,7 +1768,8 @@ function openNodeSheet(s) {
     '<div class="field"><label>담당 임무 (선택) — 한 줄에 하나씩</label>' +
     '<textarea id="ndDuty" rows="4" style="width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1" placeholder="* 네이버 블로그 소통의 살림 (계정: ...)&#10;* 유튜브 채널 운영&#10;* 릴스 제작">' + esc(s.duty || '') + '</textarea></div>' +
     '<div class="field"><label>앱 패키지 (선택) — 🚀 앱 열기가 다른 앱을 못 찾을 때</label>' +
-    '<input id="ndPkg" value="' + esc(s.appPkg || '') + '" placeholder="예: com.google.android.apps.bard"></div>' +
+    '<input id="ndPkg" value="' + esc(staffPkg(s)) + '" placeholder="예: com.google.android.apps.bard"></div>' +
+    '<div style="margin:-4px 0 10px"><button class="btn sm block" id="ndPickApp">📱 내 폰에서 앱 고르기</button></div>' +
     '<div class="pad" style="padding:12px 0 0"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:7px">직속 상관 — 누구 밑으로 넣을지</div>' +
     '<div class="pickbox" id="ndSup" data-sel="' + esc(s.parentId || '') + '">' + superiorPickerHtml(s.parentId || '', s.relayId) + '</div></div>' +
     '<div class="pad" style="padding:12px 0 0"><div class="row"><div class="tiny" style="font-weight:800;color:var(--dim);flex:1">서열 — 같은 상관 아래 순서 <b id="ndPos" style="color:#FEE500">' + pos + '</b></div>' +
@@ -1788,7 +1808,7 @@ function openNodeSheet(s) {
         const pkg = ($('#ndPkg', root).value || '').trim();
         if (!role) { toast('직책을 입력하거나 칩을 골라 주세요'); return; }
         const btn = $('#ndSave', root); btn.disabled = true; btn.textContent = '저장 중…';
-        s.appPkg = pkg;
+        setStaffPkg(s, pkg);
         const res = await saveMemberEdit(s, name, role, sup, acc, duty);
         btn.disabled = false; btn.textContent = '저장 · 즉시 전환';
         if (res && res.ok) {
@@ -1804,6 +1824,18 @@ function openNodeSheet(s) {
       };
       const lq = $('#ndLaunch', root);
       if (lq) lq.onclick = () => { Sheet.close(); launchAiApp(s); };
+      /* v1.2.3 — 이 폰에 깔린 앱에서 골라 패키지 칸을 채운다(저장을 누르면 적용) */
+      const pa = $('#ndPickApp', root);
+      if (pa) pa.onclick = () => {
+        openAppPickerSheet({
+          hint: '이 부대원이 쓰는 AI 앱을 고르면 아래 앱 패키지 칸에 채워집니다. 「저장 · 즉시 전환」을 누르면 적용됩니다.',
+          onPick: (app) => {
+            const inp = $('#ndPkg', root);
+            if (inp) inp.value = app.packageName;
+            toast('📱 「' + (app.name || app.packageName) + '」 선택 — 저장을 누르면 적용됩니다');
+          }
+        });
+      };
       $('#ndDel', root).onclick = () => { Sheet.close(); delMember(s); };
     }
   });
@@ -2418,6 +2450,8 @@ function relayApplyRoster(members) {
     s.note = m.note || '';
     s.account = m.account || '';        /* v1.4.0 — 어느 계정으로 그 AI 앱에 들어가는지 */
     s.duty = m.duty || '';              /* v1.4.0 — 담당 임무 목록(줄바꿈) */
+    /* v1.2.3 — 📱 로 골라 둔 앱 패키지는 부대원 객체가 새로 만들어져도 살아남게 따로 보관한다 */
+    if (!s.appPkg && state.appPkgs && state.appPkgs[m.id]) s.appPkg = state.appPkgs[m.id];
     s.parentId = m.superior || '';          /* '' = 지휘관 직속 */
     s.order = m.sortOrder || 0;             /* 같은 상관 아래 서열 */
     s.lastRead = m.lastRead || 0;
@@ -2763,10 +2797,98 @@ function appTargetOf(s) {
   const k = (s && s.kind) || 'etc';
   const base = AI_APP_TARGETS[k] || AI_APP_TARGETS.etc;
   const out = { label: base.label, pkgs: (base.pkgs || []).slice(), url: base.url || '' };
-  if (s && s.appPkg) out.pkgs.unshift(String(s.appPkg).trim());
+  const own = staffPkg(s);
+  if (own) out.pkgs.unshift(own);
   if (s && s.appUrl) out.url = String(s.appUrl).trim();
   return out;
 }
+/* ================= v1.2.3 · 📱 내 폰에서 앱 고르기 =================
+ * Android 11+ 는 <queries> 에 없는 앱을 볼 수 없고, 피클·뮤즈·큐·키링의 실제 패키지명도
+ * 추측과 다르다. 그래서 폰에 깔린 앱 목록을 네이티브(QUERY_ALL_PACKAGES)에서 받아
+ * 지휘관이 직접 고르게 하고, 고른 패키지를 그 부대원의 pkg 로 저장한다. */
+function installedApps() {
+  try {
+    const b = window.CommandTalkLaunch;
+    if (b && typeof b.listInstalledApps === 'function') {
+      const d = JSON.parse(b.listInstalledApps() || '{}');
+      if (d && d.ok && Array.isArray(d.apps)) return d.apps;
+    }
+  } catch (e) { }
+  return [];
+}
+function staffPkg(s) {
+  if (!s) return '';
+  const own = String(s.appPkg || '').trim();
+  if (own) return own;
+  try { return String(((state && state.appPkgs) || {})[s.relayId] || '').trim(); } catch (e) { return ''; }
+}
+function setStaffPkg(s, pkg) {
+  if (!s) return '';
+  const v = String(pkg || '').trim();
+  s.appPkg = v;
+  if (state && !state.appPkgs) state.appPkgs = {};
+  if (state && s.relayId) state.appPkgs[s.relayId] = v;
+  save();
+  return v;
+}
+/* 시트(모달) 위에 겹쳐 열리는 앱 고르기 — 검색 + 시스템 앱 보기 */
+function openAppPickerSheet(opts) {
+  opts = opts || {};
+  const apps = installedApps();
+  if (!apps.length) {
+    toast(window.CommandTalkLaunch ? '설치된 앱 목록을 읽지 못했습니다' : '앱 목록은 APK에서만 볼 수 있습니다');
+    return;
+  }
+  const old = document.getElementById('appPick');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.id = 'appPick';
+  el.innerHTML =
+    '<div class="ap-wrap">' +
+    '<div class="ap-h"><h2>📱 내 폰에서 앱 고르기</h2><button class="ap-x" id="apClose">✕</button></div>' +
+    '<div class="tiny muted" style="padding:0 2px 9px;line-height:1.55">' + (opts.hint || '이 부대원이 쓰는 AI 앱을 고르면 그 패키지가 저장되어 🚀 로 바로 열립니다.') + '</div>' +
+    '<input class="ap-q" id="apSearch" placeholder="앱 이름·패키지 검색 (예: muse, cue, pickle)" autocomplete="off">' +
+    '<div class="row" style="gap:7px;align-items:center;padding:8px 2px 0"><span class="chip gray" id="apCount"></span>' +
+    '<button class="btn sm ghost" id="apSys" style="padding:5px 9px">시스템 앱 보기</button></div>' +
+    '<div class="ap-list" id="apList"></div>' +
+    '</div>';
+  document.body.appendChild(el);
+  let showSys = false;
+  const done = () => { try { el.remove(); } catch (e) { } };
+  const $q = el.querySelector('#apSearch');
+  const draw = () => {
+    const q = String($q.value || '').trim().toLowerCase();
+    const list = apps.filter(a => (showSys || !a.system) &&
+      (!q || String(a.name || '').toLowerCase().includes(q) || String(a.packageName || '').toLowerCase().includes(q)));
+    el.querySelector('#apCount').textContent = list.length + '개' + (showSys ? ' · 시스템 포함' : '');
+    const box = el.querySelector('#apList');
+    /* 목록 높이 = 결과 줄 수에 맞춰(최대 화면의 90% - 머리말) — 적으면 짧게, 많으면 스크롤 */
+    try {
+      const room = Math.floor(window.innerHeight * 0.90) - 250;
+      box.style.height = Math.max(96, Math.min(room, list.length * 58 + 8)) + 'px';
+    } catch (e) { }
+    if (!list.length) { box.innerHTML = '<div class="ap-empty">해당하는 앱이 없습니다</div>'; return; }
+    box.innerHTML = list.map((a, i) =>
+      '<button class="ap-row" data-p="' + i + '"><span style="flex:1;min-width:0">' +
+      '<span class="ap-n">' + esc(a.name || a.packageName) + '</span>' +
+      '<span class="ap-p">' + esc(a.packageName) + '</span></span>' +
+      (a.system ? '<span class="chip gray" style="flex:0 0 auto">시스템</span>' : '') + '</button>').join('');
+    box.querySelectorAll('[data-p]').forEach(b => {
+      b.onclick = () => {
+        const a = list[Number(b.getAttribute('data-p'))];
+        done();
+        if (a && typeof opts.onPick === 'function') opts.onPick(a);
+      };
+    });
+  };
+  el.querySelector('#apClose').onclick = done;
+  el.onclick = e => { if (e.target === el) done(); };
+  $q.oninput = draw;
+  el.querySelector('#apSys').onclick = () => { showSys = !showSys; el.querySelector('#apSys').classList.toggle('gold', showSys); draw(); };
+  draw();
+  setTimeout(() => { try { $q.focus(); } catch (e) { } }, 120);
+}
+
 /* 방금 지휘관이 보낸 지시 → 없으면 호명 → 없으면 초대/확인 안내 */
 function launchMemo(s) {
   const mine = (state.relayMsgs || []).filter(m => isMine(m) && String(m.text || '').trim());
@@ -2805,9 +2927,25 @@ async function launchAiApp(s) {
   Sheet.open({
     title: '🚀 앱을 찾지 못했습니다',
     body: '<div class="card" style="padding:13px"><div style="font-size:14px;font-weight:800">' + esc(who) + ' 앱이 이 폰에 없습니다</div>' +
-      '<div class="tiny muted" style="margin-top:7px;line-height:1.7">지시 문구는 이미 복사해 두었습니다. 앱을 설치한 뒤 다시 눌러 주세요.<br>' +
-      '앱 이름이 다르면 <b>✏️ 직책·서열</b>에서 <b>앱 패키지</b>를 직접 적어 두면 정확히 열립니다.</div></div>',
-    footer: '<button class="btn primary block" data-sc>확인</button>'
+      '<div class="tiny muted" style="margin-top:7px;line-height:1.7">지시 문구는 이미 복사해 두었습니다.<br>' +
+      '아래 <b>📱 내 폰에서 앱 고르기</b>를 누르면 이 폰에 깔린 앱 중에서 바로 고를 수 있습니다 — 고른 앱은 ' + esc(who) + '에 저장되어 다음부터 🚀 로 바로 열립니다.</div></div>',
+    footer: '<div style="display:flex;flex-direction:column;gap:7px;width:100%">' +
+      '<button class="btn primary block" id="pkPick" style="padding:14px 12px">📱 내 폰에서 앱 고르기</button>' +
+      '<button class="btn ghost block" data-sc>확인</button></div>',
+    onMount(root) {
+      const b = $('#pkPick', root);
+      if (b) b.onclick = () => {
+        Sheet.close();
+        openAppPickerSheet({
+          hint: esc(who) + ' 이(가) 쓰는 앱을 고르세요. 고른 패키지가 저장되고 바로 실행합니다.',
+          onPick: (app) => {
+            setStaffPkg(s, app.packageName);
+            toast('📱 「' + (app.name || app.packageName) + '」 앱을 ' + who + '에 저장했습니다');
+            launchAiApp(s);
+          }
+        });
+      };
+    }
   });
   return false;
 }
