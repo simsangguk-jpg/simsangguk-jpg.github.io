@@ -1999,6 +1999,7 @@ async function relayTest() {
   if (!d || !d.ok) throw new Error(d && d.error ? d.error : '연결 실패');
   r.ok = true; r.err = ''; r.lastAt = nowMs();
   state.relayMembers = (d.members || []).filter(m => m.active !== false);
+  relayStartPoll();
   return d;
 }
 async function relayPull(force) {
