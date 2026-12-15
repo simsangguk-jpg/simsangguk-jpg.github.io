@@ -220,6 +220,26 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
   background:var(--kakao);color:#141400;font-size:18px;font-weight:900;border:0}
 .send:active{transform:scale(.95);background:var(--kakao-d)}
 .send svg{width:20px;height:20px;stroke:#141400;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== v1.3.3 · 📎 사진·파일 첨부 ===== */
+.attach{width:44px;height:44px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;border:0;
+  background:var(--card2);color:#E8EAEF;font-size:19px;line-height:1;transition:transform .1s,background .15s}
+.attach:active{transform:scale(.95);background:#33333A}
+.attimg{position:relative;margin:2px 0 4px;max-width:236px;border-radius:12px;overflow:hidden;background:#1C1C21;
+  min-height:56px;display:flex;align-items:center;justify-content:center}
+.attimg img.attim{display:block;width:100%;max-width:236px;max-height:260px;object-fit:cover;border-radius:12px}
+.attimg .attph{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10.5px;color:#9A9BA2}
+.attimg.on .attph{display:none}
+.attimg.err{background:#2A1A1C;min-height:46px}
+.attimg.err .attph{position:static;padding:8px;color:#F7A3A3;font-size:11px}
+.attfile{display:flex;align-items:center;gap:9px;width:100%;max-width:272px;margin:2px 0 4px;padding:9px 11px;
+  border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);text-align:left;color:inherit}
+.attfile:active{background:rgba(0,0,0,.34)}
+.msg.me .attfile{border-color:rgba(0,0,0,.18);background:rgba(255,255,255,.38)}
+.attfile .afic{font-size:19px;flex:0 0 auto}
+.attfile .afb{display:flex;flex-direction:column;min-width:0}
+.attfile .afb b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.attfile .afb em{font-style:normal;font-size:10.5px;opacity:.72;margin-top:1px}
+.attview img{max-height:70vh;object-fit:contain}
 
 /* ===== v1.3.2 · 카톡 소형 프로필 (34px 스퀴클 안에 AI 그림 + AI 이름, 오른쪽 이름줄에 직책) =====
    #62825 — 도형이 너무 크다는 지적에 44px → 34px(테두리 11px)로 줄이고, 아래 직책 캡션은 없앤다.
@@ -548,6 +568,9 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 </div>
 <div id="sheetRoot"></div>
 <div id="toast"></div>
+<!-- v1.3.3 — 사진·파일 선택(APK 는 네이티브 파일 선택기, 웹은 브라우저 선택기) -->
+<input type="file" id="attImg" accept="image/*" hidden>
+<input type="file" id="attAny" hidden>
 <script>
 /* ================= 심톡 (구 COMMAND TALK) — core (v1.1.4) ================= */
 'use strict';
@@ -1555,6 +1578,8 @@ function render() {
   ui.keepScroll = false;
   /* v1.3.2 — 도형 안 AI 이름이 도형 밖으로 나가지 않게 한 번 맞춘다 */
   try { fitPfNames(main); } catch (e) { }
+  /* v1.3.3 — 말풍선 안 사진은 그려진 뒤에 받아 채운다 */
+  try { hydrateAtts(main); } catch (e) { }
   /* v1.2.2 — 지금 화면이 '지휘본부 채팅'인지 알림 서비스에 알린다(보고 있으면 소리 생략) */
   try { notifySyncForeground(); } catch (e) { }
 }
@@ -1564,9 +1589,7 @@ function renderTop() {
   const n = state.staff.length;
   /* v1.3.1 — 상태를 숨기지 않는다: 연결됨 / 확인 중 / 오류(↻ 다시 시도) */
   const rr = relayReady() ? relay() : null;
-  const sub = '심톡 · 부대원 ' + n + '명' + (!rr ? ' · 서버 미연결'
-    : rr.ok ? ' · 서버 연결'
-      : (rr.err ? ' · 서버 오류 — ↻ 다시 시도' : ' · 서버 확인 중…'));
+  const sub = '심톡 · 부대원 ' + n + '명' + relayStatusText(rr);
   const cnt = '<span class="cnt">' + n + '</span>';
   const lock = '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
@@ -1739,7 +1762,7 @@ function meBubbleHtml(text, ts, un, pending, m) {
   return '<div class="msg me' + (pending ? ' pending' : '') + '"' + msgAttr(m) + ' data-grp="1">' +
     '<span class="swip">↩</span>' +
     '<div class="body">' +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
 /* v1.3.2 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 도형·직책을 단다.
@@ -1756,7 +1779,7 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     (cont
       ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
 function chatHtml() {
@@ -1869,7 +1892,7 @@ function composerHtml() {
   return '<div class="composer">' +
     '<div id="replySlot">' + replyBarHtml() + '</div>' +
     '<div class="mentionbar">' + mentionHtml() + '</div>' +
-    '<div class="inputrow"><div class="inputbox">' +
+    '<div class="inputrow"><button class="attach" data-act="attach" title="사진·파일 보내기">📎</button><div class="inputbox">' +
     '<textarea id="ta" rows="1" enterkeyhint="enter" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
     (staff.length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요') + '">' + esc(ui.draft || '') + '</textarea>' +
     '</div>' +
@@ -2588,6 +2611,26 @@ function onAct(e) {
       break;
     }
     case 'reply': replyToMsgId(el.getAttribute('data-mid')); break;
+    /* v1.3.3 — 📎 사진·파일 첨부 */
+    case 'attach': openAttachSheet(); break;
+    case 'att-pick': {
+      const kind = el.getAttribute('data-kind') || 'file';
+      try { Sheet.close(); } catch (e) { }
+      pickAttachInput(kind);
+      break;
+    }
+    case 'att-img': openAttImageSheet(el.getAttribute('data-fid') || '', el.getAttribute('data-url') || ''); break;
+    case 'att-file': openAttFileSheet(el.getAttribute('data-fid') || ''); break;
+    case 'att-save': (async () => {
+      const fid = el.getAttribute('data-fid') || '';
+      const nm = el.getAttribute('data-name') || '';
+      el.disabled = true;
+      const old = el.textContent;
+      el.textContent = '저장 중…';
+      await attSaveToDevice(fid, nm);
+      el.disabled = false;
+      el.textContent = old || '기기에 저장';
+    })(); break;
     case 'reply-cancel': cancelReply(); break;
     case 'jump': jumpToMsg(el.getAttribute('data-mid')); break;
     case 'dir-new': openDirectiveSheet(); break;
@@ -2810,6 +2853,17 @@ function openPwChange() {
 /* ================= boot ================= */
 function bindGlobal() {
   document.addEventListener('click', onAct, false);
+  /* v1.3.3 — 사진·파일 선택 결과 받기 */
+  ['attImg', 'attAny'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', e => {
+      const files = e.target && e.target.files;
+      const picked = Array.prototype.slice.call(files || []);
+      try { e.target.value = ''; } catch (err) { }
+      if (picked.length) handlePickedFiles(picked);
+    });
+  });
   const tick = () => { ui.lastAct = Date.now(); };
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, tick, { passive: true }));
   document.addEventListener('scroll', tick, { capture: true, passive: true });
@@ -2910,11 +2964,17 @@ document.addEventListener('DOMContentLoaded', boot);
 const RELAY_DEFAULT_URL = 'https://commandtalk.simsangguk.workers.dev';
 
 function relay() {
-  if (!state.relay) state.relay = { url: RELAY_DEFAULT_URL, roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false };
+  if (!state.relay) state.relay = { url: RELAY_DEFAULT_URL, roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false, fail: 0, rrev: '', brev: '', drev: '', fullAt: 0 };
   const r = state.relay;
   if (!r.url) r.url = RELAY_DEFAULT_URL;
   if (!r.roomId) r.roomId = 'main';
   if (!r.localRoomId) r.localRoomId = 'rm_main';
+  /* v1.3.3 — 예전 저장본에도 연결 상태 필드(연속 실패 수·판 번호)를 채운다 */
+  if (typeof r.fail !== 'number') r.fail = 0;
+  if (r.rrev == null) r.rrev = '';
+  if (r.brev == null) r.brev = '';
+  if (r.drev == null) r.drev = '';
+  if (r.fullAt == null) r.fullAt = 0;
   if (!Array.isArray(state.relayMsgs)) state.relayMsgs = [];
   if (!Array.isArray(state.relayMembers)) state.relayMembers = [];
   return r;
@@ -3017,7 +3077,7 @@ function applyServerRoomName(room) {
     return true;
   } catch (e) { return false; }
 }
-async function relayPull(force) {
+async function relayPull(force, full) {
   const r = relay();
   if (!relayReady()) return null;
   /* v1.3.1 — 20초 넘게 busy 면 죽은 요청으로 보고 버린다(영원히 잠기는 일 방지) */
@@ -3025,8 +3085,12 @@ async function relayPull(force) {
   if (r.busy && !force) return null;
   r.busy = true; r.busyAt = nowMs();
   try {
-    /* v1.2.0 — 매번 최근 120건을 통째로 받아 읽음 숫자(unreadCount)를 늘 최신으로 맞춘다 */
-    const q = '/api/room/' + encodeURIComponent(r.roomId) + '/msgs?since=0&limit=120';
+    /* v1.3.3 — 증분 폴링: 기기에 이미 있는 대화는 다시 받지 않는다.
+       예전에는 매번 since=0&limit=120(약 100KB)을 통째로 받아, 느린 회선에서 자주 끊기고 APK 의
+       응답 6만자 상한에 걸려 파싱까지 실패했다. 이제 평상시 응답은 수백 바이트다. */
+    const haveLocal = !!(state.relayMsgs && state.relayMsgs.length);
+    const doFull = !!full || !haveLocal;
+    const q = relayPollPath(doFull ? 120 : 60, doFull);
     const d = await relayJson('GET', q, null, masterHeaders());
     if (!d || !d.ok) throw new Error((d && d.error) || 'pull 실패');
     const incoming = d.messages || [];
@@ -3034,29 +3098,46 @@ async function relayPull(force) {
     const fresh = [];
     incoming.forEach(m => {
       const old = state.relayMsgs.find(x => x.id === m.id);
-      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; }
+      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; }
       else { state.relayMsgs.push(m); fresh.push(m); }
     });
     state.relayMsgs.sort((a, b) => (a.id || 0) - (b.id || 0));
     if (state.relayMsgs.length > 400) state.relayMsgs = state.relayMsgs.slice(-400);
     if (d.lastId) { r.since = d.lastId; r.lastId = d.lastId; }
+    /* 조직도·상황판·지시는 서버가 알려 준 판(rev)이 바뀌었을 때만 왔다 */
+    if (d.rrev) r.rrev = d.rrev;
+    if (d.brev) r.brev = d.brev;
+    if (d.drev) r.drev = d.drev;
     if (d.members) relayApplyRoster(d.members);
-    /* v1.6.0 — 지시·부대원 상황을 기기에 캐시한다(상황판 탭·배너) */
-    if (d.directives) state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, at: nowMs() });
+    if (d.directives) state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, summary: d.situation || (state.situation || {}).summary, at: nowMs() });
     if (d.teamBoard) state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() });
     /* v1.3.0 — 상황판 내용이 바뀌면 화면을 다시 그린다(탭·배너) */
     try {
       const sig = JSON.stringify([(state.situation || {}).directives, (d.members || []).map(m => [m.id, m.currentTask, m.pendingTasks, m.quotaRemaining, m.quotaResetAt, m.lastActiveAt])]);
-      if (r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
+      if (d.members && r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
     } catch (e) { }
+    if (d.poll) { r.poll = d.poll; if (!ui.poll) ui.poll = d.poll; }
     if (d.room) applyServerRoomName(d.room);
-    r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
+    if (doFull) r.fullAt = nowMs();
+    r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     save();
     return fresh;
   } catch (e) {
-    r.busy = false; r.busyAt = 0; r.ok = false; r.err = e.message || '연결 실패';
+    /* v1.3.3 — 한 번 삑끗한 것을 곧바로 '오류'로 보이지 않는다(3회 연속 실패에서만 빨간불) */
+    r.busy = false; r.busyAt = 0; r.ok = false; r.fail = (r.fail || 0) + 1; r.err = e.message || '연결 실패';
     return null;
   }
+}
+/* v1.3.3 — 경량 폴링 주소. rrev/brev/drev 는 기기가 가지고 있는 판이라 바뀔 때만 다시 받는다. */
+function relayPollPath(limit, full) {
+  const r = relay();
+  let q = '/api/room/' + encodeURIComponent(r.roomId) + '/poll?since=' + (full ? 0 : (r.since || 0)) + '&limit=' + (limit || 60);
+  if (!full) {
+    if (r.rrev) q += '&rrev=' + encodeURIComponent(r.rrev);
+    if (r.brev) q += '&brev=' + encodeURIComponent(r.brev);
+    if (r.drev) q += '&drev=' + encodeURIComponent(r.drev);
+  }
+  return q;
 }
 let relayTimer = null;
 /* v1.2.0 — 새로고침 주기를 지휘관이 정한다(20초 / 1분 / 수동). 바꾸면 즉시 적용 */
@@ -3078,7 +3159,9 @@ function relayStartPoll() {
       if (!ui.locked && state && relayReady() && relay().auto && !document.hidden) {
         const atBottom = nearBottom();
         const typing = isTaFocused();
-        got = await relayPull();
+        /* v1.3.3 — 오래 쉬었거나(10분) 처음 받은 뒤에는 한 번 통째로 받아 밀린 대화를 맞춘다 */
+        const stale = !(relay().fullAt) || (nowMs() - (relay().fullAt || 0)) > 600000;
+        got = await relayPull(false, stale);
         if ((got && got.length) || relay().boardChanged) {
           relay().boardChanged = false;
           /* 입력 중이면 화면을 다시 그리지 않는다 — 키보드·커서가 튀지 않게 다음 차례에 그린다 */
@@ -3096,7 +3179,11 @@ function relayStartPoll() {
     } catch (e) {
       try { relay().err = '화면 갱신 오류: ' + (e.message || e); relay().ok = false; } catch (_) { }
     } finally {
-      relayTimer = setTimeout(loop, relayRefreshSec() ? relayRefreshSec() * 1000 : 20000);
+      /* v1.3.3 — 연속 실패가 쌓이면 간격을 늘리되(최대 60초) 멈추지는 않는다 */
+      let next = relayRefreshSec() ? relayRefreshSec() * 1000 : 20000;
+      const fail = relay().fail || 0;
+      if (fail > 0) next = Math.min(60000, Math.max(next, 10000) * Math.min(4, fail + 1) / 2);
+      relayTimer = setTimeout(loop, next);
     }
   };
   const first = relayRefreshSec();
@@ -3212,8 +3299,18 @@ function staffByRelayId(id) { return (state.staff || []).find(s => s.relayId ===
 function relayStatusChip() {
   if (!relayReady()) return '<span class="chip gray" style="padding:2px 8px;font-size:10px">서버 미연결</span>';
   const r = relay();
-  return '<span class="chip ' + (r.ok ? 'ok' : 'bad') + '" style="padding:2px 8px;font-size:10px">' +
-    (r.ok ? '중계 연결' : '중계 오류') + ' · 부대원 ' + state.staff.length + '명</span>';
+  const fail = r.fail || 0;
+  const cls = r.ok ? 'ok' : (fail >= 3 ? 'bad' : 'warn');
+  const txt = r.ok ? '중계 연결' : (fail >= 3 ? '중계 오류' : '연결 확인 중');
+  return '<span class="chip ' + cls + '" style="padding:2px 8px;font-size:10px">' + txt + ' · 부대원 ' + state.staff.length + '명</span>';
+}
+/* v1.3.3 — 머리말 연결 문구. 한 번 삑끗한 것으로 빨간불을 켜지 않는다(3회 연속에서만 오류). */
+function relayStatusText(rr) {
+  if (!rr) return ' · 서버 미연결';
+  if (rr.ok) return ' · 서버 연결' + (rr.lastAt ? ' · ' + fmtTime(rr.lastAt) : '');
+  const fail = rr.fail || 0;
+  if (fail >= 3) return ' · 서버 오류 — ↻ 다시 시도';
+  return ' · 서버 확인 중…';
 }
 
 /* ================= + AI 추가 (3단계) ================= */
@@ -3834,6 +3931,292 @@ function openQuotaSheet(relayId) {
       };
     }
   });
+}
+
+/* ============================================================================
+ * v1.3.3 — 채팅방 사진·파일 첨부 (지시 #327 "사진이나 파일을 올릴 수 있게")
+ *  · 📎 → 사진(앨범) / 파일 → 올리기 전에 폰에서 줄인다(사진 1600px·JPEG).
+ *  · 서버 D1 에 나눠 저장하고, 앱은 지휘관 키로 받아 Blob 으로 그린다.
+ *  · 말풍선 안 사진은 눌러서 크게 보고, 파일은 카드로 열고 기기에 저장한다.
+ * ==========================================================================*/
+const ATT_MAX_BYTES = 4 * 1024 * 1024;     /* 서버 상한과 같다(4MB) */
+const ATT = { url: {}, busy: {} };
+
+function attSizeTxt(n) {
+  const b = Number(n || 0);
+  if (b >= 1048576) return (Math.round(b / 104857.6) / 10) + 'MB';
+  if (b >= 1024) return Math.round(b / 1024) + 'KB';
+  return b + 'B';
+}
+function attBlobUrl(b64, mime) {
+  const bin = atob(String(b64 || ''));
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([buf], { type: mime || 'application/octet-stream' }));
+}
+/* 받은 사진·파일은 화면에 쓰는 동안만 기억한다(기기 저장소에는 남기지 않는다) */
+async function attUrl(fid) {
+  const key = String(fid || '');
+  if (!key) return Promise.reject(new Error('파일 번호가 없습니다'));
+  if (ATT.url[key]) return Promise.resolve(ATT.url[key]);
+  if (ATT.busy[key]) return ATT.busy[key];
+  const p = (async () => {
+    const r = relay();
+    const d = await relayJson('GET', '/api/room/' + encodeURIComponent(r.roomId) + '/file/' + encodeURIComponent(key), null, masterHeaders());
+    if (!d || !d.ok) throw new Error((d && d.error) || '파일을 받지 못했습니다');
+    const url = attBlobUrl(d.b64, d.mime);
+    ATT.url[key] = url;
+    return url;
+  })();
+  ATT.busy[key] = p;
+  try { return await p; } finally { delete ATT.busy[key]; }
+}
+/* 말풍선 안 사진: 화면에 그려진 뒤에 받아서 채운다(대화가 길어도 한 번만 받는다) */
+function hydrateAtts(root) {
+  const scope = root || document;
+  if (!scope.querySelectorAll) return;
+  Array.prototype.forEach.call(scope.querySelectorAll('img.attim[data-fid]'), img => {
+    if (img.getAttribute('data-loaded')) return;
+    const fid = img.getAttribute('data-fid');
+    if (!fid) return;
+    img.setAttribute('data-loaded', '1');
+    attUrl(fid).then(url => {
+      img.src = url;
+      const box = img.closest ? img.closest('.attimg') : null;
+      if (box) box.classList.add('on');
+    }).catch(e => {
+      img.setAttribute('data-loaded', 'err');
+      const box = img.closest ? img.closest('.attimg') : null;
+      if (box) {
+        box.classList.add('err');
+        const t = box.querySelector('.attph');
+        if (t) t.textContent = '사진을 불러오지 못했습니다';
+      }
+    });
+  });
+}
+
+/* ---- 고르기 ---- */
+function openAttachSheet() {
+  if (!relayReady()) { toast('서버에 연결되면 사진·파일을 올릴 수 있습니다'); return; }
+  Sheet.open({
+    title: '📎 사진·파일 보내기',
+    body: '<div class="card" style="margin:0 14px;padding:4px 0">' +
+      '<button class="setrow" style="width:100%;text-align:left" data-act="att-pick" data-kind="image">' +
+      '<div class="avatar gold" style="width:36px;height:36px;font-size:17px">🖼</div>' +
+      '<div class="sl"><div class="sn">사진 보내기</div><div class="sd">앨범에서 고르면 1600px 로 줄여 올립니다</div></div>' +
+      '<span style="color:#6E6F74;font-size:15px">›</span></button>' +
+      '<button class="setrow" style="width:100%;text-align:left" data-act="att-pick" data-kind="file">' +
+      '<div class="avatar" style="width:36px;height:36px;font-size:17px">📄</div>' +
+      '<div class="sl"><div class="sn">파일 보내기</div><div class="sd">PDF·문서·압축 — 4MB 이하</div></div>' +
+      '<span style="color:#6E6F74;font-size:15px">›</span></button>' +
+      '</div>' +
+      '<div class="tiny muted" style="padding:10px 18px 0;line-height:1.7">올린 사진·파일은 이 대화에 남고, 부대원 AI 도 같은 대화에서 봅니다.</div>',
+    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
+}
+function pickAttachInput(kind) {
+  const el = document.getElementById(kind === 'image' ? 'attImg' : 'attAny');
+  if (!el) { toast('이 기기에서는 파일 선택을 열 수 없습니다'); return; }
+  try { el.value = ''; } catch (e) { }
+  try { el.click(); } catch (e) { toast('파일 선택을 열지 못했습니다'); }
+}
+
+/* ---- 준비(사진 줄이기) ---- */
+function attReadDataUrl(file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(String(fr.result || ''));
+    fr.onerror = () => rej(new Error('파일을 읽지 못했습니다'));
+    fr.readAsDataURL(file);
+  });
+}
+async function attPrepareImage(file) {
+  const objUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error('사진을 읽지 못했습니다'));
+      i.src = objUrl;
+    });
+    const maxDim = 1600;
+    const nw = img.naturalWidth || img.width || 1;
+    const nh = img.naturalHeight || img.height || 1;
+    const sc = Math.min(1, maxDim / Math.max(nw, nh));
+    const w = Math.max(1, Math.round(nw * sc));
+    const h = Math.max(1, Math.round(nh * sc));
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    let q = 0.72;
+    let data = cv.toDataURL('image/jpeg', q);
+    while (data.length > 700000 && q > 0.35) {
+      q = Math.round((q - 0.1) * 100) / 100;
+      data = cv.toDataURL('image/jpeg', q);
+    }
+    const b64 = data.slice(data.indexOf(',') + 1);
+    const base = String(file.name || '사진').replace(/\.[^.]+$/, '').slice(0, 60) || '사진';
+    return { b64: b64, mime: 'image/jpeg', w: w, h: h, name: base + '.jpg', size: Math.round(b64.length * 3 / 4), preview: data };
+  } finally {
+    try { URL.revokeObjectURL(objUrl); } catch (e) { }
+  }
+}
+async function attPrepareRaw(file) {
+  if (file.size > ATT_MAX_BYTES) throw new Error('파일이 너무 큽니다 — 4MB 이하 (지금 ' + attSizeTxt(file.size) + ')');
+  const data = await attReadDataUrl(file);
+  const b64 = data.slice(data.indexOf(',') + 1);
+  if (!b64) throw new Error('파일을 읽지 못했습니다');
+  return {
+    b64: b64, mime: file.type || 'application/octet-stream',
+    name: String(file.name || 'file').slice(0, 100), size: Number(file.size || 0), w: 0, h: 0, preview: ''
+  };
+}
+
+/* ---- 올리기 ---- */
+async function sendAttachment(file, caption) {
+  if (!relayReady()) throw new Error('서버에 연결되지 않았습니다');
+  const mime = String(file.type || '');
+  const isImg = /^image\//i.test(mime) && !/tiff/i.test(mime);
+  const prep = isImg ? await attPrepareImage(file) : await attPrepareRaw(file);
+  const room = currentRoom();
+  const temp = {
+    id: uid('m'), type: 'file', from: 'me', room: room.id, ts: nowMs(), text: caption || '', temp: true,
+    file: { name: prep.name, mime: prep.mime, size: prep.size, w: prep.w, h: prep.h, image: isImg, url: prep.preview || '' }
+  };
+  pushMsg(room.id, temp);
+  render();
+  scrollBottom();
+  toast(isImg ? '사진 올리는 중…' : '파일 올리는 중…');
+  let ok = false;
+  try {
+    const body = { name: prep.name, mime: prep.mime, data: prep.b64, text: caption || '', w: prep.w, h: prep.h, kind: 'order' };
+    const rep = ui.reply;
+    if (rep && rep.id != null && rep.id !== '') body.replyToId = rep.id;
+    const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/upload', body, masterHeaders());
+    if (!d || !d.ok) throw new Error((d && d.error) || '올리지 못했습니다');
+    ok = true;
+    try { cancelReply(); } catch (e) { }
+    await relayPull(true);
+    toast(isImg ? '📷 사진을 올렸습니다' : '📄 파일을 올렸습니다 · ' + attSizeTxt(prep.size));
+  } catch (e) {
+    temp.failed = true;
+    toast('사진·파일 전송 실패: ' + (e.message || ''));
+    throw e;
+  } finally {
+    if (ok) {
+      const list = state.messages[room.id] || [];
+      state.messages[room.id] = list.filter(m => m.id !== temp.id);
+      save();
+    }
+    render();
+  }
+}
+async function handlePickedFiles(files) {
+  const list = Array.from(files || []);
+  if (!list.length) return;
+  const caption = String(ui.draft || '').trim();
+  if (caption) {
+    ui.draft = '';
+    const ta = $('#ta');
+    if (ta) { ta.value = ''; ta.style.height = 'auto'; }
+  }
+  let first = true;
+  for (const f of list) {
+    try { await sendAttachment(f, first ? caption : ''); } catch (e) { }
+    first = false;
+  }
+}
+
+/* ---- 말풍선 안 표시 ---- */
+function attHtml(f) {
+  if (!f) return '';
+  const fid = esc(String(f.id || ''));
+  if (f.image) {
+    const hasSrc = !!f.url;
+    return '<div class="attimg' + (hasSrc ? ' on' : '') + '" data-act="att-img" data-fid="' + fid + '"' +
+      (hasSrc ? ' data-url="' + esc(f.url) + '"' : '') + ' data-name="' + esc(f.name || '사진') + '">' +
+      '<img class="attim"' + (fid ? ' data-fid="' + fid + '"' : '') +
+      (hasSrc ? ' src="' + esc(f.url) + '" data-loaded="1"' : '') + ' alt="사진">' +
+      '<span class="attph">사진 불러오는 중…</span></div>';
+  }
+  return '<button class="attfile" data-act="att-file" data-fid="' + fid + '" data-name="' + esc(f.name || '파일') + '">' +
+    '<span class="afic">📄</span>' +
+    '<span class="afb"><b>' + esc(f.name || '파일') + '</b><em>' + attSizeTxt(f.size) + ' · 눌러서 저장</em></span>' +
+    '</button>';
+}
+
+/* ---- 크게 보기 · 저장 ---- */
+function openAttImageSheet(fid, directUrl) {
+  if (!fid && !directUrl) return;
+  Sheet.open({
+    title: '🖼 사진',
+    body: '<div class="attview" id="attView">' +
+      (directUrl ? '<img src="' + esc(directUrl) + '" alt="사진" style="width:100%;border-radius:14px;display:block">'
+        : '<div class="tiny muted" style="padding:20px;text-align:center">사진 불러오는 중…</div>') + '</div>',
+    footer: (fid
+      ? '<button class="btn ghost" style="flex:1" data-sc>닫기</button><button class="btn primary" style="flex:1" data-act="att-save" data-fid="' + esc(fid) + '">기기에 저장</button>'
+      : '<button class="btn ghost block" data-sc>닫기</button>'),
+    onMount(root) {
+      if (directUrl || !fid) return;
+      const box = $('#attView', root);
+      attUrl(fid).then(url => {
+        box.innerHTML = '<img src="' + url + '" alt="사진" style="width:100%;border-radius:14px;display:block">';
+      }).catch(e => {
+        box.innerHTML = '<div class="tiny" style="padding:20px;text-align:center;color:#F7A3A3">' + esc(e.message || '사진을 불러오지 못했습니다') + '</div>';
+      });
+    }
+  });
+}
+function attFindMeta(fid) {
+  const msgs = state.relayMsgs || [];
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const f = msgs[i] && msgs[i].file;
+    if (f && String(f.id) === String(fid)) return f;
+  }
+  return null;
+}
+function openAttFileSheet(fid) {
+  const f = attFindMeta(fid) || { id: fid, name: '파일', size: 0 };
+  Sheet.open({
+    title: '📄 첨부 파일',
+    body: '<div class="card" style="margin:0 14px;padding:16px">' +
+      '<div style="font-size:15px;font-weight:800;word-break:break-all">' + esc(f.name || '파일') + '</div>' +
+      '<div class="tiny muted" style="margin-top:6px">' + attSizeTxt(f.size) + ' · ' + esc(f.mime || '파일') + '</div></div>' +
+      '<div class="tiny muted" style="padding:10px 18px 0;line-height:1.7">기기에 저장한 뒤 그 파일을 열 수 있는 앱에서 확인해 주세요.</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>닫기</button><button class="btn primary" style="flex:1" data-act="att-save" data-fid="' + esc(fid) + '" data-name="' + esc(f.name || '파일') + '">기기에 저장</button>'
+  });
+}
+async function attSaveToDevice(fid, name) {
+  try {
+    toast('파일 받는 중…');
+    const meta = attFindMeta(fid) || {};
+    const r = relay();
+    const d = await relayJson('GET', '/api/room/' + encodeURIComponent(r.roomId) + '/file/' + encodeURIComponent(fid), null, masterHeaders());
+    if (!d || !d.ok) throw new Error((d && d.error) || '파일을 받지 못했습니다');
+    const safe = String(name || d.name || meta.name || 'simtalk_file').replace(/[^0-9A-Za-z가-힣._-]/g, '_').slice(0, 80) || 'simtalk_file';
+    const bridge = (window.CommandTalkFile && typeof window.CommandTalkFile.saveBase64 === 'function') ? window.CommandTalkFile : null;
+    if (bridge) {
+      const path = bridge.saveBase64(safe, d.b64, d.mime || 'application/octet-stream');
+      toast('저장됨 — ' + path);
+      return path;
+    }
+    /* 웹/브라우저에서는 내려받기 링크로 저장한다 */
+    const url = attBlobUrl(d.b64, d.mime);
+    const a = document.createElement('a');
+    a.href = url; a.download = safe;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { a.remove(); URL.revokeObjectURL(url); } catch (e) { } }, 4000);
+    toast('내려받기 시작 — ' + safe);
+    return safe;
+  } catch (e) {
+    toast('저장 실패: ' + (e.message || ''));
+    return '';
+  }
 }
 
 </script>
