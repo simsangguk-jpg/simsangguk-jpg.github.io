@@ -157,6 +157,12 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .msg.me{flex-direction:row-reverse;justify-content:flex-start}
 .msg.me .body{align-items:flex-end;max-width:calc(100% - 52px)}
 .msg.me .bubble{background:var(--me-bg);color:var(--me-tx);border-top-left-radius:16px;border-top-right-radius:4px;font-weight:500}
+/* v1.2.4 — @멘션으로 지목된 사람만 글자색·굵기로 강조 (카톡처럼)
+   노란 말풍선 안 = 진한 네이비(#0B57D0, 대비 4.9:1) · 다크 말풍선 안 = 밝은 하늘색(#60A5FA, 대비 5.9:1) */
+.bubble .mn{font-weight:900;color:#60A5FA;background:rgba(96,165,250,.13);border-radius:5px;padding:0 2px}
+.bubble .mn.all{color:#FACC15;background:rgba(250,204,21,.13)}
+.msg.me .bubble .mn{color:#0B57D0;background:rgba(11,87,208,.10)}
+.msg.me .bubble .mn.all{color:#0B57D0;background:rgba(11,87,208,.14)}
 /* 시간·안읽음 숫자: 말풍선 바깥 아래쪽, 숫자는 시간 바로 위 */
 .linerow{display:flex;align-items:flex-end;gap:5px;max-width:100%}
 .msg.me .linerow{flex-direction:row-reverse}
@@ -238,8 +244,10 @@ body.typing .composer{padding-bottom:calc(8px + 0px)}
 .ncard .ti{font-size:10.5px;color:var(--dim2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ncard .acc{color:#E8D466;font-weight:700}
 .ncard .duty{display:flex;flex-direction:column;gap:2px;margin-top:3px}
-.ncard .duty span{font-size:10px;color:#B7B9C0;line-height:1.45;white-space:normal;word-break:break-all;
+.ncard .duty span{font-size:10px;color:#B7B9C0;line-height:1.45;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* v1.2.4 — 임무가 비어 있어도 카드가 허전하지 않게 안내 줄을 깐다 */
+.ncard .duty.none span{color:#7E8088;font-weight:600;font-style:normal;-webkit-line-clamp:1}
 .profilebox{margin-top:9px;padding:9px 10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px}
 .ncard .avatar{width:30px;height:30px;font-size:12px}
 .nord{display:flex;flex-direction:column;flex:0 0 auto;gap:2px}
@@ -1410,16 +1418,47 @@ function metaHtml(ts, un) {
   return '<div class="meta">' + (n > 0 ? '<span class="un">' + n + '</span>' : '') +
     '<span class="tm">' + esc(fmtTime(ts)) + '</span></div>';
 }
+/* ---------- v1.2.4 · @멘션 글자색 강조 (카카오톡처럼) ----------
+   @전체·직책·이름처럼 실제로 부를 수 있는 대상만 강조한다.
+   모르는 @(예: 인스타 계정 @feelyour2026 같은 주소)는 손대지 않고 그대로 둔다.
+   HTML 은 언제나 esc() 를 거친 조각만 이어 붙이므로 입력이 태그로 살아날 수 없다(XSS 없음). */
+function mentionTargets() {
+  const set = { '전체': 1 };
+  const cm = state.commander || {};
+  [cm.title, cm.name].forEach(v => { const t = String(v || '').trim(); if (t) set[t] = 1; });
+  (state.staff || []).forEach(s => {
+    [s.title, s.name, mentionLabel(s)].forEach(v => { const t = String(v || '').trim(); if (t) set[t] = 1; });
+  });
+  return set;
+}
+const MENTION_RE = /@([0-9A-Za-z가-힣_]{1,20})/g;
+function richText(text, mine) {
+  const raw = String(text == null ? '' : text);
+  const targets = mentionTargets();
+  const lower = {};
+  Object.keys(targets).forEach(k => { lower[k.toLowerCase()] = k; });
+  let out = '', last = 0, m;
+  MENTION_RE.lastIndex = 0;
+  while ((m = MENTION_RE.exec(raw))) {
+    const hit = targets[m[1]] ? m[1] : lower[m[1].toLowerCase()];
+    if (!hit) continue;
+    out += esc(raw.slice(last, m.index));
+    out += '<span class="mn' + (mine ? ' on-me' : '') + (hit === '전체' ? ' all' : '') + '">@' + esc(hit) + '</span>';
+    last = m.index + m[0].length;
+  }
+  out += esc(raw.slice(last));
+  return out;
+}
 function meBubbleHtml(text, ts, un, pending) {
   return '<div class="msg me' + (pending ? ' pending' : '') + '"><div class="body">' +
-    '<div class="linerow"><div class="bubble">' + esc(text) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '<div class="linerow"><div class="bubble">' + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
 function aiBubbleHtml(role, name, mark, text, ts, un, chips) {
   return '<div class="msg"><div class="avatar">' + esc(mark || (role || name || '?').slice(0, 1)) + '</div>' +
     '<div class="body"><div class="who"><span class="t">' + esc(role || '') + '</span>' +
     (name && name !== role ? '<span>' + esc(name) + '</span>' : '') + (chips || '') + '</div>' +
-    '<div class="linerow"><div class="bubble">' + esc(text) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '<div class="linerow"><div class="bubble">' + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
 function chatHtml() {
@@ -1646,7 +1685,10 @@ function depthOf(s) {
 /* ---------- 한 줄(카드 + 서열 + 앱 열기 + 수정) ---------- */
 function dutyLines(s) {
   const raw = String((s && s.duty) || '').trim();
-  if (!raw) return '';
+  if (!raw) {
+    /* v1.2.4 — 임무가 비어 있으면 카드가 허전해 보이지 않게 안내 줄을 보여 준다 */
+    return '<div class="duty none"><span>임무 미지정 — ✏️ 눌러 담당 채널·계정 입력</span></div>';
+  }
   const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 5);
   return '<div class="duty">' + lines.map(l => '<span>' + esc(l) + '</span>').join('') + '</div>';
 }
@@ -1753,11 +1795,13 @@ function openNodeSheet(s) {
     '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' <span style="font-weight:600;color:#9A9BA2;font-size:12px">' + esc(s.name) + '</span></div>' +
     '<div class="tiny muted" style="margin-top:2px">' + esc(k.label) + ' · 직속 상관 <b style="color:#E8E8EA">' + esc(staffSuperiorLabel(s)) + '</b>' +
     (s.called ? ' · 🔔 호명 대기' : '') + '</div></div></div></div>' +
-    (s.account || s.duty ? '<div class="profilebox">' +
+    '<div class="profilebox">' +
       (s.account ? '<div class="row" style="gap:6px;align-items:center"><span class="chip gray" style="padding:1px 7px;font-size:9.5px">계정</span><b style="font-size:11.5px;color:#E8E8EA">' + esc(s.account) + '</b></div>' : '') +
-      (s.duty ? '<div style="margin-top:6px"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:3px">담당 임무</div>' +
-        String(s.duty).split(/\r?\n/).map(x => x.trim()).filter(Boolean).map(x => '<div class="tiny" style="color:#DCDDE1;line-height:1.65">' + esc(x) + '</div>').join('') + '</div>' : '') +
-      '</div>' : '') +
+      '<div style="' + (s.account ? 'margin-top:6px' : '') + '"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:3px">담당 임무</div>' +
+      (String(s.duty || '').trim()
+        ? String(s.duty).split(/\r?\n/).map(x => x.trim()).filter(Boolean).map(x => '<div class="tiny" style="color:#DCDDE1;line-height:1.65">' + esc(x) + '</div>').join('')
+        : '<div class="tiny" style="color:#7E8088;line-height:1.6">아직 비어 있습니다 — 아래 「담당 임무」 칸에 한 줄에 하나씩 적고 저장하세요.</div>') +
+      '</div></div>' +
     '<div class="field" style="margin-top:10px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
     '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="직책을 쓰거나 아래에서 고르세요"></div>' +
     '<div style="margin:-2px 0 10px">' + roleBoxHtml(s.title || '') + '</div>' +
@@ -2051,7 +2095,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.3 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.4 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
