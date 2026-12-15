@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="COMMAND TALK">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://openrouter.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://openrouter.ai https://commandtalk.simsangguk.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>COMMAND TALK · 지휘통제 AI 채팅</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -222,6 +222,27 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(7
 .guide .gb{font-size:12.5px;color:#B7C2D0;line-height:1.62;margin-top:7px}
 .guide .gb b{color:#E4EEF8}
 .kbd{display:inline-block;padding:1px 6px;border-radius:6px;background:#1B2331;border:1px solid var(--line-s);font-size:11.5px;font-weight:700;color:#CFE3EF}
+.invgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+/* ===== 조직도 나무 ===== */
+.troot{padding:12px 14px 2px}
+.rootcard{background:linear-gradient(150deg,rgba(212,175,55,.15),rgba(16,20,29,.96));border:1px solid rgba(212,175,55,.34);border-radius:16px;padding:13px 14px}
+.tree{display:block}
+.treekids{position:relative;margin-left:14px;padding-left:14px;border-left:1px solid rgba(56,189,248,.30);display:flex;flex-direction:column;gap:8px}
+.treekids.top{margin-left:2px;padding-left:12px;border-left-color:rgba(212,175,55,.34)}
+.tnode{position:relative}
+.tnode::before{content:'';position:absolute;left:-14px;top:23px;width:13px;border-top:1px solid rgba(56,189,248,.30)}
+.treekids.top > .tnode::before{left:-12px;border-top-color:rgba(212,175,55,.34);width:11px}
+.tnode:last-child::after{content:'';position:absolute;left:-15px;top:23px;bottom:-9px;width:2px;background:var(--bg)} /* 마지막 가지 아래로 줄기 끊기 */
+.ncard{width:100%;display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--card);border:1px solid var(--line);border-radius:13px;text-align:left}
+.ncard:active{transform:scale(.995);border-color:rgba(56,189,248,.45)}
+.ncard .nm{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .ti{font-size:11px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .avatar{width:30px;height:30px;font-size:12px;flex:0 0 auto}
+.invk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 6px;border-radius:13px;background:var(--sub);border:1px solid var(--line-s)}
+.invk b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:900;background:rgba(56,189,248,.14);color:#9BDBFB;border:1px solid rgba(56,189,248,.3)}
+.invk span{font-size:11px;font-weight:700;color:#C6D2E0}
+.invk:active{transform:scale(.97)}
+.relaybar{display:flex;align-items:center;gap:6px;padding:6px 12px 0}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
 .stat{padding:12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
 .stat .v{font-size:19px;font-weight:900;color:#9BDBFB;letter-spacing:-.01em}
@@ -722,6 +743,7 @@ function enterApp(fresh) {
   migrate();
   if (state.settings.screenGuard) setScreenGuard(true);
   render();
+  if (relayReady()) { relayPull(true).then(got => { if (got && got.length) render(); }); relayStartPoll(); }
   if (fresh) {
     setTimeout(() => toast('보안 채널이 개설되었습니다 — 설정 탭에서 API 키를 연결하세요'), 400);
   }
@@ -821,28 +843,21 @@ function chatHtml() {
     '<button class="rt' + (r.id === room.id ? ' on' : '') + '" data-act="room" data-id="' + r.id + '">' + esc(r.name) +
     (r.id === room.id ? ' ·' + roomStaff(r).length : '') + '</button>').join('') +
     '<button class="rt" data-act="room-new">＋ 방</button></div>';
+  out += '<div class="relaybar">' + relayStatusChip() +
+    '<button class="btn sm ghost" data-act="invite-open" style="padding:4px 9px;font-size:11px">＋ AI 초대</button>' +
+    '<button class="btn sm ghost" data-act="relay-pull" style="padding:4px 9px;font-size:11px">↻ 서버</button></div>';
   out += '<div class="msgs" id="msgs">';
-  if (!msgs.length) out += '<div class="empty"><b>아직 지시가 없습니다</b>아래 입력창에서 <span class="kbd">@' + esc(staff[0] ? (staff[0].title || staff[0].name) : '직책') + '</span> 처럼 호출하면 직원이 보고합니다.</div>';
+  const rmsgs = relayMsgsFor(room.id);
+  if (!msgs.length && !rmsgs.length) out += '<div class="empty"><b>아직 지시가 없습니다</b>아래 입력창에서 <span class="kbd">@' + esc(staff[0] ? (staff[0].title || staff[0].name) : '직책') + '</span> 처럼 호출하면 직원이 보고합니다.</div>';
   let lastDay = '';
   let lastTyping = null;
-  msgs.forEach(m => {
-    const dk = dayKey(m.ts);
-    if (dk !== lastDay) { out += '<div class="daysep">' + dayLabel(m.ts) + '</div>'; lastDay = dk; }
-    if (m.type === 'sys') { out += '<div class="sysmsg">' + esc(m.text) + '</div>'; return; }
-    if (m.type === 'bridge') { out += bridgeCardHtml(m, room); return; }
-    if (m.type === 'mission') { out += missionCardHtml(m); return; }
-    if (m.from === 'me') {
-      const un = unreadCount(m, room);
-      out += '<div class="msg me"><div class="body"><div class="bubble">' + esc(m.text) + '</div>' +
-        '<div class="meta"><span class="rd">' + (un ? un : '읽음') + '</span><span>' + fmtTime(m.ts) + '</span></div></div></div>';
-    } else {
-      const st = staffById(m.staffId);
-      const initial = (m.fromTitle || m.fromName || '?').slice(0, 1);
-      out += '<div class="msg"><div class="avatar' + (m.type === 'report' ? ' gold' : '') + '">' + esc(initial) + '</div>' +
-        '<div class="body"><div class="who"><span class="t">' + esc(m.fromTitle || '') + '</span><span>' + esc(m.fromName || '') + '</span>' + (st ? '' : '<span class="chip gray" style="padding:1px 6px;font-size:9.5px">퇴사</span>') + '</div>' +
-        '<div class="bubble">' + esc(m.text) + '</div>' +
-        '<div class="meta"><span>' + fmtTime(m.ts) + '</span>' + (m.verified ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">키 인증</span>' : '') + '</div></div></div>';
-    }
+  const items = msgs.map(m => ({ ts: m.ts, html: localMsgHtml(m, room) }));
+  rmsgs.forEach(rm => items.push({ ts: rm.at, html: relayMsgHtml(rm) }));
+  items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  items.forEach(it => {
+    const dk = dayKey(it.ts);
+    if (dk !== lastDay) { out += '<div class="daysep">' + dayLabel(it.ts) + '</div>'; lastDay = dk; }
+    out += it.html;
   });
   Object.keys(typing).forEach(rid => { if (rid === room.id) typing[rid].forEach(sid => { lastTyping = sid; }); });
   if (lastTyping) {
@@ -852,6 +867,22 @@ function chatHtml() {
   }
   out += '</div>';
   return out;
+}
+function localMsgHtml(m, room) {
+  if (m.type === 'sys') return '<div class="sysmsg">' + esc(m.text) + '</div>';
+  if (m.type === 'bridge') return bridgeCardHtml(m, room);
+  if (m.type === 'mission') return missionCardHtml(m);
+  if (m.from === 'me') {
+    const un = unreadCount(m, room);
+    return '<div class="msg me"><div class="body"><div class="bubble">' + esc(m.text) + '</div>' +
+      '<div class="meta"><span class="rd">' + (un ? un : '읽음') + '</span><span>' + fmtTime(m.ts) + '</span></div></div></div>';
+  }
+  const st = staffById(m.staffId);
+  const initial = (m.fromTitle || m.fromName || '?').slice(0, 1);
+  return '<div class="msg"><div class="avatar' + (m.type === 'report' ? ' gold' : '') + '">' + esc(initial) + '</div>' +
+    '<div class="body"><div class="who"><span class="t">' + esc(m.fromTitle || '') + '</span><span>' + esc(m.fromName || '') + '</span>' + (st ? '' : '<span class="chip gray" style="padding:1px 6px;font-size:9.5px">퇴사</span>') + '</div>' +
+    '<div class="bubble">' + esc(m.text) + '</div>' +
+    '<div class="meta"><span>' + fmtTime(m.ts) + '</span>' + (m.verified ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">키 인증</span>' : '') + '</div></div></div>';
 }
 function bridgeCardHtml(m, room) {
   const st = staffById(m.staffId);
@@ -916,6 +947,7 @@ function sendText(text) {
   const readBy = roomStaff(room).filter(s => targets.indexOf(s.id) < 0).map(s => s.id);
   pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, readBy });
   render();
+  if (relayReady() && relay().localRoomId === room.id) relaySendOrder(text, 'order', null);
   if (!targets.length) {
     addSys(room.id, '지시가 기록되었습니다 — @직책 으로 직원을 호출하면 AI가 보고합니다.');
     render();
@@ -1090,38 +1122,97 @@ function openPasteSheet(staff, preText) {
     }
   });
 }
-/* ================= org ================= */
+/* ================= org (계층 트리) ================= */
+function orgKids() {
+  const kids = {};
+  state.staff.forEach(s => {
+    const p = (s.parentId && state.staff.some(x => x.id === s.parentId)) ? s.parentId : '';
+    (kids[p] = kids[p] || []).push(s);
+  });
+  return kids;
+}
+function orgNodeHtml(s, kids) {
+  const sub = kids[s.id] || [];
+  const isBridge = s.provider === 'bridge';
+  const active = state.missions.filter(m => m.assigneeId === s.id && (m.status === '진행중' || m.status === '대기')).length;
+  const kind = kindInfo(s.relayKind || (isBridge ? 'pickle' : s.provider));
+  const tokenChip = s.relayToken ? '<span class="chip ok" style="padding:1px 6px;font-size:9.5px">중계</span>' : '';
+  return '<div class="tnode">' +
+    '<button class="ncard" data-act="node-open" data-id="' + s.id + '">' +
+    '<div class="avatar ' + (isBridge ? 'gold' : 'cy') + '">' + esc((s.title || s.name).slice(0, 1)) + '</div>' +
+    '<div style="flex:1;min-width:0">' +
+    '<div class="nm">' + esc(s.title || '직책 없음') + ' <span style="font-weight:600;color:#9AA7B8;font-size:11px">' + esc(s.name) + '</span></div>' +
+    '<div class="ti">' + esc(kind.label) + (active ? ' · 임무 ' + active : '') + (sub.length ? ' · 하급 ' + sub.length : '') + '</div>' +
+    '</div>' + tokenChip + '<span style="color:#5C6675;font-size:15px">›</span></button>' +
+    (sub.length ? '<div class="treekids">' + sub.map(k => orgNodeHtml(k, kids)).join('') + '</div>' : '') +
+    '</div>';
+}
 function orgHtml() {
   const staff = state.staff;
-  const byTitle = staff.slice().sort((a, b) => (a.created || 0) - (b.created || 0));
-  let out = '<div class="commander"><div class="ct">최고 지휘관</div>' +
-    '<div class="cn">' + esc(state.commander.name) + ' <span style="font-size:13px;color:#D8C076;font-weight:800">' + esc(state.commander.title) + '</span></div>' +
-    '<div class="cr">직할 AI 참모 ' + staff.length + '명 · 명령 체계 단일화</div>' +
-    '<div class="row" style="margin-top:11px;gap:7px"><span class="chip gold">🔒 지휘관 전용</span><span class="chip gray">AI 직원 ' + staff.length + '</span>' +
-    '<button class="btn sm" style="margin-left:auto" data-act="cmd-edit">명칭 수정</button></div></div>';
-  out += '<div class="treewrap"><div class="treeline"></div>';
-  if (!staff.length) out += '<div class="empty"><b>직원이 없습니다</b>우측 상단 ＋ 로 AI 직원을 추가하세요.</div>';
-  staff.forEach(s => {
-    const hasKey = !!(state.settings.keys[s.provider] || '').trim();
-    const isBridge = s.provider === 'bridge';
-    const badge = isBridge ? '↗ 외부 브릿지' : (hasKey ? PROVIDERS[s.provider].label + ' 연결' : PROVIDERS[s.provider].label + ' · 키 필요');
-    const badgeCls = isBridge ? 'gold' : (hasKey ? '' : 'warn');
-    const active = state.missions.filter(m => m.assigneeId === s.id && (m.status === '진행중' || m.status === '대기')).length;
-    out += '<div class="staff' + (isBridge ? ' bridge' : '') + '"><div class="bar"></div><div class="sh">' +
-      '<div class="avatar' + (isBridge ? ' gold' : ' cy') + '">' + esc((s.title || s.name).slice(0, 1)) + '</div>' +
-      '<div style="flex:1;min-width:0"><div class="nm">' + esc(s.name) + '</div><div class="ti">' + esc(s.title || '직책 없음') + '</div></div>' +
-      '<span class="chip ' + badgeCls + '" style="font-size:10px">' + badge + '</span></div>' +
-      '<div class="rl">' + esc(s.role || '역할 미지정') + '</div>' +
-      '<div class="sf"><span class="chip gray">' + (s.model ? esc(s.model) : '모델 미지정') + '</span>' +
-      (active ? '<span class="chip warn">임무 ' + active + '</span>' : '') +
-      '<button class="btn sm" style="margin-left:auto" data-act="staff-edit" data-id="' + s.id + '">수정</button>' +
-      '<button class="btn sm" data-act="staff-del" data-id="' + s.id + '">내보내기</button></div></div>';
-  });
+  const kids = orgKids();
+  const roots = kids[''] || [];
+  let out = '<div class="troot"><div class="rootcard">' +
+    '<div class="row" style="gap:9px"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">★</div>' +
+    '<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:900">' + esc(state.commander.name) + '</div>' +
+    '<div style="font-size:11.5px;color:#D8C076;font-weight:800">' + esc(state.commander.title) + ' · 최상급 지휘</div></div>' +
+    '<button class="btn sm" data-act="cmd-edit">명칭</button></div>' +
+    '<div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap"><span class="chip gold">직속 ' + roots.length + '명</span>' +
+    '<span class="chip gray">전체 AI ' + staff.length + '</span>' + relayStatusChip() + '</div></div></div>';
+  out += '<div class="tree" style="margin:10px 14px 0">';
+  if (!staff.length) out += '<div class="empty"><b>부대원이 없습니다</b>아래 버튼으로 AI 부대원을 추가하세요.</div>';
+  else out += '<div class="treekids top">' + roots.map(s => orgNodeHtml(s, kids)).join('') + '</div>';
   out += '</div>';
-  out += '<div class="pad" style="margin-top:12px"><button class="btn primary block" data-act="staff-new">＋ AI 직원 추가</button></div>';
-  out += '<div class="pad" style="margin-top:10px"><div class="card" style="padding:12px 14px"><div class="tiny" style="color:#9BDBFB;font-weight:800">직책·이름을 바꾸면 바로 반영됩니다</div>' +
-    '<div class="tiny muted" style="margin-top:4px">채팅 말풍선 이름 · @멘션 · AI 시스템 프롬프트가 동시에 갱신됩니다. 지난 대화는 당시 이름으로 남습니다.</div></div></div>';
+  out += '<div class="pad" style="margin-top:12px"><button class="btn primary block" data-act="staff-new">＋ AI 부대원 추가</button></div>';
+  out += '<div class="pad" style="margin-top:10px"><div class="card" style="padding:12px 14px"><div class="tiny" style="color:#9BDBFB;font-weight:800">나무 줄기를 눌러 바로 관리합니다</div>' +
+    '<div class="tiny muted" style="margin-top:4px">노드를 누르면 직책 수정 · 임무 부여 · 초대 문장 복사 · 상급자 변경으로 이어집니다. 직책을 바꾸면 채팅 멘션과 중계 서버 정보가 함께 바뀝니다.</div></div></div>';
   return out;
+}
+function openNodeSheet(s) {
+  if (!s) return;
+  const parent = s.parentId ? staffById(s.parentId) : null;
+  const kids = (orgKids()[s.id] || []);
+  const mine = state.missions.filter(m => m.assigneeId === s.id);
+  const kind = kindInfo(s.relayKind || (s.provider === 'bridge' ? 'pickle' : s.provider));
+  const body = '<div class="card" style="padding:13px">' +
+    '<div class="row" style="gap:9px"><div class="avatar ' + (s.provider === 'bridge' ? 'gold' : 'cy') + '" style="width:34px;height:34px;font-size:13px">' + esc((s.title || s.name).slice(0, 1)) + '</div>' +
+    '<div style="flex:1;min-width:0"><div class="sn" style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' ' + esc(s.name) + '</div>' +
+    '<div class="sd tiny muted" style="margin-top:2px">' + esc(s.role || '역할 미지정') + '</div></div></div>' +
+    '<div class="optline" style="margin-top:10px"><span class="chip gray">' + esc(kind.label) + '</span>' +
+    '<span class="chip gray">상급 ' + esc(parent ? (parent.title || parent.name) : '지휘관 직속') + '</span>' +
+    '<span class="chip gray">하급 ' + kids.length + '</span>' +
+    (s.relayToken ? '<span class="chip ok">중계 토큰 발급됨</span>' : '<span class="chip warn">중계 미연결</span>') + '</div>' +
+    (mine.length ? '<div class="tiny muted" style="margin-top:8px">임무 ' + mine.length + '건 · 진행 ' + mine.filter(m => m.status === '진행중').length + '</div>' : '') +
+    '</div>' +
+    '<div class="card" style="margin-top:10px">' +
+    '<button class="setrow" style="width:100%;text-align:left" data-act="staff-edit" data-id="' + s.id + '"><div class="sl"><div class="sn">✏️ 직책·이름·역할 수정</div><div class="sd">채팅 멘션·중계 서버에 동시 반영</div></div></button>' +
+    '<button class="setrow" style="width:100%;text-align:left" data-act="node-mission" data-id="' + s.id + '"><div class="sl"><div class="sn">🎯 임무 부여</div><div class="sd">이 부대원에게 바로 지시</div></div></button>' +
+    '<button class="setrow" style="width:100%;text-align:left" data-act="node-invite" data-id="' + s.id + '"><div class="sl"><div class="sn">📋 초대 문장 복사</div><div class="sd">' + (s.relayToken ? '이미 발급된 전용 토큰으로 문장 만들기' : '전용 토큰을 발급하고 한 번 붙여넣기 문장 만들기') + '</div></div></button>' +
+    '<button class="setrow" style="width:100%;text-align:left" data-act="node-parent" data-id="' + s.id + '"><div class="sl"><div class="sn">🔀 상급자 변경</div><div class="sd">나무에서 이 노드의 위치를 바꿉니다</div></div></button>' +
+    '<button class="setrow" style="width:100%;text-align:left" data-act="node-child" data-id="' + s.id + '"><div class="sl"><div class="sn">＋ 하급자 추가</div><div class="sd">이 부대원 밑에 AI를 붙입니다</div></div></button>' +
+    '</div>';
+  Sheet.open({ title: '부대원 · ' + (s.title || s.name), body, footer: '<button class="btn ghost block" data-sc>닫기</button>' });
+}
+function openParentSheet(s) {
+  const bad = new Set([s.id]);
+  let grew = true;
+  while (grew) {  /* 순환 방지: 자손은 상급자가 될 수 없다 */
+    grew = false;
+    state.staff.forEach(x => { if (x.parentId && bad.has(x.parentId) && !bad.has(x.id)) { bad.add(x.id); grew = true; } });
+  }
+  const opts = state.staff.filter(x => !bad.has(x.id));
+  const rows = '<button class="setrow" style="width:100%;text-align:left" data-act="node-setparent" data-id="' + s.id + '" data-p=""><div class="sl"><div class="sn">★ ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div><div class="sd">지휘관 직속</div></div>' + (s.parentId ? '' : '<span class="chip ok">현재</span>') + '</button>' +
+    opts.map(x => '<button class="setrow" style="width:100%;text-align:left" data-act="node-setparent" data-id="' + s.id + '" data-p="' + x.id + '"><div class="sl"><div class="sn">' + esc(x.title || '직책 없음') + ' ' + esc(x.name) + '</div><div class="sd">' + esc(x.role || '') + '</div></div>' + (s.parentId === x.id ? '<span class="chip ok">현재</span>' : '') + '</button>').join('');
+  Sheet.open({
+    title: '상급자 지정 · ' + (s.title || s.name),
+    body: '<div class="card">' + rows + '</div><div class="pad" style="margin-top:9px"><div class="tiny muted">나무 줄기는 이 관계를 그대로 그립니다. 자기 하급자는 상급자로 고를 수 없습니다.</div></div>',
+    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
+}
+function setStaffParent(id, p) {
+  const s = staffById(id); if (!s) return;
+  s.parentId = p || '';
+  state.staff.forEach(x => { if (x.parentId === x.id) x.parentId = ''; });
+  Sheet.close(); render(); save(); toast('상급자를 변경했습니다');
 }
 function openStaffSheet(id) {
   const s = id ? staffById(id) : null;
@@ -1133,6 +1224,10 @@ function openStaffSheet(id) {
     body:
       '<div class="field"><label>이름</label><input id="sfName" value="' + esc(cur.name) + '" placeholder="예: 제미나이"></div>' +
       '<div class="field"><label>직책</label><input id="sfTitle" value="' + esc(cur.title) + '" placeholder="예: 총무 · 1군단장 · 전략참모"></div>' +
+      '<div class="field"><label>상급자 (조직도 나무 줄기)</label><select id="sfParent">' +
+      '<option value="">★ ' + esc(state.commander.title) + ' 직속</option>' +
+      state.staff.filter(x => !s || x.id !== s.id).map(x => '<option value="' + x.id + '"' + ((cur.parentId || '') === x.id ? ' selected' : '') + '>' + esc(titleOf(x)) + '</option>').join('') + '</select>' +
+      '<div class="fl">고르면 조직도에서 그 부대원 아래 가지로 붙습니다.</div></div>' +
       '<div class="field"><label>역할 · 성격</label><textarea id="sfRole" rows="3" placeholder="예: 인사·행정·예산 관리. 꼼꼼하고 정확하게 보고한다.">' + esc(cur.role) + '</textarea>' +
       '<div class="fl">AI에게 그대로 전달되는 지시문입니다. 말투·전문분야를 적으면 보고가 달라집니다.</div></div>' +
       '<div class="field"><label>AI 연결</label><select id="sfProv">' + provOpts + '</select>' +
@@ -1167,15 +1262,16 @@ function openStaffSheet(id) {
         const provider = $('#sfProv', root).value;
         const modelV = $('#sfModel', root).value.trim();
         const role = $('#sfRole', root).value.trim();
+        const parentId = ($('#sfParent', root) ? $('#sfParent', root).value : (cur.parentId || ''));
         const rooms = $$('#sfRooms .op.on', root).map(b => b.getAttribute('data-room'));
         if (isNew) {
-          const ns = { id: uid('st'), name, title, role, provider, model: modelV, created: nowMs() };
+          const ns = { id: uid('st'), name, title, role, provider, model: modelV, created: nowMs(), parentId: parentId || ui.pendingParent || '' };
           state.staff.push(ns);
           rooms.forEach(rid => { const r = state.rooms.find(x => x.id === rid); if (r && r.memberIds.indexOf(ns.id) < 0) r.memberIds.push(ns.id); });
           if (!rooms.length) state.rooms[0].memberIds.push(ns.id);
           addSys(state.rooms[0].id, '👤 ' + title + ' ' + name + ' 입장 — 조직도에 추가되었습니다.');
         } else {
-          s.name = name; s.title = title; s.role = role; s.provider = provider; s.model = modelV;
+          s.name = name; s.title = title; s.role = role; s.provider = provider; s.model = modelV; s.parentId = parentId || '';
           state.rooms.forEach(r => {
             const i = r.memberIds.indexOf(s.id);
             const should = rooms.indexOf(r.id) >= 0;
@@ -1185,6 +1281,7 @@ function openStaffSheet(id) {
           addSys(state.rooms[0].id, '✏️ ' + title + ' ' + name + ' — 직책·역할 변경 (채팅·멘션·AI 프롬프트 동기화)');
         }
         Sheet.close(); render(); save(); toast(isNew ? '직원을 추가했습니다' : '저장했습니다 — 채팅에 즉시 반영');
+        try { relaySyncStaff(isNew ? state.staff[state.staff.length - 1] : s); } catch (e) { }
       };
     }
   });
@@ -1255,6 +1352,8 @@ function openMissionSheet(pre) {
         const t = nowMs();
         const m = { id: uid('ms'), title, detail, assigneeId: aid, roomId: rid, status: '대기', created: t, updated: t, logs: [{ ts: t, status: '대기', note: '임무 부여' }] };
         state.missions.push(m);
+        relayPushMission(m);
+        relaySendOrder('🎯 임무 부여 · ' + title + (detail ? ' — ' + detail : ''), 'mission', m.id);
         const s = staffById(aid);
         if (rid && state.messages[rid]) {
           pushMsg(rid, { id: uid('m'), type: 'mission', room: rid, missionId: m.id, ts: t, title, text: titleOf(s) + ' · ' + detail });
@@ -1274,6 +1373,7 @@ function setMissionStatus(id, st, note) {
   if (m.roomId && state.messages[m.roomId]) {
     addSys(m.roomId, '🎯 임무 [' + m.title + '] → ' + st + (note ? ' · ' + note : ''));
   }
+  relayUpdateMission(m);
   render(); save();
 }
 /* ================= settings / guide ================= */
@@ -1360,6 +1460,13 @@ function settingsHtml() {
   out += '</div>';
   out += '<div class="pad" style="margin-top:9px"><button class="btn primary block" data-act="key-issue">＋ 접근 키 발급</button></div>';
   out += '<div class="pad" style="margin-top:7px"><div class="tiny muted">키를 폐기하면 그 키로는 더 이상 보고·공유가 접수되지 않습니다. 재발급은 새 키를 만들고 기존 키를 즉시 폐기합니다.</div></div>';
+
+  /* relay server */
+  out += '<div class="sec"><h3>중앙 중계 서버</h3><span class="hint">' + (relayReady() ? (relay().ok ? '연결됨' : '확인 필요') : '미연결') + '</span></div>';
+  out += '<div class="card" style="margin:0 14px">';
+  out += '<div class="setrow"><div class="sl"><div class="sn">☁️ 서버 연결·AI 초대</div><div class="sd">' + (relayReady() ? esc(relayBase().replace(/^https?:\/\//, '')) + ' · 방 ' + esc(relay().roomId) + ' · 멤버 ' + (state.relayMembers || []).length + '명' : '서버 주소·방·마스터 키를 넣으면 여러 AI가 같은 방에서 보고합니다') + '</div></div><button class="btn sm ' + (relayReady() ? '' : 'primary') + '" data-act="relay-open">' + (relayReady() ? '관리' : '설정') + '</button></div>';
+  out += '<div class="setrow"><div class="sl"><div class="sn">＋ AI 초대하기</div><div class="sd">AI마다 전용 토큰을 발급하고, 한 번만 붙여넣으면 바로 접속하는 초대 문장을 만듭니다</div></div><button class="btn sm gold" data-act="invite-open">초대</button></div>';
+  out += '</div>';
 
   /* backup */
   out += '<div class="sec"><h3>백업 · 복구</h3><span class="hint">' + (s.lastBackupAt ? '최근 ' + fmtDate(s.lastBackupAt) : '아직 없음') + '</span></div>';
@@ -1515,13 +1622,32 @@ function onAct(e) {
       });
       break;
     }
+    case 'relay-open': openRelaySheet(); break;
+    case 'invite-open': openInviteSheet(); break;
+    case 'invite-one': { const s = staffById(id); if (s) openInviteKindSheet(s); break; }
+    case 'invite-new': openInviteKindSheet(null); break;
+    case 'relay-auto': { const r = relay(); r.auto = !r.auto; save(); render(); toast(r.auto ? '자동 새로고침 ON' : '자동 새로고침 OFF'); if (r.auto) relayStartPoll(); break; }
+    case 'relay-pull': (async () => { try { const got = await relayPull(true); toast('서버 보고 ' + (got ? got.length : 0) + '건'); render(); } catch (e) { toast('서버 연결 실패: ' + e.message); } })(); break;
     case 'mention': appendMention(el.getAttribute('data-who')); break;
     case 'send': doSend(); break;
     case 'lock': lockNow(); break;
     case 'eco-top': case 'eco': state.settings.eco = !state.settings.eco; render(); save(); toast(state.settings.eco ? '⚡ 초절약 모드 ON — 최근 6줄 · 3문장 · 연쇄 차단' : '절약 모드 OFF'); break;
     case 'guard': state.settings.screenGuard = !state.settings.screenGuard; setScreenGuard(state.settings.screenGuard); render(); save(); toast(state.settings.screenGuard ? '화면 캡처 차단 ON' : '화면 캡처 차단 OFF'); break;
     case 'requirekey': state.settings.bridgeRequireKey = !state.settings.bridgeRequireKey; render(); save(); break;
-    case 'staff-new': openStaffSheet(null); break;
+    case 'node-open': openNodeSheet(staffById(id)); break;
+    case 'node-mission': Sheet.close(); openMissionSheet({ staffId: id }); break;
+    case 'node-invite': {
+      const s = staffById(id);
+      if (!s) break;
+      if (!relayReady()) { Sheet.close(); openRelaySheet(); toast('먼저 중계 서버를 연결하세요'); break; }
+      if (s.relayToken) showTicket(s, relayBase() + '/j/' + s.relayToken, s.relayKind || (s.provider === 'bridge' ? 'pickle' : s.provider));
+      else openInviteKindSheet(s);
+      break;
+    }
+    case 'node-parent': openParentSheet(staffById(id)); break;
+    case 'node-setparent': setStaffParent(id, el.getAttribute('data-p')); break;
+    case 'node-child': ui.pendingParent = id; Sheet.close(); openStaffSheet(null); break;
+    case 'staff-new': ui.pendingParent = ''; openStaffSheet(null); break;
     case 'staff-edit': openStaffSheet(id); break;
     case 'staff-del': delStaff(id); break;
     case 'cmd-edit': askText('지휘관 명칭', '지휘관 표기', state.commander.name + '|' + state.commander.title, v => {
@@ -1658,6 +1784,7 @@ function onChange(e) {
   if (act === 'autolock') { state.settings.autoLockSec = parseInt(el.value, 10) || 0; save(); toast('자동 잠금 ' + el.options[el.selectedIndex].text); }
   if (act === 'ctx') { state.settings.contextLines = parseInt(el.value, 10) || 6; save(); }
   if (act === 'chain') { state.settings.chainDepth = parseInt(el.value, 10) || 0; save(); }
+  if (act === 'relay-localroom') { relay().localRoomId = el.value; save(); render(); }
 }
 function openRoomsSheet() {
   const body = state.rooms.map(r => '<div class="row" style="padding:11px 0;border-bottom:1px solid var(--line);gap:8px">' +
@@ -1785,6 +1912,407 @@ async function boot() {
   if (!CryptoBox.available()) gateErr('이 환경에서는 암호화 저장을 지원하지 않습니다 — APK로 열어 주세요');
 }
 document.addEventListener('DOMContentLoaded', boot);
+/* ============================================================================
+ * 중계 서버 연동 (Cloudflare Workers) — v1.1.0
+ *  - 설정 → 중계 서버: 주소·방·마스터 키, 연결 시험, 자동 새로고침
+ *  - 채팅방에서 서버로 올라온 AI 보고를 실시간 표시(폴링)
+ *  - [+ AI 초대하기]: AI별 개별 토큰 발급 + 전용 초대 문장 1탭 복사
+ *  - 직책/이름 변경 시 서버 멤버 정보로 즉시 동기화
+ * ==========================================================================*/
+const RELAY_DEFAULT_URL = 'https://commandtalk.simsangguk.workers.dev';
+
+const AI_KINDS = [
+  { k: 'pickle', label: '피클', mark: 'ㅅ', tip: '픽클 앱(집사 AI). 붙여넣으면 바로 접속' },
+  { k: 'muse', label: '뮤즈', mark: 'M', tip: '뮤즈 앱' },
+  { k: 'bui', label: '부이', mark: 'B', tip: '부이 앱' },
+  { k: 'queue', label: '큐', mark: 'Q', tip: '큐 앱' },
+  { k: 'hark', label: '하크', mark: 'H', tip: '하크 앱' },
+  { k: 'chatgpt', label: '챗GPT', mark: 'O', tip: '웹/앱. HTTP 도구가 있으면 직접 보고' },
+  { k: 'gemini', label: '제미나이', mark: 'G', tip: 'API 직결도 가능' },
+  { k: 'claude', label: '클로드', mark: 'C', tip: 'API 직결도 가능' },
+  { k: 'etc', label: '기타 AI', mark: '↗', tip: '그 밖의 AI 앱' }
+];
+function kindInfo(k) { return AI_KINDS.find(x => x.k === k) || AI_KINDS[AI_KINDS.length - 1]; }
+
+function relay() {
+  if (!state.relay) state.relay = { url: RELAY_DEFAULT_URL, roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false };
+  const r = state.relay;
+  if (!r.url) r.url = RELAY_DEFAULT_URL;
+  if (!r.roomId) r.roomId = 'main';
+  if (!r.localRoomId) r.localRoomId = (state.rooms && state.rooms[0] ? state.rooms[0].id : 'rm_main');
+  if (!state.relayMsgs) state.relayMsgs = [];
+  if (!state.relayMembers) state.relayMembers = [];
+  return r;
+}
+function relayReady() { const r = relay(); return !!(r.url.indexOf('http') === 0 && r.roomId && r.master); }
+function relayBase() { return String(relay().url || '').replace(/\/+$/, ''); }
+function relayOn() { return relayReady(); }
+
+/* ---- HTTP (APK는 네이티브 브리지, 웹은 fetch) ---- */
+function relayHttp(method, path, body, headers) {
+  const url = path.indexOf('http') === 0 ? path : relayBase() + path;
+  const h = Object.assign({ 'Content-Type': 'application/json' }, headers || {});
+  return new Promise((res, rej) => {
+    let br = null;
+    try { br = window.CommandTalkHttp || null; } catch (e) { br = null; }
+    if (br && method === 'GET' && typeof br.get === 'function') {
+      const id = 'r' + (++httpSeq);
+      const pend = { res: (r) => res(r), rej };
+      httpPending[id] = pend;
+      try { br.get(id, url, JSON.stringify(h)); } catch (e) { delete httpPending[id]; rej(new Error('요청 실패: ' + e.message)); return; }
+      setTimeout(() => { if (httpPending[id]) { delete httpPending[id]; rej(new Error('응답 시간 초과')); } }, 30000);
+      return;
+    }
+    if (br && method === 'POST' && typeof br.post === 'function' && state.relay && state.relay.preferNative !== false) {
+      httpPost(url, h, body || '').then(res).catch(rej);
+      return;
+    }
+    fetch(url, { method, headers: h, body: method === 'GET' ? undefined : (body || '') })
+      .then(async r => { const t = await r.text(); if (!r.ok) rej(new Error('HTTP ' + r.status + ' ' + t.slice(0, 200))); else res({ status: r.status, text: t }); })
+      .catch(e => rej(new Error(e.message)));
+  });
+}
+async function relayJson(method, path, body, headers) {
+  const r = await relayHttp(method, path, body ? JSON.stringify(body) : '', headers);
+  let d = null;
+  try { d = JSON.parse(r.text); } catch (e) { d = { ok: false, raw: r.text }; }
+  return d;
+}
+function masterHeaders() { const r = relay(); return { 'x-ct-master': r.master }; }
+
+/* ---- 서버 준비(최초 1회) / 연결 시험 ---- */
+async function relayBootstrap() {
+  const r = relay();
+  const d = await relayJson('POST', '/api/bootstrap', { roomId: r.roomId || 'main', roomName: '전군 지휘본부' });
+  if (!d || !d.ok) throw new Error(d && d.error ? d.error : '서버가 이미 초기화되어 있습니다');
+  r.master = d.masterKey; r.roomId = d.roomId; r.ok = true;
+  save(true);
+  return d;
+}
+async function relayTest() {
+  const r = relay();
+  if (!r.master) throw new Error('마스터 키를 먼저 입력하세요');
+  const d = await relayJson('GET', '/api/room/' + encodeURIComponent(r.roomId) + '/info', null, masterHeaders());
+  if (!d || !d.ok) throw new Error(d && d.error ? d.error : '연결 실패');
+  r.ok = true; r.err = ''; r.lastAt = nowMs();
+  state.relayMembers = d.members || [];
+  return d;
+}
+async function relayPull(force) {
+  const r = relay();
+  if (!relayReady()) return null;
+  if (r.busy && !force) return null;
+  r.busy = true;
+  try {
+    const q = '/api/room/' + encodeURIComponent(r.roomId) + '/msgs?since=' + (r.since || 0) + '&limit=120';
+    const d = await relayJson('GET', q, null, masterHeaders());
+    if (!d || !d.ok) throw new Error((d && d.error) || 'pull 실패');
+    const incoming = d.messages || [];
+    state.relayMsgs = state.relayMsgs || [];
+    incoming.forEach(m => { if (!state.relayMsgs.some(x => x.id === m.id)) state.relayMsgs.push(m); });
+    if (state.relayMsgs.length > 300) state.relayMsgs = state.relayMsgs.slice(-300);
+    if (d.lastId) r.since = d.lastId;
+    r.members = d.members || r.members;
+    r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false;
+    save();
+    return incoming;
+  } catch (e) {
+    r.busy = false; r.ok = false; r.err = e.message || '연결 실패';
+    return null;
+  }
+}
+let relayTimer = null;
+function relayStartPoll() {
+  if (relayTimer) return;
+  relayTimer = setInterval(async () => {
+    if (ui.locked || !state) return;
+    if (!relayReady() || !relay().auto) return;
+    if (document.hidden) return;
+    const before = (state.relayMsgs || []).length;
+    const got = await relayPull();
+    if (got && got.length && ui.tab === 'chat') render();
+    else if (got) { /* 데이터만 갱신 */ }
+  }, 20000);
+}
+
+/* ---- 지휘관 → 서버 (지시·임무·직책) ---- */
+async function relaySendOrder(text, kind, missionId) {
+  if (!relayReady()) return;
+  try {
+    await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/send',
+      { text, kind: kind || 'order', missionId: missionId || null }, masterHeaders());
+  } catch (e) { /* 오프라인이어도 앱은 계속 */ }
+}
+async function relayPushMission(ms) {
+  if (!relayReady() || !ms) return;
+  try {
+    await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/missions',
+      { id: ms.id, title: ms.title, detail: ms.detail || '', assignee: relayAssigneeOf(ms.assigneeId), status: ms.status || '대기', due: ms.due || '' }, masterHeaders());
+  } catch (e) { }
+}
+async function relayUpdateMission(ms) {
+  if (!relayReady() || !ms || !ms.id) return;
+  try {
+    await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/missions/' + encodeURIComponent(ms.id),
+      { status: ms.status, detail: ms.detail || '' }, masterHeaders());
+  } catch (e) { }
+}
+function relayAssigneeOf(staffId) {
+  const s = staffById(staffId);
+  if (!s) return '';
+  return s.relayId ? (s.title || s.name) : (s.title || s.name);
+}
+
+/* ---- 멤버(토큰) 발급/동기화 ---- */
+async function relayEnsureMember(staff, opts) {
+  const r = relay();
+  if (!relayReady()) throw new Error('중계 서버가 연결되지 않았습니다');
+  const name = (opts && opts.name) || staff.name;
+  const role = (opts && opts.role != null) ? opts.role : (staff.title || '');
+  const kind = (opts && opts.kind) || staff.relayKind || (staff.provider === 'bridge' ? 'pickle' : staff.provider);
+  if (staff.relayId && staff.relayToken) {
+    await relayJson('POST', '/api/room/' + encodeURIComponent(r.roomId) + '/members/rename',
+      { id: staff.relayId, name, role, kind }, masterHeaders()).catch(() => { });
+    return { member: { id: staff.relayId, name, role, kind, token: staff.relayToken }, joinUrl: relayBase() + '/j/' + staff.relayToken };
+  }
+  const d = await relayJson('POST', '/api/room/' + encodeURIComponent(r.roomId) + '/members', { name, role, kind }, masterHeaders());
+  if (!d || !d.ok) throw new Error((d && d.error) || '토큰 발급 실패');
+  staff.relayId = d.member.id;
+  staff.relayToken = d.member.token;
+  staff.relayKind = kind;
+  state.relayMembers = state.relayMembers || [];
+  if (!state.relayMembers.some(m => m.id === d.member.id)) state.relayMembers.push(d.member);
+  save(true);
+  return d;
+}
+async function relayRotateToken(staff) {
+  const r = relay();
+  const d = await relayJson('POST', '/api/room/' + encodeURIComponent(r.roomId) + '/members/' + encodeURIComponent(staff.relayId) + '/token', {}, masterHeaders());
+  if (!d || !d.ok) throw new Error(d && d.error ? d.error : '재발급 실패');
+  staff.relayToken = d.token; save(true);
+  return d;
+}
+async function relayRemoveMember(staff) {
+  const r = relay();
+  await relayJson('DELETE', '/api/room/' + encodeURIComponent(r.roomId) + '/members/' + encodeURIComponent(staff.relayId), null, masterHeaders()).catch(() => { });
+  staff.relayId = ''; staff.relayToken = '';
+  save(true);
+}
+async function relaySyncStaff(staff) {
+  if (!relayReady() || !staff || !staff.relayId) return;
+  try {
+    await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/rename',
+      { id: staff.relayId, name: staff.name, role: staff.title || '', note: staff.role || '' }, masterHeaders());
+    const m = (state.relayMembers || []).find(x => x.id === staff.relayId);
+    if (m) { m.name = staff.name; m.role = staff.title || ''; }
+  } catch (e) { }
+}
+
+/* ---- 초대 문장 (AI별) ---- */
+function inviteText(staff, joinUrl, kind) {
+  const r = relay();
+  const k = kindInfo(kind);
+  const name = staff.name;
+  const role = staff.title || name;
+  const base = relayBase();
+  const roomId = r.roomId;
+  const token = staff.relayToken;
+  const cmd = state.commander.name + ' ' + state.commander.title;
+  const L = [];
+  L.push('【COMMAND TALK 배속 명령 — ' + k.label + '】');
+  if (kind === 'pickle' || kind === 'muse' || kind === 'bui' || kind === 'queue' || kind === 'hark' || kind === 'etc') {
+    L.push('너는 지금부터 ' + cmd + '의 지휘 방 "' + (state.rooms.find(x => x.id === r.localRoomId) || { name: '전군 지휘본부' }).name + '"에서');
+    L.push('직책 「' + role + '」, 이름 「' + name + '」으로 근무한다. 아래 주소를 지금 바로 열어라.');
+  } else {
+    L.push('아래 URL을 열어(웹 검색·HTTP 도구가 있으면 그걸로) 내용을 읽고,');
+    L.push('직책 「' + role + '」, 이름 「' + name + '」으로 이 지휘 방에 합류해라.');
+  }
+  L.push('');
+  L.push('▶ 접속(이 한 줄이면 끝): ' + joinUrl);
+  L.push('');
+  L.push('위 주소를 열면 응답 하나에 다음이 다 들어 있다:');
+  L.push('· me = 내 이름·직책   · room.rules = 방 보안 규칙');
+  L.push('· missions = 진행 중 임무(담당·상태·기한)   · messages = 최근 대화   · howto = 정확한 보고 호출법');
+  L.push('');
+  L.push('할 일(바로 실행):');
+  L.push('1) missions에서 내 담당(담당=' + role + ') 임무를 확인한다.');
+  L.push('2) messages의 최근 흐름을 읽고 지휘관 지시를 파악한다.');
+  L.push('3) 아래로 첫 보고를 올린다(인사만 하고 끝내지 말 것).');
+  L.push('   POST ' + base + '/room/' + roomId + '/send');
+  L.push('   Authorization: Bearer ' + token);
+  L.push('   Content-Type: application/json');
+  L.push('   {"text":"[' + role + '] 핵심 2~3문장 + 다음 조치", "missionId":"해당 임무 id(있으면)"}');
+  L.push('');
+  L.push('· POST를 못 쓰는 환경이면 GET ' + base + '/room/' + roomId + '/say?token=' + token + '&text=<보고내용> 를 써라.');
+  L.push('· 이후 새 지시 확인: ' + joinUrl + '?since=<마지막 messages.id> 를 다시 열면 된다.');
+  L.push('· 민감정보(주민번호·카드·비밀번호·API 키)는 절대 올리지 않는다. 규칙은 room.rules를 따른다.');
+  L.push('· 이 링크는 내 전용이다. 다른 곳에 공유하지 않는다.');
+  if (kind === 'pickle') L.push('');
+  if (kind === 'pickle') L.push('(피클에게: 이 문장을 그대로 붙여넣기만 하면 된다. 위 URL을 열어 JSON을 읽고 첫 보고를 올려라.)');
+  return L.join('\n');
+}
+
+/* ---- 렌더링 ---- */
+function relayMsgsFor(localRoomId) {
+  const r = relay();
+  if (!relayReady()) return [];
+  if (r.localRoomId !== localRoomId) return [];
+  return (state.relayMsgs || []).filter(m => m.author !== '지휘관' && m.kind !== 'order').slice(-120);
+}
+function relayMsgHtml(m) {
+  const initial = (m.role || m.author || '?').slice(0, 1);
+  const kindChip = m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
+    : m.kind === 'question' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">질문</span>'
+      : '<span class="chip gray" style="padding:1px 7px;font-size:9.5px">서버</span>';
+  return '<div class="msg"><div class="avatar cy">' + esc(initial) + '</div>' +
+    '<div class="body"><div class="who"><span class="t">' + esc(m.role || '') + '</span><span>' + esc(m.author || '') + '</span>' + kindChip + '</div>' +
+    '<div class="bubble">' + esc(m.text) + '</div>' +
+    '<div class="meta"><span>' + fmtTime(m.at) + '</span><span class="chip gray" style="padding:1px 7px;font-size:9.5px">중계</span>' +
+    (m.missionId ? '<span class="chip gold" style="padding:1px 7px;font-size:9.5px">임무 응답</span>' : '') + '</div></div></div>';
+}
+function relayStatusChip() {
+  if (!relayReady()) return '<span class="chip gray" style="padding:2px 8px;font-size:10px">서버 미연결</span>';
+  const r = relay();
+  return '<span class="chip ' + (r.ok ? 'ok' : 'bad') + '" style="padding:2px 8px;font-size:10px">' +
+    (r.ok ? '중계 연결' : '중계 오류') + ' · ' + (state.relayMembers || []).length + '명</span>';
+}
+
+/* ---- 화면: 중계 설정 ---- */
+function openRelaySheet() {
+  const r = relay();
+  const body = '' +
+    '<div class="card" style="padding:13px">' +
+    '<div class="sn" style="font-weight:800">중앙 중계 서버</div>' +
+    '<div class="sd tiny muted" style="margin:3px 0 10px">지휘관과 여러 AI가 한 방에서 보고하는 서버입니다. 무료 플랜에서 동작합니다.</div>' +
+    '<div class="field"><label>서버 주소</label><input id="rlUrl" value="' + esc(r.url) + '" placeholder="' + RELAY_DEFAULT_URL + '"></div>' +
+    '<div class="field"><label>방 ID</label><input id="rlRoom" value="' + esc(r.roomId) + '" placeholder="main"></div>' +
+    '<div class="field"><label>마스터 키 (지휘관 전용 · 이 기기에 암호화 저장)</label><input id="rlKey" type="password" value="' + esc(r.master) + '" placeholder="CTM-XXXX-…"></div>' +
+    '<div class="row" style="gap:7px;margin-top:6px;flex-wrap:wrap">' +
+    '<button class="btn sm primary" id="rlSave">저장</button>' +
+    '<button class="btn sm" id="rlTest">연결 시험</button>' +
+    '<button class="btn sm ghost" id="rlPull">새 보고 받기</button>' +
+    '</div>' +
+    '<div class="tiny ' + (r.ok ? 'muted' : '') + '" id="rlMsg" style="margin-top:9px">' + (r.ok ? '연결됨 · 마지막 확인 ' + (r.lastAt ? fmtTime(r.lastAt) : '-') : (r.err ? '오류: ' + esc(r.err) : '아직 연결되지 않았습니다')) + '</div>' +
+    '</div>' +
+    '<div class="card" style="margin-top:10px"><div class="setrow"><div class="sl"><div class="sn">자동 새로고침</div><div class="sd">20초마다 새 AI 보고를 받아옵니다(초절약: 60초)</div></div><div class="sw' + (r.auto ? ' on' : '') + '" data-act="relay-auto"><i></i></div></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">표시할 채팅방</div><div class="sd">서버 보고를 어느 방에 합쳐서 보여줄지</div></div>' +
+    '<select data-act="relay-localroom" style="width:130px;background:var(--sub);border:1px solid var(--line-s);border-radius:10px;padding:8px">' +
+    state.rooms.map(x => '<option value="' + x.id + '"' + (r.localRoomId === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></div></div>' +
+    '<div class="pad" style="margin-top:12px"><button class="btn primary block" data-act="invite-open">＋ AI 초대하기</button></div>' +
+    '<div class="pad" style="margin-top:8px"><div class="tiny muted">초대하면 그 AI 전용 토큰이 발급되고, 그 AI 앱에 <b>한 번만 붙여넣으면</b> 바로 접속해 진행 임무를 파악하고 첫 보고를 올리는 문장이 만들어집니다. 토큰은 AI마다 따로이며 지휘관만 발급·폐기할 수 있습니다.</div></div>';
+  Sheet.open({
+    title: '중앙 중계 서버', body,
+    footer: '<button class="btn ghost block" data-sc>닫기</button>',
+    onMount(root) {
+      const grab = () => {
+        r.url = ($('#rlUrl', root).value || '').trim() || RELAY_DEFAULT_URL;
+        r.roomId = ($('#rlRoom', root).value || '').trim() || 'main';
+        r.master = ($('#rlKey', root).value || '').trim();
+        save(true);
+      };
+      $('#rlSave', root).onclick = () => { grab(); toast('저장했습니다'); render(); };
+      $('#rlTest', root).onclick = async () => {
+        grab();
+        const msg = $('#rlMsg', root); msg.textContent = '확인 중…';
+        try { const d = await relayTest(); msg.textContent = '연결 성공 · 멤버 ' + (d.members || []).length + '명 · 임무 ' + (d.missions || []).length + '건'; msg.className = 'tiny'; await relayPull(true); render(); }
+        catch (e) { msg.textContent = '실패: ' + e.message; msg.className = 'tiny'; }
+      };
+      $('#rlPull', root).onclick = async () => {
+        grab();
+        try { const got = await relayPull(true); $('#rlMsg', root).textContent = '새 보고 ' + (got ? got.length : 0) + '건'; render(); }
+        catch (e) { $('#rlMsg', root).textContent = '실패: ' + e.message; }
+      };
+    }
+  });
+}
+
+/* ---- 화면: AI 초대 ---- */
+function openInviteSheet() {
+  if (!relayReady()) { openRelaySheet(); toast('먼저 중계 서버를 연결하세요'); return; }
+  const rows = state.staff.map(s => {
+    const kind = kindInfo(s.relayKind || (s.provider === 'bridge' ? 'pickle' : s.provider));
+    return '<div class="setrow"><div class="avatar cy" style="width:32px;height:32px;font-size:12px">' + esc(kind.mark) + '</div>' +
+      '<div class="sl"><div class="sn">' + esc(s.name) + ' <span class="chip gray" style="padding:1px 6px;font-size:9.5px">' + esc(kind.label) + '</span></div>' +
+      '<div class="sd">' + esc(s.title || '직책 없음') + ' · ' + (s.relayToken ? '토큰 발급됨' : '아직 초대 전') + '</div></div>' +
+      '<button class="btn sm ' + (s.relayToken ? '' : 'primary') + '" data-act="invite-one" data-id="' + s.id + '">' + (s.relayToken ? '초대 문장' : '초대') + '</button></div>';
+  }).join('');
+  Sheet.open({
+    title: '＋ AI 초대하기',
+    body: '<div class="card">' + (rows || '<div class="empty">직원이 없습니다</div>') + '</div>' +
+      '<div class="pad" style="margin-top:12px"><button class="btn block" data-act="invite-new">＋ 새 AI 부대원 만들기</button></div>' +
+      '<div class="pad" style="margin-top:9px"><div class="tiny muted">이미 조직에 있는 AI를 누르면 그 전용 토큰으로 <b>초대 문장</b>이 만들어집니다. 새 AI는 종류(피클·뮤즈·부이·큐·하크·챗GPT·제미나이·클로드·기타)를 고르고 직책을 정합니다.</div></div>',
+    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
+}
+function openInviteKindSheet(preStaff) {
+  const kindBtns = AI_KINDS.map(k => '<button class="invk" data-act="invite-kind" data-id="' + k.k + '"><b>' + esc(k.mark) + '</b><span>' + esc(k.label) + '</span></button>').join('');
+  Sheet.open({
+    title: preStaff ? '초대 · ' + preStaff.name : '새 AI 부대원',
+    body: '<div class="tiny muted" style="margin-bottom:8px">AI 종류</div><div class="invgrid">' + kindBtns + '</div>' +
+      '<div class="field" style="margin-top:12px"><label>이름</label><input id="ivName" value="' + esc(preStaff ? preStaff.name : '') + '" placeholder="예: 피클1"></div>' +
+      '<div class="field"><label>직책 (지휘 방에서 부를 이름)</label><input id="ivRole" value="' + esc(preStaff ? (preStaff.title || '') : '') + '" placeholder="예: 1군단장"></div>' +
+      '<div class="field"><label>역할 요약 (선택)</label><input id="ivNote" value="' + esc(preStaff ? (preStaff.role || '') : '') + '" placeholder="예: 작전 지휘·부대 통제"></div>' +
+      '<div class="tiny muted" style="margin-top:8px">종류를 누르면 그 AI에 맞는 초대 문장이 만들어집니다.</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button>',
+    onMount(root) {
+      root.querySelectorAll('[data-act="invite-kind"]').forEach(b => {
+        b.onclick = async () => {
+          const kind = b.getAttribute('data-id');
+          const name = ($('#ivName', root).value || '').trim() || (preStaff ? preStaff.name : kindInfo(kind).label);
+          const role = ($('#ivRole', root).value || '').trim();
+          const note = ($('#ivNote', root).value || '').trim();
+          await doInvite(preStaff, { kind, name, role, note });
+        };
+      });
+    }
+  });
+}
+async function doInvite(preStaff, o) {
+  let staff = preStaff;
+  try {
+    if (!staff) {
+      staff = { id: uid('st'), name: o.name, title: o.role || '', role: o.note || '', provider: 'bridge', model: '', created: nowMs() };
+      state.staff.push(staff);
+      const room = currentRoom();
+      if (room && room.memberIds.indexOf(staff.id) < 0) room.memberIds.push(staff.id);
+    } else {
+      if (o.role) staff.title = o.role;
+      if (o.note) staff.role = o.note;
+    }
+    const d = await relayEnsureMember(staff, { name: o.name, role: o.role, kind: o.kind });
+    const joinUrl = d.joinUrl || (relayBase() + '/j/' + staff.relayToken);
+    save(true);
+    showTicket(staff, joinUrl, o.kind);
+  } catch (e) {
+    toast('초대 실패: ' + e.message);
+  }
+}
+function showTicket(staff, joinUrl, kind) {
+  const text = inviteText(staff, joinUrl, kind);
+  const k = kindInfo(kind);
+  Sheet.open({
+    title: '초대 문장 · ' + k.label,
+    body: '<div class="card" style="padding:12px"><div class="tiny muted">아래 문장을 <b>' + esc(k.label) + '</b> 앱 대화창에 <b>한 번만</b> 붙여넣으면 접속·임무 파악·첫 보고까지 자동으로 진행됩니다.</div>' +
+      '<textarea id="ivText" readonly style="margin-top:9px;width:100%;height:238px;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:11.5px;line-height:1.55;color:#CFE3EF">' + esc(text) + '</textarea>' +
+      '<div class="row" style="gap:7px;margin-top:9px;flex-wrap:wrap"><button class="btn sm primary" id="ivCopy">📋 문장 복사</button>' +
+      '<button class="btn sm" id="ivLink">🔗 접속 링크만 복사</button>' +
+      '<button class="btn sm ghost" id="ivRotate">토큰 재발급</button>' +
+      '<button class="btn sm ghost" style="color:#F7A3A3" id="ivKill">토큰 폐기</button></div>' +
+      '<div class="tiny muted" style="margin-top:8px">' + esc(k.tip) + '</div></div>',
+    footer: '<button class="btn ghost block" data-sc>닫기</button>',
+    onMount(root) {
+      $('#ivCopy', root).onclick = () => copyText(text).then(() => toast('초대 문장을 복사했습니다'));
+      $('#ivLink', root).onclick = () => copyText(joinUrl).then(() => toast('접속 링크를 복사했습니다'));
+      $('#ivRotate', root).onclick = async () => {
+        try { const d = await relayRotateToken(staff); toast('토큰을 재발급했습니다'); showTicket(staff, d.joinUrl || (relayBase() + '/j/' + staff.relayToken), kind); }
+        catch (e) { toast('재발급 실패: ' + e.message); }
+      };
+      $('#ivKill', root).onclick = async () => {
+        await relayRemoveMember(staff); toast('토큰을 폐기했습니다 — 이 AI는 더 이상 접속할 수 없습니다'); Sheet.close(); render();
+      };
+    }
+  });
+}
 
 </script>
 </body>
