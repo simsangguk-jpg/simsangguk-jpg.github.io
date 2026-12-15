@@ -1,7 +1,7 @@
 {
-  "name": "COMMAND TALK · 지휘통제 AI 채팅",
-  "short_name": "COMMAND TALK",
-  "description": "지휘관 전용 지휘통제 AI 채팅 · 조직도 · 임무관리",
+  "name": "심톡 · 지휘통제 AI 채팅",
+  "short_name": "심톡",
+  "description": "심톡 — 지휘관 전용 지휘통제 AI 채팅 · 조직도 · 임무관리",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",
