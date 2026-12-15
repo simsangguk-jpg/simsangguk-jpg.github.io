@@ -988,6 +988,10 @@ function openNodeSheet(s) {
         b.classList.add('on');
         $('#ndRole', root).value = b.getAttribute('data-role');
       });
+      $('#ndRole', root).addEventListener('input', () => {
+        const v = ($('#ndRole', root).value || '').trim();
+        $$('#ndChips .op', root).forEach(x => x.classList.toggle('on', x.getAttribute('data-role') === v));
+      });
       $('#ndSave', root).onclick = async () => {
         const role = ($('#ndRole', root).value || '').trim();
         const name = ($('#ndName', root).value || '').trim() || s.name;
