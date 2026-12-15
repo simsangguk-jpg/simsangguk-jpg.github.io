@@ -1,0 +1,151 @@
+<div style="padding-bottom:2.2em;">중학생 아들이 학원 숙제를 태블릿으로 한다고 해서 지난주에 아이패드 값을 알아봤습니다. 11세대 128GB가 64만 원대, 여기에 필기용 펜을 더하면 76만 원이 넘습니다. 문제집에 형광펜 치듯 태블릿에 직접 풀고 싶다는 아이 말을 들으면서도, 펜 하나 값이 11만 9,000원이라는 줄에서 손이 멈췄습니다.</div>
+
+<div style="padding-bottom:2.2em;">그 사흘 뒤인 12월 14일, TCL이 12.2인치 태블릿을 국내에 푼다는 소식이 왔습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">정상가 47만 9,000원, 12월 20일까지 쿠팡 단독 사전예약이면 43만 1,000원.</mark> 펜까지 기본 구성에 들어 있다고 합니다. 같은 날 오후에 TCL 코리아 제품 페이지와 보도자료, 쿠팡 상품 화면, 가격 추적 기록, 다나와 최저가를 나란히 열어 봤습니다.</div>
+
+<div style="padding-bottom:2.2em;">먼저 밝혀 둘 것이 있습니다. 이 글은 제품을 직접 사서 써 본 후기가 아닙니다. 12월 14일부터 15일까지 확인할 수 있는 공식 사양과 판매 화면, 경쟁 모델의 실제 판매가를 표로 맞춰 본 기록입니다. 숫자는 확인한 날짜를 함께 적었으니, 주문 전에 판매 페이지에서 한 번 더 보시는 편이 좋습니다.</div>
+
+<h2>43만 1,000원은 쿠폰을 다 써야 나오는 숫자입니다</h2>
+
+<div style="padding-bottom:2.2em;">TCL 코리아 발표(12월 14일)는 이렇게 적혀 있습니다. 사전예약은 12월 20일까지, 국내 공식 출시는 12월 21일. 정상가 47만 9,000원에서 약 10% 낮은 43만 1,000원에 판매한다는 내용입니다. 뉴스1과 디지틀조선일보, 글로벌이코노믹이 같은 날 같은 숫자로 보도했습니다.</div>
+
+<div style="padding-bottom:2.2em;">그런데 12월 14일 오후에 쿠팡 상품 화면에서 확인된 표시는 조금 달랐습니다. 정가 47만 9,000원에 5% 쿠폰이 붙어 45만 5,050원이었습니다. 다음 날인 12월 15일 아침, 가격 추적 사이트에는 같은 상품이 43만 2,290원으로 역대 최저를 찍었습니다.</div>
+
+<div style="padding-bottom:2.2em;">계산해 보면 숫자가 맞아떨어집니다. 47만 9,000원에서 5%를 빼면 45만 5,050원, 여기에 카드 즉시할인 5%를 한 번 더 빼면 43만 2,297원이 됩니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">보도자료의 43만 1,000원은 쿠폰만으로는 나오지 않고, 카드 할인까지 겹쳐야 닿는 숫자입니다.</mark> 어떤 카드가 몇 %인지는 카드사와 기간에 따라 달라집니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">구분</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">금액</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">확인한 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">정상가</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">479,000원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">TCL 발표·쿠팡 표시 정가</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">5% 쿠폰 적용</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">455,050원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">12월 14일 쿠팡 상품 화면</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">카드 5% 즉시할인까지</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">432,290원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">12월 15일 가격 추적 기록</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">보도자료 사전예약가</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">431,000원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">12월 14일 TCL 발표</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"></div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t238-price-20261215.jpg" alt="TCL TAB A1 Plus NXTPAPER 정상가 47만 9,000원에서 5% 쿠폰으로 45만 5,050원, 카드 5% 할인까지 43만 2,290원, 보도자료 사전예약가 43만 1,000원을 막대로 비교한 도표" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">결론은 단순합니다. 사전예약 기간에 이 기기를 산다면 결제 화면에서 최종 금액을 확인해야 하고, 카드 할인을 고르지 않으면 45만 원대입니다. 20일이 지나 21일부터는 정상가로 돌아갑니다.</div>
+
+<h2>펜 값이 빠져 있어서 싸 보입니다</h2>
+
+<div style="padding-bottom:2.2em;">이 제품이 눈에 들어오는 이유는 값 자체보다 구성에 있습니다. 256GB 저장공간에 전용 펜이 따라오는데 45만 원 안팎입니다. 같은 조건으로 아이패드를 맞추면 어떻게 되는지 계산해 봤습니다.</div>
+
+<div style="padding-bottom:2.2em;">아이패드 A16 11세대 128GB는 12월 15일 다나와 최저가가 64만 8,480원입니다. 여기에 애플펜슬 USB-C 11만 9,000원을 더하면 76만 7,480원입니다. 갤럭시 탭 S10 FE 128GB는 70만 910원이고, 이쪽은 S펜이 기본 포함입니다. 케이스는 세 모델 모두 별매이거나 구성이 다릅니다.</div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t238-total-20261215.jpg" alt="TCL TAB A1 Plus NXTPAPER 45만 5,050원, 갤럭시 탭 S10 FE 70만 910원, 아이패드 A16 64만 8,480원에 애플펜슬 11만 9,000원을 더한 76만 7,480원을 막대로 비교한 도표" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">아이패드와는 31만 2,430원, 갤럭시 탭 S10 FE와는 24만 5,860원 차이입니다.</mark> 저장공간은 TCL이 256GB로 두 배 넉넉합니다. 다만 이 차액은 공짜가 아닙니다. 다음 항목에서 그 대가를 확인합니다.</div>
+
+<h2>12.2인치 3:2 무광, 이 조합이 필요한 사람이 따로 있습니다</h2>
+
+<div style="padding-bottom:2.2em;">화면은 12.2인치 2400×1600, 3:2 비율에 최대 120Hz입니다. 밝기는 일반 모드 400니트, 야외 시인성 모드에서 500니트. 여기에 TCL이 NXTPAPER라고 부르는 무광 처리가 들어갑니다. 나노 단위 코팅으로 표면 반사율을 1.5% 아래로 낮춘다고 회사는 설명합니다.</div>
+
+<div style="padding-bottom:2.2em;">이 조합이 유리한 순간은 분명합니다. 형광등 아래나 창가에서 지도와 문서를 볼 때, 밤에 오래 읽을 때, 손글씨로 문제를 풀 때입니다. 화면이 거울처럼 빛을 되쏘지 않으니 눈이 덜 아픕니다. 3:2 비율은 같은 대각선이라도 세로가 길어 PDF 한 페이지가 한 화면에 더 많이 들어갑니다.</div>
+
+<div style="padding-bottom:2.2em;">반대로 영상을 주로 본다면 손해가 있습니다. 무광 처리는 빛을 흩뿌려 반사를 줄이는 대신 화면의 화사함과 명암 대비를 조금 깎습니다. HDR 영화를 기대하고 사면 실망할 수 있습니다. 해상도도 236ppi로, 아이패드(264ppi)보다 촘촘하지 않습니다. 작은 글씨를 아주 가까이에서 봐야 하는 사람이라면 매장에서 직접 확인하시길 권합니다.</div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t238-display-20261215.jpg" alt="일반 유리 화면은 빛이 한 줄기로 반사되고 NXTPAPER 무광은 빛이 여러 갈래로 퍼지는 모습, 밝기 400니트와 500니트, 120Hz, 3가지 화면 모드, 유리한 순간과 불리한 순간을 정리한 도표" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">전용 NXTPAPER 키를 누르면 일반·컬러페이퍼·잉크페이퍼 세 가지 모드가 바뀝니다. 잉크 모드는 흑백에 가깝게 바꿔 책 읽는 느낌을 내는 기능이고, 전자종이처럼 하드웨어가 바뀌는 것은 아닙니다. 카페에서 눈에 띄지 않게 오래 읽고 싶은 사람에게는 실용적인 기능입니다.</div>
+
+<h2>칩은 스냅드래곤 4 Gen 2, 여기서 갈립니다</h2>
+
+<div style="padding-bottom:2.2em;">가격을 낮춘 나머지는 칩에서 나옵니다. 4나노 공정 스냅드래곤 4 Gen 2에 램 6GB(최대 10GB 가상 확장), 저장공간 256GB, microSD 최대 2TB 확장입니다. 배터리는 10,000mAh에 33W 충전, 무게 556g, 두께 6.7mm, IP54 등급입니다.</div>
+
+<div style="padding-bottom:2.2em;">이 조합으로 충분한 일은 이렇습니다. 필기 앱에 판서하고, PDF에 주석을 달고, 강의를 녹음해 요약하고, 유튜브와 넷플릭스를 보고, 문서를 띄워 두 개를 나란히 놓는 정도입니다. 넓은 화면에 120Hz가 붙어 필기할 때 선이 따라오는 느낌은 이 가격대에서 흔하지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;">기대하면 안 되는 일도 분명합니다. 고사양 3D 게임, 4K 영상 편집, 무거운 앱 여러 개를 동시에 돌리는 작업입니다. 경쟁 모델과 비교하면 칩 등급 차이가 그대로 드러납니다. 같은 값이라면 성능은 갤럭시 탭 S10 FE나 아이패드가 위입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">이 기기는 '무거운 작업을 대신하는 태블릿'이 아니라 '읽고 쓰는 두 번째 기기'로 봐야 맞습니다.</mark></div>
+
+<h2>상자 안에 뭐가 들었는지가 값보다 중요합니다</h2>
+
+<div style="padding-bottom:2.2em;">여기서 확인해야 할 것이 하나 있습니다. 12월 14일 보도자료는 분명히 이렇게 썼습니다. "전용 펜 'T-Pen 2'와 플립 케이스는 기본 구성품에 포함된다." 그런데 같은 회사의 국내 제품 페이지 사양표는 다르게 적혀 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">TCL 코리아 사양표의 '구성품' 칸에는 기본 제공이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">USB Type-C 케이블, QG, SIM 핀</mark>으로만 적혀 있습니다. 그리고 '별도 액세서리' 칸에 33W 충전기, 플립 케이스, 블루투스 키보드 케이스, T-Pen 2가 나란히 들어 있습니다. 쿠팡 상품명은 "TAB A1 Plus NXTPAPER + T 펜 2"로, 펜이 묶인 구성임을 보여줍니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">구성품</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">보도자료 (12/14)</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">TCL 코리아 사양표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">T-Pen 2</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">기본 구성 포함</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">별도 액세서리</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">플립 케이스</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">기본 구성 포함</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">별도 액세서리</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">33W 충전기</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">언급 없음</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">별도 액세서리</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">USB-C 케이블·SIM 핀</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">언급 없음</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">기본 제공</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"></div>
+
+<div style="padding-bottom:2.2em;">해석은 이렇습니다. 사전예약 상품에는 펜이 묶여 있고, 케이스와 충전기는 판매 구성에 따라 다를 수 있습니다. 사양표만 보면 충전기는 상자에 없다고 읽히고, 실제로 33W 고속 충전을 쓰려면 충전기를 따로 준비해야 합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">구매 전에 쿠팡 상품 페이지의 '구성' 항목에서 펜과 케이스가 모두 표시되는지 확인하세요.</mark> 구성은 판매처와 시점에 따라 달라질 수 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">펜 자체의 조건도 알아 두면 좋습니다. T-Pen 2는 4,096단계 필압을 인식하고, 소프트 펜촉과 하드 펜촉을 바꿔 끼울 수 있습니다. 충전식이라 다 쓰면 USB-C로 충전해야 합니다. 기본 필기 앱인 TCL Note에서 손글씨를 텍스트로 바꾸고, 회의 녹음을 요약하고, 마인드맵까지 만드는 기능이 들어갑니다.</div>
+
+<h2>3년 뒤를 보면 표가 갈립니다</h2>
+
+<div style="padding-bottom:2.2em;">소프트웨어 지원은 TCL 코리아 사양표 기준으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">안드로이드 16에서 17까지, 보안 업데이트는 2033년 1분기까지 분기별</mark>입니다. 해외 공식 페이지에는 3년으로 적힌 곳도 있어 표기가 엇갈리지만, 국내 판매분 기준으로는 6년 남짓입니다. 갤럭시 탭 S10 FE가 2032년 4월까지 7년을 보장하는 것과 비교하면 한 수 아래입니다.</div>
+
+<div style="padding-bottom:2.2em;">수리 쪽도 확인했습니다. TCL의 제한 보증은 기기와 내장 배터리 24개월, 액세서리 12개월입니다. 국내 고객센터는 1660-1870이고, 쿠팡에서 사면 쿠팡 고객센터(1577-2420)로 접수합니다. 삼성이나 애플처럼 전국 매장에서 바로 맡기는 방식이 아니라 전화·택배 접수 중심이라는 점은 미리 알아 두시는 편이 좋습니다.</div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t238-spec-20261215.jpg" alt="TCL TAB A1 Plus NXTPAPER, 갤럭시 탭 S10 FE, 아이패드 A16 11세대의 화면·해상도·주사율·칩·메모리·배터리·무게·방수·펜·소프트웨어·가격을 비교한 표" style="width:100%;height:auto;" /></div>
+
+<h2>그래서, 사도 될까요</h2>
+
+<div style="padding-bottom:2.2em;">정리하면 이렇습니다. 45만 원 안팎으로 12.2인치 큰 화면과 256GB, 펜까지 원하는 사람에게는 지금 이 가격대에 대안이 없습니다. 특히 아이가 문제집을 태블릿으로 풀거나, 어른이 PDF와 필기 앱을 함께 쓰는 용도라면 값어치는 충분합니다.</div>
+
+<div style="padding-bottom:2.2em;">반대로 게임이나 영상 편집, 아이패드 전용 앱(굿노트·프로크리에이트 같은)이 필요하다면 이 기기는 답이 아닙니다. 한 손으로 오래 들고 다니기에는 556g이 부담되고, 물에 젖어도 되는 환경(주방·욕실)에서 쓰기에는 IP54로 부족합니다. 그런 용도라면 탭 S10 FE나 중고 아이패드를 보는 편이 낫습니다.</div>
+
+<div style="padding-bottom:2.2em;">사전예약은 12월 20일까지, 정식 출시는 12월 21일입니다. 지금 값이 가장 낮은 구간이고, 출시 뒤에는 카드 할인이 빠져 45만 원대로 돌아갈 가능성이 큽니다. 다만 결제 화면에서 쿠폰과 카드 할인이 실제로 겹쳐 적용되는지, 구성품에 펜과 케이스가 들어 있는지 두 가지만 확인하고 누르시면 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 같은 방식으로 12월 말 태블릿 세 대의 총소유비용(기기+펜+케이스+보험)을 한 표로 정리해 보겠습니다. 숫자가 또 바뀌면 그때 기준으로 다시 계산합니다.</div>
+
+<div style="padding-bottom:2.2em;">가격 비교에 쓴 표와 도표는 제가 직접 만들었고, 사진은 쓰지 않았습니다. 제품 이미지는 각 제조사 공식 페이지에서 확인하실 수 있습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">📦 <b>구매 동선 안내</b><br />가격 비교에 적은 모델들을 한곳에 모아 두었습니다. 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에서 확인하실 수 있습니다.</div>
+
+<div style="padding-bottom:1.2em;font-size:14px;color:#5b6270;">이 글은 쿠팡 파트너스 활동의 일환으로 작성되었으며, 구매가 이루어질 경우 일정액의 수수료를 받을 수 있습니다. 제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 14~15일 공개된 판매 화면과 제조사 공식 사양을 기준으로 직접 정리했습니다.</div>
+
+<div style="padding-bottom:2.2em;">혹시 이 태블릿을 아이 필기용으로 먼저 써 보신 분이 있다면, 펜 지연이나 필압이 실제로 어떤지 댓글로 알려 주세요. 다음 글에 반영하겠습니다.</div>
