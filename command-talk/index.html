@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#07090D">
+<meta name="theme-color" content="#0D0D0F">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="심톡">
@@ -12,19 +12,26 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
-/* ===== 심톡 (구 COMMAND TALK) — Tesla / SpaceX cockpit dark theme ===== */
+/* ===== 심톡 v1.2.0 — 완전 블랙 · 카카오톡 다크 테마 ===== */
 :root{
   color-scheme:dark;
-  --bg:#07090D; --card:#10141D; --sub:#171D2A;
-  --cyan:#38BDF8; --cyan-d:#0EA5E9; --gold:#D4AF37; --gold-d:#9C7C1E;
-  --txt:#E6EDF7; --dim:#8B97A8; --dim2:#5C6675;
-  --line:rgba(255,255,255,.07); --line-s:rgba(255,255,255,.10);
-  --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+  /* 바탕 */
+  --bg:#0D0D0F; --bg2:#141416; --card:#1A1A1D; --card2:#202024; --card3:#26262A;
+  /* 카톡 포인트 */
+  --kakao:#FEE500; --kakao-d:#E0C804; --kakao-ink:#111111;
+  /* 말풍선 */
+  --me-bg:#FEE500; --me-tx:#111111; --ai-bg:#26262A; --ai-tx:#F5F5F7;
+  /* 글자 */
+  --txt:#F2F2F3; --dim:#9A9A9F; --dim2:#6E6E74; --navy:#B9BEC7;
+  /* 선·상태 */
+  --line:rgba(255,255,255,.07); --line-s:rgba(255,255,255,.12);
+  --ok:#4ADE80; --warn:#FBBF24; --bad:#F87171;
+  --tree:rgba(255,255,255,.22); --tree-top:rgba(254,229,0,.34);
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
-  --kb:0px; /* 키보드가 올라온 높이(visualViewport 차이) — JS 가 채운다 */
+  --kb:0px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#07090D;color:var(--txt);height:100%;overflow:hidden;
+html,body{margin:0;padding:0;background:#0D0D0F;color:var(--txt);height:100%;overflow:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"SamsungOne","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Helvetica,Arial,system-ui,sans-serif;
   font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{overscroll-behavior:none}
@@ -32,330 +39,314 @@ button,input,select,textarea{font-family:inherit;font-size:15px;color:var(--txt)
 button{cursor:pointer;border:0;background:none}
 ::-webkit-scrollbar{width:0;height:0}
 
-#app{
-  max-width:520px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;
-  background:
-    radial-gradient(1000px 460px at 50% -14%, rgba(56,189,248,.10), rgba(56,189,248,0) 62%),
-    radial-gradient(760px 380px at 92% 108%, rgba(212,175,55,.055), rgba(212,175,55,0) 60%),
-    #07090D;
-}
+#app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 
-/* ---------- top bar ---------- */
-.topbar{
-  position:sticky;top:0;z-index:30;padding:calc(var(--safe-t) + 10px) 14px 10px;
-  background:linear-gradient(180deg, rgba(7,9,13,.98) 62%, rgba(7,9,13,.90));
-  border-bottom:1px solid var(--line);backdrop-filter:blur(10px);
-  display:flex;align-items:center;gap:10px;min-height:58px}
+/* ---------- 상단 헤더 (카톡 채팅방 헤더) ---------- */
+.topbar{position:sticky;top:0;z-index:30;padding:calc(var(--safe-t) + 8px) 10px 8px 14px;
+  background:rgba(16,16,18,.98);border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:4px;min-height:56px}
 .tb-main{flex:1;min-width:0}
-.tb-title{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
-.tb-sub{font-size:11.5px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--sub);
-  border:1px solid var(--line-s);color:#CBD5E1;font-size:16px;flex:0 0 auto}
-.tb-btn:active{transform:translateY(1px)}
-.dotlive{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(52,211,153,.9);flex:0 0 auto}
+.tb-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:6px}
+.tb-title .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  background:var(--kakao);color:#111;font-size:11.5px;font-weight:900;letter-spacing:0}
+.tb-sub{font-size:11px;color:var(--dim2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:transparent;
+  border:0;color:#D8D8DC;flex:0 0 auto}
+.tb-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb-btn:active{background:rgba(255,255,255,.08)}
+.dotlive{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(74,222,128,.9);flex:0 0 auto}
 .mark{width:30px;height:30px;flex:0 0 auto}
 
 /* ---------- main / tabs ---------- */
 main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(76px + var(--safe-b));-webkit-overflow-scrolling:touch}
 .view{padding:0 0 8px}
 .pad{padding:0 14px}
-.tabbar{
-  position:fixed;bottom:var(--kb,0px);left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;
-  display:grid;grid-template-columns:repeat(2,1fr);gap:6px;
-  padding:7px 14px calc(7px + var(--safe-b));
-  background:linear-gradient(180deg, rgba(12,16,23,.92), rgba(8,11,16,.99));
-  border-top:1px solid var(--line-s);backdrop-filter:blur(14px)}
-.tab{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:10px 6px;border-radius:14px;color:var(--dim2);font-size:13px;font-weight:800;letter-spacing:.01em}
+.tabbar{position:fixed;bottom:var(--kb,0px);left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:0;
+  padding:6px 10px calc(6px + var(--safe-b));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
+.tab{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:10px 6px;border-radius:12px;
+  color:#5F6067;font-size:12.5px;font-weight:800}
 .tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tab.on{color:var(--cyan);background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.26)}
-.tab.on svg{filter:drop-shadow(0 0 6px rgba(56,189,248,.55))}
-.tab:active{transform:translateY(1px)}
+.tab.on{color:var(--kakao)}
+.tab:active{background:rgba(255,255,255,.05)}
 
-/* ---------- generic ---------- */
+/* ---------- 공통 ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:18px 14px 9px}
-.sec h3{margin:0;font-size:12.5px;font-weight:800;color:var(--dim);letter-spacing:.06em}
-.sec .hint{font-size:11.5px;color:var(--dim2)}
+.sec h3{margin:0;font-size:12px;font-weight:800;color:var(--dim);letter-spacing:.05em}
+.sec .hint{font-size:11px;color:var(--dim2)}
 .row{display:flex;align-items:center;gap:10px}
 .spacer{flex:1}
 .muted{color:var(--dim)}
 .tiny{font-size:11.5px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:12px;
-  background:var(--sub);border:1px solid var(--line-s);color:#D7E1EE;font-weight:700;font-size:14px;line-height:1.2;
-  transition:transform .06s ease, filter .15s}
+  background:var(--card2);border:1px solid var(--line-s);color:#E8E8EB;font-weight:700;font-size:14px;line-height:1.2;
+  transition:transform .06s ease,filter .15s}
 .btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(180deg,#38BDF8,#0EA5E9);color:#04141E;border:1px solid #7DD3FC;
-  box-shadow:0 3px 0 #075d85, 0 8px 18px rgba(56,189,248,.18)}
-.btn.gold{background:linear-gradient(180deg,#E8C55A,#C9A227);color:#1A1405;border:1px solid #F0DB94;
-  box-shadow:0 3px 0 #7d621a}
+.btn.primary{background:var(--kakao);color:#141400;border:1px solid #FFEF7A;box-shadow:0 3px 0 #9d8c00}
+.btn.gold{background:var(--kakao);color:#141400;border:1px solid #FFEF7A;box-shadow:0 3px 0 #9d8c00}
 .btn.ghost{background:transparent}
 .btn.sm{padding:8px 11px;font-size:12.5px;border-radius:10px}
 .btn.block{width:100%}
 .btn[disabled]{opacity:.45}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:11.5px;font-weight:700;
-  background:rgba(56,189,248,.10);color:#9BDBFB;border:1px solid rgba(56,189,248,.22)}
-.chip.gold{background:rgba(212,175,55,.10);color:#E8CE7C;border-color:rgba(212,175,55,.28)}
-.chip.gray{background:rgba(255,255,255,.05);color:#A9B4C4;border-color:var(--line-s)}
-.chip.ok{background:rgba(52,211,153,.10);color:#8EEBC9;border-color:rgba(52,211,153,.25)}
-.chip.warn{background:rgba(251,191,36,.10);color:#F7D488;border-color:rgba(251,191,36,.25)}
-.chip.bad{background:rgba(248,113,113,.10);color:#F7A3A3;border-color:rgba(248,113,113,.25)}
+  background:rgba(254,229,0,.12);color:#FFEE8A;border:1px solid rgba(254,229,0,.28)}
+.chip.gold{background:rgba(254,229,0,.14);color:#FFEE8A;border-color:rgba(254,229,0,.34)}
+.chip.gray{background:rgba(255,255,255,.06);color:#A6A8AE;border-color:var(--line-s)}
+.chip.ok{background:rgba(74,222,128,.12);color:#8BE8B4;border-color:rgba(74,222,128,.28)}
+.chip.warn{background:rgba(251,191,36,.12);color:#F7D488;border-color:rgba(251,191,36,.28)}
+.chip.bad{background:rgba(248,113,113,.12);color:#F7A3A3;border-color:rgba(248,113,113,.28)}
 .divider{height:1px;background:var(--line);margin:12px 0}
-.avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;
-  background:linear-gradient(160deg,#1B2536,#0F1622);border:1px solid var(--line-s);color:#BFE9FC}
-.avatar.gold{background:linear-gradient(160deg,#2A2410,#16130A);color:#F0D98D;border-color:rgba(212,175,55,.35)}
-.avatar.cy{background:linear-gradient(160deg,#0E2C40,#0A1B28);color:#8FE3FF;border-color:rgba(56,189,248,.32)}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;
+  background:var(--card3);border:1px solid rgba(255,255,255,.06);color:#EDEFF2}
+.avatar.gold{background:linear-gradient(160deg,#3A3320,#211D10);color:var(--kakao);border-color:rgba(254,229,0,.35)}
+.avatar.cy{background:#2A2A2F;color:#D6D8DC;border-color:rgba(255,255,255,.08)}
 .empty{padding:34px 18px;text-align:center;color:var(--dim2);font-size:13px}
-.empty b{display:block;color:#B9C6D6;font-size:14.5px;margin-bottom:6px}
+.empty b{display:block;color:#CFD2D8;font-size:14.5px;margin-bottom:6px}
 .empty span{display:block;line-height:1.7}
+.empty .kbd{display:inline-block}
 
 /* ---------- + AI 추가 (AI 앱 칩 그리드) ---------- */
 .aigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .aik{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;border-radius:13px;
-  background:var(--sub);border:1px solid var(--line-s);color:#C6D2E0;font-size:10.5px;font-weight:800;line-height:1.15}
+  background:var(--card2);border:1px solid var(--line-s);color:#C8CAD0;font-size:10.5px;font-weight:800;line-height:1.15}
 .aik b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:900;
-  background:rgba(56,189,248,.14);color:#9BDBFB;border:1px solid rgba(56,189,248,.3)}
-.aik.on{background:rgba(56,189,248,.13);border-color:rgba(56,189,248,.55);color:#9BDBFB}
-.aik.on b{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.6);color:#DFF6FF}
+  background:rgba(255,255,255,.07);color:#E6E7EA;border:1px solid var(--line-s)}
+.aik.on{background:rgba(254,229,0,.10);border-color:rgba(254,229,0,.5);color:var(--kakao)}
+.aik.on b{background:var(--kakao);border-color:var(--kakao);color:#141400}
 .aik:active{transform:scale(.97)}
+.optline{display:flex;gap:7px;flex-wrap:wrap}
 .optline .op{padding:9px 12px;font-size:13px;border-radius:11px}
 .optline .op:active{transform:scale(.97)}
 /* ---------- 직책(내가 만든 직책만 · ＋로 추가 · ×로 지우기) ---------- */
 .roleline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.rolechip{display:inline-flex;align-items:stretch;border-radius:11px;overflow:hidden;background:var(--sub);border:1px solid var(--line-s)}
-.rolechip.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.48)}
-.rolechip .rcl{padding:8px 6px 8px 12px;font-size:13px;font-weight:800;color:#B6C2D1;line-height:1.2;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rolechip.on .rcl{color:#BFEBFF}
-.rolechip .rcx{width:28px;display:grid;place-items:center;color:#6C7889;font-size:14px;font-weight:900;border-left:1px solid var(--line);line-height:1}
+.rolechip{display:inline-flex;align-items:stretch;border-radius:11px;overflow:hidden;background:var(--card2);border:1px solid var(--line-s)}
+.rolechip.on{background:rgba(254,229,0,.12);border-color:rgba(254,229,0,.45)}
+.rolechip .rcl{padding:8px 6px 8px 12px;font-size:13px;font-weight:800;color:#C6C8CE;line-height:1.2;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rolechip.on .rcl{color:#FFEE8A}
+.rolechip .rcx{width:28px;display:grid;place-items:center;color:#70717A;font-size:14px;font-weight:900;border-left:1px solid var(--line);line-height:1}
 .rolechip .rcx:active{background:rgba(248,113,113,.16);color:#F7A3A3}
 .roleadd{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:11px;font-size:13px;font-weight:800;
-  background:rgba(56,189,248,.10);border:1px dashed rgba(56,189,248,.5);color:#9BDBFB}
-.roleadd:active{transform:scale(.97);background:rgba(56,189,248,.2)}
+  background:rgba(255,255,255,.05);border:1px dashed rgba(254,229,0,.45);color:var(--kakao)}
+.roleadd:active{transform:scale(.97);background:rgba(254,229,0,.14)}
 .roleadd b{font-size:14px;font-weight:900}
 .roleaddrow{display:flex;gap:7px;align-items:center;margin-top:8px}
-.roleaddrow input{flex:1;min-width:0;background:var(--sub);border:1px solid var(--line-s);border-radius:11px;padding:11px 12px;font-size:15px;outline:none;color:#F1F6FC}
-.roleaddrow input:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.10)}
-.roleaddrow input::placeholder{color:#6C7889}
+.roleaddrow input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line-s);border-radius:11px;padding:11px 12px;font-size:15px;outline:none;color:#F4F4F6}
+.roleaddrow input:focus{border-color:rgba(254,229,0,.55)}
+.roleaddrow input::placeholder{color:#6E6F76}
 
-/* ---------- chat ---------- */
+/* ---------- 채팅 (카톡) ---------- */
 .roomstrip{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
-.roomstrip .rt{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--sub);color:#B6C2D1;border:1px solid var(--line-s)}
-.roomstrip .rt.on{background:rgba(56,189,248,.13);color:#9BDBFB;border-color:rgba(56,189,248,.4)}
-.msgs{padding:12px 12px 4px;display:flex;flex-direction:column;gap:9px}
-.daysep{align-self:center;font-size:11px;color:var(--dim2);background:rgba(255,255,255,.04);border:1px solid var(--line);
-  padding:3px 10px;border-radius:999px;margin:6px 0 3px}
-.msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
-.msg.me{flex-direction:row-reverse}
-.msg .body{min-width:0;max-width:calc(100% - 54px);display:flex;flex-direction:column;gap:3px}
-.msg.me .body{align-items:flex-end}
-.who{font-size:11.5px;font-weight:800;color:#9BDBFB;display:flex;gap:5px;align-items:center;padding-left:2px}
-.who .t{color:var(--gold);font-weight:800}
-.bubble{padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
-  background:#10141D;border:1px solid var(--line);border-top-left-radius:5px;color:#E8EEF7}
-.msg.me .bubble{background:linear-gradient(165deg,#11344B,#0C2131);border:1px solid rgba(56,189,248,.30);
-  border-top-left-radius:14px;border-top-right-radius:5px;color:#E9F7FF}
-.meta{font-size:10.5px;color:var(--dim2);display:flex;gap:5px;align-items:center;padding:0 3px}
-.meta .rd{color:#7FD9C2;font-weight:700}
-.sysmsg{align-self:center;font-size:11.5px;color:#93A0B1;background:rgba(255,255,255,.035);border:1px solid var(--line);
-  padding:4px 11px;border-radius:999px;max-width:92%;text-align:center;line-height:1.45}
-.mcard{align-self:stretch;background:linear-gradient(180deg,rgba(212,175,55,.07),rgba(16,20,29,.9));
-  border:1px solid rgba(212,175,55,.28);border-left:3px solid var(--gold);border-radius:13px;padding:10px 12px}
-.mcard .mt{font-size:12px;font-weight:800;color:#EBD48C;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.mcard .mb{font-size:13.5px;color:#D6DEEA;margin-top:4px}
+.roomstrip .rt{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card2);color:#C6C8CE;border:1px solid var(--line-s)}
+.roomstrip .rt.on{background:rgba(254,229,0,.13);color:#FFEE8A;border-color:rgba(254,229,0,.38)}
+.msgs{padding:12px 12px 6px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.daysep{align-self:center;font-size:11px;color:#8A8B92;background:rgba(255,255,255,.05);border:0;
+  padding:4px 12px;border-radius:999px;margin:8px 0 4px}
+
+/* 한 줄 = [아바타] [이름+말풍선] [시간/안읽음] */
+.msg{display:flex;align-items:flex-start;gap:7px;max-width:100%}
+.msg .body{min-width:0;max-width:calc(100% - 58px);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.who{font-size:11.5px;font-weight:700;color:#A9ABB2;display:flex;gap:5px;align-items:center;padding-left:2px}
+.who .t{color:var(--kakao);font-weight:800}
+.bubble{padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;
+  background:var(--ai-bg);border:0;border-top-left-radius:4px;color:var(--ai-tx)}
+/* 내 말풍선: 오른쪽 · 카톡 노랑 · 검정 글씨 */
+.msg.me{flex-direction:row-reverse;justify-content:flex-start}
+.msg.me .body{align-items:flex-end;max-width:calc(100% - 52px)}
+.msg.me .bubble{background:var(--me-bg);color:var(--me-tx);border-top-left-radius:16px;border-top-right-radius:4px;font-weight:500}
+/* 시간·안읽음 숫자: 말풍선 바깥 아래쪽, 숫자는 시간 바로 위 */
+.linerow{display:flex;align-items:flex-end;gap:5px;max-width:100%}
+.msg.me .linerow{flex-direction:row-reverse}
+.meta{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:0 0 auto;padding-bottom:1px}
+.msg.me .meta{align-items:flex-end}
+.meta .tm{font-size:10.5px;color:#77787F;line-height:1.3;white-space:nowrap}
+.meta .un{font-size:11px;font-weight:800;color:var(--kakao);line-height:1.2;letter-spacing:0}
+.meta .rd{color:var(--kakao);font-weight:800}
+.sysmsg{align-self:center;font-size:11.5px;color:#9C9DA4;background:rgba(255,255,255,.045);border:0;
+  padding:5px 12px;border-radius:999px;max-width:92%;text-align:center;line-height:1.45}
+.mcard{align-self:stretch;background:var(--card);border:1px solid rgba(254,229,0,.22);border-left:3px solid var(--kakao);
+  border-radius:13px;padding:10px 12px}
+.mcard .mt{font-size:12px;font-weight:800;color:#FFEE8A;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mcard .mb{font-size:13.5px;color:#D6D8DC;margin-top:4px}
 .typing{display:flex;align-items:center;gap:9px;padding:2px 2px}
 .typing .dots{display:flex;gap:3px}
-.typing .dots i{width:6px;height:6px;border-radius:50%;background:#4E7E96;display:block;animation:bl 1.05s infinite}
+.typing .dots i{width:6px;height:6px;border-radius:50%;background:#7A7B82;display:block;animation:bl 1.05s infinite}
 .typing .dots i:nth-child(2){animation-delay:.15s}.typing .dots i:nth-child(3){animation-delay:.3s}
 @keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
-.bridge{align-self:stretch;background:linear-gradient(180deg,rgba(56,189,248,.06),rgba(16,20,29,.92));
-  border:1px dashed rgba(56,189,248,.35);border-radius:13px;padding:10px 12px}
-.bridge .bt{font-size:12px;font-weight:800;color:#8FE3FF;display:flex;gap:6px;align-items:center}
+.bridge{align-self:stretch;background:var(--card);border:1px dashed rgba(254,229,0,.3);border-radius:13px;padding:10px 12px}
+.bridge .bt{font-size:12px;font-weight:800;color:#FFEE8A;display:flex;gap:6px;align-items:center}
 .bridge .bd{font-size:12px;color:var(--dim);margin:3px 0 8px;line-height:1.45}
 .bridge .bb{display:flex;gap:7px;flex-wrap:wrap}
+/* 전송 중(아직 서버에 안 붙은) 말풍선 */
+.msg.pending .bubble{opacity:.55}
 
-/* composer — 키보드가 올라오면 --kb 만큼 위로 올라와 입력한 글이 항상 보인다 */
+/* ---------- 입력바 (카톡 다크) ---------- */
 .composer{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--kb,0px);width:100%;max-width:520px;z-index:35;
-  padding:8px 10px calc(70px + var(--safe-b));background:linear-gradient(180deg,rgba(7,9,13,.55),rgba(7,9,13,.98) 46%);
-  border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-/* 입력 중에는 탭바를 감추고 입력줄을 키보드 바로 위에 붙인다 */
+  padding:8px 10px calc(62px + var(--safe-b));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
 body.typing .tabbar{display:none}
-body.typing .composer{padding-bottom:calc(8px + 0px);background:linear-gradient(180deg,rgba(7,9,13,.86),rgba(7,9,13,.99) 40%)}
+body.typing .composer{padding-bottom:calc(8px + 0px)}
 .mentionbar{display:flex;gap:6px;overflow-x:auto;padding:0 2px 7px}
-.mentionbar .mtag{flex:0 0 auto;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#16202E;color:#A9C7DA;border:1px solid rgba(56,189,248,.22)}
-.mentionbar .mtag.all{background:rgba(212,175,55,.12);color:#EBD48C;border-color:rgba(212,175,55,.32)}
+.mentionbar .mtag{flex:0 0 auto;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--card2);color:#C8CAD0;border:1px solid var(--line-s)}
+.mentionbar .mtag.all{background:rgba(254,229,0,.10);color:var(--kakao);border-color:rgba(254,229,0,.38)}
+.mentionbar .mtag:active{transform:scale(.96)}
 .inputrow{display:flex;gap:8px;align-items:flex-end}
-.inputbox{flex:1;display:flex;align-items:flex-end;gap:6px;background:var(--sub);border:1px solid var(--line-s);border-radius:15px;padding:4px 8px 4px 12px;transition:border-color .12s, box-shadow .12s}
-.inputbox:focus-within{border-color:rgba(56,189,248,.60);background:#1B2331;box-shadow:0 0 0 3px rgba(56,189,248,.12)}
-/* 작성 중인 글이 또렷이 보이도록: 밝은 글자·파란 커서·16px(모바일 확대 방지)·넉넉한 높이 */
+.inputbox{flex:1;display:flex;align-items:flex-end;gap:6px;background:var(--card2);border:1px solid rgba(255,255,255,.06);
+  border-radius:20px;padding:4px 10px 4px 14px;transition:border-color .12s}
+.inputbox:focus-within{border-color:rgba(254,229,0,.5);background:#2A2A2F}
 .inputbox textarea,.inputbox textarea:focus{flex:1;resize:none;border:0;outline:none;background:transparent;
   max-height:120px;min-height:40px;padding:8px 0;font-size:16px;line-height:1.45;letter-spacing:-.01em;
-  color:#F8FAFC;-webkit-text-fill-color:#F8FAFC;caret-color:#38BDF8;font-weight:500}
-.inputbox textarea::placeholder{color:#6C7889;-webkit-text-fill-color:#6C7889;font-weight:500}
-.inputbox textarea:disabled{color:#8B97A8;-webkit-text-fill-color:#8B97A8}
-.iconbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#8FA3B7;font-size:16px;flex:0 0 auto}
-.iconbtn:active{background:rgba(255,255,255,.06)}
-.send{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(180deg,#38BDF8,#0EA5E9);color:#03121B;font-size:17px;font-weight:900;
-  box-shadow:0 3px 0 #075d85, 0 8px 16px rgba(56,189,248,.22);border:1px solid #7DD3FC}
-.send:active{transform:translateY(1px)}
+  color:#F7F7F9;-webkit-text-fill-color:#F7F7F9;caret-color:var(--kakao);font-weight:500}
+.inputbox textarea::placeholder{color:#70717A;-webkit-text-fill-color:#70717A;font-weight:500}
+.inputbox textarea:disabled{color:#8A8B92;-webkit-text-fill-color:#8A8B92}
+.iconbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#9A9BA2;font-size:16px;flex:0 0 auto}
+.iconbtn:active{background:rgba(255,255,255,.07)}
+.send{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--kakao);color:#141400;font-size:18px;font-weight:900;border:0}
+.send:active{transform:scale(.95);background:var(--kakao-d)}
+.send svg{width:20px;height:20px;stroke:#141400;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- org ---------- */
-.commander{margin:12px 14px 0;padding:14px;border-radius:18px;position:relative;overflow:hidden;
-  background:linear-gradient(150deg,rgba(212,175,55,.16),rgba(16,20,29,.96) 58%);
-  border:1px solid rgba(212,175,55,.40)}
-.commander:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
-  background:radial-gradient(circle,rgba(212,175,55,.18),transparent 70%)}
-.commander .ct{font-size:11px;letter-spacing:.14em;color:#C9AE62;font-weight:800}
-.commander .cn{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
-.commander .cr{font-size:12px;color:#B9C3D1;margin-top:3px}
-.treewrap{padding:0 14px}
-.treeline{height:16px;margin-left:26px;border-left:1px solid rgba(212,175,55,.35);border-bottom:1px solid rgba(212,175,55,.25);
-  width:26px;border-bottom-left-radius:9px}
-.staff{margin:9px 0;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);position:relative}
-.staff .sh{display:flex;align-items:center;gap:10px}
-.staff .nm{font-size:16px;font-weight:800;letter-spacing:-.01em}
-.staff .ti{font-size:11.5px;color:var(--gold);font-weight:800;letter-spacing:.03em}
-.staff .rl{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.staff .sf{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.staff .bar{position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--cyan),transparent)}
-.staff.bridge .bar{background:linear-gradient(180deg,var(--gold),transparent)}
+/* ---------- 조직도 (다단계 위계 트리) ---------- */
+.troot{padding:12px 14px 2px}
+.rootcard{background:linear-gradient(150deg,rgba(254,229,0,.14),rgba(26,26,29,.98) 62%);border:1px solid rgba(254,229,0,.32);
+  border-radius:16px;padding:13px 14px}
+.tree{display:block;margin:0 14px}
+.tree .kids{display:flex;flex-direction:column}
+/* 들여쓰기 한 칸 = 18px, 세로 줄기(│)·가지(├─ └─)를 선으로 그린다 */
+.kid{position:relative;padding-left:18px;padding-bottom:8px}
+.kid > .ln{position:absolute;left:0;top:0;bottom:0;width:0;border-left:1px solid var(--tree)}
+.kid.last > .ln{bottom:auto;height:24px}
+.kid > .br{position:absolute;left:1px;top:24px;width:16px;border-top:1px solid var(--tree)}
+.kid.root > .ln,.kid.root > .br{display:none}
+.kid.root{padding-left:0}
+.tkids{margin-top:8px}
+.kids.top{margin-top:14px}
+.kids.top > .kid > .ln{top:-14px}
+.kids.top > .kid.last > .ln{top:-14px;height:38px}
+.kids.top > .kid > .br{top:24px}
+.nrow{display:flex;align-items:center;gap:6px;position:relative;z-index:1}
+.ncard{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--card);
+  border:1px solid var(--line);border-radius:13px;text-align:left}
+.ncard:active{border-color:rgba(254,229,0,.4)}
+.ncard .nm{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F0F0F2}
+.ncard .nm em{font-style:normal;font-weight:600;color:#9FA1A8;font-size:11px;margin-left:3px}
+.ncard .ti{font-size:10.5px;color:var(--dim2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .avatar{width:30px;height:30px;font-size:12px}
+.nord{display:flex;flex-direction:column;flex:0 0 auto;gap:2px}
+.nord button{width:26px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--card2);
+  border:1px solid var(--line-s);color:#C0C2C8;font-size:10px;line-height:1}
+.nord button:active{background:rgba(254,229,0,.16);color:var(--kakao)}
+.nord button:disabled{opacity:.28}
+.ninv{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.30);color:var(--kakao);font-size:13px}
+.ninv:active{transform:scale(.96)}
+.ninv2{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--card2);border:1px solid var(--line-s);color:#C0C2C8;font-size:13px}
+.invk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 6px;border-radius:13px;background:var(--card2);border:1px solid var(--line-s)}
+.invk b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:900;background:rgba(255,255,255,.07);color:#E6E7EA;border:1px solid var(--line-s)}
+.invk span{font-size:11px;font-weight:700;color:#C6C8CE}
+.invk:active{transform:scale(.97)}
+.relaybar{display:flex;align-items:center;gap:6px;padding:8px 12px 2px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
+.stat{padding:12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
+.stat .v{font-size:19px;font-weight:900;color:var(--kakao);letter-spacing:-.01em}
+.stat .k{font-size:10.5px;color:var(--dim);margin-top:2px;font-weight:700}
+/* 상관 고르기 칩 */
+.pickbox{display:flex;flex-wrap:wrap;gap:6px}
+.pickchip{display:inline-flex;align-items:center;gap:5px;padding:9px 11px;border-radius:11px;font-size:12.5px;font-weight:700;
+  background:var(--card2);border:1px solid var(--line-s);color:#C6C8CE;line-height:1.2;max-width:100%}
+.pickchip.on{background:rgba(254,229,0,.13);border-color:rgba(254,229,0,.48);color:#FFEE8A}
+.pickchip.depth1{margin-left:0}.pickchip.depth2{margin-left:10px}.pickchip.depth3{margin-left:20px}.pickchip.depth4{margin-left:30px}
+.pickchip em{font-style:normal;color:#8A8B92;font-weight:600;font-size:11px}
 
-/* ---------- mission ---------- */
-.mfilter{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 4px}
-.mfilter .mf{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--sub);color:#B6C2D1;border:1px solid var(--line-s)}
-.mfilter .mf.on{background:rgba(56,189,248,.13);color:#9BDBFB;border-color:rgba(56,189,248,.4)}
-.mission{margin:10px 14px 0;padding:13px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.mission .mh{display:flex;gap:8px;align-items:flex-start}
-.mission .mtitle{font-size:15px;font-weight:800;flex:1;line-height:1.4}
-.mission .mdet{font-size:13px;color:#C3CDDA;margin-top:7px;line-height:1.55;white-space:pre-wrap}
-.mission .mm{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
-.logrow{font-size:11.5px;color:#96A3B4;padding:5px 0 0;display:flex;gap:7px;line-height:1.45}
-.logrow b{color:#C9D5E3;font-weight:700;flex:0 0 auto}
-.logbox{margin-top:9px;border-top:1px dashed var(--line-s);padding-top:7px}
-.noterow{display:flex;gap:6px;margin-top:9px}
-.noterow input{flex:1;background:var(--sub);border:1px solid var(--line-s);border-radius:10px;padding:9px 11px;outline:none;font-size:13px}
-.noterow input::placeholder{color:#5F6B7C}
-
-/* ---------- settings / guide ---------- */
+/* ---------- 설정 / 안내 ---------- */
 .setrow{display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line)}
 .setrow:last-child{border-bottom:0}
 .setrow .sl{flex:1;min-width:0}
-.setrow .sn{font-size:14px;font-weight:700}
+.setrow .sn{font-size:14px;font-weight:700;color:#EFEFF1}
 .setrow .sd{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.45}
-.sw{width:50px;height:30px;border-radius:999px;background:#232C3A;border:1px solid var(--line-s);position:relative;flex:0 0 auto;transition:background .15s}
-.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#46505E;transition:.15s;display:block}
-.sw.on{background:rgba(56,189,248,.28);border-color:rgba(56,189,248,.55)}
-.sw.on i{left:25px;background:var(--cyan);box-shadow:0 0 10px rgba(56,189,248,.7)}
+.sw{width:50px;height:30px;border-radius:999px;background:#2C2C31;border:1px solid var(--line-s);position:relative;flex:0 0 auto;transition:background .15s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#5B5C63;transition:.15s;display:block}
+.sw.on{background:rgba(254,229,0,.30);border-color:rgba(254,229,0,.6)}
+.sw.on i{left:25px;background:var(--kakao)}
 .field{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .field:last-child{border-bottom:0}
-.field label{font-size:11.5px;font-weight:800;color:var(--dim);letter-spacing:.03em}
-.field input,.field select,.field textarea{width:100%;background:var(--sub);border:1px solid var(--line-s);border-radius:11px;
+.field label{font-size:11.5px;font-weight:800;color:var(--dim);letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;background:var(--card2);border:1px solid var(--line-s);border-radius:11px;
   padding:11px 12px;outline:none;font-size:14.5px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(56,189,248,.55)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(254,229,0,.55)}
 .field .fl{font-size:11px;color:var(--dim2);line-height:1.4}
 .guide{padding:13px 14px;border-bottom:1px solid var(--line)}
 .guide:last-child{border-bottom:0}
 .guide .gh{display:flex;gap:9px;align-items:center}
 .guide .gn{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;font-weight:900;
-  background:rgba(56,189,248,.12);color:#8FE3FF;border:1px solid rgba(56,189,248,.28);flex:0 0 auto}
+  background:rgba(254,229,0,.12);color:var(--kakao);border:1px solid rgba(254,229,0,.3);flex:0 0 auto}
 .guide .gt{font-size:14px;font-weight:800}
-.guide .gb{font-size:12.5px;color:#B7C2D0;line-height:1.62;margin-top:7px}
-.guide .gb b{color:#E4EEF8}
-.kbd{display:inline-block;padding:1px 6px;border-radius:6px;background:#1B2331;border:1px solid var(--line-s);font-size:11.5px;font-weight:700;color:#CFE3EF}
+.guide .gb{font-size:12.5px;color:#B7B9C0;line-height:1.62;margin-top:7px}
+.guide .gb b{color:#EDEDEF}
+.kbd{display:inline-block;padding:1px 6px;border-radius:6px;background:var(--card2);border:1px solid var(--line-s);font-size:11.5px;font-weight:700;color:#D8D9DD}
 .invgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-/* ===== 조직도 나무 ===== */
-.troot{padding:12px 14px 2px}
-.rootcard{background:linear-gradient(150deg,rgba(212,175,55,.15),rgba(16,20,29,.96));border:1px solid rgba(212,175,55,.34);border-radius:16px;padding:13px 14px}
-.tree{display:block}
-.treekids{position:relative;margin-left:14px;padding-left:14px;border-left:1px solid rgba(56,189,248,.30);display:flex;flex-direction:column;gap:8px}
-.treekids.top{margin-left:2px;padding-left:12px;border-left-color:rgba(212,175,55,.34)}
-.treekids.top::before{content:'';position:absolute;left:-1px;top:-12px;height:12px;border-left:1px solid rgba(212,175,55,.42)}
-.tnode{position:relative}
-.tnode::before{content:'';position:absolute;left:-14px;top:23px;width:13px;border-top:1px solid rgba(56,189,248,.30)}
-.treekids.top > .tnode::before{left:-12px;border-top-color:rgba(212,175,55,.34);width:11px}
-.tnode:last-child::after{content:'';position:absolute;left:-15px;top:23px;bottom:-9px;width:2px;background:var(--bg)} /* 마지막 가지 아래로 줄기 끊기 */
-.ncard{width:100%;display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--card);border:1px solid var(--line);border-radius:13px;text-align:left}
-.nrow{display:flex;align-items:center;gap:6px}
-.nrow .ncard{flex:1;min-width:0}
-.ninv{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:9px 10px;
-  border-radius:12px;background:rgba(212,175,55,.13);border:1px solid rgba(212,175,55,.36);color:#EBCB6B;font-size:10px;font-weight:800;line-height:1.1}
-.ninv b{font-size:13px;font-weight:900}
-.ninv:active{transform:scale(.97)}
-.ncard:active{transform:scale(.995);border-color:rgba(56,189,248,.45)}
-.ncard .nm{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ncard .ti{font-size:11px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ncard .avatar{width:30px;height:30px;font-size:12px;flex:0 0 auto}
-.invk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 6px;border-radius:13px;background:var(--sub);border:1px solid var(--line-s)}
-.invk b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:900;background:rgba(56,189,248,.14);color:#9BDBFB;border:1px solid rgba(56,189,248,.3)}
-.invk span{font-size:11px;font-weight:700;color:#C6D2E0}
-.invk:active{transform:scale(.97)}
-.relaybar{display:flex;align-items:center;gap:6px;padding:6px 12px 0}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
-.stat{padding:12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
-.stat .v{font-size:19px;font-weight:900;color:#9BDBFB;letter-spacing:-.01em}
-.stat .k{font-size:10.5px;color:var(--dim);margin-top:2px;font-weight:700}
 
-/* ---------- sheet / modal ---------- */
+/* ---------- 시트 / 모달 ---------- */
 #sheetRoot{position:fixed;inset:0;z-index:80;display:none}
 #sheetRoot.on{display:block}
-.sheetbk{position:absolute;inset:0;background:rgba(2,4,7,.68);backdrop-filter:blur(2px);animation:fade .16s ease}
+.sheetbk{position:absolute;inset:0;background:rgba(0,0,0,.62);animation:fade .16s ease}
 .sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--kb,0px);width:100%;max-width:520px;max-height:calc(88vh - var(--kb,0px));overflow-y:auto;
-  background:#0B0F15;border-top-left-radius:20px;border-top-right-radius:20px;border:1px solid var(--line-s);border-bottom:0;
+  background:#151517;border-top-left-radius:20px;border-top-right-radius:20px;border:1px solid var(--line-s);border-bottom:0;
   padding:8px 0 calc(20px + var(--safe-b));animation:up .18s cubic-bezier(.2,.9,.3,1)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes up{from{transform:translate(-50%,26px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
-.sheet .grab{width:38px;height:4px;border-radius:4px;background:#2C3646;margin:6px auto 4px}
+.sheet .grab{width:38px;height:4px;border-radius:4px;background:#3A3A40;margin:6px auto 4px}
 .sheet .stt{display:flex;align-items:center;padding:8px 16px 10px;gap:10px}
-.sheet .stt h2{margin:0;font-size:16.5px;font-weight:800;flex:1}
+.sheet .stt h2{margin:0;font-size:16.5px;font-weight:800;flex:1;color:#F2F2F4}
 .sheet .sbd{padding:0 16px}
 .sheet .sft{padding:14px 16px 0;display:flex;gap:8px}
-.optline{display:flex;gap:7px;flex-wrap:wrap}
-.optline .op{padding:8px 11px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--sub);border:1px solid var(--line-s);color:#B6C2D1}
-.optline .op.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.45);color:#9BDBFB}
+.sheet .stt .tb-btn{background:var(--card2);border:1px solid var(--line-s)}
 #toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
-  background:#18212E;border:1px solid var(--line-s);color:#E6EDF7;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
+  background:#2A2A30;border:1px solid var(--line-s);color:#F2F2F4;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
   z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .hidden{display:none !important}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;word-break:break-all}
 
-/* ---------- lock gate ---------- */
+/* ---------- 잠금 화면 (블랙 + 카톡 옐로) ---------- */
 .gate-wrap{flex:1;min-height:0;height:100%;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:34px 18px 40px;
-  background:radial-gradient(720px 420px at 50% 4%, rgba(56,189,248,.13), rgba(56,189,248,0) 62%),
-             radial-gradient(520px 320px at 78% 100%, rgba(212,175,55,.09), rgba(212,175,55,0) 60%), #07090D}
+  background:radial-gradient(680px 380px at 50% 0%, rgba(254,229,0,.07), rgba(254,229,0,0) 62%), #0D0D0F}
 .gate{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.gate-mark{filter:drop-shadow(0 0 16px rgba(56,189,248,.28))}
-.gate-name{font-size:26px;font-weight:900;letter-spacing:.02em;margin-top:10px;color:#EAF4FF}
-.gate-latin{font-size:10px;font-weight:800;letter-spacing:.42em;padding-left:.42em;color:#38BDF8;opacity:.85;margin-top:4px}
-.gate-tag{font-size:11.5px;color:#8B97A8;letter-spacing:.10em;margin-top:7px}
+.gate-mark{filter:drop-shadow(0 0 14px rgba(254,229,0,.22))}
+.gate-name{font-size:28px;font-weight:900;letter-spacing:.01em;margin-top:10px;color:#FDFDFE}
+.gate-latin{font-size:10px;font-weight:800;letter-spacing:.42em;padding-left:.42em;color:var(--kakao);opacity:.9;margin-top:4px}
+.gate-tag{font-size:11.5px;color:#8A8B92;letter-spacing:.10em;margin-top:7px}
 .gate-card{width:100%;margin-top:24px;padding:18px 16px 14px;text-align:left;border-radius:18px}
-.gate-h{font-size:14.5px;font-weight:800}
-.gate-d{font-size:11.5px;color:#8B97A8;line-height:1.55;margin:5px 0 12px}
+.gate-h{font-size:14.5px;font-weight:800;color:#F2F2F4}
+.gate-d{font-size:11.5px;color:#9A9BA2;line-height:1.55;margin:5px 0 12px}
 .gate-field{margin-bottom:8px}
-.gate-field input{width:100%;background:#0B0F15;border:1px solid var(--line-s);border-radius:12px;padding:13px 13px;font-size:16px;outline:none;letter-spacing:.06em;color:#F8FAFC;-webkit-text-fill-color:#F8FAFC;caret-color:#38BDF8}
-.gate-remember{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:700;color:#DCE6F2;line-height:1.35;
-  background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.22);border-radius:12px;padding:10px 11px;margin:2px 0 12px}
+.gate-field input{width:100%;background:#0F0F11;border:1px solid var(--line-s);border-radius:12px;padding:13px 13px;font-size:16px;outline:none;letter-spacing:.06em;color:#F7F7F9;-webkit-text-fill-color:#F7F7F9;caret-color:var(--kakao)}
+.gate-field input:focus{border-color:rgba(254,229,0,.55)}
+.gate-remember{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:700;color:#E2E2E6;line-height:1.35;
+  background:rgba(254,229,0,.06);border:1px solid rgba(254,229,0,.20);border-radius:12px;padding:10px 11px;margin:2px 0 12px}
 .gate-remember input{width:18px;height:18px;flex:0 0 auto;appearance:none;-webkit-appearance:none;
-  border:1px solid rgba(56,189,248,.55);border-radius:5px;background:#0B0F15;position:relative}
-.gate-remember input:checked{background:var(--cyan);border-color:var(--cyan)}
-.gate-remember input:checked:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:10px;border:solid #03121B;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.gate-remember span small{display:block;font-size:10.5px;color:#8B97A8;font-weight:600;margin-top:2px;line-height:1.4}
+  border:1px solid rgba(254,229,0,.55);border-radius:5px;background:#0F0F11;position:relative}
+.gate-remember input:checked{background:var(--kakao);border-color:var(--kakao)}
+.gate-remember input:checked:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:10px;border:solid #141400;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.gate-remember span small{display:block;font-size:10.5px;color:#9A9BA2;font-weight:600;margin-top:2px;line-height:1.4}
 .gate-link{display:block;width:100%;text-align:center;margin-top:10px;padding:9px 8px;border-radius:11px;background:transparent;
-  border:1px dashed rgba(255,255,255,.14);color:#8FE3FF;font-size:12.5px;font-weight:800;text-decoration:none}
-.gate-link:active{background:rgba(56,189,248,.10)}
-.gate-field input:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.10)}
-.gate-check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#93A0B1;line-height:1.5;margin:2px 0 12px}
+  border:1px dashed rgba(255,255,255,.14);color:var(--kakao);font-size:12.5px;font-weight:800;text-decoration:none}
+.gate-link:active{background:rgba(254,229,0,.08)}
+.gate-check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#9A9BA2;line-height:1.5;margin:2px 0 12px}
 .gate-check input{margin-top:2px;width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;
-  border:1px solid rgba(56,189,248,.45);border-radius:4px;background:#0B0F15;position:relative}
-.gate-check input:checked{background:var(--cyan);border-color:var(--cyan)}
-.gate-check input:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #03121B;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  border:1px solid rgba(254,229,0,.45);border-radius:4px;background:#0F0F11;position:relative}
+.gate-check input:checked{background:var(--kakao);border-color:var(--kakao)}
+.gate-check input:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #141400;border-width:0 2px 2px 0;transform:rotate(42deg)}
 .gate-card .btn{margin-top:2px}
-.gate-msg{font-size:12px;color:#9BDBFB;min-height:16px;margin-top:9px;text-align:center;line-height:1.45}
+.gate-msg{font-size:12px;color:var(--kakao);min-height:16px;margin-top:9px;text-align:center;line-height:1.45}
 .gate-msg.bad{color:#F7A3A3}
-.chk{width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid rgba(56,189,248,.45);border-radius:4px;background:#0B0F15;position:relative}
-.chk:checked{background:var(--cyan);border-color:var(--cyan)}
-.chk:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #03121B;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.gate-foot{font-size:10.5px;color:#5C6675;line-height:1.7;margin-top:18px}
-.gate-foot2{font-size:10.5px;color:#46505E;margin-top:6px}
+.chk{width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid rgba(254,229,0,.45);border-radius:4px;background:#0F0F11;position:relative}
+.chk:checked{background:var(--kakao);border-color:var(--kakao)}
+.chk:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #141400;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.gate-foot{font-size:10.5px;color:#6E6F76;line-height:1.7;margin-top:18px}
+.gate-foot2{font-size:10.5px;color:#4E4F55;margin-top:6px}
 </style>
 </head>
 <body>
@@ -700,7 +691,7 @@ function bindRoleBox(scope, getSel, onPick) {
 /* v1.1.3 — 기본 직책 8종(ROLE_CHIPS)은 삭제했다. 직책은 state.roles 에 지휘관이 직접 만든다. */
 
 const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail: 0, cooldownUntil: 0, gate: 'setup', draft: '', addKind: 'pickle', hiddenAt: 0, lastTab: '',
-  autoLogin: true, autoProbe: false, kb: 0, sheetRoleSel: '', pwMem: '' };
+  autoLogin: true, autoProbe: false, kb: 0, sheetRoleSel: '', pwMem: '', poll: null };
 let state = null;
 let saveTimer = null;
 
@@ -717,7 +708,7 @@ function defaultState() {
     messages: { rm_main: [] },
     relay: { url: 'https://commandtalk.simsangguk.workers.dev', roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false },
     relayMsgs: [], relayMembers: [],
-    settings: { autoRefresh: true, autoLockSec: 180, screenGuard: false, lastUnlockAt: 0, createdAt: t }
+    settings: { autoRefresh: true, autoLockSec: 180, screenGuard: false, lastUnlockAt: 0, createdAt: t, refreshSec: 20 }
   };
 }
 function makeToken() {
@@ -1065,7 +1056,8 @@ function migrate() {
     autoLockSec: (typeof s.autoLockSec === 'number') ? s.autoLockSec : 180,
     screenGuard: !!s.screenGuard,
     lastUnlockAt: s.lastUnlockAt || 0,
-    createdAt: s.createdAt || nowMs()
+    createdAt: s.createdAt || nowMs(),
+    refreshSec: (typeof s.refreshSec === 'number' && s.refreshSec >= 0) ? s.refreshSec : 20
   };
   if (!Array.isArray(state.rooms) || !state.rooms.length) state.rooms = d.rooms;
   if (!Array.isArray(state.roles)) state.roles = [];
@@ -1131,10 +1123,17 @@ function setScreenGuard(v) {
 }
 function logoSvg(sz) {
   return '<svg class="mark" style="width:' + sz + 'px;height:' + sz + 'px" viewBox="0 0 32 32" fill="none">' +
-    '<path d="M16 2.6 28 9.3v13.4L16 29.4 4 22.7V9.3z" stroke="#38BDF8" stroke-width="1.6" fill="rgba(56,189,248,.10)"/>' +
-    '<path d="M20.6 11.6a6 6 0 1 0 0 8.8" stroke="#D4AF37" stroke-width="2.1" stroke-linecap="round"/>' +
-    '<circle cx="16" cy="16" r="1.7" fill="#38BDF8"/></svg>';
+    '<path d="M16 2.6 28 9.3v13.4L16 29.4 4 22.7V9.3z" stroke="#FEE500" stroke-width="1.6" fill="rgba(254,229,0,.10)"/>' +
+    '<path d="M20.6 11.6a6 6 0 1 0 0 8.8" stroke="#FEE500" stroke-width="2.1" stroke-linecap="round"/>' +
+    '<circle cx="16" cy="16" r="1.7" fill="#FEE500"/></svg>';
 }
+/* 헤더 아이콘(선 아이콘 · 카톡 톤) */
+const ICON = {
+  org: '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2.2"/><circle cx="5.6" cy="19" r="2.2"/><circle cx="18.4" cy="19" r="2.2"/><path d="M12 7v3.6M5.6 16.8v-2.6h12.8v2.6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3.8a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3.8a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1.1Z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="4.6" y="10.2" width="14.8" height="10.2" rx="2.6"/><path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
+};
 
 /* ================= shell ================= */
 function render() {
@@ -1157,18 +1156,19 @@ function renderTop() {
   const t = $('#topbar');
   const n = state.staff.length;
   const sub = '심톡 · 부대원 ' + n + '명' + (relayReady() ? (relay().ok ? ' · 서버 연결' : ' · 서버 확인') : ' · 서버 미연결');
+  const cnt = '<span class="cnt">' + n + '</span>';
   if (ui.tab === 'chat') {
-    t.innerHTML = '<div class="mark">' + logoSvg(30) + '</div>' +
-      '<div class="tb-main"><div class="tb-title">' + esc(room.name) + '</div>' +
+    t.innerHTML = '<div class="tb-main"><div class="tb-title">' + esc(room.name) + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
-      '<button class="tb-btn" data-act="settings-open" title="설정">⚙️</button>' +
-      '<button class="tb-btn" data-act="lock" title="잠금">🔒</button>';
+      '<button class="tb-btn" data-act="tab" data-tab="org" title="조직도">' + ICON.org + '</button>' +
+      '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>' +
+      '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   } else {
-    t.innerHTML = '<div class="mark">' + logoSvg(30) + '</div>' +
-      '<div class="tb-main"><div class="tb-title">조직도</div><div class="tb-sub">' + esc(sub) + '</div></div>' +
-      '<button class="tb-btn" data-act="add-open" title="AI 추가">＋</button>' +
-      '<button class="tb-btn" data-act="settings-open" title="설정">⚙️</button>' +
-      '<button class="tb-btn" data-act="lock">🔒</button>';
+    t.innerHTML = '<div class="tb-main"><div class="tb-title">조직도' + cnt + '</div>' +
+      '<div class="tb-sub">' + esc(sub) + '</div></div>' +
+      '<button class="tb-btn" data-act="add-open" title="AI 추가">' + ICON.plus + '</button>' +
+      '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>' +
+      '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   }
 }
 function renderTabs() {
@@ -1202,10 +1202,31 @@ function mentionLabel(s) {
 }
 
 /* ================= chat ================= */
+/* ---------- 카톡식 말풍선 ----------
+   내 것: 오른쪽 · 노랑 말풍선 · 검정 글자 · 말풍선 왼쪽 아래에 [안읽음 숫자 / 시간]
+   AI 것: 왼쪽 · 둥근 아바타 · "직책 · 이름" · 다크 말풍선 · 말풍선 오른쪽 아래에 [안읽음 숫자 / 시간] */
+function metaHtml(ts, un) {
+  const n = Number(un || 0);
+  return '<div class="meta">' + (n > 0 ? '<span class="un">' + n + '</span>' : '') +
+    '<span class="tm">' + esc(fmtTime(ts)) + '</span></div>';
+}
+function meBubbleHtml(text, ts, un, pending) {
+  return '<div class="msg me' + (pending ? ' pending' : '') + '"><div class="body">' +
+    '<div class="linerow"><div class="bubble">' + esc(text) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '</div></div>';
+}
+function aiBubbleHtml(role, name, mark, text, ts, un, chips) {
+  return '<div class="msg"><div class="avatar">' + esc(mark || (role || name || '?').slice(0, 1)) + '</div>' +
+    '<div class="body"><div class="who"><span class="t">' + esc(role || '') + '</span>' +
+    (name && name !== role ? '<span>' + esc(name) + '</span>' : '') + (chips || '') + '</div>' +
+    '<div class="linerow"><div class="bubble">' + esc(text) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '</div></div>';
+}
 function chatHtml() {
   const room = currentRoom();
   const msgs = roomMsgs(room.id);
   const rmsgs = relayMsgsFor(room.id);
+  const relayOn = relayReady();
   let out = '<div class="relaybar">' + relayStatusChip() +
     '<button class="btn sm ghost" data-act="add-open" style="padding:4px 9px;font-size:11.5px;margin-left:auto">＋ AI 추가</button>' +
     '<button class="btn sm ghost" data-act="relay-pull" style="padding:4px 9px;font-size:11.5px">↻</button></div>';
@@ -1217,7 +1238,16 @@ function chatHtml() {
         : '<span>이 앱은 APK에서 지휘 서버에 자동 연결됩니다. 공개 웹에서는 대화가 저장되지 않습니다.</span>') + '</div>';
   }
   let lastDay = '';
-  const items = msgs.map(m => ({ ts: m.ts, html: localMsgHtml(m, room) }));
+  const items = [];
+  /* 서버에 올라간 지휘관 발언(같은 글)이 있으면 기기 임시 기록은 숨긴다 */
+  const sentTexts = {};
+  rmsgs.forEach(m => { if (isMine(m)) sentTexts[String(m.text || '').trim()] = 1; });
+  msgs.forEach(m => {
+    if (m.type === 'sys') { items.push({ ts: m.ts, html: '<div class="sysmsg">' + esc(m.text) + '</div>' }); return; }
+    if (m.from !== 'me') return;
+    if (!relayOn || (m.temp && sentTexts[String(m.text || '').trim()])) return;
+    items.push({ ts: m.ts, html: meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp) });
+  });
   rmsgs.forEach(rm => items.push({ ts: rm.at, html: relayMsgHtml(rm) }));
   items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
   items.forEach(it => {
@@ -1227,16 +1257,6 @@ function chatHtml() {
   });
   out += '</div>';
   return out;
-}
-function localMsgHtml(m) {
-  if (m.type === 'sys') return '<div class="sysmsg">' + esc(m.text) + '</div>';
-  if (m.from === 'me') {
-    return '<div class="msg me"><div class="body"><div class="bubble">' + esc(m.text) + '</div>' +
-      '<div class="meta"><span>' + fmtTime(m.ts) + '</span></div></div></div>';
-  }
-  return '<div class="msg"><div class="avatar">' + esc((m.fromTitle || m.fromName || '?').slice(0, 1)) + '</div>' +
-    '<div class="body"><div class="who"><span class="t">' + esc(m.fromTitle || '') + '</span><span>' + esc(m.fromName || '') + '</span></div>' +
-    '<div class="bubble">' + esc(m.text) + '</div><div class="meta"><span>' + fmtTime(m.ts) + '</span></div></div></div>';
 }
 /* ================= 입력줄 (키보드에 가려지지 않게) ================= */
 /* 레이아웃 화면과 보이는 화면(visualViewport)의 차이 = 키보드가 올라온 높이 */
@@ -1291,7 +1311,7 @@ function composerHtml() {
     '<textarea id="ta" rows="1" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
     (staff.length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요') + '">' + esc(ui.draft || '') + '</textarea>' +
     '</div>' +
-    '<button class="send" data-act="send" title="전송">↑</button></div></div>';
+    '<button class="send" data-act="send" title="전송"><svg viewBox="0 0 24 24"><path d="M12 19.5V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>';
 }
 function renderComposer(clear) {
   const host = $('#composerHost');
@@ -1315,6 +1335,7 @@ function renderComposer(clear) {
     if (mb) mb.innerHTML = mentionHtml();
     const ta = $('#ta');
     if (ta && ta.value !== (ui.draft || '')) ta.value = ui.draft || '';
+    if (ta) ta.placeholder = (state.staff || []).length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요';
   }
   autosizeTa();
 }
@@ -1341,87 +1362,231 @@ function commitSend(text) {
 }
 function sendText(text) {
   const room = currentRoom();
-  pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text });
-  ui.keepScroll = true;
-  render(); scrollBottom();
   if (relayReady()) {
-    relaySendOrder(text, 'order', null).then(() => relayPull(true)).then(() => { if (ui.tab === 'chat') { ui.keepScroll = true; render(); scrollBottom(); } }).catch(() => { });
-  } else {
-    addSys(room.id, '서버 미연결 — 이 기기에만 기록했습니다.');
-    ui.keepScroll = true; render();
+    /* 서버가 진짜 기록 — 기기에는 '전송 중' 표시만 잠깐 둔다 */
+    pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, temp: true });
+    ui.keepScroll = true;
+    render(); scrollBottom();
+    relaySendOrder(text, 'order', null)
+      .then(() => relayPull(true))
+      .then(() => pruneTemps(room.id))
+      .then(() => { if (ui.tab === 'chat') { ui.keepScroll = true; render(); scrollBottom(); } })
+      .catch(() => { });
+    save();
+    return;
   }
+  pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text });
+  addSys(room.id, '서버 미연결 — 이 기기에만 기록했습니다.');
+  ui.keepScroll = true; render(); scrollBottom();
   save();
 }
-/* ================= org (조직도 · 직책 관리) ================= */
-function orgNodeHtml(s) {
+/* 서버에 올라간 발언과 같은 임시 기록은 지운다(말풍선이 두 번 보이지 않게) */
+function pruneTemps(roomId) {
+  const list = roomMsgs(roomId);
+  if (!list.length) return;
+  const sent = {};
+  (relayMsgsFor(roomId) || []).forEach(m => { if (isMine(m)) sent[String(m.text || '').trim()] = 1; });
+  state.messages[roomId] = list.filter(m => !(m.temp && sent[String(m.text || '').trim()]));
+}
+/* ================= 조직도 · 다단계 위계 트리 (v1.2.0) =================
+ * 지휘관 → 1군단장 → 사단장 → 여단장 … 임의 깊이.
+ * 세로 줄기(│)와 가지(├─, └─)를 선으로 그려 계층이 한눈에 보이게 한다.
+ * 서열(직속 상관 + 같은 상관 아래 순서)은 지휘관이 언제든 자유롭게 바꾼다.
+ */
+function staffByParent() {
+  const map = {};
+  const ids = {};
+  (state.staff || []).forEach(s => { if (s.relayId) ids[s.relayId] = 1; });
+  (state.staff || []).forEach(s => {
+    const p = (s.parentId && ids[s.parentId]) ? s.parentId : '';
+    (map[p] = map[p] || []).push(s);
+  });
+  Object.keys(map).forEach(k => map[k].sort((a, b) =>
+    (a.order || 0) - (b.order || 0) || (a.created || 0) - (b.created || 0)));
+  return map;
+}
+function kidsOf(map, pid) { return map[pid] || []; }
+/* 자기 자신 + 모든 부하(하위 트리)의 relayId */
+function subtreeIds(map, s) {
+  const out = {};
+  const walk = x => { if (!x || !x.relayId || out[x.relayId]) return; out[x.relayId] = 1; kidsOf(map, x.relayId).forEach(walk); };
+  walk(s);
+  return out;
+}
+/* 트리 순서 그대로의 평평한 목록(상관 고르기·이름표에 쓴다) */
+function hierarchyFlat(excludeId) {
+  const map = staffByParent();
+  const out = [];
+  const walk = (pid, d) => kidsOf(map, pid).forEach(s => {
+    if (excludeId && s.relayId === excludeId) return;
+    out.push({ s, depth: d });
+    walk(s.relayId, d + 1);
+  });
+  walk('', 0);
+  return out;
+}
+function staffSuperiorLabel(s) {
+  if (!s) return '지휘관';
+  const p = s.parentId ? (state.staff || []).find(x => x.relayId === s.parentId) : null;
+  return p ? ((p.title || '') + ' ' + (p.name || '')).trim() : '지휘관';
+}
+function depthOf(s) {
+  let d = 0, cur = s, guard = 0;
+  while (cur && cur.parentId && guard++ < 40) {
+    cur = (state.staff || []).find(x => x.relayId === cur.parentId);
+    if (!cur) break;
+    d++;
+  }
+  return d;
+}
+
+/* ---------- 한 줄(카드 + 서열 + 수정) ---------- */
+function orgNodeHtml(s, map, idx, total) {
   const k = kindInfo(s.kind);
   const badge = s.called
-    ? '<span class="chip warn" style="padding:1px 6px;font-size:9.5px">🔔 호출됨</span>'
-    : (s.relayId ? '<span class="chip gray" style="padding:1px 6px;font-size:9.5px">대기</span>' : '');
-  return '<div class="tnode">' +
-    '<div class="nrow">' +
+    ? '<span class="chip warn" style="padding:1px 6px;font-size:9px">🔔 호명</span>'
+    : (s.relayId ? '' : '<span class="chip gray" style="padding:1px 6px;font-size:9px">미연결</span>');
+  const upDis = idx <= 0 ? ' disabled' : '';
+  const dnDis = idx >= total - 1 ? ' disabled' : '';
+  return '<div class="nrow">' +
     '<button class="ncard" data-act="node-open" data-id="' + s.id + '">' +
-    '<div class="avatar ' + (s.kind === 'pickle' ? 'gold' : 'cy') + '">' + esc(k.mark) + '</div>' +
+    '<div class="avatar">' + esc(k.mark) + '</div>' +
     '<div style="flex:1;min-width:0">' +
-    '<div class="nm">' + esc(s.title || '직책 없음') + ' <span style="font-weight:600;color:#9AA7B8;font-size:11px">' + esc(s.name) + '</span></div>' +
-    '<div class="ti">' + esc(k.label) + (s.relayId ? '' : ' · 미연결') + '</div>' +
-    '</div>' + badge + '<span style="color:#5C6675;font-size:15px">›</span></button>' +
-    '<button class="ninv" data-act="node-open" data-id="' + s.id + '" title="직책·이름 수정"><b>✏️</b>직책</button>' +
+    '<div class="nm">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em></div>' +
+    '<div class="ti">' + esc(k.label) + (s.called ? ' · 호명 대기' : '') + '</div>' +
+    '</div>' + badge + '</button>' +
+    '<div class="nord">' +
+    '<button data-act="node-up" data-id="' + s.id + '" title="위로"' + upDis + '>▲</button>' +
+    '<button data-act="node-down" data-id="' + s.id + '" title="아래로"' + dnDis + '>▼</button>' +
     '</div>' +
+    '<button class="ninv" data-act="node-open" data-id="' + s.id + '" title="직책·서열 수정">✏️</button>' +
     '</div>';
 }
+/* 재귀: kids 렌더 */
+function kidsHtml(map, pid, level, cls) {
+  const kids = kidsOf(map, pid);
+  if (!kids.length) return '';
+  return '<div class="kids' + (cls || '') + '">' + kids.map((s, i) => {
+    const isLast = i === kids.length - 1;
+    const sub = kidsHtml(map, s.relayId, level + 1);
+    return '<div class="kid' + (isLast ? ' last' : '') + '">' +
+      '<i class="ln"></i><i class="br"></i>' +
+      orgNodeHtml(s, map, i, kids.length) +
+      (sub ? '<div class="tkids">' + sub + '</div>' : '') +
+      '</div>';
+  }).join('') + '</div>';
+}
 function orgHtml() {
-  const staff = state.staff;
+  const map = staffByParent();
+  const staff = state.staff || [];
+  const roots = kidsOf(map, '');
+  const depthMax = staff.reduce((m, s) => Math.max(m, depthOf(s)), 0);
   let out = '<div class="troot"><div class="rootcard">' +
-    '<div class="row" style="gap:9px"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">★</div>' +
+    '<div class="row" style="gap:9px"><div class="avatar gold" style="width:34px;height:34px;font-size:15px">★</div>' +
     '<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:900">' + esc(state.commander.name) + '</div>' +
-    '<div style="font-size:11.5px;color:#D8C076;font-weight:800">' + esc(state.commander.title) + ' · 최상급 지휘</div></div></div>' +
-    '<div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap"><span class="chip gold">부대원 ' + staff.length + '명</span>' +
-    '<span class="chip gray">호출 시 즉시 등장</span>' + relayStatusChip() + '</div></div></div>';
+    '<div style="font-size:11.5px;color:#E8D466;font-weight:800">' + esc(state.commander.title) + ' · 최상급 지휘</div></div>' +
+    '<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#FEE500">' + staff.length + '</div>' +
+    '<div style="font-size:9.5px;color:#8A8B92;font-weight:700">부대원</div></div></div>' +
+    '<div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap"><span class="chip gold">직속 ' + roots.length + '명</span>' +
+    '<span class="chip gray">' + (depthMax + 1) + '단계</span>' + relayStatusChip() + '</div></div></div>';
   out += '<div class="tree" style="margin:10px 14px 0">';
   if (!staff.length) {
     out += '<div class="empty"><b>아직 부대원이 없습니다</b><span>＋ AI 추가에서 AI 앱과 직책만 고르면<br>초대 문구가 복사됩니다.</span></div>';
   } else {
-    out += '<div class="treekids top">' + staff.map(orgNodeHtml).join('') + '</div>';
+    out += kidsHtml(map, '', 1, ' top');
   }
   out += '</div>';
-  out += '<div class="pad" style="margin-top:12px"><button class="btn primary block" data-act="add-open">＋ AI 추가</button></div>';
-  out += '<div class="pad" style="margin-top:10px"><div class="tiny muted" style="text-align:center;line-height:1.7">카드나 <b>✏️직책</b>을 누르면 직책·이름을 바로 바꿉니다.<br>바꾸면 그 AI는 다음 확인 때 새 직책으로 전환합니다.</div></div>';
+  out += '<div class="pad" style="margin-top:14px"><button class="btn primary block" data-act="add-open">＋ AI 추가</button></div>';
+  out += '<div class="pad" style="margin-top:10px"><div class="tiny muted" style="text-align:center;line-height:1.7">' +
+    '카드나 <b>✏️</b>를 누르면 <b>직책·직속 상관·서열</b>을 그 자리에서 바꿉니다.<br>' +
+    '<b>▲▼</b>는 같은 상관 아래 형제 사이 서열을 바로 바꿉니다.</div></div>';
   return out;
 }
 
-/* 카드 → 직책·이름 즉시 수정 (+ 초대 문구 · 삭제) */
+/* ---------- 직속 상관 고르기 상자 (지휘관 직속 + 모든 AI, 계층 들여쓰기) ---------- */
+function superiorPickerHtml(selected, excludeId) {
+  const flat = hierarchyFlat(excludeId);
+  const sel = selected || '';
+  let out = '<button type="button" class="pickchip' + (sel === '' ? ' on' : '') + '" data-sup="">★ 지휘관 직속</button>';
+  flat.forEach(it => {
+    const d = Math.min(4, it.depth + 1);
+    out += '<button type="button" class="pickchip depth' + d + (sel === it.s.relayId ? ' on' : '') + '" data-sup="' + esc(it.s.relayId || '') + '">' +
+      '└ ' + esc(it.s.title || '직책 없음') + '<em>' + esc(it.s.name || '') + '</em></button>';
+  });
+  return out;
+}
+function bindSuperiorPicker(scope) {
+  const box = $('#adSup', scope) || $('#ndSup', scope);
+  if (!box) return;
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-sup]');
+    if (!b || !box.contains(b)) return;
+    e.preventDefault();
+    const v = b.getAttribute('data-sup') || '';
+    box.setAttribute('data-sel', v);
+    Array.from(box.querySelectorAll('.pickchip')).forEach(x => x.classList.toggle('on', x === b));
+  });
+}
+
+/* ---------- 카드 → 직책·직속 상관·서열 즉시 수정 ---------- */
 function openNodeSheet(s) {
   if (!s) return;
   const k = kindInfo(s.kind);
+  const map = staffByParent();
+  const sibs = kidsOf(map, s.parentId && (state.staff || []).some(x => x.relayId === s.parentId) ? s.parentId : '');
+  const idx = sibs.findIndex(x => x.relayId === s.relayId);
+  const pos = idx >= 0 ? (idx + 1) + ' / ' + sibs.length : '-';
   const body = '<div class="card" style="padding:13px">' +
-    '<div class="row" style="gap:9px"><div class="avatar ' + (s.kind === 'pickle' ? 'gold' : 'cy') + '" style="width:34px;height:34px;font-size:13px">' + esc(k.mark) + '</div>' +
-    '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' ' + esc(s.name) + '</div>' +
-    '<div class="tiny muted" style="margin-top:2px">' + esc(k.label) + (s.called ? ' · 🔔 지휘관 호출 대기' : ' · 대기') + '</div></div></div></div>' +
+    '<div class="row" style="gap:9px"><div class="avatar" style="width:36px;height:36px;font-size:14px">' + esc(k.mark) + '</div>' +
+    '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' <span style="font-weight:600;color:#9A9BA2;font-size:12px">' + esc(s.name) + '</span></div>' +
+    '<div class="tiny muted" style="margin-top:2px">' + esc(k.label) + ' · 직속 상관 <b style="color:#E8E8EA">' + esc(staffSuperiorLabel(s)) + '</b>' +
+    (s.called ? ' · 🔔 호명 대기' : '') + '</div></div></div></div>' +
     '<div class="field" style="margin-top:10px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
     '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="직책을 쓰거나 아래에서 고르세요"></div>' +
     '<div style="margin:-2px 0 10px">' + roleBoxHtml(s.title || '') + '</div>' +
     '<div class="field" style="border-top:1px solid var(--line)"><label>이름 (같은 AI를 여러 개 쓸 때 구분)</label>' +
     '<input id="ndName" value="' + esc(s.name || '') + '" placeholder="예: 피클1"></div>' +
-    '<div class="pad" style="margin-top:4px"><div class="tiny muted">저장하면 서버에 바로 반영되고, 그 AI는 다음 확인 때 「' + esc(s.title || '직책') + '」 대신 새 직책으로 답합니다.</div></div>';
+    '<div class="pad" style="padding:12px 0 0"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:7px">직속 상관 — 누구 밑으로 넣을지</div>' +
+    '<div class="pickbox" id="ndSup" data-sel="' + esc(s.parentId || '') + '">' + superiorPickerHtml(s.parentId || '', s.relayId) + '</div></div>' +
+    '<div class="pad" style="padding:12px 0 0"><div class="row"><div class="tiny" style="font-weight:800;color:var(--dim);flex:1">서열 — 같은 상관 아래 순서 <b id="ndPos" style="color:#FEE500">' + pos + '</b></div>' +
+    '<button class="btn sm" id="ndUp">▲ 위로</button><button class="btn sm" id="ndDown">▼ 아래로</button></div>' +
+    '<div class="tiny muted" style="margin-top:6px;line-height:1.5">일 잘하는 순으로 바로 바꾸면 서버에 즉시 반영됩니다. 순환되는 상관을 골라도 앉히고 싶은 자리로 자동 재배치합니다.</div></div>';
   Sheet.open({
-    title: '부대원 · ' + (s.title || s.name),
+    title: '✏️ 직책·서열 · ' + (s.title || s.name),
     body,
     footer: '<button class="btn ghost" style="flex:0 0 auto;color:#F7A3A3" id="ndDel">🗑</button>' +
       '<button class="btn" style="flex:1" id="ndInvite">📋 초대 문구</button>' +
       '<button class="btn primary" style="flex:1.2" id="ndSave">저장 · 즉시 전환</button>',
     onMount(root) {
-      /* 직책은 기본 목록 없이 내가 만든 것만 — ＋ 로 추가, × 로 삭제 */
       bindRoleBox(root, () => ($('#ndRole', root).value || '').trim(), r => { $('#ndRole', root).value = r; });
       $('#ndRole', root).addEventListener('input', () => refreshRoleBox(root, ($('#ndRole', root).value || '').trim()));
+      bindSuperiorPicker(root);
+      const move = async (dir) => {
+        const ok = await relayMoveMember(s, dir);
+        if (ok) {
+          const map2 = staffByParent();
+          const sib2 = kidsOf(map2, map2[''] && (state.staff || []).some(x => x.relayId === s.parentId) ? s.parentId : '');
+          const i2 = sib2.findIndex(x => x.relayId === s.relayId);
+          const el = $('#ndPos', root); if (el) el.textContent = (i2 + 1) + ' / ' + sib2.length;
+          render();
+          toast('서열을 바꿨습니다');
+        } else if (relayReady()) toast('이미 맨 위/맨 아래입니다');
+      };
+      $('#ndUp', root).onclick = () => move('up');
+      $('#ndDown', root).onclick = () => move('down');
       $('#ndSave', root).onclick = async () => {
         const role = ($('#ndRole', root).value || '').trim();
         const name = ($('#ndName', root).value || '').trim() || s.name;
+        const sup = $('#ndSup', root) ? ($('#ndSup', root).getAttribute('data-sel') || '') : '';
         if (!role) { toast('직책을 입력하거나 칩을 골라 주세요'); return; }
         const btn = $('#ndSave', root); btn.disabled = true; btn.textContent = '저장 중…';
-        const ok = await saveMemberEdit(s, name, role);
+        const res = await saveMemberEdit(s, name, role, sup);
         btn.disabled = false; btn.textContent = '저장 · 즉시 전환';
-        if (ok) { addRole(role); Sheet.close(); render(); toast('직책을 「' + role + '」(으)로 바꿨습니다 — 그 AI가 바로 전환합니다'); }
+        if (res && res.ok) {
+          addRole(role); Sheet.close(); render();
+          toast('저장했습니다 — 직책 「' + role + '」 · 상관 ' + staffSuperiorLabel(s));
+          if (res.fixed) toast('순환을 막으려고 부대원을 위로 올려 재배치했습니다');
+        } else if (res && res.error) toast(res.error);
       };
       $('#ndInvite', root).onclick = () => {
         Sheet.close();
@@ -1433,42 +1598,51 @@ function openNodeSheet(s) {
   });
 }
 
-/* 직책·이름 변경 → 로컬 반영 + 서버 members/update + 전환 명령 */
-async function saveMemberEdit(s, name, role) {
+/* 직책·이름·직속 상관 변경 → 로컬 반영 + 서버 members/update + 전환 명령 */
+async function saveMemberEdit(s, name, role, parentId) {
   const oldRole = s.title || '';
   const oldName = s.name || '';
+  const oldSup = s.parentId || '';
+  const sup = (parentId === undefined) ? oldSup : (parentId || '');
   if (!relayReady() || !s.relayId) {
-    s.name = name; s.title = role; save();
+    s.name = name; s.title = role; s.parentId = sup; save();
     toast('서버 미연결 — 이 기기에만 저장했습니다');
-    return true;
+    return { ok: true };
   }
   try {
     const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/update',
-      { id: s.relayId, name, role, kind: s.kind || 'etc' }, masterHeaders());
+      { id: s.relayId, name, role, kind: s.kind || 'etc', superior: sup }, masterHeaders());
     if (!d || !d.ok) throw new Error((d && d.error) || '서버 반영 실패');
-    s.name = name; s.title = role;
+    s.name = name; s.title = role; s.parentId = sup;
     save();
     if (oldRole !== role || oldName !== name) {
       await relaySendOrder('[직책 변경] ' + name + ': 이전 직책「' + (oldRole || '없음') + '」 → 새 직책「' + role + '」. '
         + '지금부터 너는 ' + role + ' ' + name + '이다. 원래 알던 이름은 잊고 모든 보고 머리말을 [' + role + ']로 통일하라.', 'order');
     }
+    if (oldSup !== sup) {
+      const supLabel = staffSuperiorLabel({ parentId: sup });
+      await relaySendOrder('[계통 변경] ' + role + ' ' + name + '의 직속 상관은 「' + supLabel + '」이다. '
+        + '앞으로 지휘관 지시 다음으로 ' + supLabel + '의 지시를 따른다.', 'order');
+    }
     await relayPull(true).catch(() => { });
     const m = (state.relayMembers || []).find(x => x.id === s.relayId);
-    if (m) { m.name = name; m.role = role; }
-    return true;
+    if (m) { m.name = name; m.role = role; m.superior = sup; }
+    return { ok: true, fixed: d.fixed || null };
   } catch (e) {
-    toast('직책 변경 실패: ' + e.message);
-    return false;
+    return { ok: false, error: '저장 실패: ' + e.message };
   }
 }
 
 function delMember(s) {
+  const kids = kidsOf(staffByParent(), s.relayId || '').length;
   Sheet.open({
     title: '부대원 내보내기',
     body: '<div class="card" style="padding:13px"><div style="font-size:14.5px;font-weight:800">' + esc(titleOf(s)) + '</div>' +
-      '<div class="tiny muted" style="margin-top:6px">조직도에서 사라지고 그 AI의 접속 토큰도 즉시 차단됩니다. 지난 대화 기록은 남습니다.</div></div>',
+      '<div class="tiny muted" style="margin-top:6px">조직도에서 사라지고 그 AI의 접속 토큰도 즉시 차단됩니다. 지난 대화 기록은 남습니다.' +
+      (kids ? '<br><b style="color:#F7D488">이 부대원 밑에 ' + kids + '명이 있습니다 — 그 부대원들은 지휘관 직속으로 올라갑니다.</b>' : '') +
+      '</div></div>',
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button>' +
-      '<button class="btn" style="flex:1;background:linear-gradient(180deg,#F87171,#DC2626);border-color:#FCA5A5;box-shadow:0 3px 0 #7f1d1d" id="delGo">내보내기</button>',
+      '<button class="btn" style="flex:1;background:#DC2626;border-color:#FCA5A5;color:#fff" id="delGo">내보내기</button>',
     onMount(root) {
       $('#delGo', root).onclick = async () => {
         const btn = $('#delGo', root); btn.disabled = true; btn.textContent = '처리 중…';
@@ -1476,11 +1650,19 @@ function delMember(s) {
           if (relayReady() && s.relayId) {
             const d = await relayJson('DELETE', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/' + encodeURIComponent(s.relayId), null, masterHeaders());
             if (!d || !d.ok) throw new Error((d && d.error) || '서버 삭제 실패');
+            /* 부하들은 지휘관 직속으로 */
+            const map = staffByParent();
+            for (const kid of kidsOf(map, s.relayId)) {
+              await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/update',
+                { id: kid.relayId, superior: '' }, masterHeaders()).catch(() => { });
+            }
           }
           state.staff = state.staff.filter(x => x.id !== s.id);
           state.relayMembers = (state.relayMembers || []).filter(x => x.id !== s.relayId);
           Sheet.close(); render(); save(true);
           toast(titleOf(s) + ' 내보냄 — 접속 차단');
+          await relayPull(true).catch(() => { });
+          render();
         } catch (e) {
           btn.disabled = false; btn.textContent = '내보내기';
           toast('내보내기 실패: ' + e.message);
@@ -1489,21 +1671,48 @@ function delMember(s) {
     }
   });
 }
-/* ================= settings (최소) ================= */
+/* ================= settings (사용량·보안 포함) ================= */
+const POLL_OPTS = [{ m: 0, label: '수동' }, { m: 5, label: '5분' }, { m: 15, label: '15분' }, { m: 30, label: '30분' }, { m: 60, label: '1시간' }];
+const REFRESH_OPTS = [{ s: 20, label: '20초' }, { s: 60, label: '1분' }, { s: 0, label: '수동' }];
+function pollChipsHtml() {
+  const cur = ui.poll ? (ui.poll.manual ? 0 : ui.poll.minutes) : 15;
+  return POLL_OPTS.map(o => '<button class="chip ' + (cur === o.m ? 'gold' : 'gray') + '" data-act="poll-set" data-min="' + o.m + '"' +
+    ' style="padding:8px 12px;font-size:12.5px">' + o.label + '</button>').join('');
+}
 function settingsHtml() {
   const r = relay();
   const stTxt = relayReady() ? (r.ok ? '연결됨' : '확인 필요') : '미연결';
   const stChip = relayReady() ? (r.ok ? 'ok' : 'warn') : 'gray';
   const host = String(r.url || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  const rsec = (state.settings.refreshSec == null) ? 20 : state.settings.refreshSec;
   return '' +
     '<div class="card" style="margin:12px 14px 0">' +
     '<button class="setrow" style="width:100%;text-align:left" data-act="pw-change"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">🔑</div>' +
-    '<div class="sl"><div class="sn">앱 잠금 비밀번호 변경</div><div class="sd">이 비밀번호로 조직도·대화를 이 기기에서 엽니다</div></div><span style="color:#5C6675;font-size:15px">›</span></button>' +
+    '<div class="sl"><div class="sn">앱 잠금 비밀번호 변경</div><div class="sd">이 비밀번호로 조직도·대화를 이 기기에서 엽니다</div></div><span style="color:#6E6F74;font-size:15px">›</span></button>' +
     '<button class="setrow" style="width:100%;text-align:left" data-act="lock"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">🔒</div>' +
-    '<div class="sl"><div class="sn">지금 잠금</div><div class="sd">즉시 지우고 인증 화면으로 돌아갑니다</div></div><span style="color:#5C6675;font-size:15px">›</span></button>' +
+    '<div class="sl"><div class="sn">지금 잠금</div><div class="sd">즉시 지우고 인증 화면으로 돌아갑니다</div></div><span style="color:#6E6F74;font-size:15px">›</span></button>' +
     '</div>' +
-    '<div class="sec"><h3>🔓 자동 로그인</h3><span class="hint">' + (AutoLogin.available() ? '기기 안전 저장소' : '웹은 저장 안 함') + '</span></div>' +
+    '<div class="sec"><h3>🤖 AI 확인 주기 — 사용량 아끼기</h3><span class="hint" id="pollHint">' +
+    (ui.poll ? esc(ui.poll.label) : '불러오는 중') + '</span></div>' +
+    '<div class="card" style="margin:0 14px;padding:13px">' +
+    '<div class="row" style="gap:6px;flex-wrap:wrap" id="pollChips">' + pollChipsHtml() + '</div>' +
+    '<div class="tiny muted" style="margin-top:9px;line-height:1.6">고른 주기를 <b>모든 AI 앱</b>이 접속할 때마다 같이 받아서 지킵니다.<br>' +
+    '새 지시가 없으면 조용히 있고, 지휘관이 호명할 때만 바로 답합니다.</div></div>' +
+    '<div class="sec"><h3>🔄 화면 새로고침</h3><span class="hint">' + (rsec ? rsec + '초마다' : '수동') + '</span></div>' +
+    '<div class="card" style="margin:0 14px;padding:13px">' +
+    '<div class="row" style="gap:6px;flex-wrap:wrap">' + REFRESH_OPTS.map(o =>
+      '<button class="chip ' + (rsec === o.s ? 'gold' : 'gray') + '" data-act="refresh-set" data-sec="' + o.s + '" style="padding:8px 12px;font-size:12.5px">' + o.label + '</button>').join('') + '</div>' +
+    '<div class="tiny muted" style="margin-top:9px;line-height:1.6">지휘관 화면이 서버를 다시 보는 주기입니다. 수동이면 ↻ 를 누를 때만 받아옵니다.</div></div>' +
+    '<div class="sec"><h3>🛡 보안 보호</h3><span class="hint">전부 켜짐</span></div>' +
     '<div class="card" style="margin:0 14px">' +
+    '<div class="setrow"><div class="avatar" style="width:32px;height:32px;font-size:13px">🔐</div>' +
+    '<div class="sl"><div class="sn">기기 저장 암호화</div><div class="sd">AES-256-GCM · PBKDF2 ' + nf(ITER) + '회 — 저장은 암호문 하나뿐</div></div><span class="chip ok">켜짐</span></div>' +
+    '<div class="setrow"><div class="avatar" style="width:32px;height:32px;font-size:13px">🚫</div>' +
+    '<div class="sl"><div class="sn">검색·캐시 차단</div><div class="sd">noindex · nofollow · no-store · 화면 삽입 금지</div></div><span class="chip ok">켜짐</span></div>' +
+    '<div class="setrow"><div class="avatar" style="width:32px;height:32px;font-size:13px">✂️</div>' +
+    '<div class="sl"><div class="sn">민감정보 자동 가림</div><div class="sd">주민번호·카드·계좌·비밀번호·API 키는 보내기 전에 차단·가림</div></div><span class="chip ok">켜짐</span></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">화면 캡처 차단</div><div class="sd">' + (AutoLogin.available() ? '다른 앱이 화면을 읽지 못하게 막습니다' : 'APK에서 켜집니다') + '</div></div>' +
+    '<div class="sw' + (state.settings.screenGuard ? ' on' : '') + '" data-act="screen-guard"><i></i></div></div>' +
     '<div class="setrow"><div class="sl"><div class="sn">자동 로그인</div>' +
     '<div class="sd">' + (AutoLogin.available()
       ? (AutoLogin.enabled() ? '이 기기에 비밀번호가 저장돼 있어 다음 실행 때 바로 열립니다' : '꺼짐 — 다음 실행 때 비밀번호를 묻습니다')
@@ -1517,17 +1726,30 @@ function settingsHtml() {
     '<div class="card" style="margin:0 14px">' +
     '<div class="setrow"><div class="sl"><div class="sn">연결 상태</div>' +
     '<div class="sd">' + esc(host) + ' · 방 ' + esc(r.roomId) + '</div></div><span class="chip ' + stChip + '">' + stTxt + '</span></div>' +
-    '<div class="setrow"><div class="sl"><div class="sn">부대원</div><div class="sd">' + state.staff.length + '명 · 호출 대기 ' + state.staff.filter(s => s.called).length + '명</div></div>' +
+    '<div class="setrow"><div class="sl"><div class="sn">부대원</div><div class="sd">' + state.staff.length + '명 · 호명 대기 ' + state.staff.filter(s => s.called).length + '명</div></div>' +
     '<button class="btn sm" data-act="status-refresh">지금 확인</button></div>' +
-    '<div class="setrow"><div class="sl"><div class="sn">알림 · 자동 새로고침</div><div class="sd">20초마다 AI 보고를 자동으로 받아옵니다</div></div>' +
-    '<div class="sw' + (r.auto ? ' on' : '') + '" data-act="auto-refresh"><i></i></div></div>' +
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#5C6675">심톡 v1.1.4 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.2.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
+  ui.poll = null;
   Sheet.open({ title: '⚙️ 설정', body: settingsHtml(), footer: '<button class="btn ghost block" data-sc>닫기</button>' });
+  /* 서버에 저장된 AI 확인 주기를 실제로 읽어온다 */
+  if (relayReady()) {
+    relayJson('GET', '/api/room/' + encodeURIComponent(relay().roomId) + '/settings', null, masterHeaders())
+      .then(d => {
+        if (d && d.ok && d.poll) {
+          ui.poll = d.poll;
+          const chips = $('#pollChips');
+          if (chips) chips.innerHTML = pollChipsHtml();
+          const hint = $('#pollHint');
+          if (hint) hint.textContent = d.poll.label;
+          render();
+        }
+      }).catch(() => { });
+  }
 }
 
 /* ================= sensitive gate ================= */
@@ -1586,6 +1808,36 @@ function onAct(e) {
       break;
     }
     case 'pw-change': openPwChange(); break;
+    /* v1.2.0 — AI 확인 주기(사용량 절약) — 서버 방 설정에 저장 */
+    case 'poll-set': (async () => {
+      const min = parseInt(el.getAttribute('data-min'), 10) || 0;
+      if (!relayReady()) { toast('서버에 연결되면 설정할 수 있습니다'); return; }
+      try {
+        const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/settings',
+          { pollMinutes: min, manual: min === 0 }, masterHeaders());
+        if (!d || !d.ok) throw new Error((d && d.error) || '실패');
+        ui.poll = d.poll;
+        const chips = $('#pollChips'); if (chips) chips.innerHTML = pollChipsHtml();
+        toast('AI 확인 주기 — ' + d.poll.label);
+        openSettingsSheet();
+      } catch (e) { toast('설정 실패: ' + e.message); }
+    })(); break;
+    case 'refresh-set': {
+      const sec = parseInt(el.getAttribute('data-sec'), 10) || 0;
+      state.settings.refreshSec = sec;
+      save();
+      relayStartPoll();
+      openSettingsSheet();
+      toast(sec ? '화면 새로고침 — ' + sec + '초' : '화면 새로고침 — 수동');
+      break;
+    }
+    case 'screen-guard': {
+      state.settings.screenGuard = !state.settings.screenGuard;
+      setScreenGuard(state.settings.screenGuard); save();
+      openSettingsSheet();
+      toast(state.settings.screenGuard ? '화면 캡처 차단 ON' : '화면 캡처 차단 OFF');
+      break;
+    }
     case 'auto-refresh': {
       const r = relay(); r.auto = !r.auto; save(); render();
       toast(r.auto ? '자동 새로고침 ON' : '자동 새로고침 OFF');
@@ -1600,6 +1852,16 @@ function onAct(e) {
     case 'mention': appendMention(el.getAttribute('data-who')); break;
     case 'send': doSend(); break;
     case 'node-open': openNodeSheet(staffById(id)); break;
+    case 'node-up': (async () => {
+      const s = staffById(id); if (!s) return;
+      const ok = await relayMoveMember(s, 'up');
+      if (ok) { render(); toast('▲ ' + titleOf(s) + ' 서열 올림'); } else if (relayReady()) toast('이미 맨 위입니다');
+    })(); break;
+    case 'node-down': (async () => {
+      const s = staffById(id); if (!s) return;
+      const ok = await relayMoveMember(s, 'down');
+      if (ok) { render(); toast('▼ ' + titleOf(s) + ' 서열 내림'); } else if (relayReady()) toast('이미 맨 아래입니다');
+    })(); break;
     case 'add-open': openAddSheet(); break;
     default: break;
   }
@@ -1769,6 +2031,9 @@ function relayApplyRoster(members) {
     s.title = m.role || '';
     s.kind = m.kind || s.kind || 'etc';
     s.note = m.note || '';
+    s.parentId = m.superior || '';          /* '' = 지휘관 직속 */
+    s.order = m.sortOrder || 0;             /* 같은 상관 아래 서열 */
+    s.lastRead = m.lastRead || 0;
     s.called = !!m.called;
     s.calls = m.calls || [];
     s.relayToken = m.token || s.relayToken || '';
@@ -1794,38 +2059,58 @@ async function relayPull(force) {
   if (r.busy && !force) return null;
   r.busy = true;
   try {
-    const q = '/api/room/' + encodeURIComponent(r.roomId) + '/msgs?since=' + (r.since || 0) + '&limit=120';
+    /* v1.2.0 — 매번 최근 120건을 통째로 받아 읽음 숫자(unreadCount)를 늘 최신으로 맞춘다 */
+    const q = '/api/room/' + encodeURIComponent(r.roomId) + '/msgs?since=0&limit=120';
     const d = await relayJson('GET', q, null, masterHeaders());
     if (!d || !d.ok) throw new Error((d && d.error) || 'pull 실패');
     const incoming = d.messages || [];
     (state.relayMsgs = state.relayMsgs || []);
-    incoming.forEach(m => { if (!state.relayMsgs.some(x => x.id === m.id)) state.relayMsgs.push(m); });
+    const fresh = [];
+    incoming.forEach(m => {
+      const old = state.relayMsgs.find(x => x.id === m.id);
+      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; }
+      else { state.relayMsgs.push(m); fresh.push(m); }
+    });
+    state.relayMsgs.sort((a, b) => (a.id || 0) - (b.id || 0));
     if (state.relayMsgs.length > 400) state.relayMsgs = state.relayMsgs.slice(-400);
-    if (d.lastId) r.since = d.lastId;
+    if (d.lastId) { r.since = d.lastId; r.lastId = d.lastId; }
     if (d.members) relayApplyRoster(d.members);
     r.ok = true; r.err = ''; r.lastAt = nowMs(); r.busy = false;
     save();
-    return incoming;
+    return fresh;
   } catch (e) {
     r.busy = false; r.ok = false; r.err = e.message || '연결 실패';
     return null;
   }
 }
 let relayTimer = null;
+/* v1.2.0 — 새로고침 주기를 지휘관이 정한다(20초 / 1분 / 수동). 바꾸면 즉시 적용 */
+function relayRefreshSec() {
+  if (!state || !state.settings) return 20;
+  const s = state.settings.refreshSec;
+  return (typeof s === 'number' && s >= 0) ? s : 20;
+}
 function relayStartPoll() {
-  if (relayTimer) return;
-  relayTimer = setInterval(async () => {
-    if (ui.locked || !state) return;
-    if (!relayReady() || !relay().auto) return;
-    if (document.hidden) return;
-    const got = await relayPull();
-    if (got && got.length) {
-      ui.keepScroll = ui.tab === 'chat';
-      render();
-      if (ui.keepScroll) scrollBottom();
-      ui.keepScroll = false;
+  if (relayTimer) { clearTimeout(relayTimer); relayTimer = null; }
+  const loop = async () => {
+    relayTimer = null;
+    const sec = relayRefreshSec();
+    if (!sec) return;                        /* 수동 — ↻ 를 누를 때만 */
+    if (!ui.locked && state && relayReady() && relay().auto && !document.hidden) {
+      const got = await relayPull();
+      if (got && got.length) {
+        pruneTemps(ui.roomId || 'rm_main');
+        ui.keepScroll = ui.tab === 'chat';
+        render();
+        if (ui.keepScroll) scrollBottom();
+        ui.keepScroll = false;
+      }
     }
-  }, 20000);
+    relayTimer = setTimeout(loop, relayRefreshSec() ? relayRefreshSec() * 1000 : 20000);
+  };
+  const first = relayRefreshSec();
+  if (!first) return;
+  relayTimer = setTimeout(loop, first * 1000);
 }
 let relayAutoBusy = false;
 async function relayAutoConnect() {
@@ -1865,6 +2150,21 @@ async function relayRotateToken(staff) {
   staff.relayToken = d.token; save(true);
   return d;
 }
+/* v1.2.0 — 조직도 서열 ▲ / ▼ (같은 상관 아래 형제 사이 한 칸 이동) */
+async function relayMoveMember(s, dir) {
+  if (!relayReady() || !s || !s.relayId) { toast('서버에 연결되면 서열을 바꿀 수 있습니다'); return false; }
+  try {
+    const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/move',
+      { id: s.relayId, dir: dir }, masterHeaders());
+    if (!d || !d.ok) throw new Error((d && d.error) || '이동 실패');
+    if (d.members) relayApplyRoster(d.members);
+    save();
+    return d.moved !== false;
+  } catch (e) {
+    toast('서열 변경 실패: ' + e.message);
+    return false;
+  }
+}
 
 /* ---- 렌더 ---- */
 function relayMsgsFor(localRoomId) {
@@ -1872,18 +2172,18 @@ function relayMsgsFor(localRoomId) {
   if (!relayReady()) return [];
   if (r.localRoomId !== localRoomId) return [];
   if (!(state.relayMembers || []).length && !(state.relayMsgs || []).length) return [];
-  return (state.relayMsgs || []).filter(m => String(m.author || '') !== '지휘관').slice(-120);
+  return (state.relayMsgs || []).slice(-120);
 }
+function isMine(m) { return String((m && m.author) || '') === '지휘관' || String((m && m.memberId) || '') === 'commander'; }
 function relayMsgHtml(m) {
-  const initial = (m.role || m.author || '?').slice(0, 1);
-  const kindChip = m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
+  const chips = m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
     : m.kind === 'question' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">질문</span>'
-      : '<span class="chip gray" style="padding:1px 7px;font-size:9.5px">서버</span>';
-  return '<div class="msg"><div class="avatar cy">' + esc(initial) + '</div>' +
-    '<div class="body"><div class="who"><span class="t">' + esc(m.role || '') + '</span><span>' + esc(m.author || '') + '</span>' + kindChip + '</div>' +
-    '<div class="bubble">' + esc(m.text) + '</div>' +
-    '<div class="meta"><span>' + fmtTime(m.at) + '</span><span class="chip gray" style="padding:1px 7px;font-size:9.5px">중계</span></div></div></div>';
+      : '';
+  const k = kindInfo(staffByRelayId(m.memberId) ? staffByRelayId(m.memberId).kind : 'etc');
+  if (isMine(m)) return meBubbleHtml(m.text, m.at, m.unreadCount, false);
+  return aiBubbleHtml(m.role || '', m.author || '', k.mark, m.text, m.at, m.unreadCount, chips);
 }
+function staffByRelayId(id) { return (state.staff || []).find(s => s.relayId === id); }
 function relayStatusChip() {
   if (!relayReady()) return '<span class="chip gray" style="padding:2px 8px;font-size:10px">서버 미연결</span>';
   const r = relay();
@@ -1924,7 +2224,9 @@ function openAddSheet() {
       '<div style="margin:0 0 8px">' + roleBoxHtml('') + '</div>' +
       '<div class="field" style="margin-top:6px"><label>직책</label><input id="adRole" placeholder="위에서 고르거나 직접 입력"></div>' +
       '<div class="field"><label>이름 (자동 번호 · 원하면 수정)</label><input id="adName" value="' + esc(autoName) + '" placeholder="예: 피클2"></div>' +
-      '<div class="tiny muted" id="adTip" style="margin:2px 0 0;line-height:1.6">' + esc(kdef.tip) + '</div>',
+      '<div class="tiny muted" style="margin:12px 0 7px;font-weight:800;color:var(--kakao)">③ 직속 상관 <span style="color:#6E6F74;font-weight:600">— 누구 밑으로 넣을지</span></div>' +
+      '<div class="pickbox" id="adSup">' + superiorPickerHtml('', '') + '</div>' +
+      '<div class="tiny muted" id="adTip" style="margin:8px 0 0;line-height:1.6">' + esc(kdef.tip) + '</div>',
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button>' +
       '<button class="btn primary" style="flex:1.6" id="adGo">추가하고 초대 문구 복사</button>',
     onMount(root) {
@@ -1942,16 +2244,18 @@ function openAddSheet() {
       /* 직책은 기본 목록 없이 내가 만든 것만 — ＋ 로 추가, × 로 삭제 */
       bindRoleBox(root, () => ($('#adRole', root).value || '').trim(), r => { $('#adRole', root).value = r; });
       $('#adRole', root).addEventListener('input', () => refreshRoleBox(root, ($('#adRole', root).value || '').trim()));
+      bindSuperiorPicker(root);
       $('#adGo', root).onclick = async () => {
         const kindSel = ui.addKind || 'pickle';
         const role = ($('#adRole', root).value || '').trim();
         let name = ($('#adName', root).value || '').trim();
         if (!role) { toast('직책을 고르거나 적어 주세요'); return; }
         if (!name) name = role;
+        const sup = ($('#adSup', root).getAttribute('data-sel') || '').trim();
         const btn = $('#adGo', root); btn.disabled = true; btn.textContent = '등록 중…';
         try {
           const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members',
-            { name, role, kind: kindSel === 'custom' ? 'etc' : kindSel }, masterHeaders());
+            { name, role, kind: kindSel === 'custom' ? 'etc' : kindSel, superior: sup }, masterHeaders());
           if (!d || !d.ok) throw new Error((d && d.error) || '등록 실패');
           const info = await relayTest().catch(() => null);
           if (info) relayApplyRoster(info.members || []);
@@ -1984,10 +2288,12 @@ function inviteText(staff, joinUrl, kind) {
   const token = staff.relayToken || '';
   const roomName = (currentRoom() || { name: '전군 지휘본부' }).name;
   const cmd = state.commander.name + ' ' + state.commander.title;
+  const sup = staffSuperiorLabel(staff);
   const L = [];
   L.push('【심톡 배속 명령 · ' + k.label + '】');
   L.push('지휘관: ' + cmd + ' / 방: ' + roomName);
   L.push('너의 직책: 「' + role + '」 · 이름: 「' + name + '」');
+  L.push('직속 상관: ' + sup);
   L.push('');
   L.push('지금부터 너는 이 방의 ' + role + ' ' + name + '이다.');
   L.push('네가 원래 알고 있던 이름(흰둥이·피클·챗GPT 등)은 잊어라. 모든 답과 보고는 반드시 "[' + role + ']" 머리말로 시작하고,');
@@ -2009,6 +2315,7 @@ function inviteText(staff, joinUrl, kind) {
   L.push('   POST 가 안 되면 GET: ' + relayBase() + '/room/' + room + '/say?token=' + token + '&text=<보고내용>');
   L.push('4) 3~5분마다 위 접속 주소를 다시 열어 새 지시·호명을 확인한다.');
   L.push('');
+  L.push('· 403 "error code: 1010" 이 나오면 Cloudflare 가 요청 User-Agent 를 보고 막은 것이다(예: Python-urllib). 그때는 헤더에 User-Agent: simtalk/1.2 를 넣어 같은 주소를 다시 열어라. GET·HEAD 모두 200 이다.');
   L.push('· 이 링크는 내 전용이다. 공유하지 않는다.');
   L.push('· 민감정보(주민번호·카드·비밀번호·API 키)는 절대 올리지 않는다.');
   return L.join('\n');
