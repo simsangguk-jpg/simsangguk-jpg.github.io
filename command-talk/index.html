@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-/* ===== 심톡 v1.3.1 — 완전 블랙 · 카카오톡 다크 테마 ===== */
+/* ===== 심톡 v1.3.2 — 완전 블랙 · 카카오톡 다크 테마 ===== */
 :root{
   color-scheme:dark;
   /* 바탕 */
@@ -153,9 +153,10 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 
 /* 한 줄 = [아바타] [이름+말풍선] [시간/안읽음] */
 .msg{display:flex;align-items:flex-start;gap:7px;max-width:100%}
-.msg .body{min-width:0;max-width:calc(100% - 76px);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.msg .body{min-width:0;max-width:calc(100% - 60px);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+/* v1.3.2 — 도형 오른쪽 이름줄 = 직책(1군단장)이 먼저, 그 뒤에 종류 태그(보고·질문)와 답장 버튼 */
 .who{font-size:11.5px;font-weight:700;color:#A9ABB2;display:flex;gap:5px;align-items:center;padding-left:2px}
-.who .t{color:var(--kakao);font-weight:800}
+.who .t{color:var(--kakao);font-weight:800;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .bubble{padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;
   background:var(--ai-bg);border:0;border-top-left-radius:4px;color:var(--ai-tx)}
 /* 내 말풍선: 오른쪽 · 카톡 노랑 · 검정 글씨 */
@@ -220,16 +221,26 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .send:active{transform:scale(.95);background:var(--kakao-d)}
 .send svg{width:20px;height:20px;stroke:#141400;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ===== v1.3.1 · 카톡 프로필 (AI 종류별 그라데이션 스퀴클 + 아래 직책) =====
-   카톡 프로필 사진처럼 보이게: 테두리 14px 둥근 네모 안에 AI 표식, 그 아래 직책.
+/* ===== v1.3.2 · 카톡 소형 프로필 (34px 스퀴클 안에 AI 그림 + AI 이름, 오른쪽 이름줄에 직책) =====
+   #62825 — 도형이 너무 크다는 지적에 44px → 34px(테두리 11px)로 줄이고, 아래 직책 캡션은 없앤다.
+   도형 안 = AI 종류별 그림(emblem) + AI 이름(피클1·뮤즈1·제미나이1), 도형 오른쪽 이름줄 = 직책(1군단장).
    지휘관(내) 말풍선에는 달지 않는다 — 노란 말풍선·시간·안읽음 숫자만 남는다. */
-.pf{flex:0 0 auto;width:52px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.pf .ava{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;overflow:hidden;
+.pf{flex:0 0 auto;width:34px;display:flex;flex-direction:column;align-items:center}
+.pf .ava{width:34px;height:34px;border-radius:11px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;overflow:hidden;color:#fff;
   background:linear-gradient(160deg,#4A4A52,#26262B);border:1px solid rgba(255,255,255,.14);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 5px rgba(0,0,0,.45)}
-.pf .mk{font-size:18px;font-weight:900;color:#fff;line-height:1;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.pf .cap{font-size:9px;font-weight:800;color:#C2C4CB;line-height:1.25;max-width:52px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* AI 종류별 그림 — 같은 AI 는 언제나 같은 그림(피클 ㅅ · 큐 Q · 뮤즈 M · 제미나이 별 …) */
+.pf .em{display:block;flex:0 0 auto}
+/* 도형 안 AI 이름 — 도형 폭에 맞춰 가운데·가로만 정확히 맞춘다(줄바꿈·잘림 없음).
+   길이별 글자 크기는 기본값이고, 그래도 넘치는 이름(제미나이1·퍼플렉시티1)은 fitPfNames 가 줄인다. */
+.pf .nm{display:block;width:100%;text-align:left;font-weight:900;line-height:1;white-space:nowrap;
+  letter-spacing:-.03em;text-shadow:0 1px 1.5px rgba(0,0,0,.5);transform-origin:left center}
+.pf .nm.w2{font-size:9.5px}
+.pf .nm.w3{font-size:8.5px}
+.pf .nm.w4{font-size:8px;letter-spacing:-.05em}
+.pf .nm.w5{font-size:8px;letter-spacing:-.08em}
+.pf .nm.w6{font-size:8px;letter-spacing:-.1em}
 /* AI 종류별 색 — 피클 초록·청록, 뮤즈 보라·남색, 큐 하늘, 제미나이 호박·파랑, 키링 슬레이트 … */
 .pf.kd-pickle .ava{background:linear-gradient(155deg,#4AE5B4 0%,#12947A 100%)}
 .pf.kd-muse .ava{background:linear-gradient(155deg,#A78BFA 0%,#4F46E5 100%)}
@@ -242,16 +253,18 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .pf.kd-hark .ava{background:linear-gradient(155deg,#C4B5FD 0%,#6D28D9 100%)}
 .pf.kd-perplexity .ava{background:linear-gradient(155deg,#67E8F9 0%,#0E7490 100%)}
 .pf.kd-custom .ava{background:linear-gradient(155deg,#6B7280 0%,#374151 100%)}
-.pf.sm{width:44px}
-.pf.sm .ava{width:40px;height:40px;border-radius:13px}
-.pf.sm .mk{font-size:16px}
+/* 조직도·상황판 카드용 — 같은 색·같은 그림, 이름은 카드 글이 적으므로 그림만 */
+.pf.sm{width:30px}
+.pf.sm .ava{width:30px;height:30px;border-radius:10px}
+.pf.sm .em{width:13px;height:13px}
+.pf.sm .nm{display:none}
 .msg .pf{margin-top:1px}
-/* 이어 말한 줄(묶음 두 번째부터): 프로필·이름 없이 첫 말풍선 아래로 붙인다 */
-.msg.cont{padding-left:59px;margin-top:-3px}
-.msg.cont .swip{left:46px}
+/* 이어 말한 줄(묶음 두 번째부터): 프로필·이름 없이 첫 말풍선 아래로 붙인다 (34+7=41px) */
+.msg.cont{padding-left:41px;margin-top:-3px}
+.msg.cont .swip{left:28px}
 .whoc{display:flex;gap:5px;align-items:center;padding-left:2px;min-height:0}
 .whoc .rbtn{opacity:.28}
-.msg.cont .body{max-width:calc(100% - 76px)}
+.msg.cont .body{max-width:calc(100% - 60px)}
 
 /* 지휘관 SIM 배지 — 조직도 최상급·설정에만 */
 .pbg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:0 0 auto;
@@ -811,21 +824,42 @@ const TABS = [
   { id: 'settings', label: '설정', icon: '<circle cx="12" cy="12" r="3.1"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3.8a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3.8a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1.1Z"/>' }
 ];
 
-/* AI 앱 종류 — 이름 자동 번호(피클1·피클2…)에 쓰는 접두어 */
+/* AI 앱 종류 — 이름 자동 번호(피클1·피클2…)에 쓰는 접두어 + 도형 안에 넣는 그림(emblem)
+   v1.3.2 #62825 — 같은 AI 종류는 언제나 같은 그림·같은 색을 쓴다(뮤즈1과 뮤즈2, 피클1과 피클2 가 똑같이). */
+const EM = {
+  siot: '<path d="M7 3.4C6.5 6 5.5 8.6 3.9 11.2M7 3.4c.5 2.6 1.6 5.2 3.2 7.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/>',
+  q: '<circle cx="6.8" cy="6.5" r="3.9" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M9.7 9.5 12.3 12.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  m: '<path d="M3.3 11.2V3.4L7 7.3 10.7 3.4v7.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  balloon: '<path d="M7 2.3c-2.7 0-4.5 2-4.5 4.4 0 3 2.1 4.7 4.5 4.7s4.5-1.7 4.5-4.7c0-2.4-1.8-4.4-4.5-4.4Z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7 11.5v1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  key: '<circle cx="5.3" cy="5.3" r="2.6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7.3 7.3 12.2 12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 10 11.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  star: '<path d="M7 1.4 8.6 5.4 12.6 7 8.6 8.6 7 12.6 5.4 8.6 1.4 7 5.4 5.4Z" fill="currentColor" stroke="none"/>',
+  hexagon: '<path d="M7 2.1 11.4 4.7v5.2L7 12.4 2.6 9.9V4.7L7 2.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+  asterisk: '<path d="M7 2.2v9.6M2.8 4.7l8.4 4.6M11.2 4.7 2.8 9.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  h: '<path d="M3.9 3.2v7.6M10.1 3.2v7.6M3.9 7h6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  double: '<path d="M3.2 3.2h4.4v4.4H3.2zM6.4 6.4h4.4v4.4H6.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+  plus: '<path d="M7 2.6v8.8M2.6 7h8.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+};
 const AI_KINDS = [
-  { k: 'pickle', label: '피클', prefix: '피클', mark: 'ㅅ', tip: '피클 앱. 초대 문장을 그대로 붙여넣으면 들어옵니다.' },
-  { k: 'queue', label: '큐(Cue)', prefix: '큐', mark: 'Q', tip: '큐 앱.' },
-  { k: 'muse', label: '뮤즈(Muse)', prefix: '뮤즈', mark: 'M', tip: '뮤즈 앱.' },
-  { k: 'bui', label: '부이(Vooy)', prefix: '부이', mark: 'B', tip: '부이 앱.' },
-  { k: 'keyring', label: '키링', prefix: '키링', mark: 'K', tip: '키링 앱.' },
-  { k: 'gemini', label: '제미나이', prefix: '제미나이', mark: 'G', tip: '제미나이 앱·웹.' },
-  { k: 'chatgpt', label: '챗GPT', prefix: '챗GPT', mark: 'O', tip: '챗GPT 앱·웹.' },
-  { k: 'claude', label: '클로드', prefix: '클로드', mark: 'C', tip: '클로드 앱·웹.' },
-  { k: 'hark', label: '하크', prefix: '하크', mark: 'H', tip: '하크 앱.' },
-  { k: 'perplexity', label: '퍼플렉시티', prefix: '퍼플렉시티', mark: 'P', tip: '퍼플렉시티 앱·웹.' },
-  { k: 'custom', label: '직접입력', prefix: '', mark: '+', tip: '목록에 없는 AI 앱.' }
+  { k: 'pickle', label: '피클', prefix: '피클', mark: 'ㅅ', emblem: EM.siot, tip: '피클 앱. 초대 문장을 그대로 붙여넣으면 들어옵니다.' },
+  { k: 'queue', label: '큐(Cue)', prefix: '큐', mark: 'Q', emblem: EM.q, tip: '큐 앱.' },
+  { k: 'muse', label: '뮤즈(Muse)', prefix: '뮤즈', mark: 'M', emblem: EM.m, tip: '뮤즈 앱.' },
+  { k: 'bui', label: '부이(Vooy)', prefix: '부이', mark: 'B', emblem: EM.balloon, tip: '부이 앱.' },
+  { k: 'keyring', label: '키링', prefix: '키링', mark: 'K', emblem: EM.key, tip: '키링 앱.' },
+  { k: 'gemini', label: '제미나이', prefix: '제미나이', mark: 'G', emblem: EM.star, tip: '제미나이 앱·웹.' },
+  { k: 'chatgpt', label: '챗GPT', prefix: '챗GPT', mark: 'O', emblem: EM.hexagon, tip: '챗GPT 앱·웹.' },
+  { k: 'claude', label: '클로드', prefix: '클로드', mark: 'C', emblem: EM.asterisk, tip: '클로드 앱·웹.' },
+  { k: 'hark', label: '하크', prefix: '하크', mark: 'H', emblem: EM.h, tip: '하크 앱.' },
+  { k: 'perplexity', label: '퍼플렉시티', prefix: '퍼플렉시티', mark: 'P', emblem: EM.double, tip: '퍼플렉시티 앱·웹.' },
+  { k: 'custom', label: '직접입력', prefix: '', mark: '+', emblem: EM.plus, tip: '목록에 없는 AI 앱.' }
 ];
 function kindInfo(k) { return AI_KINDS.find(x => x.k === k) || AI_KINDS[AI_KINDS.length - 1]; }
+/* v1.3.2 — 도형 안 그림. 같은 종류는 언제나 같은 SVG(색은 .pf.kd-… 가 정한다). */
+function emblemSvg(kind, size) {
+  const k = kindInfo(kind || '');
+  const s = size || 14;
+  return '<svg class="em" viewBox="0 0 14 14" width="' + s + '" height="' + s + '" aria-hidden="true" focusable="false">' +
+    (k.emblem || EM.plus) + '</svg>';
+}
 
 /* v1.2.1 — '🚀 앱 열기' 대상: 안드로이드 패키지 후보(위에서부터 시도) + 앱이 없을 때 열 웹 주소.
  * 안드로이드 보안상 다른 앱의 '계정'을 골라 줄 수는 없다. 그래서 계정은 화면에 보여 주고 메모로 남긴다. */
@@ -1519,6 +1553,8 @@ function render() {
     main.innerHTML = orgHtml(); renderComposer(true);
   }
   ui.keepScroll = false;
+  /* v1.3.2 — 도형 안 AI 이름이 도형 밖으로 나가지 않게 한 번 맞춘다 */
+  try { fitPfNames(main); } catch (e) { }
   /* v1.2.2 — 지금 화면이 '지휘본부 채팅'인지 알림 서비스에 알린다(보고 있으면 소리 생략) */
   try { notifySyncForeground(); } catch (e) { }
 }
@@ -1629,29 +1665,54 @@ function richText(text, mine) {
   out += esc(raw.slice(last));
   return out;
 }
-/* ---------- v1.3.1 · 카톡 프로필 ----------
-   AI 는 종류별 색 그라데이션을 준 스퀴클(테두리 14px) 안에 AI 표식을 넣고, 그 아래에 직책을 적는다.
-   카톡 프로필 사진 + 이름처럼 보이게 하려는 것이고, 지휘관(내) 말풍선에는 프로필을 달지 않는다. */
+/* ---------- v1.3.2 · 카톡 소형 프로필 (#62825) ----------
+   도형(스퀴클) 34px 안에 AI 종류별 그림 + AI 이름(피클1 · 뮤즈1 · 제미나이1)을 넣고,
+   도형 아래 직책 캡션은 없앴다(직책은 도형 오른쪽 이름줄로 올라간다). 같은 AI 종류는 언제나 같은 색·같은 그림이다. */
 function kdCls(kind) {
   const k = String(kind || '').trim();
   return 'kd-' + (AI_KINDS.some(x => x.k === k) ? k : 'etc');
 }
-/* 말풍선 왼쪽 프로필: 스퀴클 + 아래 직책 캡션 */
-function avaHtml(kind, role, name, cap) {
+/* 이름 길이별 글자 크기 — 3~4글자+숫자도 잘리지 않게(긴 이름은 fitPfNames 가 정확히 맞춘다) */
+function nmCls(name) {
+  const L = Array.from(String(name || '').trim()).length;
+  return L <= 2 ? 'w2' : L === 3 ? 'w3' : L === 4 ? 'w4' : L === 5 ? 'w5' : 'w6';
+}
+/* v1.3.2 — 도형 안 이름을 도형 안에 정확히 가운데로 넣는다.
+   긴 이름(제미나이1·퍼플렉시티1)은 높이는 그대로 두고 가로만 줄여 넣는다(줄바꿈·잘림 없음). 그린 뒤 한 번만 돈다. */
+function fitPfNames(scope) {
+  const root = scope || document;
+  if (!root.querySelectorAll) return;
+  const els = root.querySelectorAll('.pf .ava .nm');
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i];
+    const box = el.parentElement;
+    if (!box || !box.clientWidth || !el.firstChild) continue;
+    el.style.transform = '';
+    const rg = document.createRange();
+    rg.selectNodeContents(el);
+    const w = rg.getBoundingClientRect().width;
+    if (!w) continue;
+    const avail = Math.max(8, box.clientWidth - 4);
+    const k = Math.min(1, avail / w);
+    const shift = Math.max(0, (box.clientWidth - w * k) / 2);
+    el.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scaleX(' + k.toFixed(3) + ')';
+  }
+}
+/* 말풍선 왼쪽 프로필: 그림 + AI 이름 (withName=false 면 그림만 — 조직도·상황판 카드) */
+function avaHtml(kind, role, name, withName) {
   const k = kindInfo(kind || '');
   const r = String(role || '').trim();
   const n = String(name || '').trim();
-  const label = cap === false ? '' : (r || n);
-  return '<div class="pf ' + kdCls(kind) + '" title="' + esc([r, n].filter(Boolean).join(' · ')) + '">' +
-    '<div class="ava"><span class="mk">' + esc(k.mark) + '</span></div>' +
-    (label ? '<div class="cap">' + esc(label.length > 6 ? label.slice(0, 6) : label) + '</div>' : '') + '</div>';
+  return '<div class="pf ' + kdCls(kind) + '" title="' + esc([r, n, k.label].filter(Boolean).join(' · ')) + '">' +
+    '<div class="ava">' + emblemSvg(kind) +
+    (withName === false || !n ? '' : '<span class="nm ' + nmCls(n) + '">' + esc(n) + '</span>') + '</div></div>';
 }
-/* 조직도·상황판 카드용: 캡션 없이 스퀴클만(직책은 카드가 이미 적는다) */
+/* 조직도·상황판 카드용: 같은 색·같은 그림의 작은 스퀴클(직책·이름은 카드 글이 적는다) */
 function pbgHtml(role, kind, cls) {
   const k = kindInfo(kind || '');
   const r = String(role || '').trim() || '부대원';
   return '<div class="pf ' + (cls ? cls + ' ' : '') + kdCls(kind) + '" title="' + esc(r + ' · ' + k.label) + '">' +
-    '<div class="ava"><span class="mk">' + esc(k.mark) + '</span></div></div>';
+    '<div class="ava">' + emblemSvg(kind, cls === 'sm' ? 13 : 14) + '</div></div>';
 }
 function simBadgeHtml(cls) {
   return '<div class="pbg sim' + (cls ? ' ' + cls : '') + '" title="지휘관 SIM"><span class="r">SIM</span><span class="k">지휘관</span></div>';
@@ -1681,18 +1742,20 @@ function meBubbleHtml(text, ts, un, pending, m) {
     '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
-/* v1.3.1 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 프로필·이름을 단다. */
+/* v1.3.2 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 도형·직책을 단다.
+   도형 안 = AI 이름, 도형 오른쪽 = 직책(1군단장) → 종류 태그(보고·질문) → 답장 버튼 순서. */
 function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
   m = m || {};
   const cont = first === false;
   const rbtn = '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button>';
+  const roleTxt = String(role || '').trim() || String(name || '').trim();
   return '<div class="msg' + (cont ? ' cont' : '') + '"' + msgAttr(m) + ' data-grp="' + (cont ? '0' : '1') + '">' +
     '<span class="swip">↩</span>' +
     (cont ? '' : avaHtml(kind || '', role || '', name || '', true)) +
     '<div class="body">' +
     (cont
       ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
-      : '<div class="who"><span class="t">' + esc(name || role || '') + '</span>' + (chips || '') + rbtn + '</div>') +
+      : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
     '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
     '</div></div>';
 }
@@ -2153,7 +2216,7 @@ function openNodeSheet(s) {
   const idx = sibs.findIndex(x => x.relayId === s.relayId);
   const pos = idx >= 0 ? (idx + 1) + ' / ' + sibs.length : '-';
   const body = '<div class="card" style="padding:13px">' +
-    '<div class="row" style="gap:9px"><div class="avatar" style="width:36px;height:36px;font-size:14px">' + esc(k.mark) + '</div>' +
+    '<div class="row" style="gap:9px"><div class="pf ' + kdCls(s.kind) + '" title="' + esc(k.label) + '"><div class="ava">' + emblemSvg(s.kind) + '</div></div>' +
     '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' <span style="font-weight:600;color:#9A9BA2;font-size:12px">' + esc(s.name) + '</span></div>' +
     '<div class="tiny muted" style="margin-top:2px">' + esc(k.label) + ' · 직속 상관 <b style="color:#E8E8EA">' + esc(staffSuperiorLabel(s)) + '</b>' +
     (s.called ? ' · 🔔 호명 대기' : '') + '</div></div></div></div>' +
@@ -2457,7 +2520,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.1 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.2 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -3519,7 +3582,7 @@ function openLaunchSheet() {
     const s = it.s;
     const k = kindInfo(s.kind);
     return '<button class="setrow" style="width:100%;text-align:left" data-act="launch" data-id="' + s.id + '">' +
-      '<div class="avatar" style="width:32px;height:32px;font-size:13px">' + esc(k.mark) + '</div>' +
+      '<div class="pf sm ' + kdCls(s.kind) + '" title="' + esc(k.label) + '"><div class="ava">' + emblemSvg(s.kind, 13) + '</div></div>' +
       '<div class="sl"><div class="sn">' + esc((s.title || '') + ' ' + (s.name || '')) + '</div>' +
       '<div class="sd">' + esc(k.label) + (s.account ? ' · ' + esc(s.account) : '') + (s.called ? ' · 🔔 호명' : '') + '</div></div>' +
       '<span style="font-size:16px">🚀</span></button>';
