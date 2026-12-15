@@ -235,8 +235,9 @@ body.typing .composer{padding-bottom:calc(8px + 0px)}
 .ncard .nm em{font-style:normal;font-weight:600;color:#9FA1A8;font-size:11px;margin-left:3px}
 .ncard .ti{font-size:10.5px;color:var(--dim2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ncard .acc{color:#E8D466;font-weight:700}
-.ncard .duty{display:flex;flex-direction:column;gap:1px;margin-top:3px}
-.ncard .duty span{font-size:10px;color:#B7B9C0;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .duty{display:flex;flex-direction:column;gap:2px;margin-top:3px}
+.ncard .duty span{font-size:10px;color:#B7B9C0;line-height:1.45;white-space:normal;word-break:break-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .profilebox{margin-top:9px;padding:9px 10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px}
 .ncard .avatar{width:30px;height:30px;font-size:12px}
 .nord{display:flex;flex-direction:column;flex:0 0 auto;gap:2px}
@@ -1437,12 +1438,11 @@ function autosizeTa() {
 }
 function mentionHtml() {
   const staff = state.staff;
-  /* v1.2.1 — 급할 때 바로 그 AI 앱으로: 🚀 칩을 앞에 두고 @호명 칩과 구분선으로 나눈다 */
-  const go = staff.map(s => '<button class="mtag go" data-act="launch" data-id="' + s.id + '" title="앱 열기">🚀 ' + esc(mentionLabel(s)) + '</button>').join('');
-  const div = go ? '<span class="mtdiv"></span>' : '';
-  return go + div +
-    (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
+  const chips = (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
     staff.map(s => '<button class="mtag" data-act="mention" data-who="' + esc(mentionLabel(s)) + '">@' + esc(mentionLabel(s)) + '</button>').join('');
+  /* v1.2.1 — 급할 때 바로 그 AI 앱으로: 칩 하나로 열어 고르게 한다(부대원이 늘어도 줄이 안 길어짐) */
+  const go = staff.length ? '<span class="mtdiv"></span><button class="mtag go" data-act="launch-open" title="AI 앱 바로 열기">🚀 앱 열기</button>' : '';
+  return chips + go;
 }
 function composerHtml() {
   const staff = state.staff;
@@ -2058,6 +2058,7 @@ function onAct(e) {
     case 'relay-pull': (async () => { try { const got = await relayPull(true); render(); toast('새 보고 ' + (got ? got.length : 0) + '건'); } catch (e) { toast('서버 연결 실패: ' + e.message); } })(); break;
     case 'mention': appendMention(el.getAttribute('data-who')); break;
     /* v1.2.1 — 🚀 앱 열기: 지시를 복사하고 그 AI 앱(없으면 웹)을 바로 띄운다 */
+    case 'launch-open': openLaunchSheet(); break;
     case 'launch': launchAiApp(staffById(id)); break;
     case 'duty-refresh': (async () => { await dutyMorningCheck(true); })(); break;
     case 'send': doSend(); break;
@@ -2676,6 +2677,27 @@ async function dutyMorningCheck(force) {
     if (force) toast('임무 최신화 완료 · 담당 임무 ' + n + '명');
     return true;
   } catch (e) { return false; }
+}
+
+/* 🚀 앱 열기 — 부대원을 골라 그 AI 앱으로 바로 */
+function openLaunchSheet() {
+  const flat = hierarchyFlat('');
+  const rows = flat.map(it => {
+    const s = it.s;
+    const k = kindInfo(s.kind);
+    return '<button class="setrow" style="width:100%;text-align:left" data-act="launch" data-id="' + s.id + '">' +
+      '<div class="avatar" style="width:32px;height:32px;font-size:13px">' + esc(k.mark) + '</div>' +
+      '<div class="sl"><div class="sn">' + esc((s.title || '') + ' ' + (s.name || '')) + '</div>' +
+      '<div class="sd">' + esc(k.label) + (s.account ? ' · ' + esc(s.account) : '') + (s.called ? ' · 🔔 호명' : '') + '</div></div>' +
+      '<span style="font-size:16px">🚀</span></button>';
+  }).join('');
+  Sheet.open({
+    title: '🚀 앱 열기 — 급할 때 바로',
+    body: (rows || '<div class="empty"><b>부대원이 없습니다</b><span>＋ AI 추가로 먼저 부르세요</span></div>') +
+      '<div class="tiny muted" style="padding:10px 4px 0;line-height:1.7">누르면 <b>' + esc((currentRoom() || { name: '지휘본부' }).name) +
+      '</b>의 최근 지시를 클립보드에 넣고 그 AI 앱을 바로 띄웁니다.<br>앱이 없으면 웹으로 열립니다.</div>',
+    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
 }
 
 </script>
