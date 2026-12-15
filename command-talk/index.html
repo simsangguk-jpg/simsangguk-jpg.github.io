@@ -317,10 +317,30 @@ body.typing .composer{padding-bottom:calc(8px + 0px)}
 .hidden{display:none !important}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;word-break:break-all}
 
-/* ---------- 잠금 화면 (블랙 + 카톡 옐로) ---------- */
-.gate-wrap{flex:1;min-height:0;height:100%;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:34px 18px 40px;
+/* ---------- 잠금 화면 (블랙 + 카톡 옐로) ----------
+   v1.2.2 — 화면이 어떻게 생겼든(390px · 폴드8 펼친 화면 · 태블릿) 카드가 정확히 가운데 놓이고
+   위아래가 잘리지 않게 한다. 내용이 화면보다 길면 margin:auto 가 풀리면서 자연스럽게 스크롤된다. */
+.gate-wrap{flex:1 1 auto;min-height:0;height:100dvh;max-height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:calc(18px + var(--safe-t)) 16px calc(18px + var(--safe-b) + var(--kb,0px));
+  scroll-padding-top:18px;scroll-padding-bottom:calc(18px + var(--kb,0px));
   background:radial-gradient(680px 380px at 50% 0%, rgba(254,229,0,.07), rgba(254,229,0,0) 62%), #0D0D0F}
-.gate{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gate{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center;
+  margin:auto 0;flex:0 0 auto}
+/* 화면이 낮으면(작은 폰·가로) 로고·소개줄을 줄여 버튼이 항상 보이게 */
+@media (max-height:760px){
+  .gate-mark svg{width:38px;height:38px}
+  .gate-name{font-size:24px;margin-top:6px}
+  .gate-tag{display:none}
+  .gate-card{margin-top:14px;padding:14px 14px 12px}
+  .gate-foot{margin-top:10px}
+}
+@media (max-height:640px){
+  .gate-mark{display:none}
+  .gate-name{font-size:20px;margin-top:0}
+  .gate-latin,.gate-foot2{display:none}
+  .gate-foot{margin-top:8px;font-size:9.5px;line-height:1.5}
+}
 .gate-mark{filter:drop-shadow(0 0 14px rgba(254,229,0,.22))}
 .gate-name{font-size:28px;font-weight:900;letter-spacing:.01em;margin-top:10px;color:#FDFDFE}
 .gate-latin{font-size:10px;font-weight:800;letter-spacing:.42em;padding-left:.42em;color:var(--kakao);opacity:.9;margin-top:4px}
@@ -1185,6 +1205,29 @@ function migrate() {
   ui.roomId = 'rm_main';
 }
 
+/* ================= v1.2.2 · 자동 잠금 판단 =================
+ * 자동 로그인이 켜져 있고 저장된 열쇠가 있으면 '3분 자동 잠금 화면'을 띄우지 않는다.
+ * (돌아올 때마다 잠금 화면이 뜨던 불편을 없앤다. 앱을 지우면 열쇠도 함께 사라진다.)
+ * 진짜로 가리고 싶을 때는 헤더의 🔒 지금 잠금을 쓰면 비밀번호 화면이 뜬다. */
+function autoLockSkip() {
+  try {
+    if (!AutoLogin.available() || !AutoLogin.enabled()) return false;
+    const rec = AutoLogin.load();
+    return !!(rec.on && rec.pw);
+  } catch (e) { return false; }
+}
+function autoLockDue(awayMs) {
+  try {
+    if (!state || ui.locked) return false;
+    const sec = (state.settings && state.settings.autoLockSec) || 0;
+    if (!sec) return false;
+    if (autoLockSkip()) return false;
+    const away = Math.max(awayMs || 0, Date.now() - (ui.lastAct || 0));
+    return away >= sec * 1000;
+  } catch (e) { return false; }
+}
+function autoLockTick(awayMs) { if (autoLockDue(awayMs)) lockNow('자동 잠금'); }
+
 function lockNow(reason) {
   if (ui.locked) return;
   const auto = (reason === '자동 잠금');
@@ -1232,8 +1275,7 @@ function renderSilentLock() {
   if (pw) pw.onclick = () => { ui.silent = false; renderGate(''); };
 }
 /* 저장된 열쇠로 조용히 다시 열기 — 실패하면 비밀번호 화면으로 */
-async function resumeUnlock() {
-  if (!ui.locked || ui.resuming) return;
+async function resumeUnlock() {  if (!ui.locked || ui.resuming) return;
   if (!AutoLogin.available() || !AutoLogin.enabled()) { ui.silent = false; renderGate(''); return; }
   ui.resuming = true;
   let ok = false;
@@ -2232,8 +2274,10 @@ function bindGlobal() {
     if (document.hidden) {
       if (!ui.locked) ui.hiddenAt = Date.now();
     } else {
-      if (!ui.locked && state && state.settings.autoLockSec > 0 && ui.hiddenAt && (Date.now() - ui.hiddenAt) >= state.settings.autoLockSec * 1000) lockNow('자동 잠금');
+      const away = ui.hiddenAt ? (Date.now() - ui.hiddenAt) : 0;
       ui.hiddenAt = 0;
+      /* v1.2.2 — 자동 로그인이 켜져 있으면 잠금 화면을 건너뛰고 그대로 이어서 본다 */
+      autoLockTick(away);
       /* v1.2.1 — 흐리게 잠긴 화면이면 돌아오는 순간 저장된 열쇠로 스스로 풀린다 */
       if (ui.locked && ui.silent) resumeUnlock();
       if (!ui.locked) dutyMorningCheck();
@@ -2248,8 +2292,7 @@ function bindGlobal() {
   }, true);
   setInterval(() => {
     if (ui.locked || !state) return;
-    const sec = state.settings.autoLockSec || 0;
-    if (sec > 0 && Date.now() - ui.lastAct > sec * 1000) lockNow('자동 잠금');
+    autoLockTick(0);
   }, 15000);
   window.__ctBack = function () {
     try {
