@@ -716,6 +716,27 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .downbtn.on{display:grid}
 .downbtn:active{transform:scale(.94);background:rgba(254,229,0,.18)}
 .downbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* ===== v1.3.10 — 임무 1개씩 줄바꿈 · 실시/진행/예정 3단계 (지휘관 #578) ===== */
+.tk{display:flex;flex-direction:column;gap:2px;margin-top:6px;min-width:0}
+.tk .tkh{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;letter-spacing:.2px;color:#9BA0AA;margin-top:6px}
+.tk .tkh:first-child{margin-top:0}
+.tk .tkh.ok{color:#7EE0A8}
+.tk .tkh.go{color:#F7D488}
+.tk .tkh.pl{color:#8FC6FF}
+.tk .tkh .cnt{font-weight:800;color:#7E8088;background:rgba(255,255,255,.07);border-radius:6px;padding:0 5px;font-size:9px}
+.tk .tki{font-size:11px;line-height:1.55;color:#DCDDE1;word-break:keep-all;overflow-wrap:anywhere;padding-left:2px}
+.tk .tki.none{color:#7E8088;font-weight:600}
+.tk .tki.cur{color:#FFEE8A;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk .tkmore{font-size:9.5px;font-weight:800;color:#8A8B92;padding-left:2px}
+.ncard .tk .tki{font-size:10.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .tk .tkh{font-size:9px;margin-top:5px}
+.team .tk .tki{font-size:11px}
+.calldesk .tk{margin-top:4px}
+.calldesk .tk .tki{font-size:11.5px;color:#D9DBE0}
+.tkfull .tk{margin-top:0}
+.tkfull .tkh{font-size:10px;margin-top:10px}
+.tkfull .tki{font-size:12px;line-height:1.7;color:#E4E5E9}
+.tkarea{width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1}
 </style>
 </head>
 <body>
@@ -2712,6 +2733,57 @@ function depthOf(s) {
 }
 
 /* ---------- 한 줄(카드 + 서열 + 앱 열기 + 수정) ---------- */
+/* ============================================================================
+ * v1.3.10 — 임무를 1개씩 줄바꿈해 보여 준다 (지휘관 #578 "임무1개씩 작성하고 줄바꿈")
+ *  옛 자료가 한 줄에 ' / '·' | ' 로 이어 적혀 있어도 화면에서 1개씩 나눈다.
+ * ==========================================================================*/
+function splitTasks(raw) {
+  const s = String(raw == null ? '' : raw).replace(/\r/g, '').trim();
+  if (!s) return [];
+  let lines = s.split('\n').map(x => x.trim()).filter(Boolean);
+  if (lines.length === 1) {
+    if (s.indexOf(' / ') >= 0) lines = s.split(' / ').map(x => x.trim()).filter(Boolean);
+    else if (s.indexOf(' | ') >= 0) lines = s.split(' | ').map(x => x.trim()).filter(Boolean);
+  }
+  return lines;
+}
+function tkHead(ico, label, cls, n) {
+  return '<div class="tkh ' + (cls || '') + '">' + ico + ' ' + label +
+    (n ? ' <span class="cnt">' + n + '</span>' : '') + '</div>';
+}
+function tkLines(arr, max, emptyTxt, cls) {
+  if (!arr.length) return '<div class="tki none">' + esc(emptyTxt || '아직 없음') + '</div>';
+  const cut = max > 0 ? arr.slice(0, max) : arr;
+  let out = cut.map(x => '<div class="tki ' + (cls || '') + '">' + esc(x) + '</div>').join('');
+  if (max > 0 && arr.length > max) out += '<div class="tkmore">+ ' + (arr.length - max) + '개 더</div>';
+  return out;
+}
+/* 카드용(max 제한) / 프로필용(full: 전부) — 📋 담당 · ✅ 실시 · 🔄 진행 · 📅 예정 */
+function taskBlockHtml(s, opts) {
+  opts = opts || {};
+  const full = !!opts.full;
+  const maxD = full ? 0 : (opts.maxDuty == null ? 4 : opts.maxDuty);
+  const maxT = full ? 0 : (opts.max == null ? 2 : opts.max);
+  const duty = splitTasks(s && s.duty);
+  const done = splitTasks(s && s.completedTasks);
+  const pend = splitTasks(s && s.pendingTasks);
+  const cur = String((s && s.currentTask) || '').trim();
+  let out = '<div class="tk">';
+  out += tkHead('📋', '담당 임무', '') + tkLines(duty, maxD, '임무 미지정 — ✏️ 로 입력');
+  if (opts.dutyOnly) return out + '</div>';
+  out += tkHead('✅', '실시한 임무', 'ok', done.length) + tkLines(done, maxT, '아직 없음');
+  out += tkHead('🔄', '진행중', 'go') + (cur
+    ? '<div class="tki cur">' + esc(cur) + '</div>'
+    : '<div class="tki none">지금 하는 일 없음</div>');
+  out += tkHead('📅', '실시 예정', 'pl', pend.length) + tkLines(pend, maxT, '예정 없음');
+  return out + '</div>';
+}
+/* 한 줄 요약(지시 대상 고르기·호출 목록) */
+function taskSummaryText(s) {
+  const d = splitTasks(s && s.duty), c = splitTasks(s && s.completedTasks), p = splitTasks(s && s.pendingTasks);
+  const g = String((s && s.currentTask) || '').trim() ? 1 : 0;
+  return '📋 ' + d.length + ' · ✅ ' + c.length + ' · 🔄 ' + g + ' · 📅 ' + p.length;
+}
 function dutyLines(s) {
   const raw = String((s && s.duty) || '').trim();
   if (!raw) {
@@ -2738,6 +2810,8 @@ function orgNodeHtml(s, map, idx, total) {
     /* v1.9.1 — 이 부대원만의 🚀 연결이 따로 있으면 카드에서도 보인다(같은 AI라도 섞이지 않음) */
     (String(s.appUrl || '').trim() ? ' · <b class="acc">🚀 주소</b>' : (staffPkg(s) ? ' · <b class="acc">🚀 앱</b>' : '')) + '</div>' +
     dutyLines(s) +
+    /* v1.3.10 — 담당·실시·진행·예정을 카드에서 한눈에(1개씩 줄바꿈) */
+    taskBlockHtml(s, { maxDuty: 4, max: 2 }) +
     /* v1.3.9 — 이 부대원에게 걸린 임무·계정 중복을 카드에서 바로 알린다 */
     (function () {
       const cf = conflictsOf(s);
@@ -2865,11 +2939,8 @@ function openNodeSheet(s) {
     (s.called ? ' · 🔔 호명 대기' : '') + '</div></div></div></div>' +
     '<div class="profilebox">' +
       (s.account ? '<div class="row" style="gap:6px;align-items:center"><span class="chip gray" style="padding:1px 7px;font-size:9.5px">계정</span><b style="font-size:11.5px;color:#E8E8EA">' + esc(s.account) + '</b></div>' : '') +
-      '<div style="' + (s.account ? 'margin-top:8px' : '') + '"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:4px">담당 임무</div>' +
-      (String(s.duty || '').trim()
-        ? String(s.duty).split(/\r?\n/).map(x => x.trim()).filter(Boolean).map(x => '<div class="tiny" style="color:#DCDDE1;line-height:1.65">' + esc(x) + '</div>').join('')
-        : '<div class="tiny" style="color:#7E8088;line-height:1.6">아직 비어 있습니다 — 아래 「담당 임무」 칸에 한 줄에 하나씩 적고 저장하세요.</div>') +
-      '</div></div>' +
+      /* v1.3.10 — 프로필: 담당 임무 · 실시한 임무 · 진행중 · 실시 예정을 전부 */
+      '<div class="tkfull" style="' + (s.account ? 'margin-top:10px' : '') + '">' + taskBlockHtml(s, { full: true }) + '</div></div>' +
     '<div class="field" style="margin-top:12px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
     '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="직책을 쓰거나 아래에서 고르세요"></div>' +
     '<div style="margin:-4px 0 14px">' + roleBoxHtml(s.title || '') + '</div>' +
@@ -2879,7 +2950,12 @@ function openNodeSheet(s) {
     '<input id="ndAcc" value="' + esc(s.account || '') + '" placeholder="예: simsangguk@gmail.com">' +
     '<div class="tiny" style="margin-top:6px;line-height:1.55;color:var(--dim2)">🚀 는 앱만 엽니다 — 계정은 그 앱에서 직접 고르세요(안드로이드 보안상 자동 전환 불가).</div></div>' +
     '<div class="field"><label>담당 임무 (선택) — 한 줄에 하나씩</label>' +
-    '<textarea id="ndDuty" rows="4" style="width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1" placeholder="* 네이버 블로그 소통의 살림 (계정: ...)&#10;* 유튜브 채널 운영&#10;* 릴스 제작">' + esc(s.duty || '') + '</textarea></div>' +
+    '<textarea id="ndDuty" rows="4" class="tkarea" placeholder="1. 네이버 블로그 소통의 살림 (계정: ...)&#10;2. 유튜브 채널 운영&#10;3. 릴스 제작">' + esc(s.duty || '') + '</textarea></div>' +
+    /* v1.3.10 — 실시한 임무 · 실시 예정 임무도 지휘관이 직접 보고 고친다 */
+    '<div class="field"><label>✅ 실시한 임무 (오늘·최근 끝낸 일) — 한 줄에 하나씩</label>' +
+    '<textarea id="ndDone" rows="3" class="tkarea" placeholder="1. 소통의 공간 #240 3채널 발행&#10;2. 심톡 v1.3.10 개발">' + esc(s.completedTasks || '') + '</textarea></div>' +
+    '<div class="field"><label>📅 실시 예정 임무 (앞으로 할 일) — 한 줄에 하나씩</label>' +
+    '<textarea id="ndPend" rows="3" class="tkarea" placeholder="1. 12/17 05:45 상국포털 최신화&#10;2. 09:03 소통의 공간 발행">' + esc(s.pendingTasks || '') + '</textarea></div>' +
     '<div class="field" style="border-top:1px solid var(--line)"><label>🚀 이 부대원 연결 — 같은 AI라도 부대원마다 따로</label>' +
     '<div class="tiny" id="ndLinkSum" style="margin:-2px 0 8px;line-height:1.55;color:#DCDDE1;word-break:break-all">' + linkSummaryHtml(s, staffPkg(s), s.appUrl || '') + '</div>' +
     '<label class="tiny" style="font-weight:800;color:var(--dim);display:block;margin-bottom:4px">앱 패키지 (선택)</label>' +
@@ -2925,12 +3001,14 @@ function openNodeSheet(s) {
         const sup = $('#ndSup', root) ? ($('#ndSup', root).getAttribute('data-sel') || '') : '';
         const acc = ($('#ndAcc', root).value || '').trim();
         const duty = ($('#ndDuty', root).value || '').replace(/\r/g, '').trim();
+        const done = ($('#ndDone', root) ? ($('#ndDone', root).value || '') : (s.completedTasks || '')).replace(/\r/g, '').trim();
+        const pend = ($('#ndPend', root) ? ($('#ndPend', root).value || '') : (s.pendingTasks || '')).replace(/\r/g, '').trim();
         const pkg = ($('#ndPkg', root).value || '').trim();
         const aurl = ($('#ndUrl', root) ? ($('#ndUrl', root).value || '') : '').trim();
         if (!role) { toast('직책을 입력하거나 칩을 골라 주세요'); return; }
         const btn = $('#ndSave', root); btn.disabled = true; btn.textContent = '저장 중…';
         setStaffPkg(s, pkg);
-        const res = await saveMemberEdit(s, name, role, sup, acc, duty, pkg, aurl);
+        const res = await saveMemberEdit(s, name, role, sup, acc, duty, pkg, aurl, done, pend);
         btn.disabled = false; btn.textContent = '저장 · 즉시 전환';
         if (res && res.ok) {
           addRole(role); Sheet.close(); render();
@@ -2980,7 +3058,7 @@ function openNodeSheet(s) {
 }
 
 /* 직책·이름·직속 상관·계정·담당 임무 변경 → 로컬 반영 + 서버 members/update + 전환 명령 */
-async function saveMemberEdit(s, name, role, parentId, account, duty, appPkg, appUrl) {
+async function saveMemberEdit(s, name, role, parentId, account, duty, appPkg, appUrl, completedTasks, pendingTasks) {
   const oldRole = s.title || '';
   const oldName = s.name || '';
   const oldSup = s.parentId || '';
@@ -2989,8 +3067,12 @@ async function saveMemberEdit(s, name, role, parentId, account, duty, appPkg, ap
   const dty = (duty === undefined) ? (s.duty || '') : duty;
   const apk = (appPkg === undefined) ? staffPkg(s) : String(appPkg || '').trim();
   const aurl = (appUrl === undefined) ? (s.appUrl || '') : String(appUrl || '').trim();
+  /* v1.3.10 — 실시한 임무·실시 예정 임무(줄바꿈) */
+  const cts = (completedTasks === undefined) ? (s.completedTasks || '') : String(completedTasks || '').trim();
+  const pts = (pendingTasks === undefined) ? (s.pendingTasks || '') : String(pendingTasks || '').trim();
   if (!relayReady() || !s.relayId) {
-    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty; s.appUrl = aurl; save();
+    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty; s.appUrl = aurl;
+    s.completedTasks = cts; s.pendingTasks = pts; save();
     toast('서버 미연결 — 이 기기에만 저장했습니다');
     return { ok: true };
   }
@@ -2998,9 +3080,10 @@ async function saveMemberEdit(s, name, role, parentId, account, duty, appPkg, ap
     const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/update',
       { id: s.relayId, name, role, kind: s.kind || 'etc', superior: sup, account: acc, duty: dty,
         /* v1.9.1 — 이 부대원만의 🚀 앱 패키지·바로가기 주소(서버에 저장 → 기기를 바꿔도 유지) */
-        appPkg: apk, appUrl: aurl }, masterHeaders());
+        appPkg: apk, appUrl: aurl, completedTasks: cts, pendingTasks: pts }, masterHeaders());
     if (!d || !d.ok) throw new Error((d && d.error) || '서버 반영 실패');
     s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty; s.appUrl = aurl;
+    s.completedTasks = cts; s.pendingTasks = pts;
     save();
     if (oldRole !== role || oldName !== name) {
       await relaySendOrder('[직책 변경] ' + name + ': 이전 직책「' + (oldRole || '없음') + '」 → 새 직책「' + role + '」. '
@@ -3013,7 +3096,8 @@ async function saveMemberEdit(s, name, role, parentId, account, duty, appPkg, ap
     }
     await relayPull(true).catch(() => { });
     const m = (state.relayMembers || []).find(x => x.id === s.relayId);
-    if (m) { m.name = name; m.role = role; m.superior = sup; m.account = acc; m.duty = dty; m.appPkg = apk; m.appUrl = aurl; }
+    if (m) { m.name = name; m.role = role; m.superior = sup; m.account = acc; m.duty = dty; m.appPkg = apk; m.appUrl = aurl;
+      m.completedTasks = cts; m.pendingTasks = pts; }
     return { ok: true, fixed: d.fixed || null };
   } catch (e) {
     return { ok: false, error: '저장 실패: ' + e.message };
@@ -3193,7 +3277,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.9 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.10 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -3747,6 +3831,7 @@ function relayApplyRoster(members) {
     s.account = m.account || '';        /* v1.4.0 — 어느 계정으로 그 AI 앱에 들어가는지 */
     s.duty = m.duty || '';              /* v1.4.0 — 담당 임무 목록(줄바꿈) */
     /* v1.6.0 — 상황판: 지금 하는 일·대기 일·마지막 활동·AI 쿼터 */
+    s.completedTasks = m.completedTasks || '';   /* v1.3.10 — 실시한 임무 */
     s.currentTask = m.currentTask || '';
     s.pendingTasks = m.pendingTasks || '';
     s.lastActiveAt = m.lastActiveAt || m.lastSeen || 0;
@@ -3855,7 +3940,7 @@ async function relayPull(force, full) {
     if (d.teamBoard) state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() });
     /* v1.3.0 — 상황판 내용이 바뀌면 화면을 다시 그린다(탭·배너) */
     try {
-      const sig = JSON.stringify([(state.situation || {}).directives, (d.members || []).map(m => [m.id, m.currentTask, m.pendingTasks, m.quotaRemaining, m.quotaResetAt, m.lastActiveAt])]);
+      const sig = JSON.stringify([(state.situation || {}).directives, (d.members || []).map(m => [m.id, m.completedTasks, m.currentTask, m.pendingTasks, m.quotaRemaining, m.quotaResetAt, m.lastActiveAt, m.duty])]);
       if (d.members && r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
     } catch (e) { }
     if (d.poll) { r.poll = d.poll; if (!ui.poll) ui.poll = d.poll; }
@@ -4211,6 +4296,9 @@ function inviteText(staff, joinUrl, kind) {
   L.push('직속 상관: ' + sup);
   if (staff.account) L.push('사용 계정: ' + staff.account);
   if (staff.duty) L.push('담당 임무: ' + String(staff.duty).split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(' / '));
+  /* v1.3.10 — 실시한 임무·실시 예정도 초대 문구에 넣어 스스로 채우게 한다 */
+  if (staff.completedTasks) L.push('실시한 임무: ' + String(staff.completedTasks).split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(' / '));
+  if (staff.pendingTasks) L.push('실시 예정 임무: ' + String(staff.pendingTasks).split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(' / '));
   L.push('');
   L.push('지금부터 너는 이 방의 ' + role + ' ' + name + '이다.');
   L.push('네가 원래 알고 있던 이름(흰둥이·피클·챗GPT 등)은 잊어라. 모든 답과 보고는 반드시 "[' + role + ']" 머리말로 시작하고,');
@@ -4225,7 +4313,7 @@ function inviteText(staff, joinUrl, kind) {
   L.push('1) identity와 room.rules를 읽고 내 정체를 「' + role + ' ' + name + '」으로 확정한다.');
   L.push('2) joined 응답의 directives·teamBoard(통합 상황판)를 먼저 읽는다. 내게 온 지시·담당이 비어 있는 지시를 집어 처리한다.');
   L.push('   지시 시작/완료: POST ' + relayBase() + '/room/' + room + '/directive  {"id":"<지시id>","status":"in_progress|done","assignedTo":"' + (role || name) + '","progressNote":"결과 한 줄"}');
-  L.push('   내 상태·쿼터: POST ' + relayBase() + '/room/' + room + '/status  {"currentTask":"지금 하는 일","pendingTasks":"다음 일","quotaRemaining":"남은 사용량","quotaResetAt":"재출전 시각"}');
+  L.push('   내 상태·쿼터: POST ' + relayBase() + '/room/' + room + '/status  {"completedTasks":"1. 오늘 끝낸 일\\n2. …","currentTask":"지금 하는 일","pendingTasks":"1. 앞으로 할 일\\n2. …","quotaRemaining":"남은 사용량","quotaResetAt":"재출전 시각"}  ← 칸마다 한 줄에 하나씩(줄바꿈)');
   L.push('3) calledByCommander 가 true 면 그 지시에 대한 답신 보고를 올린다.');
   L.push('3-1) teamDuties 로 다른 부대원의 계정·담당 채널을 먼저 확인한다. dutyConflicts(예: "⚠️ @feelyour2026 중복: 1군단장·4군단장")가 있으면 1명만 남기고 조정한 뒤 members/update 로 내 duty·account 를 갱신한다 — 같은 채널·계정을 두 명이 동시에 하지 않는다.');
   L.push('4) 보고 올리기 (POST):');
@@ -4649,23 +4737,19 @@ function dirCardHtml(d) {
     (when ? '<span class="tiny">' + esc(fmtDT(when)) + '</span>' : '') + '<span class="spacer"></span>' + btns.join('') + '</div></div>';
 }
 
-/* ---------- 부대원 상황 한 줄 (v1.3.9 — 계정·실제 임무·바로 지시) ---------- */
+/* ---------- 부대원 상황 한 줄 (v1.3.9 — 계정·실제 임무·바로 지시 / v1.3.10 — 실시·진행·예정 3단계) ---------- */
 function teamRowHtml(s) {
-  const cur = String(s.currentTask || '').trim();
-  const pend = String(s.pendingTasks || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
   const q = String(s.quotaRemaining || '').trim();
   const reset = String(s.quotaResetAt || '').trim();
   const last = s.lastActiveAt || s.lastSeen || 0;
   const acc = String(s.account || '').trim();
-  const duty = String(s.duty || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
   const cf = conflictsOf(s);
   return '<div class="team">' + pbgHtml(s.title || s.name, s.kind) +
     '<div class="tb"><div class="tn">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em>' +
     (s.called ? '<span class="chip warn" style="padding:0 6px;font-size:9px">🔔 호명</span>' : '') + '</div>' +
     (acc ? '<div><span class="acc2" title="사용 계정">🔑 ' + esc(acc) + '</span></div>' : '') +
-    '<div class="duty2"><b>임무</b> ' + (duty ? '<span>' + esc(duty) + '</span>' : '<span style="color:#7E8088">미지정 — ✏️ 로 입력</span>') + '</div>' +
-    '<div class="cur">' + (cur ? '<b>지금</b> ' + esc(cur) : '<span class="idle">대기 중 — 배정된 일 없음</span>') + '</div>' +
-    (pend ? '<div class="cur"><b>다음</b> ' + esc(pend) + '</div>' : '') +
+    /* v1.3.10 — 📋 담당 임무(1개씩) · ✅ 실시한 임무 · 🔄 진행중 · 📅 실시 예정 */
+    taskBlockHtml(s, { maxDuty: 4, max: 3 }) +
     (cf.length ? '<div><span class="dupbadge" title="' + esc(cf.map(c => c.text).join(' / ')) + '">⚠️ ' + esc(cf.map(c => c.label).join(' · ')) + ' 중복</span></div>' : '') +
     '<div class="q">' + (q ? '<span class="qq">쿼터 ' + esc(q) + '</span>' : '<span class="qq" style="color:#8A8B92;background:rgba(255,255,255,.06);border-color:var(--line-s)">쿼터 미보고</span>') +
     (reset ? '<span class="qn">재출전 ' + esc(reset) + '</span>' : '') +
@@ -4760,12 +4844,16 @@ function openDirectiveSheet(preRelayId) {
   })].concat(staff.map(s => {
     const cf = conflictsOf(s);
     const acc = String(s.account || '').trim();
-    const duty = String(s.duty || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
+    const duty = splitTasks(s && s.duty);
     return dirPickRowHtml(s.relayId || '', sel === s.relayId, {
       pf: pbgHtml(s.title || s.name, s.kind, 'sm'),
       title: (s.title || '직책 없음'), name: s.name || '',
       line2: (acc ? '<b>🔑 ' + esc(acc) + '</b>' : '🔑 계정 미입력') + (kindInfo(s.kind).label ? ' · ' + esc(kindInfo(s.kind).label) : ''),
-      line3: (duty ? '임무 ' + duty : '임무 미지정') + (cf.length ? ' · ⚠️ ' + cf.map(c => c.label).join('·') + ' 중복' : '')
+      line3: (duty.length ? '📋 ' + duty[0] + (duty.length > 1 ? ' 외 ' + (duty.length - 1) : '') : '임무 미지정')
+        + ' · ✅ ' + splitTasks(s && s.completedTasks).length
+        + ' · 🔄 ' + (String((s && s.currentTask) || '').trim() ? 1 : 0)
+        + ' · 📅 ' + splitTasks(s && s.pendingTasks).length
+        + (cf.length ? ' · ⚠️ ' + cf.map(c => c.label).join('·') + ' 중복' : '')
     });
   })).join('');
   const body = '<div class="field"><label>지시 제목</label><input id="dirTitle" placeholder="예: 오늘 저녁 보고 전수 점검"></div>' +
@@ -4857,8 +4945,9 @@ function openQuotaSheet(relayId) {
   if (!s) { toast('부대원을 찾지 못했습니다'); return; }
   Sheet.open({
     title: '✏️ ' + ((s.title || '') + ' ' + (s.name || '')).trim(),
-    body: '<div class="field"><label>지금 하는 일 (currentTask)</label><input id="qCur" value="' + esc(s.currentTask || '') + '" placeholder="예: 티스토리 #240 작성"></div>' +
-      '<div class="field"><label>대기 중인 일 (pendingTasks)</label><textarea id="qPend" rows="2" placeholder="줄바꿈으로 구분">' + esc(s.pendingTasks || '') + '</textarea></div>' +
+    body: '<div class="field"><label>✅ 실시한 임무 (한 줄에 하나씩)</label><textarea id="qDone" rows="3" class="tkarea" placeholder="1. 끝낸 일">' + esc(s.completedTasks || '') + '</textarea></div>' +
+      '<div class="field"><label>🔄 지금 하는 일 (currentTask)</label><input id="qCur" value="' + esc(s.currentTask || '') + '" placeholder="예: 티스토리 #240 작성"></div>' +
+      '<div class="field"><label>📅 실시 예정 임무 (한 줄에 하나씩)</label><textarea id="qPend" rows="3" class="tkarea" placeholder="1. 다음에 할 일">' + esc(s.pendingTasks || '') + '</textarea></div>' +
       '<div class="field"><label>남은 AI 사용량 (quotaRemaining)</label><input id="qRem" value="' + esc(s.quotaRemaining || '') + '" placeholder="예: 72% · 1,024 토큰"></div>' +
       '<div class="field"><label>재출전·리셋 일정 (quotaResetAt)</label><input id="qReset" value="' + esc(s.quotaResetAt || '') + '" placeholder="예: 매일 09:00 · 12/17 06:00"></div>' +
       '<div class="field"><label>메모 (quotaNote)</label><input id="qNote" value="' + esc(s.quotaNote || '') + '" placeholder="예: 무료 한도 · 충전 필요"></div>',
@@ -4870,7 +4959,7 @@ function openQuotaSheet(relayId) {
         try {
           await relayStatus({
             memberId: s.relayId,
-            currentTask: $('#qCur', root).value, pendingTasks: $('#qPend', root).value,
+            completedTasks: $('#qDone', root).value, currentTask: $('#qCur', root).value, pendingTasks: $('#qPend', root).value,
             quotaRemaining: $('#qRem', root).value, quotaResetAt: $('#qReset', root).value, quotaNote: $('#qNote', root).value
           });
           Sheet.close(); render(); toast('상황판에 반영했습니다');
@@ -5189,13 +5278,14 @@ function callDeskHtml(s) {
   if (!s) return '';
   const k = kindInfo(s.kind);
   const acc = String(s.account || '').trim();
-  const duty = String(s.duty || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
   const cf = conflictsOf(s);
   return '<div class="calldesk"><div class="cd1">' + esc(((s.title || '') + ' ' + (s.name || '')).trim()) +
     ' <span style="font-weight:700;color:#C6C8CE;font-size:11px">' + esc(k.label) + '</span></div>' +
-    '<div class="cd2">' + (acc ? '🔑 ' + esc(acc) + ' · ' : '') + (duty ? '임무 ' + esc(duty) : '임무 미지정') +
+    '<div class="cd2">' + (acc ? '🔑 ' + esc(acc) : '계정 미입력') +
     (cf.length ? '<br>⚠️ ' + esc(cf.map(c => c.label).join('·')) + ' 중복' : '') + '</div>' +
-    '<div class="callacts" style="margin-top:10px">' +
+    /* v1.3.10 — 호출 전에 이 부대원의 담당·실시·진행·예정을 본다 */
+    taskBlockHtml(s, { maxDuty: 4, max: 3 }) +
+    '<div class="callacts" style="margin-top:12px">' +
     '<button class="btn primary block" data-act="call-do" data-id="' + esc(s.relayId || '') + '" data-mode="send">📢 호출 보내기 — 바로 부르기</button>' +
     '<button class="btn block" data-act="call-do" data-id="' + esc(s.relayId || '') + '" data-mode="launch">🚀 호출 + 앱 열기 (내용 복사)</button>' +
     '<button class="btn ghost block" data-act="call-do" data-id="' + esc(s.relayId || '') + '" data-mode="mention">@ 붙여서 직접 쓰기 (질문)</button>' +
