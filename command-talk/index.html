@@ -403,6 +403,60 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .team .q .qn{font-size:10px;color:#8A8B92}
 .team .idle{color:#7E8088;font-weight:600}
 
+/* ===== v1.3.9 — 📢 전체 지시 · ⚠️ 임무/계정 중복 · 📣 원터치 호출 ===== */
+/* 상황판 배지·지시 카드의 「전체」 표시 */
+.sbb-c .c.x{background:rgba(248,113,113,.18);color:#FCA5A5}
+.dir .dt .dall{font-size:9.5px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(254,229,0,.16);color:#FFEE8A;flex:0 0 auto}
+.dir .dt .dn .ddt{color:#FFE95C;font-weight:900;margin-right:3px}
+.ncard .dupbadge{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:9.5px;font-weight:800;
+  padding:2px 7px;border-radius:8px;background:rgba(248,113,113,.14);color:#F7A3A3;border:1px solid rgba(248,113,113,.30);
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 상황판 상단 중복 경고 상자 */
+.dupbox{margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.32)}
+.dupbox .dh{font-size:12.5px;font-weight:900;color:#FCA5A5;display:flex;align-items:center;gap:6px}
+.dupbox .dr{font-size:11.5px;color:#F3C9C9;line-height:1.6;margin-top:7px;word-break:keep-all}
+.dupbox .dr b{color:#FFDCDC}
+.dupbox .df{font-size:10.5px;color:#C79A9A;margin-top:8px;line-height:1.6}
+/* 부대원 상황 카드 — 계정·실제 임무·지시 버튼 */
+.team .acc2{display:inline-block;font-size:9.5px;font-weight:800;color:#E8D466;background:rgba(254,229,0,.09);
+  border:1px solid rgba(254,229,0,.22);border-radius:7px;padding:1px 6px;margin-top:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .duty2{font-size:11px;color:#B7B9C0;line-height:1.55;margin-top:5px;word-break:keep-all}
+.team .duty2 b{color:#C9CBD2;font-weight:800}
+.team .duty2 span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.team .acts{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.team .acts .btn{padding:7px 9px;font-size:10.5px;white-space:nowrap}
+/* 지시 대상 고르기 — 직책 + 이름 + 계정/임무가 한눈에 */
+.dpick{display:flex;flex-direction:column;gap:8px}
+.dpick .drow{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;border-radius:13px;
+  background:var(--card2);border:1px solid var(--line-s);text-align:left}
+.dpick .drow.on{background:rgba(254,229,0,.12);border-color:rgba(254,229,0,.48)}
+.dpick .drow.all{background:rgba(254,229,0,.07);border-color:rgba(254,229,0,.30)}
+.dpick .drow.all.on{background:rgba(254,229,0,.16);border-color:rgba(254,229,0,.55)}
+.dpick .dbox{flex:1;min-width:0}
+.dpick .d1{font-size:13px;font-weight:800;color:#F0F0F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpick .drow.on .d1{color:#FFEE8A}
+.dpick .d1 em{font-style:normal;font-weight:600;color:#9A9CA4;font-size:11px;margin-left:4px}
+.dpick .d2{font-size:10.5px;color:#9A9CA4;margin-top:3px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpick .d2 b{color:#E8D466;font-weight:700}
+.dpick .d3{font-size:10.5px;color:#B7B9C0;margin-top:2px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.dpick .dchk{flex:0 0 auto;width:18px;height:18px;border-radius:6px;border:1px solid var(--line-s);display:grid;place-items:center;font-size:11px;color:#141400}
+.dpick .drow.on .dchk{background:var(--kakao);border-color:var(--kakao)}
+/* 📣 호출 시트 */
+.callrow{display:flex;align-items:center;gap:10px;width:100%;padding:12px 13px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line-s);text-align:left;margin-bottom:8px}
+.callrow.on{background:rgba(254,229,0,.12);border-color:rgba(254,229,0,.48)}
+.callrow .cl{flex:1;min-width:0}
+.callrow .c1{font-size:13.5px;font-weight:800;color:#F0F0F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.callrow .c1 em{font-style:normal;font-weight:600;color:#9A9CA4;font-size:11px;margin-left:4px}
+.callrow .c2{font-size:10.5px;color:#9A9CA4;margin-top:3px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.callrow .kd2{flex:0 0 auto;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.07);color:#C6C8CE}
+.callacts{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.callacts .btn{width:100%;padding:14px 12px;font-size:13.5px;border-radius:14px}
+.calldesk{padding:12px 14px;border-radius:14px;background:rgba(254,229,0,.07);border:1px solid rgba(254,229,0,.26);margin-bottom:12px}
+.calldesk .cd1{font-size:13.5px;font-weight:900;color:#FFEE8A}
+.calldesk .cd2{font-size:11px;color:#C6C8CE;margin-top:5px;line-height:1.6;word-break:keep-all}
+.mentionbar .mtag.call{background:rgba(254,229,0,.16);color:#FEE500;border-color:rgba(254,229,0,.48);font-weight:800}
+
 /* ---------- 조직도 (다단계 위계 트리) ---------- */
 .troot{padding:16px 16px 2px}
 .rootcard{background:linear-gradient(150deg,rgba(254,229,0,.14),rgba(26,26,29,.98) 62%);border:1px solid rgba(254,229,0,.32);
@@ -2066,11 +2120,13 @@ function autosizeTa() {
 }
 function mentionHtml() {
   const staff = state.staff;
+  /* v1.3.9 — 📣 호출: 부대원을 톡 눌러 바로 부르는 원터치 시트(맨 앞에 둔다) */
+  const call = staff.length ? '<button class="mtag call" data-act="call-open" title="부대원 바로 호출">📣 호출</button>' : '';
   const chips = (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
     staff.map(s => '<button class="mtag" data-act="mention" data-who="' + esc(mentionLabel(s)) + '">@' + esc(mentionLabel(s)) + '</button>').join('');
   /* v1.2.1 — 급할 때 바로 그 AI 앱으로: 칩 하나로 열어 고르게 한다(부대원이 늘어도 줄이 안 길어짐) */
   const go = staff.length ? '<span class="mtdiv"></span><button class="mtag go" data-act="launch-open" title="AI 앱 바로 열기">🚀 앱 열기</button>' : '';
-  return chips + go;
+  return call + chips + go;
 }
 /* ---------- v1.3.0 · 드래그 답장 미리보기 줄 ---------- */
 function replyBarHtml() {
@@ -2681,6 +2737,13 @@ function orgNodeHtml(s, map, idx, total) {
     /* v1.9.1 — 이 부대원만의 🚀 연결이 따로 있으면 카드에서도 보인다(같은 AI라도 섞이지 않음) */
     (String(s.appUrl || '').trim() ? ' · <b class="acc">🚀 주소</b>' : (staffPkg(s) ? ' · <b class="acc">🚀 앱</b>' : '')) + '</div>' +
     dutyLines(s) +
+    /* v1.3.9 — 이 부대원에게 걸린 임무·계정 중복을 카드에서 바로 알린다 */
+    (function () {
+      const cf = conflictsOf(s);
+      if (!cf.length) return '';
+      return '<div><span class="dupbadge" title="' + esc(cf.map(c => c.text).join(' / ')) + '">⚠️ ' +
+        esc(cf.map(c => c.label).join(' · ')) + ' 중복</span></div>';
+    })() +
     '</div>' + badge + '</button>' +
     '<div class="nord">' +
     '<button data-act="node-up" data-id="' + s.id + '" title="위로"' + upDis + '>▲</button>' +
@@ -2716,7 +2779,8 @@ function orgHtml() {
     '<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#FEE500">' + staff.length + '</div>' +
     '<div style="font-size:9.5px;color:#8A8B92;font-weight:700">부대원</div></div></div>' +
     '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><span class="chip gold">직속 ' + roots.length + '명</span>' +
-    '<span class="chip gray">' + (depthMax + 1) + '단계</span>' + relayStatusChip() + '</div></div></div>';
+    '<span class="chip gray">' + (depthMax + 1) + '단계</span>' + relayStatusChip() +
+    (dupCount() ? '<span class="chip bad">⚠️ 임무·계정 중복 ' + dupCount() + '</span>' : '') + '</div></div></div>';
   out += '<div class="tree" style="margin:14px 16px 0">';
   if (!staff.length) {
     out += '<div class="empty"><b>아직 부대원이 없습니다</b><span>＋ AI 추가에서 AI 앱과 직책만 고르면<br>초대 문구가 복사됩니다.</span></div>';
@@ -3128,7 +3192,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.8 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.9 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -3248,7 +3312,15 @@ function onAct(e) {
     })(); break;
     case 'reply-cancel': cancelReply(); break;
     case 'jump': jumpToMsg(el.getAttribute('data-mid')); break;
-    case 'dir-new': openDirectiveSheet(); break;
+    /* v1.3.9 — 지시 대상은 부대원 카드의 ＋ 지시에서도 바로 넘어온다(직책·계정·임무가 보이는 시트) */
+    case 'dir-new': openDirectiveSheet(el.getAttribute('data-id') || ''); break;
+    /* v1.3.9 — 📣 원터치 호출: 부대원 고르기 → 호출 보내기 / 🚀 앱 열기 / @ 붙여 쓰기 */
+    case 'call-open': openCallSheet(el.getAttribute('data-id') || ''); break;
+    case 'call-pick': openCallSheet(el.getAttribute('data-id') || ''); break;
+    case 'call-do': (async () => {
+      const s = staffByRelay(el.getAttribute('data-id') || '');
+      await callMember(s, el.getAttribute('data-mode') || 'send');
+    })(); break;
     case 'dir-assign': openAssignSheet(el.getAttribute('data-id')); break;
     case 'quota-open': openQuotaSheet(el.getAttribute('data-id')); break;
     case 'dir-status': (async () => {
@@ -4146,7 +4218,7 @@ function inviteText(staff, joinUrl, kind) {
   L.push('▶ 접속 (이 주소를 그대로 열어라):');
   L.push(joinUrl);
   L.push('');
-  L.push('열면 한 번에 다 들어 있다: me(내 직책·이름) · identity(정체 지시) · room.rules · directives(상황판 지시) · teamBoard(부대원 상황·쿼터) · messages(최근 대화) · calledByCommander(지휘관이 나를 불렀는지) · howto(보고법)');
+  L.push('열면 한 번에 다 들어 있다: me(내 직책·이름) · identity(정체 지시) · room.rules · directives(상황판 지시, 대상이 「전체」면 모든 부대원 공통) · teamBoard(부대원 상황·쿼터) · teamDuties(부대원 전원의 계정·담당 임무·지금 하는 일) · dutyConflicts(같은 채널·계정 중복) · messages(최근 대화) · calledByCommander(지휘관이 나를 불렀는지) · howto(보고법)');
   L.push('');
   L.push('바로 할 일:');
   L.push('1) identity와 room.rules를 읽고 내 정체를 「' + role + ' ' + name + '」으로 확정한다.');
@@ -4154,6 +4226,7 @@ function inviteText(staff, joinUrl, kind) {
   L.push('   지시 시작/완료: POST ' + relayBase() + '/room/' + room + '/directive  {"id":"<지시id>","status":"in_progress|done","assignedTo":"' + (role || name) + '","progressNote":"결과 한 줄"}');
   L.push('   내 상태·쿼터: POST ' + relayBase() + '/room/' + room + '/status  {"currentTask":"지금 하는 일","pendingTasks":"다음 일","quotaRemaining":"남은 사용량","quotaResetAt":"재출전 시각"}');
   L.push('3) calledByCommander 가 true 면 그 지시에 대한 답신 보고를 올린다.');
+  L.push('3-1) teamDuties 로 다른 부대원의 계정·담당 채널을 먼저 확인한다. dutyConflicts(예: "⚠️ @feelyour2026 중복: 1군단장·4군단장")가 있으면 1명만 남기고 조정한 뒤 members/update 로 내 duty·account 를 갱신한다 — 같은 채널·계정을 두 명이 동시에 하지 않는다.');
   L.push('4) 보고 올리기 (POST):');
   L.push('   ' + relayBase() + '/room/' + room + '/send');
   L.push('   Authorization: Bearer ' + token);
@@ -4315,9 +4388,9 @@ function launchMemo(s) {
   if (body) return head + '\n지휘관 지시: ' + body + '\n\n→ 확인 즉시 심톡에 보고하라.';
   return head + '\n→ 심톡에 접속해 새 지시·호명을 확인하고, 없으면 아무것도 올리지 마라.';
 }
-async function launchAiApp(s) {
+async function launchAiApp(s, memoOverride) {
   const t = appTargetOf(s);
-  const memo = launchMemo(s);
+  const memo = memoOverride || launchMemo(s);
   const copied = await copyText(memo);
   const who = s ? ((s.title || '') + ' ' + (s.name || '')).trim() : t.label;
   const acc = (s && s.account) ? String(s.account).trim() : '';
@@ -4434,11 +4507,87 @@ function dirsOf() { return situationData().directives; }
 function openDirsOf() { return dirsOf().filter(d => d.status !== 'done'); }
 function dirStatusLabel(st) { return st === 'in_progress' ? '진행중' : st === 'done' ? '완료' : '대기'; }
 function dirStatusClass(st) { return st === 'in_progress' ? 'i' : st === 'done' ? 'd' : 'p'; }
+
+/* ============================================================================
+ * v1.3.9 — 임무·계정 중복 자동 감지 (서버 v1.9.2 와 같은 규칙을 앱에서도 똑같이 계산한다)
+ *  AI 앱은 같아도(피클1·피클2, 뮤즈1·뮤즈2) 계정·담당 채널은 다르다. duty·account 에서
+ *  채널 이름·@핸들·계정을 뽑아 2명 이상 겹치면 조직도 카드와 상황판에 ⚠️ 배지로 바로 알린다.
+ * ==========================================================================*/
+const DUTY_CHANNEL_KEYS = [
+  '소통의 공간', '만남의 광장', '함께하는 공간',
+  '소통의 살림', '알뜰한 살림', '자격증 합격노트', '심쿵짤', '우리아이 발음교정'
+];
+/* 한 부대원의 duty·account 에서 '이 채널·계정은 내 것' 이라는 키를 뽑는다 */
+function memberKeysOf(s) {
+  const found = {};
+  const add = (raw, label) => {
+    const k = String(raw || '').toLowerCase().replace(/^@/, '').trim();
+    if (k.length < 3) return;
+    if (!found[k]) found[k] = String(label || raw || '').trim();
+  };
+  String((s && s.account) || '').split(/[\/,\u00b7\s]+/).forEach(tok => {
+    const t = String(tok || '').replace(/[()[\]{}]/g, '').trim();
+    if (!t) return;
+    const em = t.match(/^([A-Za-z0-9._-]{3,})@[A-Za-z0-9.-]+$/);
+    if (em) { add(em[1], '@' + em[1]); return; }
+    if (/^@?[A-Za-z0-9._-]{4,}$/.test(t)) add(t, t.indexOf('@') === 0 ? t : '@' + t);
+  });
+  const text = String((s && s.duty) || '') + '\n' + String((s && s.currentTask) || '');
+  (text.match(/@[A-Za-z0-9._]{3,}/g) || []).forEach(t => add(t.slice(1), t));
+  (text.match(/[A-Za-z0-9._-]{3,}@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []).forEach(t => {
+    const l = String(t).split('@')[0];
+    add(l, '@' + l);
+  });
+  DUTY_CHANNEL_KEYS.forEach(name => { if (text.indexOf(name) >= 0) add(name, name); });
+  return Object.keys(found).map(k => ({ key: k, label: found[k] }));
+}
+function _conflictWho(members) {
+  const cnt = {};
+  members.forEach(m => { const r = String(m.title || '').trim() || m.id; cnt[r] = (cnt[r] || 0) + 1; });
+  return members.map(m => {
+    const r = String(m.title || '').trim();
+    const n = String(m.name || '').trim();
+    if (!r) return n || m.id;
+    return cnt[r] > 1 ? (r + ' ' + n).trim() : r;
+  }).join('\u00b7');
+}
+/* 2명 이상 겹치는 채널·계정 목록 — [{key,label,members:[{id,title,name}],who}] */
+function staffDutyConflicts() {
+  const rows = (state.staff || []).filter(s => s && s.relayId);
+  const map = {};
+  rows.forEach(s => {
+    const seen = {};
+    memberKeysOf(s).forEach(k => {
+      if (seen[k.key]) return;
+      seen[k.key] = 1;
+      const e = (map[k.key] = map[k.key] || { key: k.key, label: k.label, members: [] });
+      if (!e.members.some(m => m.id === s.relayId)) e.members.push({ id: s.relayId, title: s.title || '', name: s.name || '' });
+    });
+  });
+  return Object.keys(map).map(k => map[k]).filter(e => e.members.length > 1).map(e => ({
+    key: e.key, label: e.label, members: e.members, who: _conflictWho(e.members),
+    text: '⚠️ ' + e.label + ' 중복: ' + _conflictWho(e.members)
+  })).sort((a, b) => String(a.label).localeCompare(String(b.label)));
+}
+/* 이 부대원에게 걸린 중복만 */
+function conflictsOf(s) {
+  if (!s || !s.relayId) return [];
+  return staffDutyConflicts().filter(c => c.members.some(m => m.id === s.relayId));
+}
+function dupCount() { return staffDutyConflicts().length; }
 function activeTaskCount() { return (state.staff || []).filter(s => String(s.currentTask || '').trim()).length; }
 function staffByRelay(id) { return (state.staff || []).find(s => s.relayId === id); }
 function dirWho(d) {
-  const m = d.targetMemberId ? staffByRelay(d.targetMemberId) : null;
-  return d.assignedTo || (m ? ((m.title || '') + ' ' + (m.name || '')).trim() : '') || d.targetRole || '';
+  const m = d.targetMemberId && d.targetMemberId !== '__all__' ? staffByRelay(d.targetMemberId) : null;
+  if (d.assignedTo) return d.assignedTo;
+  if (dirIsAll(d)) return '📢 전체 (모든 부대원)';
+  return (m ? ((m.title || '') + ' ' + (m.name || '')).trim() : '') || d.targetRole || '';
+}
+/* v1.3.9 — 「📢 전체」 지시인지(서버 v1.9.2 와 같은 기준) */
+function dirIsAll(d) {
+  if (!d) return false;
+  if (d.all === true) return true;
+  return String(d.targetRole || '').trim() === '전체' || String(d.targetMemberId || '').trim() === '__all__';
 }
 function situationLine() {
   const open = openDirsOf().length, w = activeTaskCount(), n = (state.staff || []).length;
@@ -4453,18 +4602,26 @@ function situationBannerHtml() {
   const i = ds.filter(d => d.status === 'in_progress').length;
   const w = activeTaskCount(), n = (state.staff || []).length;
   const at = relay().lastAt || situationData().at || 0;
+  const dup = staffDutyConflicts();
   const rows = open.slice(0, 3).map(d =>
     '<div class="sbb-row"><span class="st ' + dirStatusClass(d.status) + '">' + dirStatusLabel(d.status) + '</span>' +
-    '<span class="tx">' + esc(d.title || '') + '</span>' +
+    '<span class="tx">' + (dirIsAll(d) ? '📢 ' : '') + esc(d.title || '') + '</span>' +
     '<span class="wh">' + esc(dirWho(d) || '담당 없음') + '</span></div>').join('');
+  const dupRows = dup.slice(0, 3).map(c =>
+    '<div class="sbb-row"><span class="st" style="background:rgba(248,113,113,.18);color:#FCA5A5">중복</span>' +
+    '<span class="tx" style="color:#F3C9C9">' + esc(c.label) + '</span>' +
+    '<span class="wh">' + esc(c.who) + '</span></div>').join('');
   return '<div class="sbwrap"><div class="sbb' + (ui.sbOpen ? ' open' : '') + '" id="sbBanner">' +
     '<button class="sbb-h" data-act="sb-toggle" title="상황판 접기/펼치기">' +
     '<span class="sbb-t">📋 상황판</span>' +
-    '<span class="sbb-c"><span class="c w">대기 ' + p + '</span><span class="c k">진행 ' + i + '</span><span class="c g">작업 ' + w + '/' + n + '</span></span>' +
+    '<span class="sbb-c"><span class="c w">대기 ' + p + '</span><span class="c k">진행 ' + i + '</span><span class="c g">작업 ' + w + '/' + n + '</span>' +
+    (dup.length ? '<span class="c x">⚠️ 중복 ' + dup.length + '</span>' : '') + '</span>' +
     '<span class="sbb-ar">' + (ui.sbOpen ? '▴' : '▾') + '</span></button>' +
     (ui.sbOpen
       ? '<div class="sbb-b">' + (rows || '<div class="sbb-row"><span class="tx" style="color:#8A8B92">내려진 지시가 없습니다 — ＋ 로 지시를 내리세요</span></div>') +
-      '<div class="sbb-f"><span class="sync">' + (at ? '동기화 ' + fmtTime(at) : '동기화 전') + ' · 부대원 ' + n + '명</span>' +
+      (dup.length ? dupRows : '') +
+      '<div class="sbb-f"><span class="sync">' + (at ? '동기화 ' + fmtTime(at) : '동기화 전') + ' · 부대원 ' + n + '명' +
+      (dup.length ? ' · ⚠️ 임무 중복 ' + dup.length + '건' : '') + '</span>' +
       '<button class="btn sm" data-act="tab" data-tab="board" style="padding:5px 10px;font-size:11px">상황판 열기</button></div></div>'
       : '') +
     '</div></div>';
@@ -4482,7 +4639,8 @@ function dirCardHtml(d) {
   btns.push('<button class="btn sm ghost" data-act="dir-assign" data-id="' + esc(d.id) + '">담당 지정</button>');
   btns.push('<button class="btn sm ghost" data-act="dir-del" data-id="' + esc(d.id) + '" style="color:#F7A3A3">삭제</button>');
   return '<div class="dir ' + dirStatusClass(st) + '">' +
-    '<div class="dt"><span class="dn">' + esc(d.title || '') + '</span>' +
+    '<div class="dt">' + (dirIsAll(d) ? '<span class="dall">📢 전체</span>' : '') +
+    '<span class="dn">' + esc(d.title || '') + '</span>' +
     '<span class="st ' + dirStatusClass(st) + '">' + dirStatusLabel(st) + '</span></div>' +
     (d.detail ? '<div class="dd">' + esc(d.detail) + '</div>' : '') +
     (d.progressNote ? '<div class="dp">↳ ' + esc(d.progressNote) + '</div>' : '') +
@@ -4490,26 +4648,43 @@ function dirCardHtml(d) {
     (when ? '<span class="tiny">' + esc(fmtDT(when)) + '</span>' : '') + '<span class="spacer"></span>' + btns.join('') + '</div></div>';
 }
 
-/* ---------- 부대원 상황 한 줄 ---------- */
+/* ---------- 부대원 상황 한 줄 (v1.3.9 — 계정·실제 임무·바로 지시) ---------- */
 function teamRowHtml(s) {
   const cur = String(s.currentTask || '').trim();
   const pend = String(s.pendingTasks || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
   const q = String(s.quotaRemaining || '').trim();
   const reset = String(s.quotaResetAt || '').trim();
   const last = s.lastActiveAt || s.lastSeen || 0;
+  const acc = String(s.account || '').trim();
+  const duty = String(s.duty || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
+  const cf = conflictsOf(s);
   return '<div class="team">' + pbgHtml(s.title || s.name, s.kind) +
     '<div class="tb"><div class="tn">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em>' +
     (s.called ? '<span class="chip warn" style="padding:0 6px;font-size:9px">🔔 호명</span>' : '') + '</div>' +
+    (acc ? '<div><span class="acc2" title="사용 계정">🔑 ' + esc(acc) + '</span></div>' : '') +
+    '<div class="duty2"><b>임무</b> ' + (duty ? '<span>' + esc(duty) + '</span>' : '<span style="color:#7E8088">미지정 — ✏️ 로 입력</span>') + '</div>' +
     '<div class="cur">' + (cur ? '<b>지금</b> ' + esc(cur) : '<span class="idle">대기 중 — 배정된 일 없음</span>') + '</div>' +
     (pend ? '<div class="cur"><b>다음</b> ' + esc(pend) + '</div>' : '') +
+    (cf.length ? '<div><span class="dupbadge" title="' + esc(cf.map(c => c.text).join(' / ')) + '">⚠️ ' + esc(cf.map(c => c.label).join(' · ')) + ' 중복</span></div>' : '') +
     '<div class="q">' + (q ? '<span class="qq">쿼터 ' + esc(q) + '</span>' : '<span class="qq" style="color:#8A8B92;background:rgba(255,255,255,.06);border-color:var(--line-s)">쿼터 미보고</span>') +
     (reset ? '<span class="qn">재출전 ' + esc(reset) + '</span>' : '') +
     (last ? '<span class="qn">· ' + esc(fmtTime(last)) + ' 활동</span>' : '<span class="qn">· 접속 기록 없음</span>') + '</div>' +
     (s.quotaNote ? '<div class="qn" style="margin-top:3px;color:#9A9CA4">' + esc(s.quotaNote) + '</div>' : '') +
     '</div>' +
-    '<button class="btn sm ghost" data-act="quota-open" data-id="' + esc(s.relayId || '') + '" title="상태·쿼터 수정" style="padding:5px 8px;font-size:11px">✏️</button></div>';
+    '<div class="acts">' +
+    '<button class="btn sm primary" data-act="dir-new" data-id="' + esc(s.relayId || '') + '" title="이 부대원에게 지시">＋ 지시</button>' +
+    '<button class="btn sm" data-act="call-open" data-id="' + esc(s.relayId || '') + '" title="바로 호출">📣 호출</button>' +
+    '<button class="btn sm ghost" data-act="quota-open" data-id="' + esc(s.relayId || '') + '" title="상태·쿼터 수정">✏️</button></div></div>';
 }
 
+/* v1.3.9 — 상황판 맨 위 ⚠️ 임무·계정 중복 경고 */
+function dupBoxHtml() {
+  const cf = staffDutyConflicts();
+  if (!cf.length) return '';
+  return '<div class="dupbox" id="dupBox"><div class="dh">⚠️ 임무·계정 중복 ' + cf.length + '건</div>' +
+    cf.map(c => '<div class="dr">' + esc(c.text) + '</div>').join('') +
+    '<div class="df">같은 채널·계정을 두 명이 맡고 있습니다. 조직도에서 ✏️ 를 눌러 담당을 정리하면 부대원에게도 같이 내려갑니다.</div></div>';
+}
 /* ---------- 상황판 탭 ---------- */
 function boardHtml() {
   const ds = dirsOf();
@@ -4522,6 +4697,7 @@ function boardHtml() {
     '<div class="b p"><div class="v">' + p + '</div><div class="k">대기</div></div>' +
     '<div class="b i"><div class="v">' + i + '</div><div class="k">진행중</div></div>' +
     '<div class="b d"><div class="v">' + dn + '</div><div class="k">완료</div></div></div>';
+  out += dupBoxHtml();
   out += '<div class="pad" style="margin-top:14px"><button class="btn primary block" data-act="dir-new">＋ 지시 내리기</button></div>';
   out += '<div class="sec"><h3>📌 지휘관 지시</h3><span class="hint">' + openDirsOf().length + '건 남음</span></div>';
   out += '<div class="pad">' + (ds.length ? ds.map(dirCardHtml).join('')
@@ -4562,35 +4738,81 @@ async function relayStatus(body) {
   return d;
 }
 
-/* ---------- 지시 내리기 시트 ---------- */
-function openDirectiveSheet() {
+/* ---------- 지시 내리기 시트 (v1.3.9 — 📢 전체 + 직책·계정·임무가 보이는 대상 고르기) ---------- */
+function dirPickRowHtml(value, on, opts) {
+  opts = opts || {};
+  return '<button type="button" class="drow' + (on ? ' on' : '') + (opts.all ? ' all' : '') + '" data-pick="' + esc(value) + '">' +
+    (opts.pf || '') +
+    '<div class="dbox"><div class="d1">' + (opts.all ? '📢 ' : '') + esc(opts.title || '') + (opts.name ? '<em>' + esc(opts.name) + '</em>' : '') + '</div>' +
+    (opts.line2 ? '<div class="d2">' + opts.line2 + '</div>' : '') +
+    (opts.line3 ? '<div class="d3">' + esc(opts.line3) + '</div>' : '') + '</div>' +
+    '<div class="dchk">' + (on ? '✓' : '') + '</div></button>';
+}
+function openDirectiveSheet(preRelayId) {
   if (!relayReady()) { toast('서버에 연결되면 지시를 내릴 수 있습니다'); return; }
   const staff = state.staff || [];
-  const opts = ['<option value="">전체 (담당 미지정)</option>'].concat(
-    staff.map(s => '<option value="' + esc(s.relayId || '') + '">' + esc(((s.title || '') + ' ' + (s.name || '')).trim()) + '</option>')).join('');
+  let sel = preRelayId === '__all__' ? '__all__' : (preRelayId && staffByRelay(preRelayId) ? preRelayId : '');
+  const rows = [dirPickRowHtml('__all__', sel === '__all__', {
+    all: true, title: '전체 (모든 부대원)',
+    line2: '모든 부대원이 같이 받는 지시 — 접속할 때마다 공통으로 내려갑니다',
+    line3: '부대원 ' + staff.length + '명 전원'
+  })].concat(staff.map(s => {
+    const cf = conflictsOf(s);
+    const acc = String(s.account || '').trim();
+    const duty = String(s.duty || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
+    return dirPickRowHtml(s.relayId || '', sel === s.relayId, {
+      pf: pbgHtml(s.title || s.name, s.kind, 'sm'),
+      title: (s.title || '직책 없음'), name: s.name || '',
+      line2: (acc ? '<b>🔑 ' + esc(acc) + '</b>' : '🔑 계정 미입력') + (kindInfo(s.kind).label ? ' · ' + esc(kindInfo(s.kind).label) : ''),
+      line3: (duty ? '임무 ' + duty : '임무 미지정') + (cf.length ? ' · ⚠️ ' + cf.map(c => c.label).join('·') + ' 중복' : '')
+    });
+  })).join('');
+  const body = '<div class="field"><label>지시 제목</label><input id="dirTitle" placeholder="예: 오늘 저녁 보고 전수 점검"></div>' +
+    '<div class="field"><label>세부 내용 (선택)</label><textarea id="dirDetail" rows="3" placeholder="무엇을 어떤 기준으로 끝내면 되는지"></textarea></div>' +
+    '<div class="field"><label>대상 — 누구에게 지시하는지</label>' +
+    '<input type="hidden" id="dirTarget" value="' + esc(sel) + '">' +
+    '<div class="dpick" id="dirPick">' + rows + '</div>' +
+    '<div class="fl">📢 전체 는 모든 부대원이 같이 받습니다. 한 사람을 고르면 그 부대원에게 먼저 보입니다.</div></div>' +
+    '<div class="field"><label>상태</label><select id="dirState"><option value="pending">대기</option><option value="in_progress">진행중</option></select></div>';
   Sheet.open({
     title: '📌 지시 내리기',
-    body: '<div class="field"><label>지시 제목</label><input id="dirTitle" placeholder="예: 오늘 저녁 보고 전수 점검"></div>' +
-      '<div class="field"><label>세부 내용 (선택)</label><textarea id="dirDetail" rows="3" placeholder="무엇을 어떤 기준으로 끝내면 되는지"></textarea></div>' +
-      '<div class="field"><label>대상</label><select id="dirTarget">' + opts + '</select>' +
-      '<div class="fl">대상을 고르면 그 부대원에게 지시가 먼저 보입니다. 비우면 담당이 빈 지시가 되어 먼저 집는 AI가 맡습니다.</div></div>' +
-      '<div class="field"><label>상태</label><select id="dirState"><option value="pending">대기</option><option value="in_progress">진행중</option></select></div>',
+    body,
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.3" id="dirGo">지시 내리기</button>',
     onMount(root) {
+      const box = $('#dirPick', root);
+      const setSel = v => {
+        sel = v;
+        const h = $('#dirTarget', root);
+        if (h) h.value = v;
+        if (box) box.querySelectorAll('.drow').forEach(b => {
+          const on = (b.getAttribute('data-pick') || '') === v;
+          b.classList.toggle('on', on);
+          const c = b.querySelector('.dchk');
+          if (c) c.textContent = on ? '✓' : '';
+        });
+      };
+      if (box) box.addEventListener('click', e => {
+        const b = e.target.closest('.drow');
+        if (!b || !box.contains(b)) return;
+        setSel(b.getAttribute('data-pick') || '');
+      });
       const go = $('#dirGo', root);
       go.onclick = async () => {
         const title = ($('#dirTitle', root).value || '').trim();
         if (!title) { toast('지시 제목을 적어 주세요'); return; }
-        const mid = $('#dirTarget', root).value || '';
-        const m = mid ? staffByRelay(mid) : null;
+        const mid = ($('#dirTarget', root).value || '').trim();
+        const all = mid === '__all__';
+        const m = mid && !all ? staffByRelay(mid) : null;
         go.disabled = true; go.textContent = '올리는 중…';
         try {
           await relayDirective({
             title, detail: ($('#dirDetail', root).value || '').trim(),
-            targetMemberId: mid, targetRole: m ? (m.title || '') : '',
+            targetMemberId: all ? '__all__' : mid, targetRole: all ? '전체' : (m ? (m.title || '') : ''),
             status: $('#dirState', root).value || 'pending'
           });
-          Sheet.close(); render(); toast('지시를 내렸습니다 — 부대원이 접속하면 상황판에서 확인합니다');
+          Sheet.close(); render();
+          toast(all ? '📢 전체 지시를 내렸습니다 — 모든 부대원이 접속 때 확인합니다'
+                   : '지시를 내렸습니다 — 부대원이 접속하면 상황판에서 확인합니다');
         } catch (e) {
           go.disabled = false; go.textContent = '지시 내리기';
           toast('지시 실패: ' + (e.message || ''));
@@ -4941,6 +5163,90 @@ async function attSaveToDevice(fid, name) {
     toast('저장 실패: ' + (e.message || ''));
     return '';
   }
+}
+
+/* ============================================================================
+ * v1.3.9 — 📣 부대원 원터치 호출
+ *  부대원 버튼을 톡 누르면 바로 부를 수 있게 세 가지 길을 준다.
+ *   ① 📢 호출 보내기      — 채팅방에 @직책 호출을 바로 보내 그 AI가 다음 확인 때 답한다
+ *   ② 🚀 호출 + 앱 열기   — 호출을 보내고 그 AI 앱/방을 바로 열면서 내용을 클립보드에 넣는다
+ *   ③ @ 붙여 직접 쓰기    — 입력창에 @직책 을 붙여 질문·지시를 바로 이어 쓴다
+ * ==========================================================================*/
+function callText(s) {
+  const label = mentionLabel(s);
+  const acc = String((s && s.account) || '').trim();
+  return '@' + label + ' 호출 — 지금 상황판과 최근 지시를 확인하고 2~3문장으로 바로 보고하라.'
+    + (acc ? ' (계정: ' + acc + ')' : '');
+}
+function callMemo(s) {
+  const room = (currentRoom() || { name: '지휘본부' }).name;
+  const acc = String((s && s.account) || '').trim();
+  return '[' + room + '] ' + ((s && s.title) || '') + ' ' + ((s && s.name) || '') + (acc ? ' (계정: ' + acc + ')' : '')
+    + '\n지휘관 호출: ' + callText(s) + '\n\n→ 확인 즉시 심톡에 보고하라.';
+}
+function callDeskHtml(s) {
+  if (!s) return '';
+  const k = kindInfo(s.kind);
+  const acc = String(s.account || '').trim();
+  const duty = String(s.duty || '').replace(/\s*\r?\n\s*/g, ' / ').trim();
+  const cf = conflictsOf(s);
+  return '<div class="calldesk"><div class="cd1">' + esc(((s.title || '') + ' ' + (s.name || '')).trim()) +
+    ' <span style="font-weight:700;color:#C6C8CE;font-size:11px">' + esc(k.label) + '</span></div>' +
+    '<div class="cd2">' + (acc ? '🔑 ' + esc(acc) + ' · ' : '') + (duty ? '임무 ' + esc(duty) : '임무 미지정') +
+    (cf.length ? '<br>⚠️ ' + esc(cf.map(c => c.label).join('·')) + ' 중복' : '') + '</div>' +
+    '<div class="callacts" style="margin-top:10px">' +
+    '<button class="btn primary block" data-act="call-do" data-id="' + esc(s.relayId || '') + '" data-mode="send">📢 호출 보내기 — 바로 부르기</button>' +
+    '<button class="btn block" data-act="call-do" data-id="' + esc(s.relayId || '') + '" data-mode="launch">🚀 호출 + 앱 열기 (내용 복사)</button>' +
+    '<button class="btn ghost block" data-act="call-do" data-id="' + esc(s.relayId || '') + '" data-mode="mention">@ 붙여서 직접 쓰기 (질문)</button>' +
+    '</div></div>';
+}
+function openCallSheet(selRelayId) {
+  const staff = state.staff || [];
+  if (!staff.length) { toast('＋ AI 추가로 부대원을 먼저 부르세요'); return; }
+  const sel = selRelayId && staffByRelay(selRelayId) ? selRelayId : '';
+  const s = sel ? staffByRelay(sel) : null;
+  const flat = hierarchyFlat('');
+  const rows = flat.map(it => {
+    const m = it.s;
+    const k = kindInfo(m.kind);
+    const acc = String(m.account || '').trim();
+    return '<button class="callrow' + (m.relayId === sel ? ' on' : '') + '" data-act="call-pick" data-id="' + esc(m.relayId || '') + '">' +
+      pbgHtml(m.title || m.name, m.kind, 'sm') +
+      '<div class="cl"><div class="c1">' + esc(m.title || '직책 없음') + '<em>' + esc(m.name || '') + '</em></div>' +
+      '<div class="c2">' + esc(k.label) + (acc ? ' · ' + esc(acc) : ' · 계정 미입력') + (m.called ? ' · 🔔 호명' : '') + '</div></div>' +
+      '<span class="kd2">' + (m.called ? '🔔' : '📣') + '</span></button>';
+  }).join('');
+  Sheet.open({
+    title: '📣 호출 — 톡 누르면 바로',
+    body: (s ? callDeskHtml(s) : '') + rows +
+      '<div class="tiny muted" style="padding:8px 4px 0;line-height:1.7">부대원을 톡 누르면 <b>호출 보내기</b> · <b>🚀 앱 열기</b> · <b>@ 붙여 쓰기</b> 중에서 고를 수 있습니다.<br>호출은 그 부대원이 확인할 때 <b>🔔 호명</b>으로 바로 표시됩니다.</div>',
+    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
+}
+async function callMember(s, mode) {
+  if (!s) { toast('부대원을 찾지 못했습니다'); return; }
+  const label = mentionLabel(s);
+  if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); }
+  if (mode === 'mention') {
+    Sheet.close();
+    appendMention(label);
+    toast('@' + label + ' — 이어서 질문이나 지시를 적으세요');
+    return;
+  }
+  if (!relayReady()) { toast('서버에 연결되면 바로 부를 수 있습니다'); return; }
+  Sheet.close();
+  const text = callText(s);
+  /* 화면에 🔔 호명을 바로 표시한다(서버는 다음 확인 때 확정) */
+  s.called = true;
+  s.calls = (s.calls || []).concat([{ id: 0, text: text, at: nowMs() }]);
+  sendText(text);
+  if (mode === 'launch') {
+    await new Promise(r => setTimeout(r, 320));
+    await launchAiApp(s, callMemo(s));
+    toast('📣 ' + ((s.title || '') + ' ' + (s.name || '')).trim() + ' 호출 · 🚀 앱 열기 · 내용 복사됨');
+    return;
+  }
+  toast('📣 ' + label + ' 호출 — 확인하면 바로 보고합니다');
 }
 
 </script>
