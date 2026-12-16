@@ -4201,6 +4201,7 @@ async function attSaveToDevice(fid, name) {
     const bridge = (window.CommandTalkFile && typeof window.CommandTalkFile.saveBase64 === 'function') ? window.CommandTalkFile : null;
     if (bridge) {
       const path = bridge.saveBase64(safe, d.b64, d.mime || 'application/octet-stream');
+      if (!path) throw new Error('기기에 저장하지 못했습니다(저장 공간·권한 확인)');
       toast('저장됨 — ' + path);
       return path;
     }
