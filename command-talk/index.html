@@ -1920,8 +1920,7 @@ function renderTop() {
     const ap = (function () { try { return v14State().approvalsPending || 0; } catch (e) { return 0; } })();
     t.innerHTML = '<div class="tb-main"><div class="tb-title">' + esc(room.name) + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
-      '<button class="tb-btn tbbtn" data-act="v14-all" title="전체 메뉴">⋯' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
-      '<button class="tb-btn" data-act="v14-drawer" title="방 메뉴">☰</button>' +
+      '<button class="tb-btn tbbtn" data-act="v14-drawer" title="방 메뉴(서랍)">☰' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
       '<button class="tb-btn" data-act="tab" data-tab="org" title="조직도">' + ICON.org + '</button>' +
       gear + lock;
   } else if (ui.tab === 'board') {
@@ -5572,7 +5571,7 @@ function openDrawer() {
   const body =
     '<div class="dw-prof"><div class="av">심</div><div style="flex:1;min-width:0"><div class="nm">' + esc(room.name) + '</div>' +
     '<div class="sb">사람·AI ' + v14MemberText() + ' · 지휘관 심상국</div></div>' +
-    '<button class="btn sm ghost" data-act="all-open" style="padding:7px 10px;font-size:11.5px">전체</button></div>' +
+    '<button class="btn sm ghost" data-act="v14-all" style="padding:7px 10px;font-size:11.5px">전체</button></div>' +
     '<div class="dw-toggle"><div class="tx"><div class="t">🧠 뇌 공유</div><div class="s">부대원이 전군 상황·서로의 보고를 함께 본다</div></div>' +
     '<button class="sw' + (v.brainShare ? ' on' : '') + '" data-act="v14-brain" aria-label="뇌 공유"></button></div>' +
     '<button class="dw-live" data-act="v14-work" style="width:100%;background:none;text-align:left">' +
