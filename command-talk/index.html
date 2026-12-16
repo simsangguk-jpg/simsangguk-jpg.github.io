@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-/* ===== 심톡 v1.3.7 — 카톡식 「여기까지 읽으셨습니다」 읽음 구분선 (완전 블랙 · 카카오톡 다크 테마) =====
+/* ===== 심톡 v1.3.8 — 말풍선 속 URL 자동 링크 · 반응 안내 토스트 제거 (완전 블랙 · 카카오톡 다크 테마) =====
    v1.3.5 의 답장 잘림 수정 · 우→좌 드래그 답장 · 내 글 수정/삭제는 그대로 둔다.
    여백 기준: 4 · 8 · 12 · 16 · 20 · 24px (v1.3.4 기준 그대로)
    화면 좌우 기준선 16px · 카드 안쪽 14~16px · 헤더/배너/입력줄은 위아래 숨통을 넓힌다. */
@@ -178,6 +178,14 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .bubble .mn.all{color:#FACC15;background:rgba(250,204,21,.13)}
 .msg.me .bubble .mn{color:#0B57D0;background:rgba(11,87,208,.10)}
 .msg.me .bubble .mn.all{color:#0B57D0;background:rgba(11,87,208,.14)}
+/* v1.3.8 — 말풍선·답장 인용 속 URL 링크. 긴 주소도 말풍선 안에서 줄바꿈되어 넘치지 않는다 */
+.bubble .msg-link{color:#7DD3FC;text-decoration:underline;text-decoration-thickness:1.2px;text-underline-offset:2px;
+  font-weight:700;overflow-wrap:anywhere;word-break:break-word;cursor:pointer}
+.bubble .msg-link:active{opacity:.6}
+.msg.me .bubble .msg-link{color:#0B4EA2;text-decoration-color:rgba(11,78,162,.6)}
+.quote .qt .msg-link{color:#9BDCFF;text-decoration:underline;text-underline-offset:1px;font-weight:700}
+.msg.me .quote .qt .msg-link{color:#0B4EA2;text-decoration-color:rgba(11,78,162,.55)}
+.quote{cursor:pointer}
 /* 시간·안읽음 숫자: 말풍선 바깥 아래쪽, 숫자는 시간 바로 위 */
 .linerow{display:flex;align-items:flex-end;gap:6px;max-width:100%;min-width:0}
 .msg.me .linerow{flex-direction:row-reverse}
@@ -1793,8 +1801,32 @@ function mentionTargets() {
   return set;
 }
 const MENTION_RE = /@([0-9A-Za-z가-힣_]{1,20})/g;
-function richText(text, mine) {
-  const raw = String(text == null ? '' : text);
+/* ================= v1.3.8 · 채팅 속 URL 자동 링크 =================
+   지휘관 지시 — "심톡에서 확인되는 글들도 바로 유튜브나 블로그글 등 사이트 주소에 바로 접속도 가능하도록 해줘".
+   · http:// · https:// 주소만 <a class="msg-link" target="_blank" rel="noopener noreferrer"> 로 바꾼다(javascript: 등은 애초에 걸리지 않는다).
+   · 주소 뒤에 붙은 문장부호(. , ! ? ) …)는 링크에서 떼고 글자로 남긴다.
+   · 잘린 미리보기(… 로 끝남)는 주소 전체가 아니므로 링크하지 않는다.
+   · 모든 조각은 esc() 를 거친 뒤 이어 붙인다(XSS 없음). */
+const URL_RE = /https?:\/\/[^\s<>"'`]+/gi;
+function splitUrlTrail(tok) {
+  let url = String(tok || ''), trail = '';
+  while (url.length) {
+    const ch = url.charAt(url.length - 1);
+    if (!/[.,!?:;~)\]}>…。]/.test(ch)) break;
+    if (ch === ')' && (url.match(/\(/g) || []).length >= (url.match(/\)/g) || []).length) break;
+    if (ch === ']' && (url.match(/\[/g) || []).length >= (url.match(/\]/g) || []).length) break;
+    if (ch === '}' && (url.match(/\{/g) || []).length >= (url.match(/}/g) || []).length) break;
+    trail = ch + trail;
+    url = url.slice(0, -1);
+  }
+  return { url: url, trail: trail };
+}
+function urlAnchorHtml(cut) {
+  if (!cut || !cut.url || cut.url.length <= 7 || cut.trail.indexOf('…') >= 0) return '';
+  return '<a class="msg-link" href="' + esc(cut.url) + '" target="_blank" rel="noopener noreferrer">' + esc(cut.url) + '</a>' + esc(cut.trail);
+}
+/* URL 이 없는 글자 조각 — @멘션 강조(기존 richText 본문) */
+function mentionEsc(raw, mine) {
   const targets = mentionTargets();
   const lower = {};
   Object.keys(targets).forEach(k => { lower[k.toLowerCase()] = k; });
@@ -1808,6 +1840,31 @@ function richText(text, mine) {
     last = m.index + m[0].length;
   }
   out += esc(raw.slice(last));
+  return out;
+}
+/* URL 만 링크로 (닉네임·멘션 강조 없이 — 답장 인용 미리보기 등) */
+function linkifyEsc(raw) {
+  raw = String(raw == null ? '' : raw);
+  let out = '', last = 0, m;
+  URL_RE.lastIndex = 0;
+  while ((m = URL_RE.exec(raw))) {
+    out += esc(raw.slice(last, m.index));
+    out += urlAnchorHtml(splitUrlTrail(m[0])) || esc(m[0]);
+    last = m.index + m[0].length;
+  }
+  out += esc(raw.slice(last));
+  return out;
+}
+function richText(text, mine) {
+  const raw = String(text == null ? '' : text);
+  let out = '', last = 0, m;
+  URL_RE.lastIndex = 0;
+  while ((m = URL_RE.exec(raw))) {
+    out += mentionEsc(raw.slice(last, m.index), mine);
+    out += urlAnchorHtml(splitUrlTrail(m[0])) || esc(m[0]);
+    last = m.index + m[0].length;
+  }
+  out += mentionEsc(raw.slice(last), mine);
   return out;
 }
 /* ---------- v1.3.2 · 카톡 소형 프로필 (#62825) ----------
@@ -1865,9 +1922,11 @@ function simBadgeHtml(cls) {
 /* 답장 인용 블록 — 누르면 원문으로 이동해 잠깐 강조한다 */
 function quoteHtml(q) {
   if (!q) return '';
-  return '<button class="quote" data-act="jump" data-mid="' + esc(String(q.id || '')) + '" title="원문 보기">' +
+  /* v1.3.8 — 인용 미리보기 안의 URL 도 링크로(링크를 누르면 원문 이동 대신 그 주소를 연다).
+     <a> 가 버튼 안에 들어가지 않도록 div(role=button)로 바꾼다 — 클릭·원문 이동은 여전히 data-act="jump". */
+  return '<div class="quote" data-act="jump" data-mid="' + esc(String(q.id || '')) + '" role="button" tabindex="0" title="원문 보기">' +
     '<span class="qa">' + esc(q.author || '원문') + '</span>' +
-    '<span class="qt">' + esc(excerpt(q.preview || '', 70)) + '</span></button>';
+    '<span class="qt">' + linkifyEsc(excerpt(q.preview || '', 70)) + '</span></div>';
 }
 /* 
  * 말풍선마다 자기 메시지 id 를 달아 둔다 — 드래그 답장·원문 이동이 이 id 로 찾는다.
@@ -2216,11 +2275,11 @@ async function reactToMsg(mid, emoji) {
   if (!m) { toast('원문을 찾지 못했습니다'); return; }
   if (!relayReady()) { toast('서버에 연결되면 반응을 남길 수 있습니다'); return; }
   try {
-    const d = await relayReactMsg(mid, emoji);
+    await relayReactMsg(mid, emoji);
     try { Sheet.close(); } catch (e) { }
+    /* v1.3.8 — 지휘관 지시: 반응을 남겼다는 안내 메시지는 띄우지 않는다.
+       카톡처럼 말풍선 아래 칩만 조용히 바뀐다(실패·네트워크 오류 때만 아래 catch 에서 알린다). */
     render();
-    const on = !!(d && d.mine);
-    toast(on ? emoji + ' 반응을 남겼습니다' : '반응을 해제했습니다');
   } catch (e) {
     toast('반응 실패: ' + (e.message || '서버 연결을 확인해 주세요'));
   }
@@ -2311,7 +2370,8 @@ function bindSwipe() {
     if (ui.locked || ui.tab !== 'chat') return;
     const el = e.target && e.target.closest ? e.target.closest('#msgs .msg') : null;
     if (!el) return;
-    if (e.target.closest('button.quote') || e.target.closest('button.rbtn') || e.target.closest('button.midx') || e.target.closest('button.rx')) return;
+    /* v1.3.8 — URL 링크·답장 인용은 끌기/길게 누르기(메뉴)를 시작하지 않는다 — 탭하면 바로 열린다 */
+    if (e.target.closest('.quote') || e.target.closest('a.msg-link') || e.target.closest('button.rbtn') || e.target.closest('button.midx') || e.target.closest('button.rx')) return;
     const mid = el.getAttribute('data-mid');
     if (!mid) return;
     swipeSt = { el, mid, x: e.clientX, y: e.clientY, dx: 0, on: false, moved: false, dead: false, lp: null };
@@ -3068,7 +3128,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.7 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.8 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -3121,6 +3181,22 @@ function openSensitiveGate(text, hits) {
 
 /* ================= actions ================= */
 function onAct(e) {
+  /* v1.3.8 — 말풍선·답장 인용 안 URL 링크는 메뉴·원문 이동에 가로채이지 않고 그대로 열린다.
+     APK 에서는 CommandTalkLaunch.openUrl 로 기기의 브라우저/앱에 바로 넘기고, 웹에서는 target="_blank" 가 그대로 동작한다. */
+  try {
+    const a = e.target && e.target.closest ? e.target.closest('a.msg-link') : null;
+    if (a) {
+      ui.lastAct = Date.now();
+      const href = a.getAttribute('href') || '';
+      if (window.CommandTalkLaunch && typeof window.CommandTalkLaunch.openUrl === 'function') {
+        e.preventDefault();
+        let opened = false;
+        try { opened = !!(JSON.parse(window.CommandTalkLaunch.openUrl(href) || '{}').ok); } catch (err) { opened = false; }
+        if (!opened) { try { window.open(href, '_blank'); } catch (err) { } }
+      }
+      return;
+    }
+  } catch (err) { }
   const el = e.target.closest('[data-act]');
   ui.lastAct = Date.now();
   if (!el) return;
