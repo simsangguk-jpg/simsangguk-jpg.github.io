@@ -1,1 +1,1 @@
-sg_footer_15.js?v=41
+<div style="padding-bottom: 0.8em;"><img style="width: 100%; height: auto;" src="https://simsangguk-jpg.github.io/tistory-assets/t239-test-20261215.jpg" alt="사람이 하던 심부름을 AI에게 맡겨 본 결과: 응답 시간과 과제별 성공 여부를 비교한 도표" /></div>
