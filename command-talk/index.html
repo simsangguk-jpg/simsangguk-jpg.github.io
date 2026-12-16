@@ -855,6 +855,93 @@ html.v14-eye body{background:var(--bg)}
 html.v14-eye .topbar{background:rgba(27,23,18,.98);border-bottom-color:rgba(255,238,214,.09)}
 html.v14-eye .tabbar{background:#201B15;border-top-color:rgba(255,238,214,.09)}
 html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),rgba(233,201,106,.08));border-color:rgba(233,201,106,.34);color:#F0DCA0}
+/* ===== v1.4.1 — 상황판 폴더(📁 실시 / 📁 완료) · ✅ 일일 체크 ===== */
+.bviewtabs{display:flex;gap:8px;padding:12px var(--pad-x) 0}
+.bviewtabs .bvt{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);color:#C6C8CE;font-size:12.5px;font-weight:800;white-space:nowrap;min-width:0}
+.bviewtabs .bvt.on{background:rgba(254,229,0,.13);border-color:rgba(254,229,0,.48);color:#FFEE8A}
+.bviewtabs .bvt .vb{font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:#E6E7EA}
+.bviewtabs .bvt.on .vb{background:rgba(254,229,0,.2);color:#FFEE8A}
+/* 지시 폴더 */
+.dfolder{margin-bottom:10px;border-radius:15px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.dfolder.on{border-color:rgba(254,229,0,.26)}
+.dfolder .dfh{display:flex;align-items:center;gap:8px;width:100%;padding:12px 13px;text-align:left}
+.dfolder .dfi{font-size:16px;flex:0 0 auto}
+.dfolder .dfl{font-size:13.5px;font-weight:900;color:#F0F0F2;flex:0 0 auto}
+.dfolder.done .dfl{color:#B7C2D0}
+.dfolder .dfb{min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(254,229,0,.16);color:#FFEE8A;
+  font-size:11.5px;font-weight:900;text-align:center;flex:0 0 auto}
+.dfolder.done .dfb{background:rgba(74,222,128,.16);color:#8BE8B4}
+.dfolder .dfs{flex:1;min-width:0;font-size:10px;color:#8A8B92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dfolder .dfa{flex:0 0 auto;font-size:11px;color:#9A9CA4}
+.dfolder .dfb2{padding:10px 11px 11px;border-top:1px solid var(--line)}
+.dfolder .dfb2 .dir:last-child{margin-bottom:0}
+.dfolder .dfempty{padding:14px 6px;text-align:center;color:#7E8088;font-size:11.5px;line-height:1.65;word-break:keep-all}
+/* 채팅 상단 일일 체크 바로가기 */
+.dstrip{display:flex;align-items:center;gap:7px;width:100%;margin-top:8px;padding:8px 12px;border-radius:12px;
+  background:rgba(254,229,0,.08);border:1px solid rgba(254,229,0,.22);color:#FFEE8A;font-size:11.5px;font-weight:800;text-align:left}
+.dstrip:active{background:rgba(254,229,0,.14)}
+.dstrip .ds-i{flex:0 0 auto;font-size:13px}
+.dstrip .ds-t{flex:0 0 auto;white-space:nowrap}
+.dstrip .ds-n{flex:0 0 auto;font-size:11px;color:#D8C98A;white-space:nowrap}
+.dstrip .ds-n b{color:#FFFFFF;font-weight:900}
+.dstrip .ds-bar{flex:1;min-width:30px;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;display:block}
+.dstrip .ds-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4ADE80,#FEE500)}
+.dstrip .ds-p{flex:0 0 auto;font-size:10.5px;color:#FFEE8A;white-space:nowrap}
+.dstrip .ds-ar{flex:0 0 auto;color:#8A8B92;font-size:12px}
+/* 일일 체크 탭 */
+.dtools{display:flex;gap:8px;padding:12px var(--pad-x) 0;flex-wrap:wrap}
+.dtools .btn{flex:0 0 auto;padding:9px 11px;font-size:11.5px}
+.dcard{margin:12px var(--pad-x) 0;padding:14px 15px;border-radius:16px;
+  background:linear-gradient(150deg,rgba(254,229,0,.12),var(--card) 62%);border:1px solid rgba(254,229,0,.26)}
+.dcard .dt1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dcard .dd{font-size:12px;font-weight:800;color:#C6C8CE;letter-spacing:.01em}
+.dcard .dp{font-size:22px;font-weight:900;color:#FFEE8A;line-height:1}
+.dbar{height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.dbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4ADE80,#FEE500);transition:width .25s}
+.dbar.sm{height:6px;margin-top:8px}
+.dsum{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11px;color:#B7B9C0}
+.dsum b{color:#F2F2F4;font-weight:900}
+.dtiny{font-size:10.5px;color:#8A8B92;margin-top:8px;line-height:1.55}
+.dmem{margin:10px var(--pad-x) 0;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dmem.all{border-color:rgba(74,222,128,.35);background:linear-gradient(160deg,rgba(74,222,128,.08),var(--card) 55%)}
+.dmem .dmh{display:flex;align-items:center;gap:9px}
+.dmem .dmc{flex:1;min-width:0}
+.dmem .dmn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;font-weight:900;color:#F0F0F2;word-break:keep-all}
+.dmem .dmn em{font-style:normal;font-size:11px;font-weight:600;color:#9A9CA4}
+.dmem .dms{font-size:11px;color:#B7B9C0;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmem .dms b{color:#FFEE8A;font-weight:900}
+.dmem .dallbadge{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:999px;
+  background:rgba(74,222,128,.16);color:#8BE8B4;border:1px solid rgba(74,222,128,.3)}
+.dtasks{margin-top:8px;display:flex;flex-direction:column}
+.dtask{display:flex;align-items:center;gap:9px;padding:6px 0;min-height:54px;border-top:1px solid var(--line)}
+.dtask:first-child{border-top:0}
+.dchk{flex:0 0 auto;width:44px;height:44px;border-radius:13px;border:2px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:19px;font-weight:900;color:#141400;line-height:1}
+.dchk:active{transform:scale(.94)}
+.dchk.on{background:var(--kakao);border-color:var(--kakao);box-shadow:0 2px 0 #9d8c00;color:#141400}
+.dchk .plus{color:#9A9CA4;font-size:18px;font-weight:700}
+.dtask .dtx{flex:1;min-width:0}
+.dtask .dtn{font-size:12.5px;font-weight:800;color:#EDEFF2;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.dtask.done .dtn{color:#9A9CA4;text-decoration:line-through;text-decoration-color:rgba(154,156,164,.55)}
+.dtask .dts{font-size:10px;color:#8A8B92;margin-top:2px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.dprog{flex:0 0 auto;font-size:10.5px;font-weight:900;padding:5px 8px;border-radius:9px;
+  background:rgba(96,165,250,.16);color:#9EC5FF;white-space:nowrap}
+.dprog.on{background:rgba(74,222,128,.16);color:#8BE8B4}
+.dmini{flex:0 0 auto;min-width:36px;height:36px;padding:0 8px;border-radius:10px;background:var(--card2);
+  border:1px solid var(--line-s);color:#D6D8DC;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.dmini:active{opacity:.7}
+.dmini.go{background:rgba(254,229,0,.16);border-color:rgba(254,229,0,.4);color:#FFEE8A}
+.dempty{display:flex;align-items:center;gap:9px;padding:10px 12px;margin-bottom:8px;border-radius:13px;
+  background:rgba(255,255,255,.03);border:1px dashed var(--line-s)}
+.dempty .de-n{flex:1;min-width:0;font-size:12px;font-weight:800;color:#C6C8CE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dfoot{padding:12px var(--pad-x) 22px;line-height:1.65}
+.dmg-row{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.dmg-row:last-child{border-bottom:0}
+.dmg-tx{flex:1;min-width:0}
+.dmg-t{font-size:13px;font-weight:800;color:#F0F0F2;word-break:keep-all}
+.dmg-s{font-size:10.5px;color:#9A9CA4;margin-top:3px;line-height:1.5}
+@media (max-width:359px){.bviewtabs .bvt{font-size:11.5px;padding:10px 4px}.dtools .btn{font-size:11px}}
 </style>
 </head>
 <body>
@@ -1309,6 +1396,8 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
      v1.3.7 — 카톡식 읽음 구분선: 이번 세션의 기준점(markAfter) · 스크롤 예약(markFresh)
        markReady = 이번 세션의 읽음 지점을 아직 잡기 전에는 읽음으로 옮기지 않는다 */
   sbOpen: false, reply: null, dirDelArm: null,
+  /* v1.4.1 — 상황판(지시) 폴더 접기/펴기 · 상황판 하위 보기(board|daily) · 일일 체크 삭제 확인 */
+  boardView: 'board', dirFolders: { open: true, done: false }, dailyDelArm: null,
   markAfter: 0, markFirst: 0, markFresh: false, markReady: false };
 let state = null;
 let saveTimer = null;
@@ -1329,6 +1418,8 @@ function defaultState() {
     readMarks: {},                   /* v1.3.7 — 방별 마지막으로 읽은 글 id(기기 보관) */
     /* v1.3.0 — 통합 상황판 캐시(지시·부대원 상황) */
     situation: { directives: [], teamBoard: [], at: 0 },
+    /* v1.4.1 — 오늘 일일 체크 캐시(부대원별 매일 실시 임무 + 체크) */
+    daily: { date: '', today: '', summary: {}, members: [], at: 0 },
     settings: { autoRefresh: true, autoLockSec: 180, screenGuard: false, lastUnlockAt: 0, createdAt: t, refreshSec: 20 }
   };
 }
@@ -1925,9 +2016,16 @@ function renderTop() {
       '<button class="tb-btn tbbtn" data-act="v14-drawer" title="방 메뉴(서랍)">☰' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
       gear + lock;
   } else if (ui.tab === 'board') {
-    t.innerHTML = '<div class="tb-main"><div class="tb-title">상황판' + cnt + '</div>' +
-      '<div class="tb-sub">' + esc(situationLine()) + '</div></div>' +
-      '<button class="tb-btn" data-act="dir-new" title="지시 추가">' + ICON.plus + '</button>' + gear + lock;
+    if (ui.boardView === 'daily') {
+      const ds = (typeof dailySummary === 'function') ? dailySummary() : {};
+      t.innerHTML = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
+        '<div class="tb-sub">' + esc('오늘 ' + (ds.done || 0) + '/' + (ds.tasks || 0) + ' 완료 · ' + (ds.percent || 0) + '%' + (ds.lastCheckAt ? ' · 마지막 ' + fmtTime(ds.lastCheckAt) : '')) + '</div></div>' +
+        '<button class="tb-btn" data-act="daily-task-new" title="일일 임무 추가">' + ICON.plus + '</button>' + gear + lock;
+    } else {
+      t.innerHTML = '<div class="tb-main"><div class="tb-title">상황판' + cnt + '</div>' +
+        '<div class="tb-sub">' + esc(situationLine()) + '</div></div>' +
+        '<button class="tb-btn" data-act="dir-new" title="지시 추가">' + ICON.plus + '</button>' + gear + lock;
+    }
   } else if (ui.tab === 'settings') {
     t.innerHTML = '<div class="tb-main"><div class="tb-title">설정</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' + lock;
@@ -3404,7 +3502,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.0 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.1 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -3540,6 +3638,8 @@ function onAct(e) {
       const st = el.getAttribute('data-st') || 'pending';
       try {
         await relayDirective({ id: did, status: st });
+        /* v1.4.1 — 완료로 바꾸면 완료 폴더를 열어 어디로 옮겼는지 보이게 한다 */
+        if (st === 'done') { try { dirFolderState().done = true; } catch (e) { } }
         render();
         toast('지시 상태 — ' + dirStatusLabel(st));
       } catch (e) { toast('변경 실패: ' + (e.message || '')); }
@@ -3884,7 +3984,7 @@ document.addEventListener('DOMContentLoaded', boot);
 const RELAY_DEFAULT_URL = 'https://commandtalk.simsangguk.workers.dev';
 
 function relay() {
-  if (!state.relay) state.relay = { url: RELAY_DEFAULT_URL, roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false, fail: 0, rrev: '', brev: '', drev: '', fullAt: 0 };
+  if (!state.relay) state.relay = { url: RELAY_DEFAULT_URL, roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false, fail: 0, rrev: '', brev: '', drev: '', fullAt: 0, dcrev: '' };
   const r = state.relay;
   if (!r.url) r.url = RELAY_DEFAULT_URL;
   if (!r.roomId) r.roomId = 'main';
@@ -3894,6 +3994,7 @@ function relay() {
   if (r.rrev == null) r.rrev = '';
   if (r.brev == null) r.brev = '';
   if (r.drev == null) r.drev = '';
+  if (r.dcrev == null) r.dcrev = '';      /* v1.4.1 — 일일 체크 판 번호 */
   if (r.fullAt == null) r.fullAt = 0;
   if (typeof r.chg !== 'number') r.chg = 0;      /* v1.8.0 — 수정·삭제 알림 위치 */
   if (r.msgDirty == null) r.msgDirty = false;
@@ -4074,6 +4175,8 @@ async function relayPull(force, full) {
     if (d.room) applyServerRoomName(d.room);
     /* v1.4.0 — 셋톡 이식: 공지·뇌 공유·결재함·분장·저장한 글·보는 중 */
     try { if (v14ApplyPoll(d)) { r.boardChanged = true; } } catch (e) { }
+    /* v1.4.1 — 오늘 일일 체크(매일 실시 임무·체크 상태) */
+    try { if (typeof v141ApplyPoll === 'function' && v141ApplyPoll(d)) { r.boardChanged = true; } } catch (e) { }
     if (doFull) r.fullAt = nowMs();
     r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     save();
@@ -4092,6 +4195,8 @@ function relayPollPath(limit, full) {
     if (r.rrev) q += '&rrev=' + encodeURIComponent(r.rrev);
     if (r.brev) q += '&brev=' + encodeURIComponent(r.brev);
     if (r.drev) q += '&drev=' + encodeURIComponent(r.drev);
+    /* v1.4.1 — 오늘 일일 체크 판이 바뀔 때만 전체 목록을 다시 받는다 */
+    if (r.dcrev) q += '&dcrev=' + encodeURIComponent(r.dcrev);
     /* v1.8.0 — 받아 둔 글의 수정·삭제 위치(다음에 물을 때부터 이 위치 이후 변화만 받는다) */
     if (r.chg) q += '&chg=' + encodeURIComponent(r.chg);
   }
@@ -4848,7 +4953,7 @@ function situationBannerHtml() {
       (dup.length ? ' · ⚠️ 임무 중복 ' + dup.length + '건' : '') + '</span>' +
       '<button class="btn sm" data-act="tab" data-tab="board" style="padding:5px 10px;font-size:11px">상황판 열기</button></div></div>'
       : '') +
-    '</div></div>';
+    '</div>' + (typeof dailyChatStripHtml === 'function' ? dailyChatStripHtml() : '') + '</div>';
 }
 
 /* ---------- 지시 카드 ---------- */
@@ -4907,21 +5012,25 @@ function dupBoxHtml() {
 }
 /* ---------- 상황판 탭 ---------- */
 function boardHtml() {
+  /* v1.4.1 — 상황판 | ✅ 일일 체크 하위 보기 */
+  if (ui.boardView === 'daily' && typeof dailyHtml === 'function') return dailyHtml();
   const ds = dirsOf();
   const p = ds.filter(d => d.status === 'pending').length;
   const i = ds.filter(d => d.status === 'in_progress').length;
   const dn = ds.filter(d => d.status === 'done').length;
   const staff = state.staff || [];
   const at = relay().lastAt || situationData().at || 0;
-  let out = '<div class="bstat">' +
+  let out = (typeof boardSubTabsHtml === 'function' ? boardSubTabsHtml() : '');
+  out += '<div class="bstat">' +
     '<div class="b p"><div class="v">' + p + '</div><div class="k">대기</div></div>' +
     '<div class="b i"><div class="v">' + i + '</div><div class="k">진행중</div></div>' +
     '<div class="b d"><div class="v">' + dn + '</div><div class="k">완료</div></div></div>';
   out += dupBoxHtml();
   out += '<div class="pad" style="margin-top:14px"><button class="btn primary block" data-act="dir-new">＋ 지시 내리기</button></div>';
-  out += '<div class="sec"><h3>📌 지휘관 지시</h3><span class="hint">' + openDirsOf().length + '건 남음</span></div>';
-  out += '<div class="pad">' + (ds.length ? ds.map(dirCardHtml).join('')
-    : '<div class="empty" style="padding:16px 4px"><b>내려진 지시가 없습니다</b><span>＋ 지시 내리기로 부대원에게 일을 맡기면<br>모두가 접속할 때 상황판에서 먼저 확인합니다.</span></div>') + '</div>';
+  out += '<div class="sec"><h3>📌 지휘관 지시</h3><span class="hint">실시 ' + (p + i) + '건 · 완료 ' + dn + '건</span></div>';
+  /* v1.4.1 — 지시 목록을 📁 실시(대기·진행중) / 📁 완료 폴더로 나눠 접기·펴기 */
+  out += '<div class="pad">' + (ds.length ? dirFoldersHtml(ds)
+    : dirFoldersHtml([])) + '</div>';
   out += '<div class="sec"><h3>👥 부대원 상황 · AI 쿼터</h3><span class="hint">' + activeTaskCount() + '/' + staff.length + '명 작업중</span></div>';
   out += '<div class="pad">' + (staff.length ? staff.map(teamRowHtml).join('')
     : '<div class="empty" style="padding:16px 4px"><b>부대원이 없습니다</b><span>조직도에서 AI를 먼저 추가해 주세요.</span></div>') + '</div>';
@@ -6097,6 +6206,432 @@ function v14Init() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v14Init);
 else v14Init();
+/* ============================================================================
+ * 심톡 v1.4.1 — 상황판 폴더(📁 실시 / 📁 완료) + ✅ 일일 체크
+ *  ① 상황판(지시) 목록을 실시(대기·진행중) / 완료 폴더로 나눠 접기·펴기
+ *  ② 매일 실시하는 임무 목록 + 부대원 자체 체크(체크박스·1/3 진행·완료)
+ *  ③ 지휘관: 전체 진행률·부대원별 카드, 항목 추가·수정·삭제, duty 재동기화
+ * 서버 v1.11.0: GET /room/:rid/daily-checks · POST /room/:rid/daily-check · POST /room/:rid/daily-task
+ * ==========================================================================*/
+function dailyData() {
+  if (!state) return { date: '', today: '', summary: {}, members: [], at: 0 };
+  if (!state.daily || typeof state.daily !== 'object') state.daily = { date: '', today: '', summary: {}, members: [], at: 0 };
+  const d = state.daily;
+  if (!Array.isArray(d.members)) d.members = [];
+  if (!d.summary || typeof d.summary !== 'object') d.summary = {};
+  if (d.date == null) d.date = '';
+  if (d.today == null) d.today = '';
+  return d;
+}
+function dailySummary() {
+  const d = dailyData();
+  const s = d.summary || {};
+  if (Object.keys(s).length && s.tasks != null) return s;
+  const ms = d.members || [];
+  const tasks = ms.reduce((a, m) => a + Number(m.total || (m.tasks || []).length || 0), 0);
+  const done = ms.reduce((a, m) => a + Number(m.doneCount || (m.tasks || []).filter(t => t.done).length || 0), 0);
+  const unitsTarget = ms.reduce((a, m) => a + Number(m.unitsTarget || 0), 0);
+  const unitsDone = ms.reduce((a, m) => a + Number(m.unitsDone || 0), 0);
+  return {
+    tasks: tasks, done: done, unitsTarget: unitsTarget, unitsDone: unitsDone,
+    percent: unitsTarget ? Math.round(unitsDone / unitsTarget * 100) : 0,
+    members: ms.length, membersWithTasks: ms.filter(m => Number(m.total || 0) > 0).length,
+    membersDone: ms.filter(m => m.allDone).length,
+    lastCheckAt: ms.reduce((a, m) => Math.max(a, m.lastCheckAt || 0), 0)
+  };
+}
+function dailyTaskById(taskId) {
+  const ms = dailyData().members || [];
+  for (let i = 0; i < ms.length; i++) {
+    const ts = ms[i].tasks || [];
+    for (let j = 0; j < ts.length; j++) {
+      if (String(ts[j].id) === String(taskId)) return { member: ms[i], task: ts[j] };
+    }
+  }
+  return null;
+}
+/* 폴링·API 응답을 state.daily 에 반영한다. 목록이 실제로 바뀌었으면 true */
+function dailyApplyPayload(d) {
+  if (!d || !state) return false;
+  let dc = null, rev = d.dcrev || '';
+  if (d.dailyChecks && Array.isArray(d.dailyChecks.members)) dc = d.dailyChecks;
+  else if (d.date && Array.isArray(d.members) && d.summary) dc = { date: d.date, today: d.today || d.date, summary: d.summary, members: d.members };
+  if (!dc) return false;
+  const cur = dailyData();
+  const sig = JSON.stringify((dc.members || []).map(m => [m.id, (m.tasks || []).map(t => [t.id, t.title, t.target, t.count, t.done ? 1 : 0, t.checkedAt, t.note])]));
+  const changed = sig !== (cur.sig || '');
+  state.daily = {
+    date: dc.date || cur.date || '', today: dc.today || dc.date || cur.today || '',
+    summary: dc.summary || {}, members: dc.members || [], at: Date.now(), sig: sig
+  };
+  if (rev) { try { relay().dcrev = rev; } catch (e) { } }
+  return changed;
+}
+function v141ApplyPoll(d) {
+  if (!d || !state) return false;
+  let ch = false;
+  if (d.dailyChecks) ch = dailyApplyPayload(d) || ch;
+  if (d.dailySummary && typeof d.dailySummary === 'object') {
+    const cur = dailyData();
+    cur.summary = d.dailySummary;
+    if (!d.dailyChecks && Object.keys(d.dailySummary).length) ch = ch;   /* 요약만 바뀐 것은 재그리기 불필요 */
+  }
+  if (d.dcrev) { try { relay().dcrev = d.dcrev; } catch (e) { } }
+  return ch;
+}
+function dailyApi(path, method, body) {
+  return relayJson(method || 'GET', '/api/room/' + encodeURIComponent(relay().roomId) + path, body || null, masterHeaders());
+}
+async function dailyPostCheck(body) {
+  if (!relayReady()) { toast('서버에 연결되면 체크할 수 있습니다'); return null; }
+  const d = await dailyApi('/daily-check', 'POST', body);
+  if (!d || !d.ok) throw new Error((d && (d.hint || d.error)) || '체크 실패');
+  dailyApplyPayload(d);
+  save();
+  return d;
+}
+async function dailyRefresh(silent) {
+  if (!relayReady()) { if (!silent) toast('서버에 연결되면 일일 체크를 불러올 수 있습니다'); return null; }
+  try {
+    const d = await dailyApi('/daily-checks', 'GET');
+    if (!d || !d.ok) throw new Error((d && d.error) || '불러오기 실패');
+    dailyApplyPayload(d);
+    save();
+    if (!ui.locked) render();
+    return d;
+  } catch (e) {
+    if (!silent) toast('일일 체크 불러오기 실패: ' + (e.message || ''));
+    return null;
+  }
+}
+
+/* ============================================================================
+ * ① 상황판 폴더 — 📁 실시(대기·진행중) / 📁 완료
+ * ==========================================================================*/
+function dirFolderState() {
+  if (!ui.dirFolders || typeof ui.dirFolders !== 'object') ui.dirFolders = { open: true, done: false };
+  if (ui.dirFolders.open == null) ui.dirFolders.open = true;
+  if (ui.dirFolders.done == null) ui.dirFolders.done = false;
+  return ui.dirFolders;
+}
+function dirFoldersHtml(ds) {
+  const st = dirFolderState();
+  const all = ds || [];
+  const open = all.filter(d => d.status !== 'done');
+  const done = all.filter(d => d.status === 'done');
+  const fp = open.filter(d => d.status === 'pending').length;
+  const fi = open.filter(d => d.status === 'in_progress').length;
+  const folder = (key, label, list, sub, emptyTxt) => {
+    const on = !!st[key];
+    return '<div class="dfolder ' + key + (on ? ' on' : '') + '" data-folder="' + key + '">' +
+      '<button class="dfh" data-act="dir-folder" data-folder="' + key + '" aria-expanded="' + (on ? 'true' : 'false') + '">' +
+      '<span class="dfi">📁</span><span class="dfl">' + label + '</span>' +
+      '<span class="dfb">' + list.length + '</span>' +
+      '<span class="dfs">' + esc(sub) + '</span><span class="dfa">' + (on ? '▴' : '▾') + '</span></button>' +
+      (on ? '<div class="dfb2">' + (list.length ? list.map(dirCardHtml).join('') : '<div class="dfempty">' + esc(emptyTxt) + '</div>') + '</div>' : '') +
+      '</div>';
+  };
+  return folder('open', '실시', open, '대기 ' + fp + ' · 진행 ' + fi, '실시 중인 지시가 없습니다 — ＋ 지시 내리기로 새 지시를 내려 보세요')
+    + folder('done', '완료', done, '완료된 지시', '완료한 지시가 아직 없습니다');
+}
+
+/* ============================================================================
+ * ② ✅ 일일 체크 — 상황판 상단 보기 전환 + 채팅 배너 바로가기
+ * ==========================================================================*/
+function boardSubTabsHtml() {
+  const view = (ui.boardView === 'daily') ? 'daily' : 'board';
+  const s = dailySummary();
+  const tot = Number(s.tasks || 0), dn = Number(s.done || 0);
+  return '<div class="bviewtabs" id="bviewtabs">' +
+    '<button class="bvt' + (view === 'board' ? ' on' : '') + '" data-act="board-view" data-view="board">📌 상황판</button>' +
+    '<button class="bvt' + (view === 'daily' ? ' on' : '') + '" data-act="board-view" data-view="daily">✅ 일일 체크<span class="vb">' + dn + '/' + tot + '</span></button>' +
+    '</div>';
+}
+function dailyChatStripHtml() {
+  const d = dailyData();
+  const s = d.summary || {};
+  const total = Number(s.tasks || 0), done = Number(s.done || 0), pct = Number(s.percent || 0);
+  if (!d.date && !total) return '';
+  return '<button class="dstrip" data-act="board-view" data-view="daily" title="오늘 일일 체크 열기">' +
+    '<span class="ds-i">✅</span><span class="ds-t">오늘 일일 체크</span>' +
+    '<span class="ds-n"><b>' + done + '</b>/' + total + '</span>' +
+    '<span class="ds-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></span>' +
+    '<span class="ds-p">' + pct + '%</span><span class="ds-ar">›</span></button>';
+}
+function dailyTaskRowHtml(m, t) {
+  const target = Math.max(1, Number(t.target || 1));
+  const count = Math.max(0, Math.min(target, Number(t.count || 0)));
+  const done = !!t.done || count >= target;
+  const unit = String(t.unit || '회');
+  let ctrl = '';
+  if (target > 1) {
+    ctrl = '<span class="dprog' + (done ? ' on' : '') + '">' + (done ? '✓ 완료' : (count + '/' + target)) + '</span>' +
+      (count > 0 && !done ? '<button class="dmini" data-act="daily-dec" data-id="' + esc(t.id) + '" title="한 번 빼기">−</button>' : '') +
+      (!done ? '<button class="dmini go" data-act="daily-done" data-id="' + esc(t.id) + '" title="전체 완료로 표시">완료</button>' : '');
+  }
+  const meta = [];
+  if (target > 1) meta.push('목표 ' + target + unit + (count && !done ? ' · 지금 ' + count + unit : ''));
+  else meta.push('하루 1' + unit);
+  if (t.checkedAt) meta.push(fmtTime(t.checkedAt) + (t.checkedByLabel ? ' ' + t.checkedByLabel : '') + ' 체크');
+  if (t.note) meta.push(t.note);
+  return '<div class="dtask' + (done ? ' done' : '') + '" data-task="' + esc(t.id) + '">' +
+    '<button class="dchk' + (done ? ' on' : '') + '" data-act="daily-toggle" data-id="' + esc(t.id) + '" title="' + (done ? '체크 해제' : (target > 1 ? '한 번 체크(+1)' : '체크')) + '" aria-label="' + (done ? '체크 해제' : '체크') + '">' +
+    (done ? '✓' : (target > 1 ? '<span class="plus">+</span>' : '')) + '</button>' +
+    '<div class="dtx"><div class="dtn">' + esc(t.title || '') + '</div>' +
+    '<div class="dts">' + esc(meta.join(' · ')) + '</div></div>' + ctrl + '</div>';
+}
+function dailyMemberCardHtml(m) {
+  const tasks = (m && m.tasks) || [];
+  const total = Number(m.total != null ? m.total : tasks.length);
+  const done = Number(m.doneCount != null ? m.doneCount : tasks.filter(t => t.done).length);
+  const percent = Number(m.percent != null ? m.percent : (total ? Math.round(done / total * 100) : 0));
+  const allDone = total > 0 && done === total;
+  return '<div class="dmem' + (allDone ? ' all' : '') + '" data-member="' + esc(m.id || '') + '">' +
+    '<div class="dmh">' + pbgHtml(m.role || m.name || '', m.kind || '', 'sm') +
+    '<div class="dmc"><div class="dmn">' + esc(m.role || '직책 없음') + '<em>' + esc(m.name || '') + '</em>' +
+    (allDone ? '<span class="dallbadge">오늘 완료</span>' : '') + '</div>' +
+    '<div class="dms"><b>' + done + '/' + total + '</b> 완료 · ' + percent + '%' +
+    (m.lastCheckAt ? ' · 마지막 ' + esc(fmtTime(m.lastCheckAt)) : '') + '</div></div>' +
+    '<button class="dmini" data-act="daily-manage" data-id="' + esc(m.id || '') + '" title="일일 임무 관리">✏️</button></div>' +
+    '<div class="dbar sm"><i style="width:' + Math.max(0, Math.min(100, percent)) + '%"></i></div>' +
+    '<div class="dtasks">' + tasks.map(t => dailyTaskRowHtml(m, t)).join('') + '</div>' +
+    '</div>';
+}
+function dailyEmptyMemberHtml(m) {
+  return '<div class="dempty" data-member="' + esc(m.id || '') + '">' + pbgHtml(m.role || m.name || '', m.kind || '', 'sm') +
+    '<span class="de-n">' + esc(((m.role || '') + ' ' + (m.name || '')).trim() || '부대원') +
+    ' <em style="font-style:normal;color:#7E8088;font-weight:600">일일 임무 없음</em></span>' +
+    '<button class="dmini go" data-act="daily-task-new" data-id="' + esc(m.id || '') + '" title="일일 임무 추가">＋ 임무</button></div>';
+}
+function dailyHtml() {
+  const d = dailyData();
+  const sm = dailySummary();
+  const ms = d.members || [];
+  const date = d.date || d.today || '';
+  const total = Number(sm.tasks || 0), done = Number(sm.done || 0), pct = Number(sm.percent || 0);
+  let out = boardSubTabsHtml();
+  out += '<div class="dtools">' +
+    '<button class="btn sm primary" data-act="daily-task-new">＋ 임무 추가</button>' +
+    '<button class="btn sm" data-act="daily-sync" title="담당 임무(duty)에서 매일 실시 임무를 다시 불러옵니다">🔄 담당 임무로 채우기</button>' +
+    '<button class="btn sm" data-act="daily-refresh" title="오늘 일일 체크 새로고침">↻ 새로고침</button></div>';
+  out += '<div class="dcard" id="dailyTop">' +
+    '<div class="dt1"><span class="dd">' + esc(date || '오늘') + ' 오늘 일일 체크</span><span class="dp">' + pct + '%</span></div>' +
+    '<div class="dbar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>' +
+    '<div class="dsum"><span>✅ 임무 <b>' + done + '</b>/' + total + '</span>' +
+    '<span>명령 완료 <b>' + Number(sm.membersDone || 0) + '</b>/' + Number(sm.membersWithTasks || 0) + '명</span>' +
+    '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span></div>' +
+    '<div class="dtiny">' + (sm.lastCheckAt ? '마지막 체크 ' + esc(fmtTime(sm.lastCheckAt)) : '아직 체크 없음') +
+    ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다</div></div>';
+  if (!ms.length) {
+    out += '<div class="empty" style="padding:22px 16px"><b>불러온 일일 임무가 없습니다</b><span>↻ 새로고침을 누르거나 서버 연결을 확인해 주세요.</span></div>';
+    return out;
+  }
+  const withT = ms.filter(m => (m.tasks || []).length > 0);
+  const noT = ms.filter(m => !(m.tasks || []).length);
+  out += withT.map(dailyMemberCardHtml).join('');
+  if (noT.length) {
+    out += '<div class="sec"><h3>일일 임무 없는 부대원</h3><span class="hint">' + noT.length + '명 · ＋ 임무로 추가</span></div>';
+    out += '<div class="pad">' + noT.map(dailyEmptyMemberHtml).join('') + '</div>';
+  }
+  out += '<div class="dfoot tiny muted">임무 옆 체크박스를 누르면 바로 체크됩니다. 여러 번 하는 임무는 체크박스로 +1, − 로 빼고, 완료로 한 번에 끝낼 수 있습니다. ' +
+    '항목 추가·수정·삭제는 ✏️ 에서, 부대원은 자기 토큰으로 POST /room/main/daily-check 로 스스로 체크합니다.</div>';
+  return out;
+}
+
+/* ---------- 지휘관: 일일 임무 추가·수정 시트 ---------- */
+function openDailyTaskSheet(memberId, taskId) {
+  if (!relayReady()) { toast('서버에 연결되면 일일 임무를 관리할 수 있습니다'); return; }
+  const d = dailyData();
+  let ms = (d.members || []).filter(m => m && m.id);
+  if (!ms.length) ms = (state.staff || []).filter(s => s.relayId).map(s => ({ id: s.relayId, role: s.title || '', name: s.name || '', kind: s.kind || '' }));
+  if (!ms.length) { toast('부대원이 없습니다 — 조직도에서 AI를 먼저 추가해 주세요'); return; }
+  let editing = null, editMemberId = memberId || '';
+  if (taskId) {
+    const hit = dailyTaskById(taskId);
+    if (hit) { editing = hit.task; editMemberId = hit.member.id; }
+  }
+  let sel = editMemberId || (ms[0] && ms[0].id) || '';
+  const opts = ms.map(m => '<option value="' + esc(m.id) + '"' + (m.id === sel ? ' selected' : '') + '>' +
+    esc(((m.role || '') + ' ' + (m.name || '')).trim() || m.id) + '</option>').join('');
+  const body = '<div class="field"><label>부대원</label><select id="dtMember"' + (editing ? ' disabled' : '') + '>' + opts + '</select></div>' +
+    '<div class="field"><label>임무 이름</label><input id="dtTitle" value="' + esc(editing ? editing.title : '') + '" placeholder="예: 블로그 글 3회"></div>' +
+    '<div class="field"><label>목표 횟수 (하루에 몇 번?)</label><input id="dtTarget" type="number" inputmode="numeric" min="1" max="999" value="' + (editing ? Number(editing.target || 1) : 1) + '"></div>' +
+    '<div class="field"><label>단위</label><input id="dtUnit" value="' + esc(editing ? (editing.unit || '회') : '회') + '" placeholder="회"></div>' +
+    (editing ? '<div class="tiny muted" style="padding:2px 0 4px">항목을 바꾸면 오늘 체크 기록은 그대로 남고 목표에 맞춰 다시 계산됩니다.</div>'
+      : '<div class="tiny muted" style="padding:2px 0 4px">추가한 임무는 오늘부터 바로 체크할 수 있습니다.</div>');
+  Sheet.open({
+    title: editing ? '✏️ 일일 임무 수정' : '＋ 일일 임무 추가',
+    body: body,
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.3" id="dtGo">' + (editing ? '저장' : '추가') + '</button>',
+    onMount(root) {
+      const go = $('#dtGo', root);
+      go.onclick = async () => {
+        const title = ($('#dtTitle', root).value || '').trim();
+        if (!title) { toast('임무 이름을 적어 주세요'); return; }
+        const target = Math.max(1, Math.min(999, parseInt($('#dtTarget', root).value || '1', 10) || 1));
+        const unit = ($('#dtUnit', root).value || '회').trim() || '회';
+        const mid = editing ? editMemberId : (($('#dtMember', root).value || '').trim());
+        if (!mid) { toast('부대원을 골라 주세요'); return; }
+        go.disabled = true; go.textContent = '저장 중…';
+        try {
+          const payload = editing ? { action: 'update', id: editing.id, title: title, target: target, unit: unit }
+            : { action: 'create', memberId: mid, title: title, target: target, unit: unit };
+          const r = await dailyApi('/daily-task', 'POST', payload);
+          if (!r || !r.ok) throw new Error((r && r.error) || '저장 실패');
+          dailyApplyPayload(r);
+          save();
+          try { Sheet.close(); } catch (e) { }
+          render();
+          toast(editing ? '✏️ 일일 임무를 수정했습니다' : '＋ 일일 임무를 추가했습니다 — ' + title);
+        } catch (e) {
+          go.disabled = false; go.textContent = editing ? '저장' : '추가';
+          toast('저장 실패: ' + (e.message || ''));
+        }
+      };
+    }
+  });
+}
+
+/* ---------- 지휘관: 부대원별 일일 임무 관리 시트(수정·삭제·추가) ---------- */
+function openDailyManageSheet(memberId) {
+  const m = (dailyData().members || []).find(x => x.id === memberId) || null;
+  if (!m) { toast('부대원을 찾지 못했습니다'); return; }
+  const tasks = m.tasks || [];
+  const rows = tasks.length ? tasks.map(t =>
+    '<div class="dmg-row" data-task="' + esc(t.id) + '">' +
+    '<div class="dmg-tx"><div class="dmg-t">' + esc(t.title || '') + '</div>' +
+    '<div class="dmg-s">목표 ' + Number(t.target || 1) + esc(t.unit || '회') + (t.source === 'auto' ? ' · 자동' : ' · 직접 추가') +
+    (t.done ? ' · 오늘 완료' : (t.count ? ' · 오늘 ' + t.count + '/' + t.target : '')) + '</div></div>' +
+    '<button class="dmini" data-act="daily-task-edit" data-id="' + esc(t.id) + '" title="수정">✏️</button>' +
+    '<button class="dmini" data-act="daily-task-del" data-id="' + esc(t.id) + '" title="삭제" style="color:#F7A3A3">🗑</button></div>').join('')
+    : '<div class="tiny muted" style="padding:10px 2px">아직 일일 임무가 없습니다. 아래 ＋ 일일 임무 추가로 만들어 주세요.</div>';
+  Sheet.open({
+    title: '✏️ 일일 임무 — ' + (((m.role || '') + ' ' + (m.name || '')).trim() || '부대원'),
+    body: '<div id="dmgList">' + rows + '</div>' +
+      '<div class="tiny muted" style="padding:8px 2px 0;line-height:1.65">부대원이 직접 스스로 체크합니다. 지휘관은 여기서 항목을 고치거나 지울 수 있습니다.</div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>닫기</button><button class="btn primary" style="flex:1.3" data-act="daily-task-new" data-id="' + esc(m.id) + '">＋ 일일 임무 추가</button>'
+  });
+}
+
+/* ---------- 클릭 처리 (v1.4.1) ---------- */
+const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'daily-dec', 'daily-task-new', 'daily-manage', 'daily-sync', 'daily-refresh', 'daily-task-edit', 'daily-task-del'];
+function v141OnAct(e) {
+  const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  const act = el.getAttribute('data-act') || '';
+  if (V141_ACTS.indexOf(act) < 0) return;
+  const id = el.getAttribute('data-id') || '';
+  ui.lastAct = Date.now();
+  switch (act) {
+    case 'board-view': {
+      const v = el.getAttribute('data-view') || 'board';
+      ui.boardView = (v === 'daily') ? 'daily' : 'board';
+      ui.tab = 'board';
+      try { Sheet.close(); } catch (err) { }
+      render();
+      if (ui.boardView === 'daily' && !(dailyData().members || []).length) { try { dailyRefresh(true); } catch (err) { } }
+      break;
+    }
+    case 'dir-folder': {
+      const key = el.getAttribute('data-folder') || 'open';
+      const st = dirFolderState();
+      st[key] = !st[key];
+      render();
+      break;
+    }
+    case 'daily-toggle': {
+      const hit = dailyTaskById(id);
+      if (!hit) { toast('임무를 찾지 못했습니다'); break; }
+      const t = hit.task, target = Math.max(1, Number(t.target || 1));
+      const done = !!t.done || Number(t.count || 0) >= target;
+      const body = target > 1
+        ? (done ? { taskId: id, done: false, count: 0 } : { taskId: id, count: Math.min(target, Number(t.count || 0) + 1) })
+        : { taskId: id, done: !done };
+      dailyPostCheck(body).then(d => {
+        if (!d) return;
+        render();
+        const nv = dailyTaskById(id);
+        if (nv) toast(nv.task.done ? '✅ 완료 — ' + nv.task.title
+          : (target > 1 ? nv.task.title + ' ' + nv.task.count + '/' + target : '체크 해제 — ' + nv.task.title));
+      }).catch(err => toast('체크 실패: ' + (err.message || '')));
+      break;
+    }
+    case 'daily-done': {
+      dailyPostCheck({ taskId: id, done: true }).then(d => {
+        if (!d) return;
+        render(); toast('✅ 완료로 표시했습니다');
+      }).catch(err => toast('체크 실패: ' + (err.message || '')));
+      break;
+    }
+    case 'daily-dec': {
+      const hit = dailyTaskById(id);
+      if (!hit) break;
+      const count = Math.max(0, Number(hit.task.count || 0) - 1);
+      dailyPostCheck({ taskId: id, count: count }).then(d => {
+        if (!d) return;
+        render(); toast('− 진행 ' + count + '/' + Math.max(1, Number(hit.task.target || 1)));
+      }).catch(err => toast('체크 실패: ' + (err.message || '')));
+      break;
+    }
+    case 'daily-task-new': openDailyTaskSheet(id || ''); break;
+    case 'daily-manage': openDailyManageSheet(id); break;
+    case 'daily-task-edit': {
+      const hit = dailyTaskById(id);
+      if (hit) openDailyTaskSheet(hit.member.id, id);
+      break;
+    }
+    case 'daily-task-del': {
+      const hit = dailyTaskById(id);
+      if (!hit) break;
+      const now = Date.now();
+      if (!ui.dailyDelArm || ui.dailyDelArm.id !== id || now - ui.dailyDelArm.at > 4000) {
+        ui.dailyDelArm = { id: id, at: now };
+        el.textContent = '정말 삭제?';
+        toast('한 번 더 누르면 이 일일 임무가 삭제됩니다');
+        setTimeout(() => { if (document.body.contains(el)) el.textContent = '🗑'; }, 4200);
+        return;
+      }
+      ui.dailyDelArm = null;
+      dailyApi('/daily-task', 'POST', { action: 'delete', id: id }).then(r => {
+        if (!r || !r.ok) { toast('삭제 실패: ' + ((r && r.error) || '')); return; }
+        dailyApplyPayload(r); save();
+        openDailyManageSheet(hit.member.id); render();
+        toast('🗑 일일 임무를 삭제했습니다');
+      }).catch(err => toast('삭제 실패: ' + (err.message || '')));
+      break;
+    }
+    case 'daily-sync': {
+      if (!relayReady()) { toast('서버에 연결되면 채울 수 있습니다'); break; }
+      toast('🔄 담당 임무에서 매일 실시 임무를 불러오는 중…');
+      dailyApi('/daily-task', 'POST', { action: 'sync' }).then(r => {
+        if (!r || !r.ok) { toast('채우기 실패: ' + ((r && r.error) || '')); return; }
+        dailyApplyPayload(r); save(); render();
+        toast((r.added || 0) > 0 ? '🔄 담당 임무에서 ' + r.added + '개를 추가했습니다' : '🔄 새로 추가할 매일 임무가 없습니다');
+      }).catch(err => toast('채우기 실패: ' + (err.message || '')));
+      break;
+    }
+    case 'daily-refresh': {
+      dailyRefresh(false).then(d => { if (d) toast('↻ 오늘 일일 체크를 새로 불러왔습니다'); });
+      break;
+    }
+    default: break;
+  }
+}
+
+/* ---------- 시작 ---------- */
+function v141Init() {
+  try { document.addEventListener('click', v141OnAct, false); } catch (e) { }
+  /* 상황판 일일 체크를 보고 있는 동안 1분마다 조용히 최신화(다른 기기 체크·날짜 변경 대비) */
+  try {
+    setInterval(() => {
+      try {
+        if (state && !ui.locked && !document.hidden && relayReady() && ui.tab === 'board' && ui.boardView === 'daily') relayKick('daily');
+      } catch (e) { }
+    }, 60000);
+  } catch (e) { }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v141Init);
+else v141Init();
 
 </script>
 </body>
