@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-/* ===== 심톡 v1.3.6 — 내 글 관리 메뉴 카톡식 심플 개편 (완전 블랙 · 카카오톡 다크 테마) =====
+/* ===== 심톡 v1.3.7 — 카톡식 「여기까지 읽으셨습니다」 읽음 구분선 (완전 블랙 · 카카오톡 다크 테마) =====
    v1.3.5 의 답장 잘림 수정 · 우→좌 드래그 답장 · 내 글 수정/삭제는 그대로 둔다.
    여백 기준: 4 · 8 · 12 · 16 · 20 · 24px (v1.3.4 기준 그대로)
    화면 좌우 기준선 16px · 카드 안쪽 14~16px · 헤더/배너/입력줄은 위아래 숨통을 넓힌다. */
@@ -635,6 +635,24 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .chk:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #141400;border-width:0 2px 2px 0;transform:rotate(42deg)}
 .gate-foot{font-size:10.5px;color:#6E6F76;line-height:1.75;margin-top:22px}
 .gate-foot2{font-size:10.5px;color:#4E4F55;margin-top:8px}
+
+/* ===== v1.3.7 · 카톡식 「여기까지 읽으셨습니다」 읽음 구분선 =====
+   지휘관 지시 — "채팅창에 카톡 처럼 내가 앱을 새로 켰을때 읽은 부분은 별도로 읽음으로 표시해서
+   읽은 부분과 안읽었는데 부분을 구분해줘 / 사진에 보면 여기까지 읽으셨습니다 라고 참고해서 표시해줘".
+   양옆 얇은 선 + 가운데 작은 글씨. 어두운 카톡 바탕에서 튀지 않게 은은한 노랑-회색으로 둔다. */
+.readmark{display:flex;align-items:center;gap:9px;align-self:stretch;margin:4px 0 2px;padding:0 2px;min-height:20px}
+.readmark .ln{flex:1 1 auto;height:1px;min-width:8px;background:linear-gradient(90deg,rgba(254,229,0,0),rgba(254,229,0,.26))}
+.readmark .ln.r{background:linear-gradient(90deg,rgba(254,229,0,.26),rgba(254,229,0,0))}
+.readmark .tx{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#D9CF8E;letter-spacing:.01em;line-height:1.2;
+  padding:4px 10px;border-radius:999px;background:rgba(254,229,0,.07);border:1px solid rgba(254,229,0,.16);white-space:nowrap}
+.readmark .tx em{font-style:normal;color:#FEE500;opacity:.85;margin-right:3px}
+/* 최신으로(↓) — 위로 올려 읽는 중에만 뜨는 작은 원형 버튼(입력줄 바로 위) */
+.downbtn{position:fixed;right:max(14px,calc(50% - 246px));bottom:120px;z-index:36;width:40px;height:40px;border-radius:50%;
+  display:none;place-items:center;background:rgba(24,24,27,.95);border:1px solid rgba(254,229,0,.34);color:#FEE500;
+  box-shadow:0 4px 14px rgba(0,0,0,.55);padding:0}
+.downbtn.on{display:grid}
+.downbtn:active{transform:scale(.94);background:rgba(254,229,0,.18)}
+.downbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1084,8 +1102,11 @@ function bindRoleBox(scope, getSel, onPick) {
 const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail: 0, cooldownUntil: 0, gate: 'setup', draft: '', addKind: 'pickle', hiddenAt: 0, lastTab: '',
   autoLogin: true, autoProbe: false, kb: 0, sheetRoleSel: '', pwMem: '', poll: null,
   silent: false, resuming: false, pwSaved: false,
-  /* v1.3.0 — 통합 상황판 배너 펼침 · 드래그 답장 대상 */
-  sbOpen: false, reply: null, dirDelArm: null };
+  /* v1.3.0 — 통합 상황판 배너 펼침 · 드래그 답장 대상
+     v1.3.7 — 카톡식 읽음 구분선: 이번 세션의 기준점(markAfter) · 스크롤 예약(markFresh)
+       markReady = 이번 세션의 읽음 지점을 아직 잡기 전에는 읽음으로 옮기지 않는다 */
+  sbOpen: false, reply: null, dirDelArm: null,
+  markAfter: 0, markFirst: 0, markFresh: false, markReady: false };
 let state = null;
 let saveTimer = null;
 
@@ -1102,6 +1123,7 @@ function defaultState() {
     messages: { rm_main: [] },
     relay: { url: 'https://commandtalk.simsangguk.workers.dev', roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false },
     relayMsgs: [], relayMembers: [],
+    readMarks: {},                   /* v1.3.7 — 방별 마지막으로 읽은 글 id(기기 보관) */
     /* v1.3.0 — 통합 상황판 캐시(지시·부대원 상황) */
     situation: { directives: [], teamBoard: [], at: 0 },
     settings: { autoRefresh: true, autoLockSec: 180, screenGuard: false, lastUnlockAt: 0, createdAt: t, refreshSec: 20 }
@@ -1619,6 +1641,8 @@ function enterApp(fresh) {
   hideGate();
   ui.tab = 'chat';
   migrate();
+  /* v1.3.7 — 이번 세션의 읽음 지점을 먼저 잡아 두면 처음 그릴 때부터 구분선 자리로 내려간다 */
+  try { armReadMark(); } catch (e) { }
   /* v1.3.0 — 상황판 배너 펼침 상태 · 답장 대상 복원 초기화 */
   ui.sbOpen = !!(state.settings && state.settings.sbOpen);
   ui.reply = null;
@@ -1657,7 +1681,12 @@ function render() {
   main.style.paddingBottom = '';
   if (ui.tab === 'chat') {
     main.innerHTML = chatHtml(); renderComposer();
-    if (!ui.keepScroll) scrollBottom();
+    if (ui.markFresh) {
+      /* v1.3.7 — 새로 켰을 때 맨 아래로 박지 않고 '여기까지 읽으셨습니다' 자리로 내려 준다 */
+      ui.markFresh = false;
+      const go = () => { try { scrollToMark(); } catch (e) { } };
+      requestAnimationFrame(go); setTimeout(go, 130);
+    } else if (!ui.keepScroll) scrollBottom();
   } else if (ui.tab === 'board') {
     main.innerHTML = boardHtml(); renderComposer(true);
   } else if (ui.tab === 'settings') {
@@ -1672,6 +1701,8 @@ function render() {
   try { hydrateAtts(main); } catch (e) { }
   /* v1.2.2 — 지금 화면이 '지휘본부 채팅'인지 알림 서비스에 알린다(보고 있으면 소리 생략) */
   try { notifySyncForeground(); } catch (e) { }
+  /* v1.3.7 — 위로 올려 읽는 중이면 '최신으로(↓)' 버튼을 띄운다 */
+  try { updateDownBtn(); } catch (e) { }
 }
 function renderTop() {
   const room = currentRoom();
@@ -1907,21 +1938,32 @@ function chatHtml() {
   });
   rmsgs.forEach(rm => items.push({
     ts: rm.at,
+    rm: rm,
     who: isMine(rm) ? 'me' : ('r:' + String(rm.memberId == null ? '' : rm.memberId)),
     render: first => relayMsgHtml(rm, first)
   }));
   items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
   let prev = null;
+  /* v1.3.7 — 세션 스냅샷(ui.markAfter) 이후 처음 나오는 '남의 글' 앞에 구분선을 그린다 */
+  const markAfter = (ui.markAfter > 0) ? ui.markAfter : 0;
+  let markDone = !markAfter;
   items.forEach(it => {
     const dk = dayKey(it.ts);
     const newDay = dk !== lastDay;
     if (newDay) { out += '<div class="daysep">' + dayLabel(it.ts) + '</div>'; lastDay = dk; }
+    /* v1.3.7 — 카톡처럼 '마지막으로 읽은 글'과 '첫 안 읽은 글' 사이에 「여기까지 읽으셨습니다」 */
+    if (!markDone && it.rm && !isMine(it.rm) && (Number(it.rm.id) || 0) > markAfter) {
+      out += readMarkHtml();
+      markDone = true;
+    }
     /* v1.3.1 — 카톡식 묶음: 같은 AI 가 1분 안에 이어 말하면(사이에 다른 말 없음) 첫 줄만 프로필·이름 */
     const first = newDay || !prev || prev.who !== it.who || (it.ts || 0) - (prev.ts || 0) > 60000;
     out += it.html || it.render(first);
     prev = it;
   });
   out += '</div>';
+  /* v1.3.7 — 위로 올려 읽는 중이면 입력줄 바로 위에 '최신으로(↓)' 하나 */
+  out += downBtnHtml();
   return out;
 }
 /* ================= 입력줄 (키보드에 가려지지 않게) ================= */
@@ -1941,6 +1983,7 @@ function applyViewport(kb) {
   try { document.documentElement.style.setProperty('--kb', v + 'px'); } catch (e) { }
   document.body.classList.toggle('typing', v > 60 || isTaFocused());
   syncComposerLayout();
+  try { updateDownBtn(); } catch (e) { }
 }
 function bindViewport() {
   const h = () => applyViewport();
@@ -2059,6 +2102,8 @@ function sendText(text) {
     render(); scrollBottom();
     relaySendOrder(text, 'order', null, rep)
       .then(() => relayPull(true))
+      /* v1.3.7 — 내가 글을 보내면 그 지점까지 읽은 것으로 옮긴다(다음에 켰을 때 그 뒤부터 구분선) */
+      .then(() => { try { markSentRead(); } catch (e) { } })
       .then(() => pruneTemps(room.id))
       .then(() => { if (ui.tab === 'chat') { ui.keepScroll = true; render(); scrollBottom(); } })
       .catch(() => { });
@@ -2067,6 +2112,7 @@ function sendText(text) {
   }
   pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, replyTo: rep });
   addSys(room.id, '서버 미연결 — 이 기기에만 기록했습니다');
+  ui.markAfter = 0; ui.markFirst = 0; ui.markFresh = false;
   ui.keepScroll = true; render(); scrollBottom();
   save();
 }
@@ -2327,6 +2373,174 @@ function pruneTemps(roomId) {
   const sent = {};
   (relayMsgsFor(roomId) || []).forEach(m => { if (isMine(m)) sent[String(m.text || '').trim()] = 1; });
   state.messages[roomId] = list.filter(m => !(m.temp && sent[String(m.text || '').trim()]));
+}
+
+/* ============================================================================
+ * v1.3.7 · 카톡식 「여기까지 읽으셨습니다」 읽음 구분선
+ *  지휘관 지시 — "채팅창에 카톡 처럼 내가 앱을 새로 켰을때 읽은 부분은 별도로 읽음으로 표시해서
+ *  읽은 부분과 안읽었는데 부분을 구분해줘 / 사진에 보면 여기까지 읽으셨습니다 라고 참고해서 표시해줘"
+ *
+ *  · 읽음 지점(lastReadId)은 방마다 기기에 남긴다 — 브라우저 저장소 + 암호화 저장 양쪽(하나가 지워져도 기억).
+ *  · 앱을 새로 켰을 때(콜드 스타트)나 백그라운드에서 돌아왔을 때, 그 지점 뒤에 '남이 보낸 글'이 있으면
+ *    마지막으로 읽은 글과 첫 안 읽은 글 사이에 구분선을 그린다. 안 읽은 글이 0건이면 그리지 않는다.
+ *  · 여는 순간 lastReadId 를 덮어쓰면 구분선이 0.1초 만에 사라진다 → 세션 스냅샷(ui.markAfter)을 두고
+ *    화면을 떠날 때 · 맨 아래까지 내려갔을 때 · 내가 글을 보낼 때만 읽음 지점을 앞으로 옮긴다.
+ *  · 구분선이 있으면 맨 아래로 박지 않고 그 자리로 스크롤해 위에서부터 차례로 읽게 한다.
+ * ==========================================================================*/
+const READMARK_KEY = 'commandtalk.readmark.v1';
+const READMARK_TEXT = '여기까지 읽으셨습니다';
+
+function readMarkRoomKey() {
+  try { return String(relay().roomId || 'main'); } catch (e) { return 'main'; }
+}
+function readMarkStore() {
+  try {
+    const raw = localStorage.getItem(READMARK_KEY);
+    const d = raw ? JSON.parse(raw) : null;
+    return (d && typeof d === 'object') ? d : {};
+  } catch (e) { return {}; }
+}
+/* 방의 마지막 읽음 지점 — 브라우저 저장소와 기기 암호화 저장 중 앞선 값 */
+function readMarkGet(roomKey) {
+  const k = String(roomKey || readMarkRoomKey());
+  let v = 0;
+  const d = readMarkStore();
+  if (d[k] != null) v = Math.max(0, Number(d[k]) || 0);
+  try {
+    const m = (state && state.readMarks) || {};
+    if (m[k] != null) v = Math.max(v, Number(m[k]) || 0);
+  } catch (e) { }
+  return v;
+}
+function readMarkSet(roomKey, id, quiet) {
+  const k = String(roomKey || readMarkRoomKey());
+  const v = Math.max(0, Number(id) || 0);
+  if (!v) return false;
+  let changed = false;
+  try {
+    const d = readMarkStore();
+    if (Number(d[k] || 0) !== v) { d[k] = v; localStorage.setItem(READMARK_KEY, JSON.stringify(d)); changed = true; }
+  } catch (e) { }
+  try {
+    if (!state.readMarks || typeof state.readMarks !== 'object') state.readMarks = {};
+    if (Number(state.readMarks[k] || 0) !== v) { state.readMarks[k] = v; changed = true; }
+  } catch (e) { }
+  if (changed && !quiet) { try { save(); } catch (e) { } }
+  return true;
+}
+/* 서버 대화 중 가장 큰 글 번호 */
+function relayMaxId() {
+  let m = 0;
+  (state.relayMsgs || []).forEach(x => { const n = Number(x.id) || 0; if (n > m) m = n; });
+  return m;
+}
+/* 지점 이후에 '남이 보낸' 첫 글 — 내가 쓴 글은 이미 읽은 것으로 본다 */
+function relayFirstUnread(after) {
+  let found = null;
+  (state.relayMsgs || []).forEach(x => {
+    const n = Number(x.id) || 0;
+    if (!n || n <= after) return;
+    if (isMine(x)) return;
+    if (!found || n < (Number(found.id) || 0)) found = x;
+  });
+  return found;
+}
+/* 화면 아래 끝까지 보인 마지막 글 id — 앱을 떠날 때 '여기까지 읽음'으로 남긴다 */
+function relayLastSeenId() {
+  const m = $('#main'); if (!m) return 0;
+  const box = m.getBoundingClientRect();
+  const els = m.querySelectorAll('#msgs .msg[data-mid]');
+  let id = 0;
+  for (let i = 0; i < els.length; i++) {
+    const r = els[i].getBoundingClientRect();
+    if (r.top < box.bottom - 6) {
+      const n = Number(els[i].getAttribute('data-mid')) || 0;
+      if (n > id) id = n;
+    }
+  }
+  return id;
+}
+/* 앱을 새로 켰거나 화면으로 돌아온 순간 — 그때의 읽음 지점을 스냅샷으로 잡는다 */
+function armReadMark() {
+  ui.markAfter = 0; ui.markFirst = 0; ui.markFresh = false;
+  ui.markReady = true;                                        /* 이제부터 읽음 지점을 옮겨도 된다 */
+  if (!state || ui.locked) return false;
+  const key = readMarkRoomKey();
+  const maxId = relayMaxId();
+  if (!maxId) return false;                                   /* 대화가 아직 없다 — 구분선 없음 */
+  const last = readMarkGet(key);
+  if (!last) { readMarkSet(key, maxId, true); return false; }  /* 첫 설치 — 지금부터 읽은 것으로 */
+  const first = relayFirstUnread(last);
+  if (!first) return false;                                   /* 안 읽은 글이 0건 — 구분선 없음 */
+  ui.markAfter = last;
+  ui.markFirst = Number(first.id) || 0;
+  ui.markFresh = true;                                        /* 이번에는 구분선 자리로 내려 준다 */
+  return true;
+}
+function readMarkHtml() {
+  return '<div class="readmark" id="readMark">' +
+    '<span class="ln"></span><span class="tx">' + READMARK_TEXT + '</span><span class="ln r"></span></div>';
+}
+/* 구분선이 화면 위쪽(상황판 배너 바로 아래)에 오도록 스크롤 — 아래에 다 들어오면 자연스럽게 멈춘다 */
+function scrollToMark() {
+  const m = $('#main'); if (!m) return false;
+  const el = document.getElementById('readMark');
+  if (!el) return false;
+  const sb = m.querySelector('.sbwrap');
+  const pad = (sb ? sb.offsetHeight : 0) + 14;
+  const mr = m.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const target = Math.max(0, Math.round(m.scrollTop + (r.top - mr.top) - pad));
+  try { m.scrollTo({ top: target, behavior: 'auto' }); } catch (e) { try { m.scrollTop = target; } catch (_) { } }
+  return true;
+}
+/* '최신으로(↓)' — 위로 올려 읽는 중에만 입력줄 바로 위에 뜬다 */
+function downBtnHtml() {
+  return '<button class="downbtn" id="downNew" data-act="down-new" title="최신으로" aria-label="최신으로">' +
+    '<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5.5 12.5 12 19l6.5-6.5"/></svg></button>';
+}
+function updateDownBtn() {
+  const b = document.getElementById('downNew');
+  if (!b) return;
+  const host = $('#composerHost'), tab = $('#tabbar');
+  const h = (host ? host.offsetHeight : 0) + (tab ? tab.offsetHeight : 0);
+  try { b.style.bottom = Math.round(h + (ui.kb || 0) + 10) + 'px'; } catch (e) { }
+  const show = ui.tab === 'chat' && !ui.locked && !!document.querySelector('#msgs .msg') && !nearBottom();
+  b.classList.toggle('on', show);
+}
+/* 맨 아래에 닿아 있으면 그 자리를 읽은 것으로 옮긴다(연속 스크롤에는 1.2초에 한 번 · 마지막 스크롤 뒤 한 번 더) */
+let readTouchAt = 0, readTouchTimer = null;
+function markBottomRead() {
+  if (!ui.markReady) return false;                            /* 세션 읽음 지점을 잡기 전에는 옮기지 않는다 */
+  if (ui.tab !== 'chat' || ui.locked || !nearBottom()) return false;
+  const id = relayMaxId();
+  if (!id || id <= readMarkGet()) return false;
+  const t = Date.now();
+  if (t - readTouchAt < 1200) {
+    if (!readTouchTimer) {
+      readTouchTimer = setTimeout(() => { readTouchTimer = null; try { markBottomRead(); } catch (e) { } }, 1300);
+    }
+    return false;
+  }
+  readTouchAt = t;
+  return readMarkSet(readMarkRoomKey(), id, true);
+}
+/* 앱을 떠날 때 — 화면에 보였던 마지막 글까지만 읽은 것으로 남긴다(안 읽은 글을 건너뛰지 않는다) */
+function markSeenOnHide() {
+  if (!state || ui.locked || !ui.markReady) return false;
+  const id = nearBottom() ? relayMaxId() : relayLastSeenId();
+  if (!id || id <= readMarkGet()) return false;
+  return readMarkSet(readMarkRoomKey(), id, false);
+}
+/* 내가 글을 보냈을 때 — 내 마지막 글까지 읽은 것으로 보고 구분선을 거둔다 */
+function markSentRead() {
+  let id = 0;
+  (state.relayMsgs || []).forEach(m => { if (isMine(m)) { const n = Number(m.id) || 0; if (n > id) id = n; } });
+  if (id) readMarkSet(readMarkRoomKey(), id, true);
+  ui.markAfter = 0; ui.markFirst = 0; ui.markFresh = false;
+}
+function chatScrollTick() {
+  try { updateDownBtn(); } catch (e) { }
+  try { markBottomRead(); } catch (e) { }
 }
 /* ================= 조직도 · 다단계 위계 트리 (v1.2.0) =================
  * 지휘관 → 1군단장 → 사단장 → 여단장 … 임의 깊이.
@@ -2854,7 +3068,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.6 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.7 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -2922,6 +3136,8 @@ function onAct(e) {
       break;
     }
     case 'reply': try { Sheet.close(); } catch (e) { } replyToMsgId(el.getAttribute('data-mid')); break;
+    /* v1.3.7 — '최신으로(↓)': 읽던 자리에서 맨 아래(새 보고)로 */
+    case 'down-new': scrollBottom(); try { updateDownBtn(); } catch (e) { } break;
     /* v1.3.5 — 내가 올린 글 수정·삭제(⋯ 버튼·길게 누르기) */
     case 'msg-menu': openMsgMenu(el.getAttribute('data-mid')); break;
     /* v1.3.6 — 카톡식 이모지 반응(이모지 바·말풍선 아래 칩 둘 다 같은 경로) */
@@ -3190,9 +3406,19 @@ function bindGlobal() {
   const tick = () => { ui.lastAct = Date.now(); };
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, tick, { passive: true }));
   document.addEventListener('scroll', tick, { capture: true, passive: true });
+  /* v1.3.7 — 채팅 스크롤: 위로 올려 읽으면 '최신으로(↓)' 를 띄우고, 맨 아래에 닿으면 그 자리를 읽음으로 옮긴다 */
+  document.addEventListener('scroll', e => {
+    const t = e.target;
+    if (!t || t.id !== 'main') return;
+    try { chatScrollTick(); } catch (err) { }
+  }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (!ui.locked) ui.hiddenAt = Date.now();
+      if (!ui.locked) {
+        ui.hiddenAt = Date.now();
+        /* v1.3.7 — 떠날 때 화면에 보였던 마지막 글까지를 읽은 지점으로 남긴다 */
+        try { markSeenOnHide(); } catch (e) { }
+      }
     } else {
       const away = ui.hiddenAt ? (Date.now() - ui.hiddenAt) : 0;
       ui.hiddenAt = 0;
@@ -3201,8 +3427,12 @@ function bindGlobal() {
       /* v1.2.1 — 흐리게 잠긴 화면이면 돌아오는 순간 저장된 열쇠로 스스로 풀린다 */
       if (ui.locked && ui.silent) resumeUnlock();
       if (!ui.locked) dutyMorningCheck();
-      /* v1.3.1 — 화면에 돌아 오면 바로 한 번 동기화(놓친 보고를 바로 받는다) */
-      if (!ui.locked) setTimeout(() => { relayKick('visible').catch(() => { }); }, 60);
+      /* v1.3.1 — 화면에 돌아 오면 바로 한 번 동기화(놓친 보고를 바로 받는다)
+         v1.3.7 — 그 순간의 읽음 지점을 새로 잡아 새 보고 앞에 구분선을 그린다 */
+      if (!ui.locked) {
+        ui.markReady = false;          /* 새 스냅샷을 잡기 전에는 읽음 지점을 옮기지 않는다 */
+        setTimeout(() => { relayKick('visible', true).catch(() => { }); }, 60);
+      }
     }
     notifySyncForeground();
   });
@@ -3302,6 +3532,8 @@ function relay() {
   if (r.msgDirty == null) r.msgDirty = false;
   if (!Array.isArray(state.relayMsgs)) state.relayMsgs = [];
   if (!Array.isArray(state.relayMembers)) state.relayMembers = [];
+  /* v1.3.7 — 방별 마지막 읽음 지점(기기 보관) */
+  if (!state.readMarks || typeof state.readMarks !== 'object') state.readMarks = {};
   return r;
 }
 function relayReady() { const r = relay(); return !!(r.url.indexOf('http') === 0 && r.roomId && r.master); }
@@ -3548,19 +3780,23 @@ function relayStartPoll() {
   relayTimer = setTimeout(loop, first * 1000);
 }
 /* v1.3.1 — '지금 동기화': 화면 복귀·포커스·네트워크 복구·↻ 버튼이 부른다.
-   멈춘 요청(busy)이 있으면 버리고 새로 가며, 끝나면 폴링을 다시 세운다. */
-async function relayKick(reason) {
-  if (!state || ui.locked || !relayReady()) return null;
+   멈춘 요청(busy)이 있으면 버리고 새로 가며, 끝나면 폴링을 다시 세운다.
+   v1.3.7 — arm=true 면 돌아온 순간의 읽음 지점을 새로 잡는다(그 뒤에 온 글 앞에 '여기까지 읽으셨습니다'). */
+async function relayKick(reason, arm) {
+  if (!state || ui.locked) return null;
+  if (!relayReady()) { if (arm) { try { armReadMark(); } catch (e) { } } return null; }
   const r = relay();
   r.busy = false; r.busyAt = 0;                 /* 이전 요청이 멈춰 있어도 새 요청을 보낸다 */
   let got = null;
   try { got = await relayPull(true); } catch (e) { got = null; }
   try {
     if (!ui.locked) {
+      if (arm) { try { armReadMark(); } catch (e) { } }
       const atBottom = nearBottom();
+      const freshMark = !!ui.markFresh;      /* render 가 이 값을 쓰고 지운다 */
       ui.keepScroll = true;
       render();
-      if (ui.tab === 'chat' && atBottom) scrollBottom();
+      if (ui.tab === 'chat' && atBottom && !freshMark) scrollBottom();
       ui.keepScroll = false;
     }
   } catch (e) {
@@ -3574,12 +3810,14 @@ async function relayAutoConnect() {
   if (relayAutoBusy) return null;
   applyRelayDefaults();
   const r = relay();
-  if (!relayReady()) return null;
+  if (!relayReady()) { try { armReadMark(); } catch (e) { } return null; }
   relayAutoBusy = true;
   try {
     const d = await relayTest();
     relayApplyRoster(d.members || []);
     await relayPull(true).catch(() => { });
+    /* v1.3.7 — 새로 켰을 때: 직전에 읽은 지점 이후에 새 글이 있으면 그 앞에 구분선 */
+    try { armReadMark(); } catch (e) { }
     relayStartPoll();
     render();
     return d;
