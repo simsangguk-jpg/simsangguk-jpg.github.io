@@ -2403,7 +2403,9 @@ function orgNodeHtml(s, map, idx, total) {
     '<div style="flex:1;min-width:0">' +
     '<div class="nm">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em></div>' +
     '<div class="ti">' + esc(k.label) + (s.called ? ' · 호명 대기' : '') +
-    (s.account ? ' · <b class="acc">' + esc(s.account) + '</b>' : '') + '</div>' +
+    (s.account ? ' · <b class="acc">' + esc(s.account) + '</b>' : '') +
+    /* v1.9.1 — 이 부대원만의 🚀 연결이 따로 있으면 카드에서도 보인다(같은 AI라도 섞이지 않음) */
+    (String(s.appUrl || '').trim() ? ' · <b class="acc">🚀 주소</b>' : (staffPkg(s) ? ' · <b class="acc">🚀 앱</b>' : '')) + '</div>' +
     dutyLines(s) +
     '</div>' + badge + '</button>' +
     '<div class="nord">' +
@@ -2482,6 +2484,20 @@ function bindSuperiorPicker(scope) {
 
 /* v1.9.1 — 같은 AI 앱을 여러 부대원이 쓰면 🚀 가 그 앱의 ‘마지막 대화방’만 열어
    엉뚱한 부대원 방으로 가는 문제가 있었다(3군단장·4군단장 뮤즈1 사례). 편집 화면에서 미리 알린다. */
+/* v1.9.1 — 🚀 연결 요약: 이 부대원이 지금 어디로 가는지 편집 화면에 그대로 보여 준다.
+   AI 종류(kind)가 같아도 부대원마다 앱 패키지·주소를 따로 가지므로 서로 섞이지 않는다. */
+function linkSummaryHtml(s, pkg, url) {
+  const base = AI_APP_TARGETS[(s && s.kind) || 'etc'] || AI_APP_TARGETS.etc;
+  const p = String(pkg || '').trim(), u = String(url || '').trim();
+  const parts = [];
+  if (u) parts.push('<b style="color:#FEE500">주소</b> ' + esc(u));
+  if (p) parts.push('<b style="color:#FEE500">앱</b> ' + esc(p));
+  if (!parts.length) {
+    const first = (base.pkgs || [])[0] || '';
+    parts.push('기본값 — ' + (base.url ? esc(base.url) : esc(base.label) + ' 앱' + (first ? ' (' + esc(first) + ')' : '')));
+  }
+  return '🚀 ' + parts.join(' · ');
+}
 function sameKindLaunchNote(s) {
   const k = String((s && s.kind) || '');
   const same = (state.staff || []).filter(x => x && x.relayId && String(x.kind || '') === k);
@@ -2520,16 +2536,21 @@ function openNodeSheet(s) {
     '<div style="margin:-4px 0 14px">' + roleBoxHtml(s.title || '') + '</div>' +
     '<div class="field" style="border-top:1px solid var(--line)"><label>이름 (같은 AI를 여러 개 쓸 때 구분)</label>' +
     '<input id="ndName" value="' + esc(s.name || '') + '" placeholder="예: 피클1"></div>' +
-    '<div class="field"><label>사용 계정 (선택) — 어느 계정으로 이 AI에 들어가는지</label>' +
-    '<input id="ndAcc" value="' + esc(s.account || '') + '" placeholder="예: simsangguk@gmail.com"></div>' +
+    '<div class="field" style="border-top:1px solid var(--line)"><label>사용 계정 (선택) — 어느 계정으로 이 AI에 들어가는지</label>' +
+    '<input id="ndAcc" value="' + esc(s.account || '') + '" placeholder="예: simsangguk@gmail.com">' +
+    '<div class="tiny" style="margin-top:6px;line-height:1.55;color:var(--dim2)">🚀 는 앱만 엽니다 — 계정은 그 앱에서 직접 고르세요(안드로이드 보안상 자동 전환 불가).</div></div>' +
     '<div class="field"><label>담당 임무 (선택) — 한 줄에 하나씩</label>' +
     '<textarea id="ndDuty" rows="4" style="width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1" placeholder="* 네이버 블로그 소통의 살림 (계정: ...)&#10;* 유튜브 채널 운영&#10;* 릴스 제작">' + esc(s.duty || '') + '</textarea></div>' +
-    '<div class="field"><label>🚀 앱 패키지 (선택) — 이 부대원만의 앱</label>' +
-    '<input id="ndPkg" value="' + esc(staffPkg(s)) + '" placeholder="예: com.google.android.apps.bard"></div>' +
-    '<div class="field"><label>🚀 바로가기 주소 (선택) — 이 부대원만의 웹·방 주소</label>' +
-    '<input id="ndUrl" value="' + esc(s.appUrl || '') + '" placeholder="예: https://"></div>' +
+    '<div class="field" style="border-top:1px solid var(--line)"><label>🚀 이 부대원 연결 — 같은 AI라도 부대원마다 따로</label>' +
+    '<div class="tiny" id="ndLinkSum" style="margin:-2px 0 8px;line-height:1.55;color:#DCDDE1;word-break:break-all">' + linkSummaryHtml(s, staffPkg(s), s.appUrl || '') + '</div>' +
+    '<label class="tiny" style="font-weight:800;color:var(--dim);display:block;margin-bottom:4px">앱 패키지 (선택)</label>' +
+    '<input id="ndPkg" value="' + esc(staffPkg(s)) + '" placeholder="예: com.facebook.aura">' +
+    '<label class="tiny" style="font-weight:800;color:var(--dim);display:block;margin:10px 0 4px">바로가기 주소 (선택) — 넣으면 주소로 먼저 갑니다</label>' +
+    '<input id="ndUrl" value="' + esc(s.appUrl || '') + '" placeholder="예: https://">' +
+    '<div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" id="ndPickApp" style="flex:1">📱 앱 고르기</button>' +
+    '<button class="btn sm ghost" id="ndLinkReset" style="flex:0 0 auto">↺ 기본값</button></div></div>' +
     '<div class="tiny" id="ndWarn" style="margin:-6px 0 14px;line-height:1.65">' + sameKindLaunchNote(s) + '</div>' +
-    '<div style="margin:-4px 0 14px"><button class="btn sm block" id="ndPickApp">📱 내 폰에서 앱 고르기</button></div>' +
+    '<div style="margin:-4px 0 14px"></div>' +
     '<div class="pad" style="padding:14px 0 0"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:8px">직속 상관 — 누구 밑으로 넣을지</div>' +
     '<div class="pickbox" id="ndSup" data-sel="' + esc(s.parentId || '') + '">' + superiorPickerHtml(s.parentId || '', s.relayId) + '</div></div>' +
     '<div class="pad" style="padding:14px 0 0"><div class="row"><div class="tiny" style="font-weight:800;color:var(--dim);flex:1">서열 — 같은 상관 아래 순서 <b id="ndPos" style="color:#FEE500">' + pos + '</b></div>' +
@@ -2596,13 +2617,24 @@ function openNodeSheet(s) {
           }
         });
       };
-      /* 주소를 넣는 순간 위 안내가 바로 바뀐다(✅/⚠️) */
+      /* 주소·패키지를 넣는 순간 위 요약과 안내가 바로 바뀐다(✅/⚠️) */
       const refreshWarn = () => {
+        const u = $('#ndUrl', root), p = $('#ndPkg', root);
+        const uv = u ? (u.value || '').trim() : (s.appUrl || '');
+        const pv = p ? (p.value || '').trim() : staffPkg(s);
         const el = $('#ndWarn', root);
-        const u = $('#ndUrl', root);
-        if (el) el.innerHTML = sameKindLaunchNote(Object.assign({}, s, { appUrl: u ? (u.value || '').trim() : (s.appUrl || '') }));
+        if (el) el.innerHTML = sameKindLaunchNote(Object.assign({}, s, { appUrl: uv }));
+        const sm = $('#ndLinkSum', root);
+        if (sm) sm.innerHTML = linkSummaryHtml(s, pv, uv);
       };
       ['ndUrl', 'ndPkg'].forEach(id => { const el = $('#' + id, root); if (el) el.addEventListener('input', refreshWarn); });
+      const rs = $('#ndLinkReset', root);
+      if (rs) rs.onclick = () => {
+        const u = $('#ndUrl', root), p = $('#ndPkg', root);
+        if (u) u.value = ''; if (p) p.value = '';
+        refreshWarn();
+        toast('↺ 기본값으로 되돌렸습니다 — 「저장」을 눌러 적용하세요');
+      };
       $('#ndDel', root).onclick = () => { Sheet.close(); delMember(s); };
     }
   });
@@ -3956,7 +3988,8 @@ function launchMemo(s) {
   const last = mine.length ? String(mine[mine.length - 1].text).trim() : '';
   const call = (s && s.calls && s.calls.length) ? String(s.calls[s.calls.length - 1].text || '').trim() : '';
   const room = (currentRoom() || { name: '지휘본부' }).name;
-  const head = '[' + room + '] ' + (s ? (s.title || '') + ' ' + (s.name || '') : '').trim();
+  const head = '[' + room + '] ' + (s ? (s.title || '') + ' ' + (s.name || '') : '').trim()
+    + (s && String(s.account || '').trim() ? ' (계정: ' + String(s.account).trim() + ')' : '');
   const body = call || last;
   if (body) return head + '\n지휘관 지시: ' + body + '\n\n→ 확인 즉시 심톡에 보고하라.';
   return head + '\n→ 심톡에 접속해 새 지시·호명을 확인하고, 없으면 아무것도 올리지 마라.';
@@ -3975,7 +4008,9 @@ async function launchAiApp(s) {
     }
   } catch (e) { res = null; }
   if (res && res.ok) {
-    toast('🚀 ' + who + (acc ? ' · 계정 ' + acc : '') + ' 앱을 열었습니다' + (copied ? ' · 지시 복사됨' : ''));
+    const via = String(res.via || '');
+    const where = via.indexOf('package:') === 0 ? '앱(' + via.slice(8) + ')' : (via === 'web' ? (t.url || '주소') : '');
+    toast('🚀 ' + who + (where ? ' · ' + where : '') + (acc ? ' · 계정 ' + acc : '') + (copied ? ' · 지시 복사됨' : ''));
     return true;
   }
   /* 웹/PC — 주소가 있으면 새 창 */
