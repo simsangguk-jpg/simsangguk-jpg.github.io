@@ -14,9 +14,13 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-/* ===== 심톡 v1.3.2 — 완전 블랙 · 카카오톡 다크 테마 ===== */
+/* ===== 심톡 v1.3.4 — 전체 여백·정돈 (완전 블랙 · 카카오톡 다크 테마) =====
+   여백 기준: 4 · 8 · 12 · 16 · 20 · 24px
+   화면 좌우 기준선 16px · 카드 안쪽 14~16px · 헤더/배너/입력줄은 위아래 숨통을 넓힌다. */
 :root{
   color-scheme:dark;
+  /* 여백 기준 */
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:20px; --sp6:24px; --pad-x:16px;
   /* 바탕 */
   --bg:#0D0D0F; --bg2:#141416; --card:#1A1A1D; --card2:#202024; --card3:#26262A;
   /* 카톡 포인트 */
@@ -44,17 +48,18 @@ button{cursor:pointer;border:0;background:none}
 #app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;background:var(--bg);
   padding-bottom:var(--kb,0px)}
 
-/* ---------- 상단 헤더 (카톡 채팅방 헤더) ---------- */
-.topbar{position:sticky;top:0;z-index:30;padding:calc(var(--safe-t) + 8px) 10px 8px 14px;
-  background:rgba(16,16,18,.98);border-bottom:1px solid rgba(255,255,255,.06);
-  display:flex;align-items:center;gap:4px;min-height:56px}
-.tb-main{flex:1;min-width:0}
-.tb-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  display:flex;align-items:center;gap:6px}
-.tb-title .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+/* ---------- 상단 헤더 (카톡 채팅방 헤더) ----------
+   v1.3.4 — 제목과 서브타이틀 사이(6px), 서브타이틀과 헤더 아래 테두리 사이(14px)에 숨통을 준다. */
+.topbar{position:sticky;top:0;z-index:30;padding:calc(var(--safe-t) + 14px) 10px 14px 16px;
+  background:rgba(16,16,18,.98);border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;gap:4px;min-height:70px}
+.tb-main{flex:1;min-width:0;padding:1px 0}
+.tb-title{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:7px}
+.tb-title .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;
   background:var(--kakao);color:#111;font-size:11.5px;font-weight:900;letter-spacing:0}
-.tb-sub{font-size:11px;color:var(--dim2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:transparent;
+.tb-sub{font-size:11px;color:#8E9097;margin-top:6px;line-height:1.4;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:transparent;
   border:0;color:#D8D8DC;flex:0 0 auto}
 .tb-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb-btn:active{background:rgba(255,255,255,.08)}
@@ -65,104 +70,104 @@ button{cursor:pointer;border:0;background:none}
    v1.3.0 — 키보드가 올라와도 하단 탭바(채팅·조직도·상황판·설정)가 가려지지 않게
    화면 전체를 flex 세로 기둥으로 두고 [헤더][대화][입력줄][탭바] 순서로 쌓는다. */
 main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;padding-bottom:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.view{padding:0 0 8px}
-.pad{padding:0 14px}
+.view{padding:0 0 20px}
+.pad{padding:0 var(--pad-x)}
 #composerHost{order:2;flex:0 0 auto}
 .tabbar{position:relative;order:3;flex:0 0 auto;left:auto;bottom:auto;transform:none;width:100%;max-width:520px;margin:0 auto;z-index:40;
   display:grid;grid-template-columns:repeat(4,1fr);gap:0;
-  padding:6px 6px calc(6px + var(--safe-b));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;
-  color:#5F6067;font-size:11.5px;font-weight:800;letter-spacing:-.01em;min-width:0}
-.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  padding:8px 8px calc(8px + var(--safe-b));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 2px;border-radius:14px;
+  color:#5F6067;font-size:12px;font-weight:800;letter-spacing:-.01em;min-width:0}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tab span{white-space:nowrap}
 .tab.on{color:var(--kakao)}
 .tab:active{background:rgba(255,255,255,.05)}
 
 /* ---------- 공통 ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
-.sec{display:flex;align-items:center;justify-content:space-between;margin:18px 14px 9px}
-.sec h3{margin:0;font-size:12px;font-weight:800;color:var(--dim);letter-spacing:.05em}
-.sec .hint{font-size:11px;color:var(--dim2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:24px var(--pad-x) 10px}
+.sec h3{margin:0;font-size:12.5px;font-weight:800;color:var(--dim);letter-spacing:.04em}
+.sec .hint{font-size:11.5px;color:var(--dim2)}
 .row{display:flex;align-items:center;gap:10px}
 .spacer{flex:1}
 .muted{color:var(--dim)}
 .tiny{font-size:11.5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:12px;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:13px;
   background:var(--card2);border:1px solid var(--line-s);color:#E8E8EB;font-weight:700;font-size:14px;line-height:1.2;
   transition:transform .06s ease,filter .15s}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--kakao);color:#141400;border:1px solid #FFEF7A;box-shadow:0 3px 0 #9d8c00}
 .btn.gold{background:var(--kakao);color:#141400;border:1px solid #FFEF7A;box-shadow:0 3px 0 #9d8c00}
 .btn.ghost{background:transparent}
-.btn.sm{padding:8px 11px;font-size:12.5px;border-radius:10px}
+.btn.sm{padding:9px 12px;font-size:12.5px;border-radius:11px}
 .btn.block{width:100%}
 .btn[disabled]{opacity:.45}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:11.5px;font-weight:700;
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;
   background:rgba(254,229,0,.12);color:#FFEE8A;border:1px solid rgba(254,229,0,.28)}
 .chip.gold{background:rgba(254,229,0,.14);color:#FFEE8A;border-color:rgba(254,229,0,.34)}
 .chip.gray{background:rgba(255,255,255,.06);color:#A6A8AE;border-color:var(--line-s)}
 .chip.ok{background:rgba(74,222,128,.12);color:#8BE8B4;border-color:rgba(74,222,128,.28)}
 .chip.warn{background:rgba(251,191,36,.12);color:#F7D488;border-color:rgba(251,191,36,.28)}
 .chip.bad{background:rgba(248,113,113,.12);color:#F7A3A3;border-color:rgba(248,113,113,.28)}
-.divider{height:1px;background:var(--line);margin:12px 0}
+.divider{height:1px;background:var(--line);margin:14px 0}
 .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;
   background:var(--card3);border:1px solid rgba(255,255,255,.06);color:#EDEFF2}
 .avatar.gold{background:linear-gradient(160deg,#3A3320,#211D10);color:var(--kakao);border-color:rgba(254,229,0,.35)}
 .avatar.cy{background:#2A2A2F;color:#D6D8DC;border-color:rgba(255,255,255,.08)}
-.empty{padding:34px 18px;text-align:center;color:var(--dim2);font-size:13px}
-.empty b{display:block;color:#CFD2D8;font-size:14.5px;margin-bottom:6px}
-.empty span{display:block;line-height:1.7}
+.empty{padding:40px 22px;text-align:center;color:var(--dim2);font-size:13px;line-height:1.7}
+.empty b{display:block;color:#CFD2D8;font-size:14.5px;margin-bottom:8px}
+.empty span{display:block;line-height:1.75}
 .empty .kbd{display:inline-block}
 
 /* ---------- + AI 추가 (AI 앱 칩 그리드) ---------- */
-.aigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.aik{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;border-radius:13px;
-  background:var(--card2);border:1px solid var(--line-s);color:#C8CAD0;font-size:10.5px;font-weight:800;line-height:1.15}
-.aik b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:900;
+.aigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.aik{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 4px;border-radius:14px;
+  background:var(--card2);border:1px solid var(--line-s);color:#C8CAD0;font-size:11px;font-weight:800;line-height:1.15}
+.aik b{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:12.5px;font-weight:900;
   background:rgba(255,255,255,.07);color:#E6E7EA;border:1px solid var(--line-s)}
 .aik.on{background:rgba(254,229,0,.10);border-color:rgba(254,229,0,.5);color:var(--kakao)}
 .aik.on b{background:var(--kakao);border-color:var(--kakao);color:#141400}
 .aik:active{transform:scale(.97)}
-.optline{display:flex;gap:7px;flex-wrap:wrap}
-.optline .op{padding:9px 12px;font-size:13px;border-radius:11px}
+.optline{display:flex;gap:8px;flex-wrap:wrap}
+.optline .op{padding:10px 13px;font-size:13px;border-radius:12px}
 .optline .op:active{transform:scale(.97)}
 /* ---------- 직책(내가 만든 직책만 · ＋로 추가 · ×로 지우기) ---------- */
-.roleline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.rolechip{display:inline-flex;align-items:stretch;border-radius:11px;overflow:hidden;background:var(--card2);border:1px solid var(--line-s)}
+.roleline{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.rolechip{display:inline-flex;align-items:stretch;border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--line-s)}
 .rolechip.on{background:rgba(254,229,0,.12);border-color:rgba(254,229,0,.45)}
-.rolechip .rcl{padding:8px 6px 8px 12px;font-size:13px;font-weight:800;color:#C6C8CE;line-height:1.2;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rolechip .rcl{padding:9px 6px 9px 13px;font-size:13px;font-weight:800;color:#C6C8CE;line-height:1.2;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rolechip.on .rcl{color:#FFEE8A}
-.rolechip .rcx{width:28px;display:grid;place-items:center;color:#70717A;font-size:14px;font-weight:900;border-left:1px solid var(--line);line-height:1}
+.rolechip .rcx{width:30px;display:grid;place-items:center;color:#70717A;font-size:14px;font-weight:900;border-left:1px solid var(--line);line-height:1}
 .rolechip .rcx:active{background:rgba(248,113,113,.16);color:#F7A3A3}
-.roleadd{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:11px;font-size:13px;font-weight:800;
+.roleadd{display:inline-flex;align-items:center;gap:5px;padding:9px 13px;border-radius:12px;font-size:13px;font-weight:800;
   background:rgba(255,255,255,.05);border:1px dashed rgba(254,229,0,.45);color:var(--kakao)}
 .roleadd:active{transform:scale(.97);background:rgba(254,229,0,.14)}
 .roleadd b{font-size:14px;font-weight:900}
-.roleaddrow{display:flex;gap:7px;align-items:center;margin-top:8px}
-.roleaddrow input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line-s);border-radius:11px;padding:11px 12px;font-size:15px;outline:none;color:#F4F4F6}
+.roleaddrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.roleaddrow input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line-s);border-radius:12px;padding:12px 13px;font-size:15px;outline:none;color:#F4F4F6}
 .roleaddrow input:focus{border-color:rgba(254,229,0,.55)}
 .roleaddrow input::placeholder{color:#6E6F76}
 
 /* ---------- 채팅 (카톡) ---------- */
-.roomstrip{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
-.roomstrip .rt{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card2);color:#C6C8CE;border:1px solid var(--line-s)}
+.roomstrip{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.roomstrip .rt{flex:0 0 auto;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card2);color:#C6C8CE;border:1px solid var(--line-s)}
 .roomstrip .rt.on{background:rgba(254,229,0,.13);color:#FFEE8A;border-color:rgba(254,229,0,.38)}
-.msgs{padding:12px 12px 6px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msgs{padding:16px 16px 18px;display:flex;flex-direction:column;gap:16px;background:var(--bg)}
 .daysep{align-self:center;font-size:11px;color:#8A8B92;background:rgba(255,255,255,.05);border:0;
-  padding:4px 12px;border-radius:999px;margin:8px 0 4px}
+  padding:5px 14px;border-radius:999px;margin:10px 0 2px}
 
 /* 한 줄 = [아바타] [이름+말풍선] [시간/안읽음] */
 .msg{display:flex;align-items:flex-start;gap:7px;max-width:100%}
-.msg .body{min-width:0;max-width:calc(100% - 60px);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.msg .body{min-width:0;max-width:calc(100% - 60px);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 /* v1.3.2 — 도형 오른쪽 이름줄 = 직책(1군단장)이 먼저, 그 뒤에 종류 태그(보고·질문)와 답장 버튼 */
-.who{font-size:11.5px;font-weight:700;color:#A9ABB2;display:flex;gap:5px;align-items:center;padding-left:2px}
+.who{font-size:12px;font-weight:700;color:#A9ABB2;display:flex;gap:6px;align-items:center;padding-left:2px}
 .who .t{color:var(--kakao);font-weight:800;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
-.bubble{padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;
-  background:var(--ai-bg);border:0;border-top-left-radius:4px;color:var(--ai-tx)}
+.bubble{padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
+  background:var(--ai-bg);border:0;border-top-left-radius:5px;color:var(--ai-tx)}
 /* 내 말풍선: 오른쪽 · 카톡 노랑 · 검정 글씨 */
 .msg.me{flex-direction:row-reverse;justify-content:flex-start}
 .msg.me .body{align-items:flex-end;max-width:calc(100% - 64px)}
-.msg.me .bubble{background:var(--me-bg);color:var(--me-tx);border-top-left-radius:16px;border-top-right-radius:4px;font-weight:500}
+.msg.me .bubble{background:var(--me-bg);color:var(--me-tx);border-top-left-radius:18px;border-top-right-radius:5px;font-weight:500}
 /* v1.2.4 — @멘션으로 지목된 사람만 글자색·굵기로 강조 (카톡처럼)
    노란 말풍선 안 = 진한 네이비(#0B57D0, 대비 4.9:1) · 다크 말풍선 안 = 밝은 하늘색(#60A5FA, 대비 5.9:1) */
 .bubble .mn{font-weight:900;color:#60A5FA;background:rgba(96,165,250,.13);border-radius:5px;padding:0 2px}
@@ -170,51 +175,51 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .msg.me .bubble .mn{color:#0B57D0;background:rgba(11,87,208,.10)}
 .msg.me .bubble .mn.all{color:#0B57D0;background:rgba(11,87,208,.14)}
 /* 시간·안읽음 숫자: 말풍선 바깥 아래쪽, 숫자는 시간 바로 위 */
-.linerow{display:flex;align-items:flex-end;gap:5px;max-width:100%}
+.linerow{display:flex;align-items:flex-end;gap:6px;max-width:100%}
 .msg.me .linerow{flex-direction:row-reverse}
-.meta{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:0 0 auto;padding-bottom:1px}
+.meta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:0 0 auto;padding-bottom:2px}
 .msg.me .meta{align-items:flex-end}
-.meta .tm{font-size:10.5px;color:#77787F;line-height:1.3;white-space:nowrap}
+.meta .tm{font-size:10.5px;color:#77787F;line-height:1.35;white-space:nowrap}
 .meta .un{font-size:11px;font-weight:800;color:var(--kakao);line-height:1.2;letter-spacing:0}
 .meta .rd{color:var(--kakao);font-weight:800}
 .sysmsg{align-self:center;font-size:11.5px;color:#9C9DA4;background:rgba(255,255,255,.045);border:0;
-  padding:5px 12px;border-radius:999px;max-width:92%;text-align:center;line-height:1.45}
+  padding:6px 14px;border-radius:999px;max-width:92%;text-align:center;line-height:1.5}
 .mcard{align-self:stretch;background:var(--card);border:1px solid rgba(254,229,0,.22);border-left:3px solid var(--kakao);
-  border-radius:13px;padding:10px 12px}
+  border-radius:15px;padding:12px 14px}
 .mcard .mt{font-size:12px;font-weight:800;color:#FFEE8A;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.mcard .mb{font-size:13.5px;color:#D6D8DC;margin-top:4px}
+.mcard .mb{font-size:13.5px;color:#D6D8DC;margin-top:6px;line-height:1.55}
 .typing{display:flex;align-items:center;gap:9px;padding:2px 2px}
 .typing .dots{display:flex;gap:3px}
 .typing .dots i{width:6px;height:6px;border-radius:50%;background:#7A7B82;display:block;animation:bl 1.05s infinite}
 .typing .dots i:nth-child(2){animation-delay:.15s}.typing .dots i:nth-child(3){animation-delay:.3s}
 @keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
-.bridge{align-self:stretch;background:var(--card);border:1px dashed rgba(254,229,0,.3);border-radius:13px;padding:10px 12px}
+.bridge{align-self:stretch;background:var(--card);border:1px dashed rgba(254,229,0,.3);border-radius:15px;padding:12px 14px}
 .bridge .bt{font-size:12px;font-weight:800;color:#FFEE8A;display:flex;gap:6px;align-items:center}
-.bridge .bd{font-size:12px;color:var(--dim);margin:3px 0 8px;line-height:1.45}
-.bridge .bb{display:flex;gap:7px;flex-wrap:wrap}
+.bridge .bd{font-size:12px;color:var(--dim);margin:4px 0 10px;line-height:1.55}
+.bridge .bb{display:flex;gap:8px;flex-wrap:wrap}
 /* 전송 중(아직 서버에 안 붙은) 말풍선 */
 .msg.pending .bubble{opacity:.55}
 
 /* ---------- 입력바 (카톡 다크) ---------- */
 .composer{position:relative;left:auto;transform:none;bottom:auto;order:2;width:100%;max-width:520px;margin:0 auto;z-index:35;
-  padding:8px 10px calc(8px + max(0px, var(--safe-b) - 20px));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
-.mentionbar{display:flex;gap:6px;overflow-x:auto;padding:0 2px 7px}
-.mentionbar .mtag{flex:0 0 auto;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  padding:12px 12px calc(12px + max(0px, var(--safe-b) - 20px));background:#101012;border-top:1px solid rgba(255,255,255,.07)}
+.mentionbar{display:flex;gap:8px;overflow-x:auto;padding:0 2px 10px}
+.mentionbar .mtag{flex:0 0 auto;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
   background:var(--card2);color:#C8CAD0;border:1px solid var(--line-s)}
 .mentionbar .mtag.all{background:rgba(254,229,0,.10);color:var(--kakao);border-color:rgba(254,229,0,.38)}
 .mentionbar .mtag.go{background:rgba(254,229,0,.14);color:#FEE500;border-color:rgba(254,229,0,.42)}
-.mentionbar .mtdiv{flex:0 0 auto;width:1px;background:var(--line-s);margin:5px 2px}
+.mentionbar .mtdiv{flex:0 0 auto;width:1px;background:var(--line-s);margin:6px 2px}
 .mentionbar .mtag:active{transform:scale(.96)}
-.inputrow{display:flex;gap:8px;align-items:flex-end}
+.inputrow{display:flex;gap:10px;align-items:flex-end}
 .inputbox{flex:1;display:flex;align-items:flex-end;gap:6px;background:var(--card2);border:1px solid rgba(255,255,255,.06);
-  border-radius:20px;padding:4px 10px 4px 14px;transition:border-color .12s}
+  border-radius:22px;padding:4px 10px 4px 16px;transition:border-color .12s}
 .inputbox:focus-within{border-color:rgba(254,229,0,.5);background:#2A2A2F}
 .inputbox textarea,.inputbox textarea:focus{flex:1;resize:none;border:0;outline:none;background:transparent;
-  max-height:120px;min-height:40px;padding:8px 0;font-size:16px;line-height:1.45;letter-spacing:-.01em;
+  max-height:120px;min-height:42px;padding:9px 0;font-size:16px;line-height:1.45;letter-spacing:-.01em;
   color:#F7F7F9;-webkit-text-fill-color:#F7F7F9;caret-color:var(--kakao);font-weight:500}
 .inputbox textarea::placeholder{color:#70717A;-webkit-text-fill-color:#70717A;font-weight:500}
 .inputbox textarea:disabled{color:#8A8B92;-webkit-text-fill-color:#8A8B92}
-.iconbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#9A9BA2;font-size:16px;flex:0 0 auto}
+.iconbtn{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#9A9BA2;font-size:16px;flex:0 0 auto}
 .iconbtn:active{background:rgba(255,255,255,.07)}
 .send{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
   background:var(--kakao);color:#141400;font-size:18px;font-weight:900;border:0}
@@ -224,21 +229,21 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .attach{width:44px;height:44px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;border:0;
   background:var(--card2);color:#E8EAEF;font-size:19px;line-height:1;transition:transform .1s,background .15s}
 .attach:active{transform:scale(.95);background:#33333A}
-.attimg{position:relative;margin:2px 0 4px;max-width:236px;border-radius:12px;overflow:hidden;background:#1C1C21;
+.attimg{position:relative;margin:4px 0 6px;max-width:236px;border-radius:14px;overflow:hidden;background:#1C1C21;
   min-height:56px;display:flex;align-items:center;justify-content:center}
-.attimg img.attim{display:block;width:100%;max-width:236px;max-height:260px;object-fit:cover;border-radius:12px}
-.attimg .attph{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10.5px;color:#9A9BA2}
+.attimg img.attim{display:block;width:100%;max-width:236px;max-height:260px;object-fit:cover;border-radius:14px}
+.attimg .attph{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:10.5px;color:#9A9BA2}
 .attimg.on .attph{display:none}
 .attimg.err{background:#2A1A1C;min-height:46px}
-.attimg.err .attph{position:static;padding:8px;color:#F7A3A3;font-size:11px}
-.attfile{display:flex;align-items:center;gap:9px;width:100%;max-width:272px;margin:2px 0 4px;padding:9px 11px;
-  border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);text-align:left;color:inherit}
+.attimg.err .attph{position:static;padding:10px;color:#F7A3A3;font-size:11px}
+.attfile{display:flex;align-items:center;gap:10px;width:100%;max-width:272px;margin:4px 0 6px;padding:10px 12px;
+  border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);text-align:left;color:inherit}
 .attfile:active{background:rgba(0,0,0,.34)}
 .msg.me .attfile{border-color:rgba(0,0,0,.18);background:rgba(255,255,255,.38)}
 .attfile .afic{font-size:19px;flex:0 0 auto}
 .attfile .afb{display:flex;flex-direction:column;min-width:0}
 .attfile .afb b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-.attfile .afb em{font-style:normal;font-size:10.5px;opacity:.72;margin-top:1px}
+.attfile .afb em{font-style:normal;font-size:10.5px;opacity:.72;margin-top:2px}
 .attview img{max-height:70vh;object-fit:contain}
 
 /* ===== v1.3.2 · 카톡 소형 프로필 (34px 스퀴클 안에 AI 그림 + AI 이름, 오른쪽 이름줄에 직책) =====
@@ -278,12 +283,12 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .pf.sm .ava{width:30px;height:30px;border-radius:10px}
 .pf.sm .em{width:13px;height:13px}
 .pf.sm .nm{display:none}
-.msg .pf{margin-top:1px}
+.msg .pf{margin-top:2px}
 /* 이어 말한 줄(묶음 두 번째부터): 프로필·이름 없이 첫 말풍선 아래로 붙인다 (34+7=41px) */
-.msg.cont{padding-left:41px;margin-top:-3px}
+.msg.cont{padding-left:41px;margin-top:-6px}
 .msg.cont .swip{left:28px}
-.whoc{display:flex;gap:5px;align-items:center;padding-left:2px;min-height:0}
-.whoc .rbtn{opacity:.28}
+.whoc{display:flex;gap:6px;align-items:center;padding-left:2px;min-height:0}
+.whoc .rbtn{opacity:.55}
 .msg.cont .body{max-width:calc(100% - 60px)}
 
 /* 지휘관 SIM 배지 — 조직도 최상급·설정에만 */
@@ -293,29 +298,30 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .pbg .r{font-size:13px;font-weight:900;color:#1A1A00;letter-spacing:.06em}
 .pbg .k{font-size:9px;font-weight:800;color:#2A2A00;background:rgba(0,0,0,.16);border-radius:5px;padding:1px 4px;white-space:nowrap}
 
-/* ===== v1.3.0 · 통합 상황판 배너 (채팅 상단 · 접기/퍼기) ===== */
-.sbwrap{position:sticky;top:0;z-index:12;padding:8px 12px 7px;background:var(--bg);border-bottom:1px solid rgba(255,255,255,.05)}
-.sbb{background:linear-gradient(160deg,rgba(254,229,0,.10),rgba(26,26,29,.98) 58%);border:1px solid rgba(254,229,0,.28);border-radius:14px;overflow:hidden}
-.sbb-h{display:flex;align-items:center;gap:7px;width:100%;padding:9px 11px;text-align:left;color:#F3F3F5}
-.sbb-t{font-size:12.5px;font-weight:900;color:#FFE95C;white-space:nowrap}
-.sbb-c{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;flex:1;min-width:0}
-.sbb-c .c{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.07);color:#C9CBD2;white-space:nowrap}
+/* ===== v1.3.0 · 통합 상황판 배너 (채팅 상단 · 접기/퍼기) =====
+   v1.3.4 — 헤더 아래 14px 여백과 배너 자신의 안쪽 여백을 넉넉하게 잡아 헤더와 배너가 붙어 보이지 않게 한다. */
+.sbwrap{position:sticky;top:0;z-index:12;padding:14px 16px;background:var(--bg);border-bottom:1px solid rgba(255,255,255,.05)}
+.sbb{background:linear-gradient(160deg,rgba(254,229,0,.10),rgba(26,26,29,.98) 58%);border:1px solid rgba(254,229,0,.28);border-radius:16px;overflow:hidden}
+.sbb-h{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;text-align:left;color:#F3F3F5}
+.sbb-t{font-size:13px;font-weight:900;color:#FFE95C;white-space:nowrap}
+.sbb-c{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;flex:1;min-width:0}
+.sbb-c .c{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:#C9CBD2;white-space:nowrap}
 .sbb-c .c.w{background:rgba(251,191,36,.16);color:#F7D488}
 .sbb-c .c.g{background:rgba(74,222,128,.16);color:#8BE8B4}
 .sbb-c .c.k{background:rgba(96,165,250,.16);color:#9EC5FF}
-.sbb-ar{font-size:10px;color:#8A8B92;flex:0 0 auto}
-.sbb-b{display:none;padding:0 11px 11px;border-top:1px solid rgba(255,255,255,.06)}
+.sbb-ar{font-size:11px;color:#8A8B92;flex:0 0 auto}
+.sbb-b{display:none;padding:0 14px 14px;border-top:1px solid rgba(255,255,255,.06)}
 .sbb.open .sbb-b{display:block}
-.sbb-row{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.sbb-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .sbb-row:last-child{border-bottom:0}
-.sbb-row .st{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:7px;flex:0 0 auto}
+.sbb-row .st{font-size:10px;font-weight:900;padding:3px 7px;border-radius:8px;flex:0 0 auto}
 .sbb-row .st.p{background:rgba(251,191,36,.16);color:#F7D488}
 .sbb-row .st.i{background:rgba(96,165,250,.18);color:#9EC5FF}
 .sbb-row .st.d{background:rgba(74,222,128,.16);color:#8BE8B4}
-.sbb-row .tx{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:#E6E7EA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sbb-row .wh{font-size:9.5px;color:#9A9CA4;flex:0 0 auto;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sbb-f{display:flex;align-items:center;gap:6px;padding-top:8px}
-.sbb-f .sync{font-size:9.5px;color:#7E8088;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbb-row .tx{flex:1;min-width:0;font-size:12px;font-weight:700;color:#E6E7EA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbb-row .wh{font-size:10px;color:#9A9CA4;flex:0 0 auto;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbb-f{display:flex;align-items:center;gap:8px;padding-top:10px}
+.sbb-f .sync{font-size:10px;color:#7E8088;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ===== v1.3.0 · 카톡식 드래그 답장 ===== */
 /* v1.3.1 — 메시지마다 will-change:transform 을 걸면 안드로이드 WebView 에서 레이어가 수백 개 생겨
@@ -327,175 +333,180 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .msg.me .swip{left:auto;right:-13px}
 .msg.sw .swip{opacity:1}
 .msg.sw.ready .swip{background:var(--kakao);color:#141400;box-shadow:0 0 10px rgba(254,229,0,.6)}
-.replybar{display:flex;align-items:center;gap:7px;margin:0 2px 7px;padding:7px 9px;border-radius:11px;
+.replybar{display:flex;align-items:center;gap:8px;margin:0 2px 9px;padding:8px 10px;border-radius:12px;
   background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.34)}
 .replybar .ra{font-size:11px;font-weight:900;color:#FFE95C;flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .replybar .rt{flex:1;min-width:0;font-size:11px;color:#C9CBD2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.replybar .rx{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);color:#E6E7EA;font-size:12px;font-weight:900;flex:0 0 auto}
-.quote{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;margin:0 0 5px;padding:5px 8px;border-radius:9px;
+.replybar .rx{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.08);color:#E6E7EA;font-size:12px;font-weight:900;flex:0 0 auto}
+.quote{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;margin:0 0 6px;padding:6px 9px;border-radius:10px;
   background:rgba(255,255,255,.10);border-left:3px solid rgba(255,255,255,.42);overflow:hidden}
-.quote .qa{font-size:10px;font-weight:900;color:#E4E6EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote .qa{font-size:10.5px;font-weight:900;color:#E4E6EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quote .qt{font-size:11px;color:#C3C5CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .msg.me .quote{background:rgba(0,0,0,.12);border-left-color:rgba(0,0,0,.42)}
 .msg.me .quote .qa{color:#241F00}.msg.me .quote .qt{color:#3B3500}
 .msg.hl .bubble{box-shadow:0 0 0 2px var(--kakao),0 0 18px rgba(254,229,0,.45)}
 .msg.hl .quote{background:rgba(254,229,0,.22)}
-.rbtn{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.07);
-  color:#B9BBC2;font-size:9.5px;flex:0 0 auto;opacity:.55;padding:0;line-height:1}
+/* 답장 버튼 — 보이는 크기는 작게 두되 누르는 판은 ::before 로 40px까지 넓힌다 */
+.rbtn{position:relative;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.07);
+  color:#B9BBC2;font-size:11px;flex:0 0 auto;opacity:.5;padding:0;line-height:1}
+.rbtn:before{content:"";position:absolute;inset:-8px;border-radius:12px}
 .msg:hover .rbtn,.msg:focus-within .rbtn{opacity:1;background:rgba(254,229,0,.18);color:#FFE95C}
 
 /* ===== v1.3.0 · 상황판 탭 (지시·부대원 상황·쿼터) ===== */
-.bstat{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 14px 0}
-.bstat .b{padding:10px 8px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-align:center}
-.bstat .b .v{font-size:19px;font-weight:900;line-height:1.1}
-.bstat .b .k{font-size:10px;color:var(--dim);font-weight:800;margin-top:2px}
+.bstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 16px 0}
+.bstat .b{padding:14px 8px;border-radius:15px;background:var(--card);border:1px solid var(--line);text-align:center}
+.bstat .b .v{font-size:21px;font-weight:900;line-height:1.1}
+.bstat .b .k{font-size:10.5px;color:var(--dim);font-weight:800;margin-top:4px}
 .bstat .b.p .v{color:#F7D488}.bstat .b.i .v{color:#9EC5FF}.bstat .b.d .v{color:#8BE8B4}
-.dir{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--dim2);border-radius:13px;padding:10px 11px;margin-bottom:8px}
+.dir{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--dim2);border-radius:15px;padding:14px;margin-bottom:10px}
 .dir.p{border-left-color:#FBBF24}.dir.i{border-left-color:#60A5FA}.dir.d{border-left-color:#4ADE80;opacity:.82}
-.dir .dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.dir .dn{flex:1;min-width:0;font-size:13.5px;font-weight:800;color:#F2F2F4;word-break:keep-all}
-.dir .st{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:7px;flex:0 0 auto}
+.dir .dt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dir .dn{flex:1;min-width:0;font-size:14px;font-weight:800;color:#F2F2F4;word-break:keep-all}
+.dir .st{font-size:10px;font-weight:900;padding:3px 8px;border-radius:8px;flex:0 0 auto}
 .dir .st.p{background:rgba(251,191,36,.16);color:#F7D488}
 .dir .st.i{background:rgba(96,165,250,.18);color:#9EC5FF}
 .dir .st.d{background:rgba(74,222,128,.16);color:#8BE8B4}
-.dir .dd{font-size:11.5px;color:#B7B9C0;line-height:1.55;margin-top:4px;word-break:keep-all}
-.dir .dp{font-size:11px;color:#9EC5FF;margin-top:4px;line-height:1.5}
-.dir .dm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.dir .dd{font-size:12px;color:#B7B9C0;line-height:1.6;margin-top:6px;word-break:keep-all}
+.dir .dp{font-size:11.5px;color:#9EC5FF;margin-top:6px;line-height:1.55}
+.dir .dm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .dir .dm .tiny{font-size:10px;color:#7E8088}
-.team{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;background:var(--card);border:1px solid var(--line);border-radius:13px;margin-bottom:8px}
+.team{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:10px}
 .team .tb{flex:1;min-width:0}
-.team .tn{font-size:12.5px;font-weight:800;color:#F0F0F2;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.team .tn em{font-style:normal;font-size:10.5px;color:#9A9CA4;font-weight:600}
-.team .cur{font-size:11.5px;color:#DDE0E6;margin-top:3px;line-height:1.45;word-break:keep-all}
+.team .tn{font-size:13px;font-weight:800;color:#F0F0F2;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.team .tn em{font-style:normal;font-size:11px;color:#9A9CA4;font-weight:600}
+.team .cur{font-size:12px;color:#DDE0E6;margin-top:5px;line-height:1.55;word-break:keep-all}
 .team .cur b{color:#9EC5FF;font-weight:800}
-.team .q{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
-.team .q .qq{font-size:10px;font-weight:800;color:#FFE95C;background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.26);border-radius:7px;padding:1px 6px}
-.team .q .qn{font-size:9.5px;color:#8A8B92}
+.team .q{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.team .q .qq{font-size:10px;font-weight:800;color:#FFE95C;background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.26);border-radius:8px;padding:2px 7px}
+.team .q .qn{font-size:10px;color:#8A8B92}
 .team .idle{color:#7E8088;font-weight:600}
 
 /* ---------- 조직도 (다단계 위계 트리) ---------- */
-.troot{padding:12px 14px 2px}
+.troot{padding:16px 16px 2px}
 .rootcard{background:linear-gradient(150deg,rgba(254,229,0,.14),rgba(26,26,29,.98) 62%);border:1px solid rgba(254,229,0,.32);
-  border-radius:16px;padding:13px 14px}
-.tree{display:block;margin:0 14px}
+  border-radius:18px;padding:16px}
+.tree{display:block;margin:0 16px}
 .tree .kids{display:flex;flex-direction:column}
-/* 들여쓰기 한 칸 = 18px, 세로 줄기(│)·가지(├─ └─)를 선으로 그린다 */
-.kid{position:relative;padding-left:18px;padding-bottom:8px}
+/* 들여쓰기 한 칸 = 20px, 세로 줄기(│)·가지(├─ └─)를 선으로 그린다 */
+.kid{position:relative;padding-left:20px;padding-bottom:12px}
 .kid > .ln{position:absolute;left:0;top:0;bottom:0;width:0;border-left:1px solid var(--tree)}
-.kid.last > .ln{bottom:auto;height:24px}
-.kid > .br{position:absolute;left:1px;top:24px;width:16px;border-top:1px solid var(--tree)}
+.kid.last > .ln{bottom:auto;height:28px}
+.kid > .br{position:absolute;left:1px;top:28px;width:18px;border-top:1px solid var(--tree)}
 .kid.root > .ln,.kid.root > .br{display:none}
 .kid.root{padding-left:0}
-.tkids{margin-top:8px}
-.kids.top{margin-top:14px}
-.kids.top > .kid > .ln{top:-14px}
-.kids.top > .kid.last > .ln{top:-14px;height:38px}
-.kids.top > .kid > .br{top:24px}
+.tkids{margin-top:10px}
+.kids.top{margin-top:16px}
+.kids.top > .kid > .ln{top:-16px}
+.kids.top > .kid.last > .ln{top:-16px;height:44px}
+.kids.top > .kid > .br{top:28px}
 .nrow{display:flex;align-items:center;gap:6px;position:relative;z-index:1}
-.ncard{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--card);
-  border:1px solid var(--line);border-radius:13px;text-align:left}
+.ncard{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:15px;text-align:left}
 .ncard:active{border-color:rgba(254,229,0,.4)}
-.ncard .nm{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F0F0F2}
-.ncard .nm em{font-style:normal;font-weight:600;color:#9FA1A8;font-size:11px;margin-left:3px}
-.ncard .ti{font-size:10.5px;color:var(--dim2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .nm{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F0F0F2}
+.ncard .nm em{font-style:normal;font-weight:600;color:#9FA1A8;font-size:11.5px;margin-left:4px}
+.ncard .ti{font-size:11px;color:var(--dim2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ncard .acc{color:#E8D466;font-weight:700}
-.ncard .duty{display:flex;flex-direction:column;gap:2px;margin-top:3px}
-.ncard .duty span{font-size:10px;color:#B7B9C0;line-height:1.45;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+.ncard .duty{display:flex;flex-direction:column;gap:3px;margin-top:5px}
+.ncard .duty span{font-size:10.5px;color:#B7B9C0;line-height:1.5;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* v1.2.4 — 임무가 비어 있어도 카드가 허전하지 않게 안내 줄을 깐다 */
 .ncard .duty.none span{color:#7E8088;font-weight:600;font-style:normal;-webkit-line-clamp:1}
-.profilebox{margin-top:9px;padding:9px 10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px}
+.profilebox{margin-top:10px;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px}
 .ncard .avatar{width:30px;height:30px;font-size:12px}
-.nord{display:flex;flex-direction:column;flex:0 0 auto;gap:2px}
-.nord button{width:26px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--card2);
-  border:1px solid var(--line-s);color:#C0C2C8;font-size:10px;line-height:1}
+.nord{display:flex;flex-direction:column;flex:0 0 auto;gap:3px}
+.nord button{width:28px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--card2);
+  border:1px solid var(--line-s);color:#C0C2C8;font-size:11px;line-height:1}
 .nord button:active{background:rgba(254,229,0,.16);color:var(--kakao)}
 .nord button:disabled{opacity:.28}
-.ninv{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
-  background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.30);color:var(--kakao);font-size:13px}
+.ninv{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;
+  background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.30);color:var(--kakao);font-size:14px}
 .ninv:active{transform:scale(.96)}
-.ninv2{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
-  background:var(--card2);border:1px solid var(--line-s);color:#C0C2C8;font-size:13px}
-.invk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 6px;border-radius:13px;background:var(--card2);border:1px solid var(--line-s)}
-.invk b{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:900;background:rgba(255,255,255,.07);color:#E6E7EA;border:1px solid var(--line-s)}
+.ninv2{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;
+  background:var(--card2);border:1px solid var(--line-s);color:#C0C2C8;font-size:14px}
+.invk{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line-s)}
+.invk b{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:12.5px;font-weight:900;background:rgba(255,255,255,.07);color:#E6E7EA;border:1px solid var(--line-s)}
 .invk span{font-size:11px;font-weight:700;color:#C6C8CE}
 .invk:active{transform:scale(.97)}
-.relaybar{display:flex;align-items:center;gap:6px;padding:8px 12px 2px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
-.stat{padding:12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
-.stat .v{font-size:19px;font-weight:900;color:var(--kakao);letter-spacing:-.01em}
-.stat .k{font-size:10.5px;color:var(--dim);margin-top:2px;font-weight:700}
+.relaybar{display:flex;align-items:center;gap:8px;padding:12px 16px 4px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.stat{padding:14px 10px;border-radius:15px;background:var(--card);border:1px solid var(--line);text-align:center}
+.stat .v{font-size:20px;font-weight:900;color:var(--kakao);letter-spacing:-.01em}
+.stat .k{font-size:10.5px;color:var(--dim);margin-top:4px;font-weight:700}
 /* 상관 고르기 칩 */
-.pickbox{display:flex;flex-wrap:wrap;gap:6px}
-.pickchip{display:inline-flex;align-items:center;gap:5px;padding:9px 11px;border-radius:11px;font-size:12.5px;font-weight:700;
+.pickbox{display:flex;flex-wrap:wrap;gap:8px}
+.pickchip{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;
   background:var(--card2);border:1px solid var(--line-s);color:#C6C8CE;line-height:1.2;max-width:100%}
 .pickchip.on{background:rgba(254,229,0,.13);border-color:rgba(254,229,0,.48);color:#FFEE8A}
 .pickchip.depth1{margin-left:0}.pickchip.depth2{margin-left:10px}.pickchip.depth3{margin-left:20px}.pickchip.depth4{margin-left:30px}
 .pickchip em{font-style:normal;color:#8A8B92;font-weight:600;font-size:11px}
 
 /* ---------- 설정 / 안내 ---------- */
-.setrow{display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.setrow{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
 .setrow:last-child{border-bottom:0}
 .setrow .sl{flex:1;min-width:0}
-.setrow .sn{font-size:14px;font-weight:700;color:#EFEFF1}
-.setrow .sd{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.45}
+.setrow .sn{font-size:14.5px;font-weight:700;color:#EFEFF1}
+.setrow .sd{font-size:12px;color:var(--dim);margin-top:3px;line-height:1.55}
 .sw{width:50px;height:30px;border-radius:999px;background:#2C2C31;border:1px solid var(--line-s);position:relative;flex:0 0 auto;transition:background .15s}
 .sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#5B5C63;transition:.15s;display:block}
 .sw.on{background:rgba(254,229,0,.30);border-color:rgba(254,229,0,.6)}
 .sw.on i{left:25px;background:var(--kakao)}
-.field{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.field{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
 .field:last-child{border-bottom:0}
-.field label{font-size:11.5px;font-weight:800;color:var(--dim);letter-spacing:.02em}
-.field input,.field select,.field textarea{width:100%;background:var(--card2);border:1px solid var(--line-s);border-radius:11px;
-  padding:11px 12px;outline:none;font-size:14.5px}
+.field label{font-size:12px;font-weight:800;color:var(--dim);letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;background:var(--card2);border:1px solid var(--line-s);border-radius:12px;
+  padding:12px 13px;outline:none;font-size:14.5px}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(254,229,0,.55)}
-.field .fl{font-size:11px;color:var(--dim2);line-height:1.4}
-.guide{padding:13px 14px;border-bottom:1px solid var(--line)}
+.field .fl{font-size:11px;color:var(--dim2);line-height:1.5}
+.guide{padding:15px 16px;border-bottom:1px solid var(--line)}
 .guide:last-child{border-bottom:0}
-.guide .gh{display:flex;gap:9px;align-items:center}
+.guide .gh{display:flex;gap:10px;align-items:center}
 .guide .gn{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;font-weight:900;
   background:rgba(254,229,0,.12);color:var(--kakao);border:1px solid rgba(254,229,0,.3);flex:0 0 auto}
-.guide .gt{font-size:14px;font-weight:800}
-.guide .gb{font-size:12.5px;color:#B7B9C0;line-height:1.62;margin-top:7px}
+.guide .gt{font-size:14.5px;font-weight:800}
+.guide .gb{font-size:12.5px;color:#B7B9C0;line-height:1.7;margin-top:8px}
 .guide .gb b{color:#EDEDEF}
 .kbd{display:inline-block;padding:1px 6px;border-radius:6px;background:var(--card2);border:1px solid var(--line-s);font-size:11.5px;font-weight:700;color:#D8D9DD}
-.invgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.invgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 
 /* ---------- 시트 / 모달 ---------- */
 #sheetRoot{position:fixed;inset:0;z-index:80;display:none}
 #sheetRoot.on{display:block}
 .sheetbk{position:absolute;inset:0;background:rgba(0,0,0,.62);animation:fade .16s ease}
-.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--kb,0px);width:100%;max-width:520px;max-height:calc(88vh - var(--kb,0px));overflow-y:auto;
-  background:#151517;border-top-left-radius:20px;border-top-right-radius:20px;border:1px solid var(--line-s);border-bottom:0;
-  padding:8px 0 calc(20px + var(--safe-b));animation:up .18s cubic-bezier(.2,.9,.3,1)}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--kb,0px);width:100%;max-width:520px;max-height:calc(90vh - var(--kb,0px));overflow-y:auto;
+  background:#151517;border-top-left-radius:22px;border-top-right-radius:22px;border:1px solid var(--line-s);border-bottom:0;
+  padding:10px 0 calc(24px + var(--safe-b));animation:up .18s cubic-bezier(.2,.9,.3,1)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes up{from{transform:translate(-50%,26px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
-.sheet .grab{width:38px;height:4px;border-radius:4px;background:#3A3A40;margin:6px auto 4px}
-.sheet .stt{display:flex;align-items:center;padding:8px 16px 10px;gap:10px}
-.sheet .stt h2{margin:0;font-size:16.5px;font-weight:800;flex:1;color:#F2F2F4}
-.sheet .sbd{padding:0 16px}
-.sheet .sft{padding:14px 16px 0;display:flex;gap:8px}
-.sheet .stt .tb-btn{background:var(--card2);border:1px solid var(--line-s)}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:#3A3A40;margin:6px auto 6px}
+.sheet .stt{display:flex;align-items:center;padding:10px 18px 12px;gap:12px}
+.sheet .stt h2{margin:0;font-size:17px;font-weight:800;flex:1;color:#F2F2F4}
+.sheet .sbd{padding:0 18px}
+.sheet .sft{padding:16px 18px 0;display:flex;gap:10px}
+.sheet .stt .tb-btn{width:36px;height:36px;background:var(--card2);border:1px solid var(--line-s)}
+/* 시트 본문 안의 필드·구분선은 시트 기준선(18px)에 맞춘다 — 이중 여백을 없앤다 */
+.sheet .sbd > .field{padding-left:0;padding-right:0}
+.sheet .sbd > .field:first-child{padding-top:4px}
 /* ---------- v1.2.3 · 📱 내 폰에서 앱 고르기 (시트 위에 겹쳐 열린다) ---------- */
 #appPick{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;background:rgba(0,0,0,.66);animation:fade .16s ease}
 #appPick .ap-wrap{margin-top:auto;width:100%;max-width:520px;margin-left:auto;margin-right:auto;
-  background:#141416;border-top-left-radius:20px;border-top-right-radius:20px;border:1px solid var(--line-s);border-bottom:0;
-  max-height:90vh;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px calc(14px + var(--safe-b));animation:up2 .18s cubic-bezier(.2,.9,.3,1)}
+  background:#141416;border-top-left-radius:22px;border-top-right-radius:22px;border:1px solid var(--line-s);border-bottom:0;
+  max-height:90vh;display:flex;flex-direction:column;overflow:hidden;padding:12px 16px calc(16px + var(--safe-b));animation:up2 .18s cubic-bezier(.2,.9,.3,1)}
 @keyframes up2{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
-#appPick .ap-h{display:flex;align-items:center;gap:8px;padding:4px 2px 8px}
+#appPick .ap-h{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
 #appPick .ap-h h2{margin:0;font-size:16px;font-weight:900;flex:1;color:#F4F4F6}
-#appPick .ap-x{width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line-s);color:#E8E8EB;font-size:15px;font-weight:800}
-#appPick .ap-q{width:100%;background:#0C0E12;border:1px solid var(--line-s);border-radius:12px;padding:12px 12px;font-size:15px;color:#F7F7F9;outline:none}
-#appPick .ap-list{margin-top:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;
+#appPick .ap-x{width:36px;height:36px;border-radius:11px;background:var(--card2);border:1px solid var(--line-s);color:#E8E8EB;font-size:15px;font-weight:800}
+#appPick .ap-q{width:100%;background:#0C0E12;border:1px solid var(--line-s);border-radius:13px;padding:12px 13px;font-size:15px;color:#F7F7F9;outline:none}
+#appPick .ap-list{margin-top:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;
   height:calc(90vh - 250px);min-height:96px;overscroll-behavior:contain}
-#appPick .ap-row{display:flex;width:100%;text-align:left;gap:9px;align-items:center;margin-bottom:6px;padding:11px 12px;border-radius:12px;
+#appPick .ap-row{display:flex;width:100%;text-align:left;gap:10px;align-items:center;margin-bottom:8px;padding:12px 13px;border-radius:13px;
   background:var(--card);border:1px solid var(--line);color:#EDEDF0}
 #appPick .ap-row:active{background:var(--card2)}
 #appPick .ap-n{display:block;font-size:13.5px;font-weight:800;color:#F4F4F6;line-height:1.3}
-#appPick .ap-p{display:block;font-size:10.5px;color:#8B8D95;margin-top:2px;word-break:break-all;line-height:1.35}
-#appPick .ap-empty{padding:18px 6px;text-align:center;font-size:12px;color:#8B8D95}
-#toast{position:fixed;left:50%;bottom:calc(152px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
-  background:#2A2A30;border:1px solid var(--line-s);color:#F2F2F4;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
+#appPick .ap-p{display:block;font-size:10.5px;color:#8B8D95;margin-top:3px;word-break:break-all;line-height:1.4}
+#appPick .ap-empty{padding:20px 6px;text-align:center;font-size:12px;color:#8B8D95}
+#toast{position:fixed;left:50%;bottom:calc(176px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
+  background:#2A2A30;border:1px solid var(--line-s);color:#F2F2F4;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
   z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .hidden{display:none !important}
@@ -503,11 +514,12 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 
 /* ---------- 잠금 화면 (블랙 + 카톡 옐로) ----------
    v1.2.2 — 화면이 어떻게 생겼든(390px · 폴드8 펼친 화면 · 태블릿) 카드가 정확히 가운데 놓이고
-   위아래가 잘리지 않게 한다. 내용이 화면보다 길면 margin:auto 가 풀리면서 자연스럽게 스크롤된다. */
+   위아래가 잘리지 않게 한다. 내용이 화면보다 길면 margin:auto 가 풀리면서 자연스럽게 스크롤된다.
+   v1.3.4 — 카드 안쪽·항목 사이 여백을 넓혀 잠금 화면도 같은 여백 기준으로 맞춘다. */
 .gate-wrap{flex:1 1 auto;min-height:0;height:100dvh;max-height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  padding:calc(18px + var(--safe-t)) 16px calc(18px + var(--safe-b) + var(--kb,0px));
-  scroll-padding-top:18px;scroll-padding-bottom:calc(18px + var(--kb,0px));
+  padding:calc(22px + var(--safe-t)) 18px calc(22px + var(--safe-b) + var(--kb,0px));
+  scroll-padding-top:22px;scroll-padding-bottom:calc(22px + var(--kb,0px));
   background:radial-gradient(680px 380px at 50% 0%, rgba(254,229,0,.07), rgba(254,229,0,0) 62%), #0D0D0F}
 .gate{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center;
   margin:auto 0;flex:0 0 auto}
@@ -526,37 +538,37 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 /* v1.2.3 — 잠금 화면 로고: 사이버트럭 스타일 「심톡」 워드마크(투명 PNG, 흰 글자 + 검정 테두리) */
 .gate-mark{filter:drop-shadow(0 10px 26px rgba(0,0,0,.65))}
 .gate-logo{display:block;width:168px;height:auto;margin:0 auto;user-select:none;-webkit-user-drag:none}
-.gate-latin{font-size:10px;font-weight:800;letter-spacing:.42em;padding-left:.42em;color:var(--kakao);opacity:.9;margin-top:4px}
-.gate-tag{font-size:11.5px;color:#8A8B92;letter-spacing:.10em;margin-top:7px}
-.gate-card{width:100%;margin-top:24px;padding:18px 16px 14px;text-align:left;border-radius:18px}
-.gate-h{font-size:14.5px;font-weight:800;color:#F2F2F4}
-.gate-d{font-size:11.5px;color:#9A9BA2;line-height:1.55;margin:5px 0 12px}
-.gate-field{margin-bottom:8px}
-.gate-field input{width:100%;background:#0F0F11;border:1px solid var(--line-s);border-radius:12px;padding:13px 13px;font-size:16px;outline:none;letter-spacing:.06em;color:#F7F7F9;-webkit-text-fill-color:#F7F7F9;caret-color:var(--kakao)}
+.gate-latin{font-size:10px;font-weight:800;letter-spacing:.42em;padding-left:.42em;color:var(--kakao);opacity:.9;margin-top:6px}
+.gate-tag{font-size:11.5px;color:#8A8B92;letter-spacing:.10em;margin-top:10px}
+.gate-card{width:100%;margin-top:28px;padding:20px 18px 16px;text-align:left;border-radius:20px}
+.gate-h{font-size:15px;font-weight:800;color:#F2F2F4}
+.gate-d{font-size:12px;color:#9A9BA2;line-height:1.6;margin:6px 0 14px}
+.gate-field{margin-bottom:10px}
+.gate-field input{width:100%;background:#0F0F11;border:1px solid var(--line-s);border-radius:13px;padding:14px;font-size:16px;outline:none;letter-spacing:.06em;color:#F7F7F9;-webkit-text-fill-color:#F7F7F9;caret-color:var(--kakao)}
 .gate-field input:focus{border-color:rgba(254,229,0,.55)}
-.gate-remember{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:700;color:#E2E2E6;line-height:1.35;
-  background:rgba(254,229,0,.06);border:1px solid rgba(254,229,0,.20);border-radius:12px;padding:10px 11px;margin:2px 0 12px}
+.gate-remember{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700;color:#E2E2E6;line-height:1.4;
+  background:rgba(254,229,0,.06);border:1px solid rgba(254,229,0,.20);border-radius:13px;padding:11px 12px;margin:4px 0 14px}
 .gate-remember input{width:18px;height:18px;flex:0 0 auto;appearance:none;-webkit-appearance:none;
   border:1px solid rgba(254,229,0,.55);border-radius:5px;background:#0F0F11;position:relative}
 .gate-remember input:checked{background:var(--kakao);border-color:var(--kakao)}
 .gate-remember input:checked:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:10px;border:solid #141400;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.gate-remember span small{display:block;font-size:10.5px;color:#9A9BA2;font-weight:600;margin-top:2px;line-height:1.4}
-.gate-link{display:block;width:100%;text-align:center;margin-top:10px;padding:9px 8px;border-radius:11px;background:transparent;
+.gate-remember span small{display:block;font-size:10.5px;color:#9A9BA2;font-weight:600;margin-top:3px;line-height:1.45}
+.gate-link{display:block;width:100%;text-align:center;margin-top:12px;padding:10px 8px;border-radius:12px;background:transparent;
   border:1px dashed rgba(255,255,255,.14);color:var(--kakao);font-size:12.5px;font-weight:800;text-decoration:none}
 .gate-link:active{background:rgba(254,229,0,.08)}
-.gate-check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#9A9BA2;line-height:1.5;margin:2px 0 12px}
+.gate-check{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#9A9BA2;line-height:1.55;margin:2px 0 14px}
 .gate-check input{margin-top:2px;width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;
   border:1px solid rgba(254,229,0,.45);border-radius:4px;background:#0F0F11;position:relative}
 .gate-check input:checked{background:var(--kakao);border-color:var(--kakao)}
 .gate-check input:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #141400;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.gate-card .btn{margin-top:2px}
-.gate-msg{font-size:12px;color:var(--kakao);min-height:16px;margin-top:9px;text-align:center;line-height:1.45}
+.gate-card .btn{margin-top:4px}
+.gate-msg{font-size:12px;color:var(--kakao);min-height:18px;margin-top:10px;text-align:center;line-height:1.5}
 .gate-msg.bad{color:#F7A3A3}
 .chk{width:16px;height:16px;flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid rgba(254,229,0,.45);border-radius:4px;background:#0F0F11;position:relative}
 .chk:checked{background:var(--kakao);border-color:var(--kakao)}
 .chk:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #141400;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.gate-foot{font-size:10.5px;color:#6E6F76;line-height:1.7;margin-top:18px}
-.gate-foot2{font-size:10.5px;color:#4E4F55;margin-top:6px}
+.gate-foot{font-size:10.5px;color:#6E6F76;line-height:1.75;margin-top:22px}
+.gate-foot2{font-size:10.5px;color:#4E4F55;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1275,7 +1287,7 @@ async function doUnlock() {
 function openRecoverySheet() {
   Sheet.open({
     title: '🔑 비밀번호 찾기',
-    body: '<div class="card" style="padding:13px">' +
+    body: '<div class="card" style="padding:16px">' +
       '<div style="font-size:14px;font-weight:800">등록된 지휘관 휴대폰 번호로 확인합니다</div>' +
       '<div class="tiny muted" style="margin-top:6px;line-height:1.65">번호가 맞으면 새 비밀번호를 만들 수 있습니다. 다른 번호는 받지 않습니다.<br>조직도·대화는 지휘 서버에 그대로 있어 잃지 않습니다.</div></div>' +
       '<div class="field" style="margin-top:10px"><label>등록된 휴대폰 번호</label>' +
@@ -1315,7 +1327,7 @@ async function openResetSheet() {
   const recover = !!plain;
   Sheet.open({
     title: recover ? '🔑 새 비밀번호 설정' : '🔑 잠금 초기화 · 새 비밀번호',
-    body: '<div class="card" style="padding:13px">' +
+    body: '<div class="card" style="padding:16px">' +
       '<div style="font-size:14px;font-weight:800">' + (recover ? '기록을 그대로 둔 채 새 비밀번호로 바꿉니다' : '이 기기의 잠금을 새로 만듭니다') + '</div>' +
       '<div class="tiny muted" style="margin-top:6px;line-height:1.65">' +
       (recover ? '이 기기에 저장된 자동 로그인 열쇠로 기록을 열었습니다. 새 비밀번호로 다시 잠급니다.'
@@ -2184,22 +2196,22 @@ function orgHtml() {
   const roots = kidsOf(map, '');
   const depthMax = staff.reduce((m, s) => Math.max(m, depthOf(s)), 0);
   let out = '<div class="troot"><div class="rootcard">' +
-    '<div class="row" style="gap:9px">' + simBadgeHtml() +
+    '<div class="row" style="gap:10px">' + simBadgeHtml() +
     '<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:900">' + esc(state.commander.name) + '</div>' +
     '<div style="font-size:11.5px;color:#E8D466;font-weight:800">' + esc(state.commander.title) + ' · 최상급 지휘</div></div>' +
     '<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:#FEE500">' + staff.length + '</div>' +
     '<div style="font-size:9.5px;color:#8A8B92;font-weight:700">부대원</div></div></div>' +
-    '<div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap"><span class="chip gold">직속 ' + roots.length + '명</span>' +
+    '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><span class="chip gold">직속 ' + roots.length + '명</span>' +
     '<span class="chip gray">' + (depthMax + 1) + '단계</span>' + relayStatusChip() + '</div></div></div>';
-  out += '<div class="tree" style="margin:10px 14px 0">';
+  out += '<div class="tree" style="margin:14px 16px 0">';
   if (!staff.length) {
     out += '<div class="empty"><b>아직 부대원이 없습니다</b><span>＋ AI 추가에서 AI 앱과 직책만 고르면<br>초대 문구가 복사됩니다.</span></div>';
   } else {
     out += kidsHtml(map, '', 1, ' top');
   }
   out += '</div>';
-  out += '<div class="pad" style="margin-top:14px"><button class="btn primary block" data-act="add-open">＋ AI 추가</button></div>';
-  out += '<div class="pad" style="margin-top:10px"><div class="tiny muted" style="text-align:center;line-height:1.7">' +
+  out += '<div class="pad" style="margin-top:18px"><button class="btn primary block" data-act="add-open">＋ AI 추가</button></div>';
+  out += '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="text-align:center;line-height:1.75">' +
     '카드나 <b>✏️</b>를 누르면 <b>직책·직속 상관·서열</b>을 그 자리에서 바꿉니다.<br>' +
     '<b>▲▼</b>는 같은 상관 아래 형제 사이 서열을 바로 바꿉니다.</div></div>';
   return out;
@@ -2238,21 +2250,21 @@ function openNodeSheet(s) {
   const sibs = kidsOf(map, s.parentId && (state.staff || []).some(x => x.relayId === s.parentId) ? s.parentId : '');
   const idx = sibs.findIndex(x => x.relayId === s.relayId);
   const pos = idx >= 0 ? (idx + 1) + ' / ' + sibs.length : '-';
-  const body = '<div class="card" style="padding:13px">' +
-    '<div class="row" style="gap:9px"><div class="pf ' + kdCls(s.kind) + '" title="' + esc(k.label) + '"><div class="ava">' + emblemSvg(s.kind) + '</div></div>' +
+  const body = '<div class="card" style="padding:16px">' +
+    '<div class="row" style="gap:10px"><div class="pf ' + kdCls(s.kind) + '" title="' + esc(k.label) + '"><div class="ava">' + emblemSvg(s.kind) + '</div></div>' +
     '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900">' + esc(s.title || '직책 없음') + ' <span style="font-weight:600;color:#9A9BA2;font-size:12px">' + esc(s.name) + '</span></div>' +
     '<div class="tiny muted" style="margin-top:2px">' + esc(k.label) + ' · 직속 상관 <b style="color:#E8E8EA">' + esc(staffSuperiorLabel(s)) + '</b>' +
     (s.called ? ' · 🔔 호명 대기' : '') + '</div></div></div></div>' +
     '<div class="profilebox">' +
       (s.account ? '<div class="row" style="gap:6px;align-items:center"><span class="chip gray" style="padding:1px 7px;font-size:9.5px">계정</span><b style="font-size:11.5px;color:#E8E8EA">' + esc(s.account) + '</b></div>' : '') +
-      '<div style="' + (s.account ? 'margin-top:6px' : '') + '"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:3px">담당 임무</div>' +
+      '<div style="' + (s.account ? 'margin-top:8px' : '') + '"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:4px">담당 임무</div>' +
       (String(s.duty || '').trim()
         ? String(s.duty).split(/\r?\n/).map(x => x.trim()).filter(Boolean).map(x => '<div class="tiny" style="color:#DCDDE1;line-height:1.65">' + esc(x) + '</div>').join('')
         : '<div class="tiny" style="color:#7E8088;line-height:1.6">아직 비어 있습니다 — 아래 「담당 임무」 칸에 한 줄에 하나씩 적고 저장하세요.</div>') +
       '</div></div>' +
-    '<div class="field" style="margin-top:10px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
+    '<div class="field" style="margin-top:12px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
     '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="직책을 쓰거나 아래에서 고르세요"></div>' +
-    '<div style="margin:-2px 0 10px">' + roleBoxHtml(s.title || '') + '</div>' +
+    '<div style="margin:-4px 0 14px">' + roleBoxHtml(s.title || '') + '</div>' +
     '<div class="field" style="border-top:1px solid var(--line)"><label>이름 (같은 AI를 여러 개 쓸 때 구분)</label>' +
     '<input id="ndName" value="' + esc(s.name || '') + '" placeholder="예: 피클1"></div>' +
     '<div class="field"><label>사용 계정 (선택) — 어느 계정으로 이 AI에 들어가는지</label>' +
@@ -2261,12 +2273,12 @@ function openNodeSheet(s) {
     '<textarea id="ndDuty" rows="4" style="width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1" placeholder="* 네이버 블로그 소통의 살림 (계정: ...)&#10;* 유튜브 채널 운영&#10;* 릴스 제작">' + esc(s.duty || '') + '</textarea></div>' +
     '<div class="field"><label>앱 패키지 (선택) — 🚀 앱 열기가 다른 앱을 못 찾을 때</label>' +
     '<input id="ndPkg" value="' + esc(staffPkg(s)) + '" placeholder="예: com.google.android.apps.bard"></div>' +
-    '<div style="margin:-4px 0 10px"><button class="btn sm block" id="ndPickApp">📱 내 폰에서 앱 고르기</button></div>' +
-    '<div class="pad" style="padding:12px 0 0"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:7px">직속 상관 — 누구 밑으로 넣을지</div>' +
+    '<div style="margin:-4px 0 14px"><button class="btn sm block" id="ndPickApp">📱 내 폰에서 앱 고르기</button></div>' +
+    '<div class="pad" style="padding:14px 0 0"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:8px">직속 상관 — 누구 밑으로 넣을지</div>' +
     '<div class="pickbox" id="ndSup" data-sel="' + esc(s.parentId || '') + '">' + superiorPickerHtml(s.parentId || '', s.relayId) + '</div></div>' +
-    '<div class="pad" style="padding:12px 0 0"><div class="row"><div class="tiny" style="font-weight:800;color:var(--dim);flex:1">서열 — 같은 상관 아래 순서 <b id="ndPos" style="color:#FEE500">' + pos + '</b></div>' +
+    '<div class="pad" style="padding:14px 0 0"><div class="row"><div class="tiny" style="font-weight:800;color:var(--dim);flex:1">서열 — 같은 상관 아래 순서 <b id="ndPos" style="color:#FEE500">' + pos + '</b></div>' +
     '<button class="btn sm" id="ndUp">▲ 위로</button><button class="btn sm" id="ndDown">▼ 아래로</button></div>' +
-    '<div class="tiny muted" style="margin-top:6px;line-height:1.5">일 잘하는 순으로 바로 바꾸면 서버에 즉시 반영됩니다. 순환되는 상관을 골라도 앉히고 싶은 자리로 자동 재배치합니다.</div></div>';
+    '<div class="tiny muted" style="margin-top:8px;line-height:1.6">일 잘하는 순으로 바로 바꾸면 서버에 즉시 반영됩니다. 순환되는 상관을 골라도 앉히고 싶은 자리로 자동 재배치합니다.</div></div>';
   Sheet.open({
     title: '✏️ 직책·서열 · ' + (s.title || s.name),
     body,
@@ -2374,8 +2386,8 @@ function delMember(s) {
   const kids = kidsOf(staffByParent(), s.relayId || '').length;
   Sheet.open({
     title: '부대원 내보내기',
-    body: '<div class="card" style="padding:13px"><div style="font-size:14.5px;font-weight:800">' + esc(titleOf(s)) + '</div>' +
-      '<div class="tiny muted" style="margin-top:6px">조직도에서 사라지고 그 AI의 접속 토큰도 즉시 차단됩니다. 지난 대화 기록은 남습니다.' +
+    body: '<div class="card" style="padding:16px"><div style="font-size:14.5px;font-weight:800">' + esc(titleOf(s)) + '</div>' +
+      '<div class="tiny muted" style="margin-top:8px;line-height:1.65">조직도에서 사라지고 그 AI의 접속 토큰도 즉시 차단됩니다. 지난 대화 기록은 남습니다.' +
       (kids ? '<br><b style="color:#F7D488">이 부대원 밑에 ' + kids + '명이 있습니다 — 그 부대원들은 지휘관 직속으로 올라갑니다.</b>' : '') +
       '</div></div>',
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button>' +
@@ -2444,7 +2456,7 @@ function notifyCardHtml() {
   const badgeTxt = !avail ? '웹' : (!n.enabled ? '꺼짐' : (permOk ? '켜짐' : '권한 필요'));
   return '' +
     '<div class="sec"><h3>🔔 새 메시지 알림</h3><span class="hint" id="notifyHint">카카오톡처럼</span></div>' +
-    '<div class="card" style="margin:0 14px">' +
+    '<div class="card" style="margin:0 16px">' +
     '<div class="setrow"><div class="avatar gold" style="width:32px;height:32px;font-size:13px">🔔</div>' +
     '<div class="sl"><div class="sn">새 메시지 푸시 알림 <span class="chip ' + badge + '" style="margin-left:4px;padding:2px 7px;font-size:10px">' + badgeTxt + '</span></div>' +
     '<div class="sd" id="notifyState">' + esc(notifyStateText()) + '</div></div>' +
@@ -2490,7 +2502,7 @@ function settingsHtml() {
   const host = String(r.url || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
   const rsec = (state.settings.refreshSec == null) ? 20 : state.settings.refreshSec;
   return '' +
-    '<div class="card" style="margin:12px 14px 0">' +
+    '<div class="card" style="margin:16px 16px 0">' +
     '<button class="setrow" style="width:100%;text-align:left" data-act="pw-change"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">🔑</div>' +
     '<div class="sl"><div class="sn">앱 잠금 비밀번호 변경</div><div class="sd">이 비밀번호로 조직도·대화를 이 기기에서 엽니다</div></div><span style="color:#6E6F74;font-size:15px">›</span></button>' +
     '<button class="setrow" style="width:100%;text-align:left" data-act="lock"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">🔒</div>' +
@@ -2499,17 +2511,17 @@ function settingsHtml() {
     notifyCardHtml() +
     '<div class="sec"><h3>🤖 AI 확인 주기 — 사용량 아끼기</h3><span class="hint" id="pollHint">' +
     (ui.poll ? esc(ui.poll.label) : '불러오는 중') + '</span></div>' +
-    '<div class="card" style="margin:0 14px;padding:13px">' +
-    '<div class="row" style="gap:6px;flex-wrap:wrap" id="pollChips">' + pollChipsHtml() + '</div>' +
-    '<div class="tiny muted" style="margin-top:9px;line-height:1.6">고른 주기를 <b>모든 AI 앱</b>이 접속할 때마다 같이 받아서 지킵니다.<br>' +
+    '<div class="card" style="margin:0 16px;padding:16px">' +
+    '<div class="row" style="gap:8px;flex-wrap:wrap" id="pollChips">' + pollChipsHtml() + '</div>' +
+    '<div class="tiny muted" style="margin-top:10px;line-height:1.7">고른 주기를 <b>모든 AI 앱</b>이 접속할 때마다 같이 받아서 지킵니다.<br>' +
     '새 지시가 없으면 조용히 있고, 지휘관이 호명할 때만 바로 답합니다.</div></div>' +
     '<div class="sec"><h3>🔄 화면 새로고침</h3><span class="hint">' + (rsec ? rsec + '초마다' : '수동') + '</span></div>' +
-    '<div class="card" style="margin:0 14px;padding:13px">' +
-    '<div class="row" style="gap:6px;flex-wrap:wrap">' + REFRESH_OPTS.map(o =>
+    '<div class="card" style="margin:0 16px;padding:16px">' +
+    '<div class="row" style="gap:8px;flex-wrap:wrap">' + REFRESH_OPTS.map(o =>
       '<button class="chip ' + (rsec === o.s ? 'gold' : 'gray') + '" data-act="refresh-set" data-sec="' + o.s + '" style="padding:8px 12px;font-size:12.5px">' + o.label + '</button>').join('') + '</div>' +
-    '<div class="tiny muted" style="margin-top:9px;line-height:1.6">지휘관 화면이 서버를 다시 보는 주기입니다. 수동이면 ↻ 를 누를 때만 받아옵니다.</div></div>' +
+    '<div class="tiny muted" style="margin-top:10px;line-height:1.7">지휘관 화면이 서버를 다시 보는 주기입니다. 수동이면 ↻ 를 누를 때만 받아옵니다.</div></div>' +
     '<div class="sec"><h3>🛡 보안 보호</h3><span class="hint">전부 켜짐</span></div>' +
-    '<div class="card" style="margin:0 14px">' +
+    '<div class="card" style="margin:0 16px">' +
     '<div class="setrow"><div class="avatar" style="width:32px;height:32px;font-size:13px">🔐</div>' +
     '<div class="sl"><div class="sn">기기 저장 암호화</div><div class="sd">AES-256-GCM · PBKDF2 ' + nf(ITER) + '회 — 저장은 암호문 하나뿐</div></div><span class="chip ok">켜짐</span></div>' +
     '<div class="setrow"><div class="avatar" style="width:32px;height:32px;font-size:13px">🚫</div>' +
@@ -2532,7 +2544,7 @@ function settingsHtml() {
     '<span class="chip gold">' + esc(RECOVERY.phoneText()) + ' 고정</span></div>' +
     '</div>' +
     '<div class="sec"><h3>지휘 서버</h3><span class="hint">읽기 전용</span></div>' +
-    '<div class="card" style="margin:0 14px">' +
+    '<div class="card" style="margin:0 16px">' +
     '<div class="setrow"><div class="sl"><div class="sn">연결 상태</div>' +
     '<div class="sd">' + esc(host) + ' · 방 ' + esc(r.roomId) + '</div></div><span class="chip ' + stChip + '">' + stTxt + '</span></div>' +
     '<div class="setrow"><div class="sl"><div class="sn">부대원</div><div class="sd">' + state.staff.length + '명 · 호명 대기 ' + state.staff.filter(s => s.called).length + '명</div></div>' +
@@ -2542,8 +2554,8 @@ function settingsHtml() {
     '<button class="btn sm" data-act="duty-refresh">지금</button></div>' +
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
-    '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="line-height:1.7">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:16px 0 6px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.3 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.4 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -2690,7 +2702,7 @@ function onAct(e) {
       const r = AutoLogin.selfTest();
       Sheet.open({
         title: '🔐 자동 로그인 진단',
-        body: '<div class="card" style="padding:13px">' +
+        body: '<div class="card" style="padding:16px">' +
           '<div style="font-size:14px;font-weight:900;color:' + (r.ok ? '#7EE0A8' : '#F7A3A3') + '">' + (r.ok ? '✅ 저장소 정상' : '⚠️ 저장소에 저장되지 않습니다') + '</div>' +
           '<div class="tiny muted" style="margin-top:8px;line-height:1.8">' +
           '저장 시도: <b>' + (r.wrote ? '성공' : '실패') + '</b><br>' +
@@ -3327,7 +3339,7 @@ function openAddSheet() {
   if (!relayReady()) {
     Sheet.open({
       title: '＋ AI 추가',
-      body: '<div class="card" style="padding:14px"><div style="font-size:14.5px;font-weight:800">서버에 연결되지 않았습니다</div>' +
+      body: '<div class="card" style="padding:16px"><div style="font-size:14.5px;font-weight:800">서버에 연결되지 않았습니다</div>' +
         '<div class="tiny muted" style="margin-top:6px;line-height:1.7">AI 추가와 초대는 지휘 서버에 등록하면서 이뤄집니다. 서버 주소와 키가 들어 있는 <b>APK</b>에서 열어 주세요. (공개 웹에는 키를 넣지 않습니다)</div></div>',
       footer: '<button class="btn ghost block" data-sc>닫기</button>'
     });
@@ -3339,14 +3351,14 @@ function openAddSheet() {
   Sheet.open({
     title: '＋ AI 추가',
     body: '' +
-      '<div class="tiny muted" style="margin:2px 0 7px;font-weight:800;color:#9BDBFB">① AI 앱</div>' +
+      '<div class="tiny muted" style="margin:2px 0 8px;font-weight:800;color:#9BDBFB">① AI 앱</div>' +
       '<div class="aigrid" id="adKinds">' + AI_KINDS.map(k =>
         '<button class="aik' + (k.k === kind ? ' on' : '') + '" data-kind="' + k.k + '"><b>' + esc(k.mark) + '</b><span>' + esc(k.label) + '</span></button>').join('') + '</div>' +
-      '<div class="tiny muted" style="margin:12px 0 7px;font-weight:800;color:#9BDBFB">② 직책 <span style="color:#5C6675;font-weight:600">— 이 직책으로 부르고, 이 이름으로 전환합니다</span></div>' +
+      '<div class="tiny muted" style="margin:14px 0 8px;font-weight:800;color:#9BDBFB">② 직책 <span style="color:#5C6675;font-weight:600">— 이 직책으로 부르고, 이 이름으로 전환합니다</span></div>' +
       '<div style="margin:0 0 8px">' + roleBoxHtml('') + '</div>' +
       '<div class="field" style="margin-top:6px"><label>직책</label><input id="adRole" placeholder="위에서 고르거나 직접 입력"></div>' +
       '<div class="field"><label>이름 (자동 번호 · 원하면 수정)</label><input id="adName" value="' + esc(autoName) + '" placeholder="예: 피클2"></div>' +
-      '<div class="tiny muted" style="margin:12px 0 7px;font-weight:800;color:var(--kakao)">③ 직속 상관 <span style="color:#6E6F74;font-weight:600">— 누구 밑으로 넣을지</span></div>' +
+      '<div class="tiny muted" style="margin:14px 0 8px;font-weight:800;color:var(--kakao)">③ 직속 상관 <span style="color:#6E6F74;font-weight:600">— 누구 밑으로 넣을지</span></div>' +
       '<div class="pickbox" id="adSup">' + superiorPickerHtml('', '') + '</div>' +
       '<div class="tiny muted" id="adTip" style="margin:8px 0 0;line-height:1.6">' + esc(kdef.tip) + '</div>',
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button>' +
@@ -3452,7 +3464,7 @@ function showTicket(staff, joinUrl, kind, opts) {
   const text = inviteText(staff, joinUrl, kind);
   Sheet.open({
     title: '초대 문구 · ' + (staff.title || staff.name),
-    body: '<div class="card" style="padding:12px">' +
+    body: '<div class="card" style="padding:14px">' +
       '<div class="row" style="gap:7px;flex-wrap:wrap"><span class="chip gold">' + esc(k.label) + '</span><span class="chip">' + esc(staff.title || '') + '</span><span class="chip gray">' + esc(staff.name) + '</span>' +
       ((opts && opts.copied) ? '<span class="chip ok">복사됨</span>' : '') + '</div>' +
       '<div class="tiny muted" style="margin-top:8px">아래 문장을 <b>' + esc(k.label) + '</b> 앱 대화창에 <b>한 번만</b> 붙여넣으면 접속·정체 확정·첫 보고까지 진행됩니다.</div>' +
@@ -3616,7 +3628,7 @@ async function launchAiApp(s) {
   }
   Sheet.open({
     title: '🚀 앱을 찾지 못했습니다',
-    body: '<div class="card" style="padding:13px"><div style="font-size:14px;font-weight:800">' + esc(who) + ' 앱이 이 폰에 없습니다</div>' +
+    body: '<div class="card" style="padding:16px"><div style="font-size:14px;font-weight:800">' + esc(who) + ' 앱이 이 폰에 없습니다</div>' +
       '<div class="tiny muted" style="margin-top:7px;line-height:1.7">지시 문구는 이미 복사해 두었습니다.<br>' +
       '아래 <b>📱 내 폰에서 앱 고르기</b>를 누르면 이 폰에 깔린 앱 중에서 바로 고를 수 있습니다 — 고른 앱은 ' + esc(who) + '에 저장되어 다음부터 🚀 로 바로 열립니다.</div></div>',
     footer: '<div style="display:flex;flex-direction:column;gap:7px;width:100%">' +
@@ -3795,17 +3807,17 @@ function boardHtml() {
     '<div class="b p"><div class="v">' + p + '</div><div class="k">대기</div></div>' +
     '<div class="b i"><div class="v">' + i + '</div><div class="k">진행중</div></div>' +
     '<div class="b d"><div class="v">' + dn + '</div><div class="k">완료</div></div></div>';
-  out += '<div class="pad" style="margin-top:10px"><button class="btn primary block" data-act="dir-new">＋ 지시 내리기</button></div>';
+  out += '<div class="pad" style="margin-top:14px"><button class="btn primary block" data-act="dir-new">＋ 지시 내리기</button></div>';
   out += '<div class="sec"><h3>📌 지휘관 지시</h3><span class="hint">' + openDirsOf().length + '건 남음</span></div>';
   out += '<div class="pad">' + (ds.length ? ds.map(dirCardHtml).join('')
     : '<div class="empty" style="padding:16px 4px"><b>내려진 지시가 없습니다</b><span>＋ 지시 내리기로 부대원에게 일을 맡기면<br>모두가 접속할 때 상황판에서 먼저 확인합니다.</span></div>') + '</div>';
   out += '<div class="sec"><h3>👥 부대원 상황 · AI 쿼터</h3><span class="hint">' + activeTaskCount() + '/' + staff.length + '명 작업중</span></div>';
   out += '<div class="pad">' + (staff.length ? staff.map(teamRowHtml).join('')
     : '<div class="empty" style="padding:16px 4px"><b>부대원이 없습니다</b><span>조직도에서 AI를 먼저 추가해 주세요.</span></div>') + '</div>';
-  out += '<div class="pad" style="margin:6px 0 14px"><div class="row" style="gap:8px">' +
+  out += '<div class="pad" style="margin:10px 0 22px"><div class="row" style="gap:10px">' +
     '<button class="btn sm" data-act="relay-pull">↻ 지금 동기화</button>' +
     '<span class="tiny muted">' + (at ? '마지막 ' + esc(fmtDT(at)) : '아직 동기화 전') + '</span></div>' +
-    '<div class="tiny muted" style="margin-top:7px;line-height:1.65">AI가 <b>POST /room/main/status</b> 로 지금 하는 일·쿼터를 올리고, ' +
+    '<div class="tiny muted" style="margin-top:9px;line-height:1.75">AI가 <b>POST /room/main/status</b> 로 지금 하는 일·쿼터를 올리고, ' +
     '<b>POST /room/main/directive</b> 로 시작/완료를 남깁니다. 지휘관은 여기서 담당·쿼터·재출전 일정을 바로 고칩니다.</div></div>';
   return out;
 }
@@ -4001,7 +4013,7 @@ function openAttachSheet() {
   if (!relayReady()) { toast('서버에 연결되면 사진·파일을 올릴 수 있습니다'); return; }
   Sheet.open({
     title: '📎 사진·파일 보내기',
-    body: '<div class="card" style="margin:0 14px;padding:4px 0">' +
+    body: '<div class="card" style="margin:0 16px;padding:4px 0">' +
       '<button class="setrow" style="width:100%;text-align:left" data-act="att-pick" data-kind="image">' +
       '<div class="avatar gold" style="width:36px;height:36px;font-size:17px">🖼</div>' +
       '<div class="sl"><div class="sn">사진 보내기</div><div class="sd">앨범에서 고르면 1600px 로 줄여 올립니다</div></div>' +
@@ -4183,7 +4195,7 @@ function openAttFileSheet(fid) {
   const f = attFindMeta(fid) || { id: fid, name: '파일', size: 0 };
   Sheet.open({
     title: '📄 첨부 파일',
-    body: '<div class="card" style="margin:0 14px;padding:16px">' +
+    body: '<div class="card" style="margin:0 16px;padding:16px">' +
       '<div style="font-size:15px;font-weight:800;word-break:break-all">' + esc(f.name || '파일') + '</div>' +
       '<div class="tiny muted" style="margin-top:6px">' + attSizeTxt(f.size) + ' · ' + esc(f.mime || '파일') + '</div></div>' +
       '<div class="tiny muted" style="padding:10px 18px 0;line-height:1.7">기기에 저장한 뒤 그 파일을 열 수 있는 앱에서 확인해 주세요.</div>',
