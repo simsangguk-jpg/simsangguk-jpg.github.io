@@ -14,7 +14,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-/* ===== 심톡 v1.3.5 — 답장 잘림 수정 · 우→좌 드래그 답장 · 내 글 수정/삭제 (완전 블랙 · 카카오톡 다크 테마) =====
+/* ===== 심톡 v1.3.6 — 내 글 관리 메뉴 카톡식 심플 개편 (완전 블랙 · 카카오톡 다크 테마) =====
+   v1.3.5 의 답장 잘림 수정 · 우→좌 드래그 답장 · 내 글 수정/삭제는 그대로 둔다.
    여백 기준: 4 · 8 · 12 · 16 · 20 · 24px (v1.3.4 기준 그대로)
    화면 좌우 기준선 16px · 카드 안쪽 14~16px · 헤더/배너/입력줄은 위아래 숨통을 넓힌다. */
 :root{
@@ -496,6 +497,55 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 /* 시트 본문 안의 필드·구분선은 시트 기준선(18px)에 맞춘다 — 이중 여백을 없앤다 */
 .sheet .sbd > .field{padding-left:0;padding-right:0}
 .sheet .sbd > .field:first-child{padding-top:4px}
+/* ---------- v1.3.6 · 카톡식 초간단 액션 메뉴 (내 글 관리 · 수정 · 삭제) ----------
+   지휘관 지시 — "삭제 수정 등 메뉴인데 설명이 너무 길다. 심플하게 바꿔 카톡처럼".
+   작은 회색 라벨 하나 + 미리보기 두 줄 + 한 줄짜리 메뉴만. 시트 높이는 예전의 절반. */
+.sheet.compact{padding:8px 0 calc(14px + var(--safe-b))}
+.sheet.compact .grab{margin:4px auto 4px;background:#3F3F46}
+.sheet.compact .stt{padding:2px 14px 6px}
+.sheet.compact .stt h2{font-size:12.5px;font-weight:800;color:var(--dim);letter-spacing:.02em}
+.sheet.compact .sbd{padding:0 12px}
+.sheet.compact .sft{padding:12px 12px 0;gap:8px}
+.sheet.compact .sft .btn{padding:11px 16px;font-size:14px;border-radius:12px}
+.msm-pv{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);margin:0 0 6px}
+.msm-pv .who{font-size:11px;font-weight:800;color:var(--dim)}
+.msm-pv .tx{font-size:13px;line-height:1.5;color:#DCDDE1;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.msm-pv .who + .tx{margin-top:3px}
+.msm-pv .tx:only-child{margin-top:0}
+.msm-list{display:flex;flex-direction:column}
+.msm-row{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 8px;background:none;border:0;border-radius:11px;
+  text-align:left;color:#F0F0F2;font-size:15px;font-weight:700;font-family:inherit;line-height:1.2}
+.msm-row:active{background:rgba(255,255,255,.07)}
+.msm-row .ic{flex:0 0 auto;width:22px;font-size:15px;text-align:center}
+.msm-row.strong .lb{color:#FFFFFF;font-weight:800}
+.msm-row.danger .lb{color:#F87171;font-weight:800}
+.msm-ask{font-size:15px;font-weight:800;color:#F7A3A3;padding:2px 4px 8px}
+/* v1.3.6 — 카톡식 이모지 반응 막대(말풍선을 꾹 누르면 시트 상단) */
+.msm-rx{display:flex;gap:6px;padding:2px 0 10px}
+.msm-rx button{flex:1 1 0;min-width:0;height:46px;padding:0;border-radius:14px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;font-size:22px;line-height:1;font-family:inherit;
+  transition:transform .06s ease,background .15s}
+.msm-rx button:active{transform:translateY(1px)}
+.msm-rx button.on{border-color:var(--kakao);background:rgba(254,229,0,.16);box-shadow:0 0 0 1px rgba(254,229,0,.35) inset}
+/* v1.3.6 — 말풍선 아래 리액션 칩 (🫡 2 · 👍 1). 내가 누른 것은 노란 테두리 */
+.rxbar{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px;max-width:100%}
+.msg.me .rxbar{justify-content:flex-end}
+.rx{display:inline-flex;align-items:center;gap:4px;height:27px;padding:0 9px;border-radius:14px;background:#1E1E22;
+  border:1px solid rgba(255,255,255,.15);color:#E9E9EC;font-size:12px;font-weight:700;font-family:inherit;line-height:1;transition:transform .06s ease}
+.rx:active{transform:translateY(1px)}
+.rx .e{font-size:13.5px;line-height:1}
+.rx .n{font-size:11.5px;font-weight:800;color:#C9CBD1}
+.rx.mine{border-color:var(--kakao);background:rgba(254,229,0,.13)}
+.rx.mine .n{color:#FFEE8A}
+/* v1.3.6 — 카톡식 첨부 메뉴: 2열 큰 아이콘 + 한 단어(사진 · 파일), 설명줄 없음 */
+.att2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 0 2px}
+.att-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:106px;border-radius:16px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);color:#F0F0F2;font-family:inherit;transition:transform .06s ease,background .15s}
+.att-tile:active{transform:translateY(1px);background:rgba(255,255,255,.1)}
+.att-tile .ico{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;font-size:25px;line-height:1;
+  background:rgba(254,229,0,.13);border:1px solid rgba(254,229,0,.28)}
+.att-tile .lb{font-size:14px;font-weight:800;letter-spacing:.01em}
 /* ---------- v1.2.3 · 📱 내 폰에서 앱 고르기 (시트 위에 겹쳐 열린다) ---------- */
 #appPick{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;background:rgba(0,0,0,.66);animation:fade .16s ease}
 #appPick .ap-wrap{margin-top:auto;width:100%;max-width:520px;margin-left:auto;margin-right:auto;
@@ -1145,8 +1195,8 @@ function httpFetch(url, method, headers, body) {
 const Sheet = {
   open(opt) {
     const root = $('#sheetRoot');
-    root.innerHTML = '<div class="sheetbk" data-sc></div><div class="sheet"><div class="grab"></div>' +
-      '<div class="stt"><h2>' + esc(opt.title || '') + '</h2><button class="tb-btn" data-sc>✕</button></div>' +
+    root.innerHTML = '<div class="sheetbk" data-sc></div><div class="sheet' + (opt.cls ? ' ' + opt.cls : '') + '"><div class="grab"></div>' +
+      '<div class="stt"><h2>' + esc(opt.title || '') + '</h2>' + (opt.noClose ? '' : '<button class="tb-btn" data-sc>✕</button>') + '</div>' +
       '<div class="sbd">' + (opt.body || '') + '</div>' +
       (opt.footer ? '<div class="sft">' + opt.footer + '</div>' : '') + '</div>';
     root.classList.add('on');
@@ -1789,6 +1839,7 @@ function meBubbleHtml(text, ts, un, pending, m) {
     (mine ? '<button class="midx" data-act="msg-menu" data-mid="' + esc(sid) + '" title="수정·삭제">···</button>' : '') +
     '<div class="body">' +
     '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
+    reactionBarHtml(m) +
     '</div></div>';
 }
 /* v1.3.2 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 도형·직책을 단다.
@@ -1806,6 +1857,7 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
       ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
     '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, false) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
+    reactionBarHtml(m) +
     '</div></div>';
 }
 function chatHtml() {
@@ -2006,9 +2058,9 @@ function findMsgById(mid) {
   const key = String(mid == null ? '' : mid);
   if (!key) return null;
   const rm = (state.relayMsgs || []).find(x => String(x.id) === key);
-  if (rm) return { id: rm.id, author: rm.author || (isMine(rm) ? 'SIM' : '부대원'), role: rm.role || '', text: rm.text || '', replyTo: rm.replyTo || null, from: isMine(rm) ? 'me' : 'ai' };
+  if (rm) return { id: rm.id, author: rm.author || (isMine(rm) ? 'SIM' : '부대원'), role: rm.role || '', text: rm.text || '', at: rm.at || 0, editedAt: rm.editedAt || 0, reactions: rm.reactions || null, replyTo: rm.replyTo || null, from: isMine(rm) ? 'me' : 'ai' };
   const lm = roomMsgs(currentRoom() ? currentRoom().id : '').find(x => String(x.id) === key);
-  if (lm) return { id: lm.id, author: lm.from === 'me' ? 'SIM' : (lm.author || '부대원'), role: lm.role || '', text: lm.text || '', replyTo: lm.replyTo || null, from: lm.from || 'me' };
+  if (lm) return { id: lm.id, author: lm.from === 'me' ? 'SIM' : (lm.author || '부대원'), role: lm.role || '', text: lm.text || '', at: lm.ts || 0, reactions: lm.reactions || null, replyTo: lm.replyTo || null, from: lm.from || 'me' };
   return null;
 }
 function setReply(m) {
@@ -2048,25 +2100,81 @@ const SWIPE_DONE = 48;      /* 답장으로 인정하는 끌기 거리(px) — �
 const SWIPE_MAX = 72;       /* 말풍선이 따라오는 최대 거리 */
 /* 서버에 올라간 내 글인가(숫자 id) — 기기 임시 글(temp)은 수정·삭제할 수 없다 */
 function canEditMsg(m) { return !!(m && m.id != null && /^[0-9]+$/.test(String(m.id)) && m.from === 'me'); }
-/* 내 글 메뉴(⋯ 또는 길게 누르기): 수정 · 삭제 · 답장 · 복사 */
+/* ================= v1.3.6 · 카톡식 초간단 메뉴 =================
+   지휘관 지시 — "삭제 수정 등 메뉴인데 설명이 너무 길다. 심플하게 바꿔 카톡처럼".
+   카톡 액션 메뉴처럼 작은 회색 라벨 + 미리보기 두 줄 + 한 줄짜리 메뉴만 남긴다.
+   '— 내용 고쳐서 다시 올리기' 같은 부연설명·닫기 버튼은 없앴다(바깥을 누르면 닫힌다). */
+function msmRow(act, mmid, icon, label, cls) {
+  return '<button class="msm-row' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-mid="' + esc(String(mmid)) + '">' +
+    '<span class="ic">' + icon + '</span><span class="lb">' + label + '</span></button>';
+}
+function msmPreview(m, withWho) {
+  return '<div class="msm-pv">' +
+    (withWho ? '<div class="who">' + esc(m.author || (canEditMsg(m) ? '지휘관' : '부대원')) + ' · ' + esc(fmtTime(m.at || 0)) + '</div>' : '') +
+    '<div class="tx">' + esc(excerpt(String(m.text || ''), 80)) + '</div></div>';
+}
+/* ================= v1.3.6 · 카톡식 이모지 반응 =================
+   🫡 충성·인지/진행 · ✅ 완료 · 👍 따봉 · ❤️ 좋아요 · 😢 슬프다 · 👎 싫다/아니다
+   한 사람당 한 글에 1개 — 같은 이모지를 다시 누르면 해제, 다른 이모지를 누르면 교체된다(서버가 정한다). */
+const REACT_EMOJIS = ['🫡', '✅', '👍', '❤️', '😢', '👎'];
+function myReactionOf(m) {
+  const rx = (m && m.reactions) || {};
+  for (let i = 0; i < REACT_EMOJIS.length; i++) { const c = rx[REACT_EMOJIS[i]]; if (c && c.mine) return REACT_EMOJIS[i]; }
+  const ks = Object.keys(rx);
+  for (let i = 0; i < ks.length; i++) { if (rx[ks[i]] && rx[ks[i]].mine) return ks[i]; }
+  return '';
+}
+/* 말풍선 아래 리액션 칩 — 누르면 토글(같은 이모지 다시 누르면 해제) */
+function reactionBarHtml(m) {
+  const rx = (m && m.reactions) || {};
+  m = m || {};
+  const keys = Object.keys(rx).filter(k => rx[k] && Number(rx[k].count || 0) > 0);
+  if (!keys.length) return '';
+  const sid = String(m.id == null ? '' : m.id);
+  return '<div class="rxbar">' + keys.map(k => {
+    const c = rx[k] || {};
+    const by = (c.by || []).join(', ');
+    return '<button class="rx' + (c.mine ? ' mine' : '') + '" data-act="react" data-mid="' + esc(sid) + '" data-emoji="' + esc(k) + '"' +
+      (by ? ' title="' + esc(by) + '"' : '') + '><span class="e">' + k + '</span><span class="n">' + Number(c.count || 1) + '</span></button>';
+  }).join('') + '</div>';
+}
+/* 시트 상단 이모지 막대 — 이미 내가 누른 이모지는 노란 테두리 */
+function emojiBarHtml(m) {
+  const mine = myReactionOf(m);
+  const sid = String((m && m.id) == null ? '' : m.id);
+  return '<div class="msm-rx" id="msmRx">' + REACT_EMOJIS.map(e =>
+    '<button class="' + (mine === e ? 'on' : '') + '" data-act="react" data-mid="' + esc(sid) + '" data-emoji="' + esc(e) + '"' +
+    ' aria-label="' + esc(e) + '" title="' + esc(e) + '">' + e + '</button>').join('') + '</div>';
+}
+async function reactToMsg(mid, emoji) {
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  if (!relayReady()) { toast('서버에 연결되면 반응을 남길 수 있습니다'); return; }
+  try {
+    const d = await relayReactMsg(mid, emoji);
+    try { Sheet.close(); } catch (e) { }
+    render();
+    const on = !!(d && d.mine);
+    toast(on ? emoji + ' 반응을 남겼습니다' : '반응을 해제했습니다');
+  } catch (e) {
+    toast('반응 실패: ' + (e.message || '서버 연결을 확인해 주세요'));
+  }
+}
+/* 내 글 메뉴(⋯ 또는 길게 누르기): 이모지 반응 + 수정 · 삭제 · 답장 · 복사 */
 function openMsgMenu(mid) {
   const m = findMsgById(mid);
   if (!m) { toast('원문을 찾지 못했습니다'); return; }
   const mine = canEditMsg(m);
-  const btn = (act, mmid, icon, label, cls) => '<button class="btn ' + (cls || '') + ' block" data-act="' + act + '" data-mid="' + esc(String(mmid)) + '"' +
-    ' style="justify-content:flex-start;gap:10px;margin-bottom:8px;text-align:left">' +
-    '<span style="font-size:16px;width:22px;text-align:center">' + icon + '</span><span>' + label + '</span></button>';
-  const head = '<div class="card" style="padding:12px 14px;margin-bottom:12px">' +
-    '<div class="tiny" style="color:#9A9CA4;font-weight:800">' + esc(m.author || (mine ? '지휘관' : '부대원')) + ' · ' + esc(fmtTime(m.at || 0)) + '</div>' +
-    '<div class="tiny" style="margin-top:6px;line-height:1.55;color:#D8D9DD;max-height:66px;overflow:hidden">' + esc(excerpt(String(m.text || ''), 90)) + '</div></div>';
   Sheet.open({
-    title: mine ? '내 글 관리' : '이 글에 답하기',
-    body: head +
-      (mine ? btn('msg-edit', mid, '✏️', '수정 — 내용 고쳐서 다시 올리기', 'gold') +
-        btn('msg-del', mid, '🗑️', '삭제 — 대화에서 지우기(취소)') : '') +
-      btn('reply', mid, '↩', '답장 — 이 글에 이어 말하기') +
-      btn('msg-copy', mid, '📋', '복사 — 글자 그대로 가져가기'),
-    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+    title: mine ? '내 글 관리' : '메시지',
+    cls: 'compact',
+    noClose: true,
+    body: emojiBarHtml(m) + msmPreview(m, true) +
+      '<div class="msm-list">' +
+      (mine ? msmRow('msg-edit', mid, '✏️', '수정', 'strong') +
+        msmRow('msg-del', mid, '🗑️', '삭제', 'danger') : '') +
+      msmRow('reply', mid, '↩', '답장') +
+      msmRow('msg-copy', mid, '📋', '복사') + '</div>'
   });
 }
 /* 수정 시트 — 지금 입력창 대신 깔끔한 한 판에서 고쳐 바로 저장한다 */
@@ -2074,10 +2182,10 @@ function openMsgEditSheet(mid) {
   const m = findMsgById(mid);
   if (!m || !canEditMsg(m)) { toast('내가 올린 글만 수정할 수 있습니다'); return; }
   Sheet.open({
-    title: '✏️ 내 글 수정',
-    body: '<div class="field"><label>내용</label>' +
-      '<textarea id="msgEditTa" rows="6" style="min-height:132px;line-height:1.6;resize:vertical">' + esc(String(m.text || '')) + '</textarea></div>' +
-      '<div class="tiny muted" style="padding:2px 0 0;line-height:1.6">저장하면 대화의 글 본문이 바로 바뀌고 시간 옆에 <b style="color:#D8D9DD">수정됨</b> 이 붙습니다. 상대가 이미 읽어도 그대로 고쳐집니다.</div>' +
+    title: '내 글 수정',
+    cls: 'compact',
+    noClose: true,
+    body: '<div class="field"><textarea id="msgEditTa" rows="5" style="min-height:112px;line-height:1.6;resize:vertical">' + esc(String(m.text || '')) + '</textarea></div>' +
       '<div class="gate-msg" id="msgEditMsg"></div>',
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.2" id="msgEditOk">저장</button>',
     onMount(root) {
@@ -2110,11 +2218,10 @@ function openMsgDeleteSheet(mid) {
   const m = findMsgById(mid);
   if (!m || !canEditMsg(m)) { toast('내가 올린 글만 삭제할 수 있습니다'); return; }
   Sheet.open({
-    title: '🗑️ 내 글 삭제',
-    body: '<div class="card" style="padding:14px 16px">' +
-      '<div style="font-size:14px;font-weight:800;color:#F7A3A3">이 글을 대화에서 지웁니다</div>' +
-      '<div class="tiny" style="margin-top:8px;line-height:1.65;color:#B7B9C0">상대가 이미 읽었어도 양쪽 화면에서 같이 사라집니다(취소). 되돌릴 수 없습니다.</div>' +
-      '<div class="tiny" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);line-height:1.55;color:#D8D9DD">' + esc(excerpt(String(m.text || ''), 90)) + '</div></div>',
+    title: '내 글 삭제',
+    cls: 'compact',
+    noClose: true,
+    body: '<div class="msm-ask">이 글을 지울까요?</div>' + msmPreview(m, false),
     footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="msgDelOk" >삭제</button>',
     onMount(root) {
       const b = $('#msgDelOk', root);
@@ -2139,17 +2246,15 @@ function bindSwipe() {
     if (ui.locked || ui.tab !== 'chat') return;
     const el = e.target && e.target.closest ? e.target.closest('#msgs .msg') : null;
     if (!el) return;
-    if (e.target.closest('button.quote') || e.target.closest('button.rbtn') || e.target.closest('button.midx')) return;
+    if (e.target.closest('button.quote') || e.target.closest('button.rbtn') || e.target.closest('button.midx') || e.target.closest('button.rx')) return;
     const mid = el.getAttribute('data-mid');
     if (!mid) return;
     swipeSt = { el, mid, x: e.clientX, y: e.clientY, dx: 0, on: false, moved: false, dead: false, lp: null };
     swipeSt.lp = setTimeout(() => {
       if (!swipeSt || swipeSt.dead || swipeSt.moved) return;
       swipeSt.dead = true;
-      const mm = findMsgById(swipeSt.mid);
-      /* v1.3.5 — 내 글은 길게 누르면 수정·삭제 메뉴, 남의 글은 예전처럼 답장 */
-      if (canEditMsg(mm)) openMsgMenu(swipeSt.mid);
-      else replyToMsgId(swipeSt.mid);
+      /* v1.3.6 — 어떤 말풍선이든 꾹 누르면 카톡식 메뉴: 이모지 반응 바 + 수정·삭제·답장·복사 */
+      openMsgMenu(swipeSt.mid);
     }, 520);
   }, { passive: true });
   document.addEventListener('pointermove', e => {
@@ -2669,7 +2774,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.5 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.6 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -2736,15 +2841,17 @@ function onAct(e) {
       render();
       break;
     }
-    case 'reply': replyToMsgId(el.getAttribute('data-mid')); break;
+    case 'reply': try { Sheet.close(); } catch (e) { } replyToMsgId(el.getAttribute('data-mid')); break;
     /* v1.3.5 — 내가 올린 글 수정·삭제(⋯ 버튼·길게 누르기) */
     case 'msg-menu': openMsgMenu(el.getAttribute('data-mid')); break;
+    /* v1.3.6 — 카톡식 이모지 반응(이모지 바·말풍선 아래 칩 둘 다 같은 경로) */
+    case 'react': reactToMsg(el.getAttribute('data-mid'), el.getAttribute('data-emoji') || ''); break;
     case 'msg-edit': openMsgEditSheet(el.getAttribute('data-mid')); break;
     case 'msg-del': openMsgDeleteSheet(el.getAttribute('data-mid')); break;
     case 'msg-copy': {
       const mm = findMsgById(el.getAttribute('data-mid'));
       if (!mm) { toast('원문을 찾지 못했습니다'); break; }
-      copyText(String(mm.text || '')).then(ok => toast(ok ? '📋 글자를 복사했습니다' : '복사에 실패했습니다'));
+      copyText(String(mm.text || '')).then(ok => { try { Sheet.close(); } catch (e) { } toast(ok ? '📋 글자를 복사했습니다' : '복사에 실패했습니다'); });
       break;
     }
     /* v1.3.3 — 📎 사진·파일 첨부 */
@@ -3238,7 +3345,7 @@ async function relayPull(force, full) {
     const fresh = [];
     incoming.forEach(m => {
       const old = state.relayMsgs.find(x => x.id === m.id);
-      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; if (m.editedAt) old.editedAt = m.editedAt; }
+      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; if (m.editedAt) old.editedAt = m.editedAt; old.reactions = m.reactions || null; }
       else { state.relayMsgs.push(m); fresh.push(m); }
     });
     /* v1.8.0 — 이미 받아 둔 글의 수정·삭제를 바로 맞춘다 */
@@ -3257,6 +3364,8 @@ async function relayPull(force, full) {
           old.text = u.text;
           old.editedAt = u.editedAt || old.editedAt || 0;
           if (u.replyTo !== undefined) old.replyTo = u.replyTo;
+          /* v1.3.6 — 이모지 반응도 폴링으로 바로 맞춘다(없어졌으면 지운다) */
+          old.reactions = u.reactions || null;
           if (!fresh.some(f => f.id === u.id)) fresh.push(old);
         } else {
           state.relayMsgs.push(u); fresh.push(u);
@@ -3443,6 +3552,22 @@ async function relayDeleteMsg(mid) {
   const d = await relayJson('DELETE', '/api/room/' + encodeURIComponent(relay().roomId) + '/messages/' + encodeURIComponent(key), null, masterHeaders());
   if (!d || !d.ok) throw new Error((d && d.error) || '삭제 실패');
   state.relayMsgs = (state.relayMsgs || []).filter(x => String(x.id) !== key);
+  relay().msgDirty = true;
+  save();
+  return d;
+}
+/* v1.3.6 — 카톡식 이모지 반응(토글·교체는 서버가 정한다) */
+async function relayReactMsg(mid, emoji) {
+  const key = String(mid == null ? '' : mid);
+  if (!/^[0-9]+$/.test(key)) throw new Error('서버에 올라간 글에만 반응을 남길 수 있습니다');
+  const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/messages/' + encodeURIComponent(key) + '/react',
+    { emoji: String(emoji || '') }, masterHeaders());
+  if (!d || !d.ok) throw new Error((d && d.error) || '반응 실패');
+  const row = (state.relayMsgs || []).find(x => String(x.id) === key);
+  if (row) {
+    if (d.reactions && Object.keys(d.reactions).length) row.reactions = d.reactions;
+    else delete row.reactions;
+  }
   relay().msgDirty = true;
   save();
   return d;
@@ -4189,22 +4314,18 @@ function hydrateAtts(root) {
 }
 
 /* ---- 고르기 ---- */
+/* ================= v1.3.6 · 카톡식 첨부 메뉴 =================
+   지휘관 지시 — 부연설명 없이 카톡처럼 2열 큰 아이콘 + 한 단어(사진 · 파일). */
 function openAttachSheet() {
   if (!relayReady()) { toast('서버에 연결되면 사진·파일을 올릴 수 있습니다'); return; }
   Sheet.open({
-    title: '📎 사진·파일 보내기',
-    body: '<div class="card" style="margin:0 16px;padding:4px 0">' +
-      '<button class="setrow" style="width:100%;text-align:left" data-act="att-pick" data-kind="image">' +
-      '<div class="avatar gold" style="width:36px;height:36px;font-size:17px">🖼</div>' +
-      '<div class="sl"><div class="sn">사진 보내기</div><div class="sd">앨범에서 고르면 1600px 로 줄여 올립니다</div></div>' +
-      '<span style="color:#6E6F74;font-size:15px">›</span></button>' +
-      '<button class="setrow" style="width:100%;text-align:left" data-act="att-pick" data-kind="file">' +
-      '<div class="avatar" style="width:36px;height:36px;font-size:17px">📄</div>' +
-      '<div class="sl"><div class="sn">파일 보내기</div><div class="sd">PDF·문서·압축 — 4MB 이하</div></div>' +
-      '<span style="color:#6E6F74;font-size:15px">›</span></button>' +
-      '</div>' +
-      '<div class="tiny muted" style="padding:10px 18px 0;line-height:1.7">올린 사진·파일은 이 대화에 남고, 부대원 AI 도 같은 대화에서 봅니다.</div>',
-    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+    title: '📎 보내기',
+    cls: 'compact',
+    noClose: true,
+    body: '<div class="att2">' +
+      '<button class="att-tile" data-act="att-pick" data-kind="image"><span class="ico">🖼</span><span class="lb">사진</span></button>' +
+      '<button class="att-tile" data-act="att-pick" data-kind="file"><span class="ico">📄</span><span class="lb">파일</span></button>' +
+      '</div>'
   });
 }
 function pickAttachInput(kind) {
