@@ -3440,7 +3440,14 @@ function bindGlobal() {
   window.addEventListener('focus', () => { if (!ui.locked && state) relayKick('focus').catch(() => { }); });
   window.addEventListener('online', () => { if (!ui.locked && state) relayKick('online').catch(() => { }); });
   window.__ctResume = function () {
-    try { if (!ui.locked && state) { relayKick('resume').catch(() => { }); return true; } } catch (e) { }
+    try {
+      if (!ui.locked && state) {
+        /* v1.3.7 — 앱으로 돌아온 순간의 읽음 지점을 새로 잡는다(새 보고 앞에 「여기까지 읽으셨습니다」) */
+        ui.markReady = false;
+        relayKick('resume', true).catch(() => { });
+        return true;
+      }
+    } catch (e) { }
     return false;
   };
   /* v1.2.1 — 흐리게 잠긴 화면은 '화면을 누르면' 바로 열린다(버튼·입력란 제외) */
