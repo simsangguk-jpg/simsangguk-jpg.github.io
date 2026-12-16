@@ -14,8 +14,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-/* ===== 심톡 v1.3.4 — 전체 여백·정돈 (완전 블랙 · 카카오톡 다크 테마) =====
-   여백 기준: 4 · 8 · 12 · 16 · 20 · 24px
+/* ===== 심톡 v1.3.5 — 답장 잘림 수정 · 우→좌 드래그 답장 · 내 글 수정/삭제 (완전 블랙 · 카카오톡 다크 테마) =====
+   여백 기준: 4 · 8 · 12 · 16 · 20 · 24px (v1.3.4 기준 그대로)
    화면 좌우 기준선 16px · 카드 안쪽 14~16px · 헤더/배너/입력줄은 위아래 숨통을 넓힌다. */
 :root{
   color-scheme:dark;
@@ -162,8 +162,11 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 /* v1.3.2 — 도형 오른쪽 이름줄 = 직책(1군단장)이 먼저, 그 뒤에 종류 태그(보고·질문)와 답장 버튼 */
 .who{font-size:12px;font-weight:700;color:#A9ABB2;display:flex;gap:6px;align-items:center;padding-left:2px}
 .who .t{color:var(--kakao);font-weight:800;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
-.bubble{padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
-  background:var(--ai-bg);border:0;border-top-left-radius:5px;color:var(--ai-tx)}
+/* v1.3.5 — 말풍선은 절대 화면 밖으로 넓어지지 않는다.
+   답장 인용문(.quote .qa/.qt)의 white-space:nowrap 이 min-content 폭을 인용문 전체 길이로 만들어
+   말풍선이 화면 폭을 넘어 왼쪽으로 밀려나던 버그(지휘관 Z 폴드8 실화면)를 막는다. */
+.bubble{padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+  min-width:0;max-width:100%;background:var(--ai-bg);border:0;border-top-left-radius:5px;color:var(--ai-tx)}
 /* 내 말풍선: 오른쪽 · 카톡 노랑 · 검정 글씨 */
 .msg.me{flex-direction:row-reverse;justify-content:flex-start}
 .msg.me .body{align-items:flex-end;max-width:calc(100% - 64px)}
@@ -175,7 +178,7 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .msg.me .bubble .mn{color:#0B57D0;background:rgba(11,87,208,.10)}
 .msg.me .bubble .mn.all{color:#0B57D0;background:rgba(11,87,208,.14)}
 /* 시간·안읽음 숫자: 말풍선 바깥 아래쪽, 숫자는 시간 바로 위 */
-.linerow{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.linerow{display:flex;align-items:flex-end;gap:6px;max-width:100%;min-width:0}
 .msg.me .linerow{flex-direction:row-reverse}
 .meta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:0 0 auto;padding-bottom:2px}
 .msg.me .meta{align-items:flex-end}
@@ -286,7 +289,6 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .msg .pf{margin-top:2px}
 /* 이어 말한 줄(묶음 두 번째부터): 프로필·이름 없이 첫 말풍선 아래로 붙인다 (34+7=41px) */
 .msg.cont{padding-left:41px;margin-top:-6px}
-.msg.cont .swip{left:28px}
 .whoc{display:flex;gap:6px;align-items:center;padding-left:2px;min-height:0}
 .whoc .rbtn{opacity:.55}
 .msg.cont .body{max-width:calc(100% - 60px)}
@@ -328,20 +330,25 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
    스크롤·입력이 멈춘 것처럼 느려진다. 끌고 있는 말풍선에만 건다. */
 .msg{position:relative;touch-action:pan-y}
 .msg.sw{will-change:transform}
-.msg .swip{position:absolute;left:-13px;top:12px;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;
-  background:rgba(254,229,0,.18);color:#FFE95C;font-size:11px;font-weight:900;opacity:0;pointer-events:none;transition:opacity .1s}
-.msg.me .swip{left:auto;right:-13px}
+.msg .swip{position:absolute;right:2px;left:auto;top:10px;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(254,229,0,.18);color:#FFE95C;font-size:12px;font-weight:900;opacity:0;pointer-events:none;transition:opacity .1s}
 .msg.sw .swip{opacity:1}
-.msg.sw.ready .swip{background:var(--kakao);color:#141400;box-shadow:0 0 10px rgba(254,229,0,.6)}
+.msg.sw.ready .swip{background:var(--kakao);color:#141400;box-shadow:0 0 10px rgba(254,229,0,.6);transform:scale(1.08)}
+/* v1.3.5 — 내 글의 ⋯ (수정·삭제). 말풍선 왼쪽 빈자리에 작게 두고, 누르는 판은 40px 로 넘긴다. */
+.msg .midx{position:absolute;left:2px;top:8px;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);color:#B9BBC2;font-size:13px;font-weight:900;line-height:1;letter-spacing:-.5px;opacity:.5;padding:0;z-index:2}
+.msg .midx:before{content:"";position:absolute;inset:-7px;border-radius:14px}
+.msg .midx:active{opacity:1;background:rgba(254,229,0,.18);color:#FFE95C}
+.meta .ed{font-size:10px;color:#8E8F97;line-height:1.3;white-space:nowrap}
 .replybar{display:flex;align-items:center;gap:8px;margin:0 2px 9px;padding:8px 10px;border-radius:12px;
   background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.34)}
 .replybar .ra{font-size:11px;font-weight:900;color:#FFE95C;flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .replybar .rt{flex:1;min-width:0;font-size:11px;color:#C9CBD2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .replybar .rx{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.08);color:#E6E7EA;font-size:12px;font-weight:900;flex:0 0 auto}
-.quote{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;margin:0 0 6px;padding:6px 9px;border-radius:10px;
+.quote{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;max-width:100%;text-align:left;margin:0 0 6px;padding:6px 9px;border-radius:10px;
   background:rgba(255,255,255,.10);border-left:3px solid rgba(255,255,255,.42);overflow:hidden}
-.quote .qa{font-size:10.5px;font-weight:900;color:#E4E6EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quote .qt{font-size:11px;color:#C3C5CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote .qa{font-size:10.5px;font-weight:900;color:#E4E6EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+.quote .qt{font-size:11px;color:#C3C5CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
 .msg.me .quote{background:rgba(0,0,0,.12);border-left-color:rgba(0,0,0,.42)}
 .msg.me .quote .qa{color:#241F00}.msg.me .quote .qt{color:#3B3500}
 .msg.hl .bubble{box-shadow:0 0 0 2px var(--kakao),0 0 18px rgba(254,229,0,.45)}
@@ -1664,9 +1671,10 @@ function mentionLabel(s) {
 /* ---------- 카톡식 말풍선 ----------
    내 것: 오른쪽 · 노랑 말풍선 · 검정 글자 · 말풍선 왼쪽 아래에 [안읽음 숫자 / 시간]
    AI 것: 왼쪽 · 둥근 아바타 · "직책 · 이름" · 다크 말풍선 · 말풍선 오른쪽 아래에 [안읽음 숫자 / 시간] */
-function metaHtml(ts, un) {
+function metaHtml(ts, un, ed) {
   const n = Number(un || 0);
   return '<div class="meta">' + (n > 0 ? '<span class="un">' + n + '</span>' : '') +
+    (ed ? '<span class="ed">수정됨</span>' : '') +
     '<span class="tm">' + esc(fmtTime(ts)) + '</span></div>';
 }
 /* ---------- v1.2.4 · @멘션 글자색 강조 (카카오톡처럼) ----------
@@ -1768,13 +1776,17 @@ function msgAttr(m) {
     ' data-author="' + esc(m.author || (m.from === 'me' ? 'SIM' : '')) + '"' +
     ' data-role="' + esc(m.role || '') + '"';
 }
-/* 내 말풍선: 카톡처럼 노란 말풍선 + 시간·안읽음 숫자만. 프로필(SIM)은 조직도·상황판·설정에만 남긴다. */
+/* 내 말풍선: 카톡처럼 노란 말풍선 + 시간·안읽음 숫자만. 프로필(SIM)은 조직도·상황판·설정에만 남긴다.
+   v1.3.5 — 내가 올린 글은 말풍선 왼쪽의 ⋯ 로 고치거나 지운다(길게 눌러도 같은 메뉴). */
 function meBubbleHtml(text, ts, un, pending, m) {
   m = m || {};
+  const sid = String(m.id == null ? '' : m.id);
+  const mine = !pending && /^[0-9]+$/.test(sid);
   return '<div class="msg me' + (pending ? ' pending' : '') + '"' + msgAttr(m) + ' data-grp="1">' +
     '<span class="swip">↩</span>' +
+    (mine ? '<button class="midx" data-act="msg-menu" data-mid="' + esc(sid) + '" title="수정·삭제">···</button>' : '') +
     '<div class="body">' +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     '</div></div>';
 }
 /* v1.3.2 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 도형·직책을 단다.
@@ -1791,7 +1803,7 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     (cont
       ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, false) + '</div>' + metaHtml(ts, un) + '</div>' +
+    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, false) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     '</div></div>';
 }
 function chatHtml() {
@@ -2025,38 +2037,135 @@ function jumpToMsg(mid) {
   el.classList.add('hl');
   setTimeout(() => el.classList.remove('hl'), 1700);
 }
-/* 손가락·마우스로 말풍선을 오른쪽으로 끌면 답장(카카오톡) — 길게 눌러도 답장 */
+/* ================= v1.3.5 · 카톡식 드래그 답장 (오른쪽 → 왼쪽) =================
+   지휘관 지시(#12/16) — "봇글을 우에서 좌로 드래그하면 봇글이 되도록하자. 일반 카톡처럼 딱 드래그하면 봇글".
+   예전(v1.3.0)은 오른쪽으로 끄는 방식이었는데, 지휘관 손짓에 맞춰 왼쪽으로 끄는 방식으로 바꿨다.
+   말풍선이 손가락을 따라 왼쪽으로 살짝 미끄러지고, 48px 를 넘겨 손을 떼면 그 자리에서 답장 모드가 된다. */
 let swipeSt = null;
-const SWIPE_DONE = 56;
+const SWIPE_DONE = 48;      /* 답장으로 인정하는 끌기 거리(px) — 카톡과 같은 감각(45~55) */
+const SWIPE_MAX = 72;       /* 말풍선이 따라오는 최대 거리 */
+/* 서버에 올라간 내 글인가(숫자 id) — 기기 임시 글(temp)은 수정·삭제할 수 없다 */
+function canEditMsg(m) { return !!(m && m.id != null && /^[0-9]+$/.test(String(m.id)) && m.from === 'me'); }
+/* 내 글 메뉴(⋯ 또는 길게 누르기): 수정 · 삭제 · 답장 · 복사 */
+function openMsgMenu(mid) {
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  const mine = canEditMsg(m);
+  const btn = (act, mmid, icon, label, cls) => '<button class="btn ' + (cls || '') + ' block" data-act="' + act + '" data-mid="' + esc(String(mmid)) + '"' +
+    ' style="justify-content:flex-start;gap:10px;margin-bottom:8px;text-align:left">' +
+    '<span style="font-size:16px;width:22px;text-align:center">' + icon + '</span><span>' + label + '</span></button>';
+  const head = '<div class="card" style="padding:12px 14px;margin-bottom:12px">' +
+    '<div class="tiny" style="color:#9A9CA4;font-weight:800">' + esc(m.author || (mine ? '지휘관' : '부대원')) + ' · ' + esc(fmtTime(m.at || 0)) + '</div>' +
+    '<div class="tiny" style="margin-top:6px;line-height:1.55;color:#D8D9DD;max-height:66px;overflow:hidden">' + esc(excerpt(String(m.text || ''), 90)) + '</div></div>';
+  Sheet.open({
+    title: mine ? '내 글 관리' : '이 글에 답하기',
+    body: head +
+      (mine ? btn('msg-edit', mid, '✏️', '수정 — 내용 고쳐서 다시 올리기', 'gold') +
+        btn('msg-del', mid, '🗑️', '삭제 — 대화에서 지우기(취소)') : '') +
+      btn('reply', mid, '↩', '답장 — 이 글에 이어 말하기') +
+      btn('msg-copy', mid, '📋', '복사 — 글자 그대로 가져가기'),
+    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
+}
+/* 수정 시트 — 지금 입력창 대신 깔끔한 한 판에서 고쳐 바로 저장한다 */
+function openMsgEditSheet(mid) {
+  const m = findMsgById(mid);
+  if (!m || !canEditMsg(m)) { toast('내가 올린 글만 수정할 수 있습니다'); return; }
+  Sheet.open({
+    title: '✏️ 내 글 수정',
+    body: '<div class="field"><label>내용</label>' +
+      '<textarea id="msgEditTa" rows="6" style="min-height:132px;line-height:1.6;resize:vertical">' + esc(String(m.text || '')) + '</textarea></div>' +
+      '<div class="tiny muted" style="padding:2px 0 0;line-height:1.6">저장하면 대화의 글 본문이 바로 바뀌고 시간 옆에 <b style="color:#D8D9DD">수정됨</b> 이 붙습니다. 상대가 이미 읽어도 그대로 고쳐집니다.</div>' +
+      '<div class="gate-msg" id="msgEditMsg"></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.2" id="msgEditOk">저장</button>',
+    onMount(root) {
+      const ta = $('#msgEditTa', root);
+      const msg = $('#msgEditMsg', root);
+      setTimeout(() => { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) { } }, 160);
+      const go = async () => {
+        const v = String(ta.value || '').trim();
+        if (!v) { msg.textContent = '내용을 입력해 주세요'; msg.classList.add('bad'); return; }
+        if (v === String(m.text || '').trim()) { Sheet.close(); return; }
+        const b = $('#msgEditOk', root);
+        b.disabled = true; b.textContent = '저장 중…';
+        try {
+          await relayEditMsg(mid, v);
+          Sheet.close();
+          render();
+          toast('✏️ 내 글을 수정했습니다');
+        } catch (e) {
+          b.disabled = false; b.textContent = '저장';
+          msg.textContent = '수정 실패: ' + (e.message || '서버 연결을 확인해 주세요');
+          msg.classList.add('bad');
+        }
+      };
+      $('#msgEditOk', root).onclick = go;
+    }
+  });
+}
+/* 삭제 시트 — 한 번 더 확인하고 바로 지운다(되돌릴 수 없음) */
+function openMsgDeleteSheet(mid) {
+  const m = findMsgById(mid);
+  if (!m || !canEditMsg(m)) { toast('내가 올린 글만 삭제할 수 있습니다'); return; }
+  Sheet.open({
+    title: '🗑️ 내 글 삭제',
+    body: '<div class="card" style="padding:14px 16px">' +
+      '<div style="font-size:14px;font-weight:800;color:#F7A3A3">이 글을 대화에서 지웁니다</div>' +
+      '<div class="tiny" style="margin-top:8px;line-height:1.65;color:#B7B9C0">상대가 이미 읽었어도 양쪽 화면에서 같이 사라집니다(취소). 되돌릴 수 없습니다.</div>' +
+      '<div class="tiny" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);line-height:1.55;color:#D8D9DD">' + esc(excerpt(String(m.text || ''), 90)) + '</div></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1" id="msgDelOk" >삭제</button>',
+    onMount(root) {
+      const b = $('#msgDelOk', root);
+      b.style.background = '#F87171'; b.style.borderColor = '#FCA5A5'; b.style.boxShadow = '0 3px 0 #7f1d1d'; b.style.color = '#1A0A0A';
+      b.onclick = async () => {
+        b.disabled = true; b.textContent = '삭제 중…';
+        try {
+          await relayDeleteMsg(mid);
+          Sheet.close();
+          render();
+          toast('🗑️ 글을 삭제했습니다');
+        } catch (e) {
+          b.disabled = false; b.textContent = '삭제';
+          toast('삭제 실패: ' + (e.message || '서버 연결을 확인해 주세요'));
+        }
+      };
+    }
+  });
+}
 function bindSwipe() {
   document.addEventListener('pointerdown', e => {
     if (ui.locked || ui.tab !== 'chat') return;
     const el = e.target && e.target.closest ? e.target.closest('#msgs .msg') : null;
     if (!el) return;
-    if (e.target.closest('button.quote') || e.target.closest('button.rbtn')) return;
+    if (e.target.closest('button.quote') || e.target.closest('button.rbtn') || e.target.closest('button.midx')) return;
     const mid = el.getAttribute('data-mid');
     if (!mid) return;
     swipeSt = { el, mid, x: e.clientX, y: e.clientY, dx: 0, on: false, moved: false, dead: false, lp: null };
     swipeSt.lp = setTimeout(() => {
       if (!swipeSt || swipeSt.dead || swipeSt.moved) return;
       swipeSt.dead = true;
-      replyToMsgId(swipeSt.mid);
+      const mm = findMsgById(swipeSt.mid);
+      /* v1.3.5 — 내 글은 길게 누르면 수정·삭제 메뉴, 남의 글은 예전처럼 답장 */
+      if (canEditMsg(mm)) openMsgMenu(swipeSt.mid);
+      else replyToMsgId(swipeSt.mid);
     }, 520);
   }, { passive: true });
   document.addEventListener('pointermove', e => {
     const s = swipeSt;
     if (!s || s.dead) return;
-    const dx = e.clientX - s.x, dy = e.clientY - s.y;
-    if (!s.moved && (Math.abs(dx) > 7 || Math.abs(dy) > 7)) { s.moved = true; clearTimeout(s.lp); }
+    const dxl = s.x - e.clientX;              /* v1.3.5 — 왼쪽으로 끈 거리 */
+    const dy = e.clientY - s.y;
+    if (!s.moved && (Math.abs(dxl) > 7 || Math.abs(dy) > 7)) { s.moved = true; clearTimeout(s.lp); }
     if (!s.on) {
-      if (dx > 13 && Math.abs(dx) > Math.abs(dy) * 1.25) s.on = true;
+      /* 수직 스크롤과 싸우지 않게: 왼쪽으로 12px 넘고, 가로가 세로보다 확실히 클 때만 답장 끌기로 본다 */
+      if (dxl > 12 && dxl > Math.abs(dy) * 1.3) s.on = true;
       else return;
     }
-    if (dx <= 0) { s.dx = 0; s.el.classList.remove('sw', 'ready'); s.el.style.transform = ''; return; }
-    s.dx = Math.min(72, dx);
+    if (dxl <= 0) { s.dx = 0; s.el.classList.remove('sw', 'ready'); s.el.style.transform = ''; return; }
+    s.dx = Math.min(SWIPE_MAX, dxl);
     s.el.classList.add('sw');
     s.el.classList.toggle('ready', s.dx >= SWIPE_DONE);
-    s.el.style.transform = 'translateX(' + s.dx + 'px)';
+    s.el.style.transform = 'translateX(-' + s.dx + 'px)';
   }, { passive: true });
   const finish = () => {
     const s = swipeSt;
@@ -2555,7 +2664,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.4 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.3.5 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -2623,6 +2732,16 @@ function onAct(e) {
       break;
     }
     case 'reply': replyToMsgId(el.getAttribute('data-mid')); break;
+    /* v1.3.5 — 내가 올린 글 수정·삭제(⋯ 버튼·길게 누르기) */
+    case 'msg-menu': openMsgMenu(el.getAttribute('data-mid')); break;
+    case 'msg-edit': openMsgEditSheet(el.getAttribute('data-mid')); break;
+    case 'msg-del': openMsgDeleteSheet(el.getAttribute('data-mid')); break;
+    case 'msg-copy': {
+      const mm = findMsgById(el.getAttribute('data-mid'));
+      if (!mm) { toast('원문을 찾지 못했습니다'); break; }
+      copyText(String(mm.text || '')).then(ok => toast(ok ? '📋 글자를 복사했습니다' : '복사에 실패했습니다'));
+      break;
+    }
     /* v1.3.3 — 📎 사진·파일 첨부 */
     case 'attach': openAttachSheet(); break;
     case 'att-pick': {
@@ -2987,6 +3106,8 @@ function relay() {
   if (r.brev == null) r.brev = '';
   if (r.drev == null) r.drev = '';
   if (r.fullAt == null) r.fullAt = 0;
+  if (typeof r.chg !== 'number') r.chg = 0;      /* v1.8.0 — 수정·삭제 알림 위치 */
+  if (r.msgDirty == null) r.msgDirty = false;
   if (!Array.isArray(state.relayMsgs)) state.relayMsgs = [];
   if (!Array.isArray(state.relayMembers)) state.relayMembers = [];
   return r;
@@ -3106,13 +3227,38 @@ async function relayPull(force, full) {
     const d = await relayJson('GET', q, null, masterHeaders());
     if (!d || !d.ok) throw new Error((d && d.error) || 'pull 실패');
     const incoming = d.messages || [];
-    (state.relayMsgs = state.relayMsgs || []);
+    if (!Array.isArray(state.relayMsgs)) state.relayMsgs = [];
+    /* v1.8.0 — 통째로 받을 때는 서버 목록이 정본이다(지원 글은 서버가 이미 빠놓았다 → 되살아나지 않는다) */
+    if (doFull) state.relayMsgs = [];
     const fresh = [];
     incoming.forEach(m => {
       const old = state.relayMsgs.find(x => x.id === m.id);
-      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; }
+      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; if (m.editedAt) old.editedAt = m.editedAt; }
       else { state.relayMsgs.push(m); fresh.push(m); }
     });
+    /* v1.8.0 — 이미 받아 둔 글의 수정·삭제를 바로 맞춘다 */
+    if (typeof d.chgLast === 'number') r.chg = d.chgLast;
+    if (Array.isArray(d.deletedIds) && d.deletedIds.length) {
+      const del = {};
+      d.deletedIds.forEach(id => { del[String(id)] = 1; });
+      const before = state.relayMsgs.length;
+      state.relayMsgs = state.relayMsgs.filter(m => !del[String(m.id)]);
+      if (state.relayMsgs.length !== before) { r.msgDirty = true; }
+    }
+    if (Array.isArray(d.updated) && d.updated.length) {
+      d.updated.forEach(u => {
+        const old = state.relayMsgs.find(x => x.id === u.id);
+        if (old) {
+          old.text = u.text;
+          old.editedAt = u.editedAt || old.editedAt || 0;
+          if (u.replyTo !== undefined) old.replyTo = u.replyTo;
+          if (!fresh.some(f => f.id === u.id)) fresh.push(old);
+        } else {
+          state.relayMsgs.push(u); fresh.push(u);
+        }
+        r.msgDirty = true;
+      });
+    }
     state.relayMsgs.sort((a, b) => (a.id || 0) - (b.id || 0));
     if (state.relayMsgs.length > 400) state.relayMsgs = state.relayMsgs.slice(-400);
     if (d.lastId) { r.since = d.lastId; r.lastId = d.lastId; }
@@ -3148,6 +3294,8 @@ function relayPollPath(limit, full) {
     if (r.rrev) q += '&rrev=' + encodeURIComponent(r.rrev);
     if (r.brev) q += '&brev=' + encodeURIComponent(r.brev);
     if (r.drev) q += '&drev=' + encodeURIComponent(r.drev);
+    /* v1.8.0 — 받아 둔 글의 수정·삭제 위치(다음에 물을 때부터 이 위치 이후 변화만 받는다) */
+    if (r.chg) q += '&chg=' + encodeURIComponent(r.chg);
   }
   return q;
 }
@@ -3174,8 +3322,9 @@ function relayStartPoll() {
         /* v1.3.3 — 오래 쉬었거나(10분) 처음 받은 뒤에는 한 번 통째로 받아 밀린 대화를 맞춘다 */
         const stale = !(relay().fullAt) || (nowMs() - (relay().fullAt || 0)) > 600000;
         got = await relayPull(false, stale);
-        if ((got && got.length) || relay().boardChanged) {
+        if ((got && got.length) || relay().boardChanged || relay().msgDirty) {
           relay().boardChanged = false;
+          relay().msgDirty = false;
           /* 입력 중이면 화면을 다시 그리지 않는다 — 키보드·커서가 튀지 않게 다음 차례에 그린다 */
           if (!typing) {
             try { pruneTemps(ui.roomId || 'rm_main'); } catch (e) { }
@@ -3266,6 +3415,32 @@ async function relaySendOrder(text, kind, missionId, reply) {
     const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/send', body, masterHeaders());
     return !!(d && d.ok);
   } catch (e) { return false; }
+}
+/* ===== v1.8.0 — 내가 올린 글 수정·삭제 =====
+ * 서버가 진짜 기록을 바꾸고(edited_at / deleted_at), 바뀐 내용을 기기 화면에도 바로 반영한다.
+ * 다른 기기·AI 화면은 다음 폴링(/poll?chg=)에서 updated·deletedIds 로 맞춰진다. */
+async function relayEditMsg(mid, text) {
+  const key = String(mid == null ? '' : mid);
+  if (!/^[0-9]+$/.test(key)) throw new Error('서버에 올라간 내 글만 수정할 수 있습니다');
+  const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/messages/' + encodeURIComponent(key),
+    { text: String(text || '') }, masterHeaders());
+  if (!d || !d.ok) throw new Error((d && d.error) || '수정 실패');
+  const list = (state.relayMsgs || []);
+  const row = list.find(x => String(x.id) === key);
+  if (row) { row.text = d.text; row.editedAt = d.editedAt || nowMs(); }
+  relay().boardChanged = true;
+  save();
+  return d;
+}
+async function relayDeleteMsg(mid) {
+  const key = String(mid == null ? '' : mid);
+  if (!/^[0-9]+$/.test(key)) throw new Error('서버에 올라간 내 글만 삭제할 수 있습니다');
+  const d = await relayJson('DELETE', '/api/room/' + encodeURIComponent(relay().roomId) + '/messages/' + encodeURIComponent(key), null, masterHeaders());
+  if (!d || !d.ok) throw new Error((d && d.error) || '삭제 실패');
+  state.relayMsgs = (state.relayMsgs || []).filter(x => String(x.id) !== key);
+  relay().msgDirty = true;
+  save();
+  return d;
 }
 async function relayRotateToken(staff) {
   const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/' + encodeURIComponent(staff.relayId) + '/token', {}, masterHeaders());
