@@ -282,6 +282,10 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .pf.kd-hark .ava{background:linear-gradient(155deg,#C4B5FD 0%,#6D28D9 100%)}
 .pf.kd-perplexity .ava{background:linear-gradient(155deg,#67E8F9 0%,#0E7490 100%)}
 .pf.kd-custom .ava{background:linear-gradient(155deg,#6B7280 0%,#374151 100%)}
+/* v1.3.6 — 지원부대(모두의 AI): 에이닷올 빨강 · 이음큐브 민트 · 톡톡박사 노랑 */
+.pf.kd-adot .ava{background:linear-gradient(155deg,#FF7A7A 0%,#C81E3A 100%)}
+.pf.kd-eeum .ava{background:linear-gradient(155deg,#5EEAD4 0%,#0F766E 100%)}
+.pf.kd-kakao .ava{background:linear-gradient(155deg,#F7CE46 0%,#9A7B00 100%)}
 /* 조직도·상황판 카드용 — 같은 색·같은 그림, 이름은 카드 글이 적으므로 그림만 */
 .pf.sm{width:30px}
 .pf.sm .ava{width:30px;height:30px;border-radius:10px}
@@ -931,7 +935,11 @@ const EM = {
   asterisk: '<path d="M7 2.2v9.6M2.8 4.7l8.4 4.6M11.2 4.7 2.8 9.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
   h: '<path d="M3.9 3.2v7.6M10.1 3.2v7.6M3.9 7h6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   double: '<path d="M3.2 3.2h4.4v4.4H3.2zM6.4 6.4h4.4v4.4H6.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
-  plus: '<path d="M7 2.6v8.8M2.6 7h8.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+  plus: '<path d="M7 2.6v8.8M2.6 7h8.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  /* v1.3.6 — 지원부대 3종(모두의 AI) */
+  adot: '<path d="M3.5 11.3 7 3.1l3.5 8.2M4.9 8.5h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="11.6" cy="11.2" r=".8" fill="currentColor"/>',
+  eeum: '<rect x="2.6" y="3.9" width="8.8" height="6.2" rx="3.1" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4.6 7c.9-1.4 2.4-1.4 3.3 0s2.4 1.4 3.3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>',
+  kakao: '<path d="M7 2.5c-2.7 0-4.6 1.7-4.6 4 0 1.5.9 2.8 2.2 3.5l-.5 1.9 2-1c.3.06.6.09.9.09 2.7 0 4.6-1.7 4.6-4s-1.9-3.99-4.6-3.99Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>'
 };
 const AI_KINDS = [
   { k: 'pickle', label: '피클', prefix: '피클', mark: 'ㅅ', emblem: EM.siot, tip: '피클 앱. 초대 문장을 그대로 붙여넣으면 들어옵니다.' },
@@ -944,6 +952,10 @@ const AI_KINDS = [
   { k: 'claude', label: '클로드', prefix: '클로드', mark: 'C', emblem: EM.asterisk, tip: '클로드 앱·웹.' },
   { k: 'hark', label: '하크', prefix: '하크', mark: 'H', emblem: EM.h, tip: '하크 앱.' },
   { k: 'perplexity', label: '퍼플렉시티', prefix: '퍼플렉시티', mark: 'P', emblem: EM.double, tip: '퍼플렉시티 앱·웹.' },
+  /* v1.3.6 — 지원부대(모두의 AI) 3종. 🚀 는 폰 앱이 있으면 열고, 없으면 웹 주소를 연다. */
+  { k: 'adot', label: '에이닷올(SKT)', prefix: '에이닷올', mark: 'A', emblem: EM.adot, tip: 'SKT 모두의 AI(A.) — 전화 대신 걸기·증명서 79종·KTX·이력서' },
+  { k: 'eeum', label: '이음큐브(KT)', prefix: '이음큐브', mark: 'E', emblem: EM.eeum, tip: 'KT 모두의 AI — 혜택알리미·국민비서·부동산·교육(콴다)·금융' },
+  { k: 'kakao', label: '톡톡박사(카카오)', prefix: '톡톡박사', mark: 'T', emblem: EM.kakao, tip: '카카오 모두의 AI — 카톡 선톡·증명서·HWP·연말정산·건강' },
   { k: 'custom', label: '직접입력', prefix: '', mark: '+', emblem: EM.plus, tip: '목록에 없는 AI 앱.' }
 ];
 function kindInfo(k) { return AI_KINDS.find(x => x.k === k) || AI_KINDS[AI_KINDS.length - 1]; }
@@ -969,6 +981,10 @@ const AI_APP_TARGETS = {
   claude: { label: '클로드', pkgs: ['com.anthropic.claude'], url: 'https://claude.ai/new' },
   perplexity: { label: '퍼플렉시티', pkgs: ['ai.perplexity.app.android'], url: 'https://www.perplexity.ai/' },
   hark: { label: '하크', pkgs: ['com.hark.app', 'ai.hark.app'], url: '' },
+  /* v1.3.6 — 지원부대(모두의 AI). 폰 앱이 없으면 이 웹 주소가 바로 열린다. */
+  adot: { label: '에이닷올', pkgs: [], url: 'https://all.adot.ai' },
+  eeum: { label: '이음큐브', pkgs: [], url: 'https://eeumcube.daum.net/moai' },
+  kakao: { label: '톡톡박사', pkgs: ['com.kakao.talk'], url: 'https://ai4all.kakao.com' },
   etc: { label: 'AI 앱', pkgs: [], url: '' }
 };
 
