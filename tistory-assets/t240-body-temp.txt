@@ -1,0 +1,169 @@
+<div style="padding-bottom:2.2em;">12월 16일 저녁, 현관 초인종이 울릴 때 거실 TV에 누가 왔는지 뜨는 집이 부럽다는 이야기가 나왔습니다. 카메라와 초인종, 도어락, 온도조절기를 앱 하나에 묶는 구성은 몇 해 전부터 가능했지만, 기기마다 앱이 따로 놀고 녹화 요금이 붙는 게 늘 걸림돌이었습니다. "애플이 직접 만들면 어떨까"라는 말이 커뮤니티에서 오가던 것도 그래서였습니다.</div>
+
+<div style="padding-bottom:2.2em;">현지시간 12월 16일, 미국 애플스토어 온라인과 매장에 그 답에 가까운 제품군이 올라왔습니다. 이름은 '애플 홈 컬렉션(Apple Home Collection)'. 애플이 직접 만든 카메라가 아니라 애플과 LG전자·슈나이더 일렉트릭이 함께 설계하고 LG가 만든 스마트홈 기기 7종입니다. 실내 카메라가 199.95달러, 스마트 도어락이 349.95달러로, 12월 16일 서울 외환시장 종가(1달러 1,350원)로 바꾸면 실내 카메라가 26만 9,933원, 도어락이 47만 2,433원입니다.</div>
+
+<div style="padding-bottom:2.2em;">이 글은 미국 애플스토어 제품 페이지와 애플·LG 공식 보도자료, 출시 전후 외신 리뷰(The Verge·AppleInsider·Engadget), 국내 보도(한국일보·뉴스핌·이데일리), 그리고 맥루머스·애플인사이더 포럼의 사용자 반응을 나란히 놓고 정리했습니다. 끝에는 한국에서 살 수 있는 시점과, 사기 전에 먼저 계산해야 할 아이클라우드 요금까지 담았습니다.</div>
+
+<h2>애플스토어에 들어간 건 LG가 만든 카메라와 도어락입니다</h2>
+
+<div style="padding-bottom:2.2em;">구성은 크게 두 갈래입니다. 집 안팎을 보는 카메라 4종(실내 카메라, 실외 카메라, 플러드라이트 캠, 비디오 도어벨)과 출입·냉난방을 맡는 기기 3종(스마트 도어락, 스마트 온도조절기, 온도 센서)입니다. 애플 보도자료 기준으로 LG전자가 7종, 슈나이더 일렉트릭이 온도조절기와 룸 센서 2종을 맡았습니다. 슈나이더 제품은 내년 초에 나옵니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">제품</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">미국 가격</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">원화 환산</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">판매 지역</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">LG 실내 카메라 (Indoor Cam Plug-In)</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$199.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">269,933원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다·영국</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">LG 실외 카메라 (Outdoor Cam Plug-In)</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$299.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">404,933원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다·영국</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">LG 플러드라이트 캠</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$399.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">539,933원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다·영국</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">LG 비디오 도어벨 (유선)</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$249.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">337,433원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다·영국</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">LG 스마트 도어락 (Smart Deadbolt Lock)</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$349.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">472,433원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다 · 출시 임박</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">LG 스마트 온도조절기</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$199.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">269,933원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">LG 온도 센서</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$39.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">53,933원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">슈나이더 홈 스마트 온도조절기</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">$199.95</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">269,933원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">미국·캐나다 · 2027년 초</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"></div>
+
+<div style="padding-bottom:2.2em;">한국일보는 16일(현지시간) 스마트 도어락을 제외한 6종이 이날 미국 애플스토어에서 판매를 시작했고, 도어락도 조만간 선보일 예정이라고 전했습니다. Engadget은 공식몰에서 이날 대부분 제품이 3~5일 안에 출고된다고 확인했습니다. 판매 지역은 미국·캐나다·영국이고, 도어락과 온도조절기·온도 센서는 미국과 캐나다에서 먼저 팝니다.</div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t240-lineup-20261216.jpg" alt="LG 실내 카메라 199.95달러부터 슈나이더 온도조절기까지 애플 홈 컬렉션 7종의 미국 가격과 원화 환산, 판매 지역을 정리한 도표" style="width:100%;height:auto;" /></div>
+
+<h2>이 카메라에만 있는 것 세 가지</h2>
+
+<div style="padding-bottom:2.2em;">첫째는 실내 카메라의 '프라이버시 틸트'입니다. 집에 가족이 돌아오면 렌즈가 물리적으로 아래를 향하고, 카메라와 마이크가 꺼집니다. 홈 앱에서 설정해 두면 첫 번째 가족이 귀가하는 순간 자동으로 내려가고, 외출할 때 다시 올라갑니다. The Verge가 먼저 써 보고 지디넷 리뷰를 인용한 한국일보도 "가족이 귀가하면 렌즈가 자동으로 아래를 향한다"고 전했습니다. 다만 위아래 기울기만 되고 좌우로 돌아가는 팬 기능은 없습니다.</div>
+
+<div style="padding-bottom:2.2em;">둘째는 해상도와 저장 방식입니다. The Verge는 이 카메라들이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">애플 홈에서 1080p를 넘는 해상도로 녹화하는 첫 카메라</mark>라고 짚었습니다. 2.5K 영상에 와이파이가 끊겨도 기기 안 32GB 저장공간에 계속 녹화하고, 연결이 돌아오면 아이클라우드로 올립니다. AppleInsider는 이 내장 저장공간이 대략 10시간 분량이라고 전했습니다. 다만 홈 앱에서 볼 수 있는 기록은 최근 10일까지입니다.</div>
+
+<div style="padding-bottom:2.2em;">셋째는 연결 방식입니다. 모든 기기가 NFC로 붙어 있어 전원을 넣기 전에도 아이폰을 대면 홈 앱 설정이 시작됩니다. LG 씽큐 앱을 따로 깔 필요 없이 애플 홈 앱에서 기능을 모두 제어합니다(The Verge는 수정 기사에서 씽큐 앱과도 함께 쓸 수 있다고 밝혔습니다). 도어벨은 2.5K 전면 카메라와 풀HD 하단 카메라를 함께 넣어 방문자와 현관 바닥의 택배를 나눠 보고, 조명이 내장돼 있습니다. 도어락은 초광대역(UWB)으로 아이폰·애플워치를 꺼내지 않아도 다가가면 열리고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">애플 홈에서 손대지 않고 문을 여는 UWB 잠금을 지원하는 세 번째 자물쇠</mark>입니다. 매터오버스레드(Matter-over-Thread) 방식이라 홈 허브가 있어야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">AppleInsider는 도어벨을 이 제품군에서 가장 완성도 높은 기기로 꼽았습니다. 움직임 알림을 누르면 곧바로 실시간 화면이 뜨고, 위쪽 카메라와 아래쪽 택배 카메라 전환이 빨랐다고 합니다. 애플 인텔리전스가 집 앞에 선 트럭을 '페덱스 트럭'으로 알아맞혔다고도 전했습니다. 아쉬운 점은 도어락이 충전식이 아니라 AA 건전지를 쓴다는 것, 그리고 실내 카메라에 좌우 회전이 없다는 것입니다.</div>
+
+<h2>값은 싸지 않습니다 — 경쟁 제품과 나란히 놓으면</h2>
+
+<div style="padding-bottom:2.2em;">애플 홈 컬렉션은 발표 당시부터 "애플 세금이 붙었다"는 평가가 나왔습니다. Digital Trends가 같은 날 비교표를 만들어 붙였습니다. 실내 카메라 199.95달러 옆에 구글 네스트 캠 인도어(129.99달러), 이유파이 E220(54.99달러), 아카라 G100(39.99달러)을 놓으면 최저가의 다섯 배입니다. 실외 카메라도 LG가 299.95달러인데 네스트 캠 아웃도어와 아카라 G5 프로는 199.99달러, 플러드라이트 캠은 399.95달러 대 이유파이 E340이 219.99달러입니다. 실내·실외 카메라, 도어벨, 도어락, 온도조절기 5종을 모두 사면 1,299.75달러로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1,300달러에 가깝다</mark>고 Digital Trends는 계산했습니다.</div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t240-rivals-20261216.jpg" alt="LG 실내 카메라 199.95달러와 구글 네스트 캠 129.99달러, 이유파이 E220 54.99달러, 아카라 G100 39.99달러를 비교한 막대 도표" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">커뮤니티 반응도 주로 값에 쏠렸습니다. 맥루머스 포럼에는 "이 값이면 아카라 도어벨과 실내 카메라를 계속 쓰겠다", "블링크 카메라 5대 묶음이 100달러인데", "비싸지만 LG 케어스 뷰도 6년 전에 200달러였다"는 글이 나란히 올라왔습니다. 애플인사이더 포럼에서는 "기존 HomeKit 실외 카메라보다 100달러는 비싸지만, 그동안 다 1K였는데 2.5K는 개선"이라는 평이 눈에 띄었습니다.</div>
+
+<div style="padding-bottom:2.2em;">AppleInsider 리뷰도 처음에는 가격을 지적하면서 시작합니다. 다만 써 보고 나서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">전용 기능이라 생각했던 것이 사실은 애플 홈이 모든 제조사에 열어 둔 기능</mark>이라는 점을 확인했다며, "비싼 건 사실이지만 애플 홈 사용자 전체에는 이득"이라고 정리했습니다. 즉 이 제품은 가격 대비 성능을 앞세운 선택지가 아니라, 아이클라우드와 애플 홈에 이미 익숙한 사람이 한 앱에서 끝내기 위해 내는 프리미엄에 가깝습니다.</div>
+
+<h2>카메라 값을 내고도 끝이 아닙니다 — 아이클라우드와 홈 허브</h2>
+
+<div style="padding-bottom:2.2em;">애플은 "별도 카메라 구독료가 없다"고 합니다. 하지만 홈킷 보안 비디오로 녹화하려면 아이클라우드+가 필요하고, 요금제마다 연결할 수 있는 카메라 대수가 정해져 있습니다. 애플 고객지원 문서(12월 15일 게시) 기준으로 50GB는 카메라 1대, 200GB는 최대 5대, 2TB 이상은 대수 제한이 없습니다. 녹화 영상은 아이클라우드 저장공간에서 차감되지 않고, 최근 10일 활동만 남습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">아이클라우드+ 요금제</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">녹화 가능한 카메라</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">한국 월 요금</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">1년 합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">50GB</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">1대</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">1,100원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">13,200원</td>
+</tr>
+<tr style="background:#fbfcfe;">
+<td style="border:1px solid #dfe4ec;padding:10px;">200GB</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">최대 5대</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">4,400원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">52,800원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">2TB 이상</td>
+<td style="border:1px solid #dfe4ec;padding:10px;">제한 없음</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">14,000원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">168,000원</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"></div>
+
+<div style="padding-bottom:2.2em;">카메라 대수와 요금을 이어서 계산하면 이렇습니다. 카메라 1대면 50GB 월 1,100원(연 13,200원), 2~5대면 200GB 월 4,400원(연 52,800원), 6대 이상이면 2TB 월 14,000원(연 168,000원)입니다. 이미 사진 백업으로 200GB나 2TB를 쓰고 있다면 그 안에서 카메라를 늘려도 추가 요금은 없습니다.</div>
+
+<div style="padding-bottom:2.2em;">카메라가 '영상 설명'까지 해 주는 애플 인텔리전스 기능은 요금제가 한 단계 더 올라갑니다. Macworld와 Digital Trends는 카메라 1대에 2TB, 2대에 6TB, 최대 5대에 12TB가 필요하다고 정리했습니다. 한국 요금으로는 월 14,000원, 44,000원, 88,000원입니다. 녹화만 할 거면 200GB로 충분하지만, AI 요약을 기대한다면 계산이 달라집니다.</div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t240-icloud-20261216.jpg" alt="아이클라우드+ 50GB 1,100원, 200GB 4,400원, 2TB 14,000원의 카메라 대수 제한과 애플 인텔리전스 영상 설명에 필요한 2TB·6TB·12TB 요금을 정리한 도표" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">여기에 홈 허브가 하나 더 필요합니다. 홈뷰, 홈팟, 홈팟 미니, 애플 TV 4K 중 하나여야 합니다. 한국 애플 스토어에서 공식으로 살 수 있는 건 지난달 13일 출시된 애플 TV 4K(4세대) 44만 9,000원뿐입니다. 10월 13일 함께 발표된 홈뷰와 홈팟 미니 2는 국내 출시국에 빠졌습니다(이데일리 보도).</div>
+
+<div style="padding-bottom:2.2em;">그래서 미국에서 이 조합을 산다고 가정하면 이렇게 됩니다. 도어벨(249.95달러)과 실내 카메라(199.95달러), 실외 카메라(299.95달러), 애플 TV 4K(449,000원)를 더하면 기기 값이 1,461,299원, 여기에 아이클라우드+ 200GB 첫해 요금 52,800원을 더하면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">첫해 총액이 1,514,099원</mark>입니다. 도어락(472,433원)까지 넣으면 기기 값만 1,933,732원, 첫해 1,986,532원이 됩니다. 세금과 배송비, 관세는 빠진 숫자입니다.</div>
+
+<div style="padding-bottom:0.8em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t240-total-20261216.jpg" alt="도어벨, 실내 카메라, 실외 카메라, 애플 TV 4K, 아이클라우드 200GB를 더한 첫해 총액 1,514,099원과 도어락 추가 시 1,986,532원을 계산한 도표" style="width:100%;height:auto;" /></div>
+
+<h2>한국은 이번 판매 지역에서 빠졌습니다 — 이유는 집 구조</h2>
+
+<div style="padding-bottom:2.2em;">한국 애플 온라인 스토어에는 이 제품들이 아직 올라오지 않았습니다. 뉴스핌은 10월 16일 "LG전자가 국내 출시를 검토 중이지만, 연내 출시는 어려울 것으로 보인다"고 전했습니다. 이유는 시장 구조입니다. 이 제품군은 단독주택 거주자가 직접 설치하는 북미 시장에 맞춰 기획됐습니다. 국내는 아파트 비중이 높고, 분양 단계에서 월패드와 디지털 도어락이 기본으로 들어갑니다.</div>
+
+<div style="padding-bottom:2.2em;">규격도 그대로 맞지 않습니다. 도어락은 미국식 데드볼트 규격이고, 온도조절기는 24V C선 배선을 쓰는 북미식 냉난방 시스템을 전제로 합니다. 한국 아파트의 현관문과 보일러·지역난방 구조에 그대로 달 수 없습니다. 업계에서는 국내에 들어오더라도 제품 구성이 달라지고, 건설사를 통한 신축·재건축 단지 공급이 거론된다고 뉴스핌은 적었습니다.</div>
+
+<div style="padding-bottom:2.2em;">직구도 간단하지 않습니다. 제품 자체가 국내에 판매되지 않고 한국어 지원·국내 유통·AS 체계도 정해진 바가 없습니다. 게다가 애플 홈을 쓰려면 홈 허브가 있어야 하는데, 홈뷰와 홈팟 미니 2는 국내에 없고, 홈뷰의 대화형 시리 AI도 한국어 지원 일정이 공개되지 않았습니다. 미국에서 산 카메라를 들여와도 허브와 언어, 보증에서 걸립니다.</div>
+
+<h2>그래서 지금 무엇을 해야 하나</h2>
+
+<div style="padding-bottom:2.2em;">미국·캐나다·영국에 살고 애플 홈을 이미 쓰고 있다면, 이번 주가 첫 주문 기회입니다. 애플스토어 온라인과 매장에서 6종을 판매하고, 도어락은 조만간 나옵니다. 이 중 먼저 볼 만한 건 단독 리뷰 평가가 좋았던 비디오 도어벨과 실내 카메라입니다. 다만 카메라를 3대 이상 붙일 거라면 아이클라우드+ 200GB 이상이 이미 있는지부터 확인하는 게 순서입니다.</div>
+
+<div style="padding-bottom:2.2em;">한국에 산다면 지금 결론은 단순합니다. 이 제품을 기다리기보다, 한국에서 공식 판매되는 애플 TV 4K 44만 9,000원으로 홈 허브를 만들고 국내에 들어와 있는 홈킷·매터 지원 기기를 고르는 편이 낫습니다. 굳이 직구를 생각한다면 도어락과 온도조절기는 규격부터 확인하고, 카메라만 들여오더라도 한국어 지원과 AS가 없다는 점을 감안해야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">사기 전에 확인할 것은 세 가지입니다. 첫째, 카메라 대수에 맞는 아이클라우드 요금제인지. 둘째, 도어락은 AA 건전지와 미국식 데드볼트, 온도조절기는 C선 배선이라는 조건. 셋째, 홈킷 보안 비디오는 종단간 암호화로 최근 10일만 보관된다는 점입니다. 보안업체 비트디펜더와 넷기어는 가구당 인터넷 연결 기기가 지난해 평균 22대에서 올해 24대로 늘었다며, 연결 기기가 많아질수록 한 기기만 뚫려도 같은 네트워크의 다른 기기로 번질 수 있다고 경고했습니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 애플 홈, 삼성 스마트싱스, 구글 홈 가운데 우리 집 기기 조합에 어떤 허브가 맞는지 비교해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 집에서 쓰는 스마트홈 허브는 애플 홈, 스마트싱스, 구글 홈 중 어느 쪽인가요? 아파트 월패드 때문에 설치를 포기했던 기능이 있다면 댓글로 알려 주세요. 다음 글에 반영하겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">📦 <b>구매 동선 안내</b><br />이 글에서 다룬 카메라와 스마트홈 기기 관련 제품은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 필요할 때 한 번 들러 보세요.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 16일 공개된 애플 스토어와 제조사 공식 자료, 언론 보도를 기준으로 직접 정리했습니다.</div>
