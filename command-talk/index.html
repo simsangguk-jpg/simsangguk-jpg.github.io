@@ -511,6 +511,9 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .sheet.compact .sbd{padding:0 12px}
 .sheet.compact .sft{padding:12px 12px 0;gap:8px}
 .sheet.compact .sft .btn{padding:11px 16px;font-size:14px;border-radius:12px}
+/* v1.3.6 — 버튼이 많아도 글자가 두 줄로 접히지 않게(부대원 편집 시트: 🗑 🚀 초대 문구 저장) */
+.sheet .sft .btn{white-space:nowrap}
+.sheet .sft .btn{font-size:13.5px;padding-left:12px;padding-right:12px}
 .msm-pv{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);margin:0 0 6px}
 .msm-pv .who{font-size:11px;font-weight:800;color:var(--dim)}
 .msm-pv .tx{font-size:13px;line-height:1.5;color:#DCDDE1;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;
@@ -2477,6 +2480,21 @@ function bindSuperiorPicker(scope) {
   });
 }
 
+/* v1.9.1 — 같은 AI 앱을 여러 부대원이 쓰면 🚀 가 그 앱의 ‘마지막 대화방’만 열어
+   엉뚱한 부대원 방으로 가는 문제가 있었다(3군단장·4군단장 뮤즈1 사례). 편집 화면에서 미리 알린다. */
+function sameKindLaunchNote(s) {
+  const k = String((s && s.kind) || '');
+  const same = (state.staff || []).filter(x => x && x.relayId && String(x.kind || '') === k);
+  if (!k || k === 'etc' || same.length < 2) return '';
+  const names = same.map(x => ((x.title || '') + ' ' + (x.name || '')).trim()).filter(Boolean);
+  const own = String((s && s.appUrl) || '').trim();
+  return '<span style="color:' + (own ? '#8BE8B4' : '#F7D488') + '">' +
+    (own ? '✅ ' : '⚠️ ') + '같은 「' + esc(kindInfo(k).label) + '」 앱을 쓰는 부대원이 ' + same.length + '명(' + esc(names.join(' · ')) + ')입니다. ' +
+    (own ? '이 부대원은 바로가기 주소로 열려 다른 부대원과 섞이지 않습니다.'
+         : '폰에 그 앱이 하나뿐이면 🚀 는 그 앱의 마지막 대화방만 열어 다른 부대원 방으로 갈 수 있습니다 — 아래 「바로가기 주소」에 이 부대원 방 주소를 넣으면 정확히 열립니다.') +
+    '</span>';
+}
+
 /* ---------- 카드 → 직책·직속 상관·서열 즉시 수정 ---------- */
 function openNodeSheet(s) {
   if (!s) return;
@@ -2506,8 +2524,11 @@ function openNodeSheet(s) {
     '<input id="ndAcc" value="' + esc(s.account || '') + '" placeholder="예: simsangguk@gmail.com"></div>' +
     '<div class="field"><label>담당 임무 (선택) — 한 줄에 하나씩</label>' +
     '<textarea id="ndDuty" rows="4" style="width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1" placeholder="* 네이버 블로그 소통의 살림 (계정: ...)&#10;* 유튜브 채널 운영&#10;* 릴스 제작">' + esc(s.duty || '') + '</textarea></div>' +
-    '<div class="field"><label>앱 패키지 (선택) — 🚀 앱 열기가 다른 앱을 못 찾을 때</label>' +
+    '<div class="field"><label>🚀 앱 패키지 (선택) — 이 부대원만의 앱</label>' +
     '<input id="ndPkg" value="' + esc(staffPkg(s)) + '" placeholder="예: com.google.android.apps.bard"></div>' +
+    '<div class="field"><label>🚀 바로가기 주소 (선택) — 이 부대원만의 웹·방 주소</label>' +
+    '<input id="ndUrl" value="' + esc(s.appUrl || '') + '" placeholder="예: https://"></div>' +
+    '<div class="tiny" id="ndWarn" style="margin:-6px 0 14px;line-height:1.65">' + sameKindLaunchNote(s) + '</div>' +
     '<div style="margin:-4px 0 14px"><button class="btn sm block" id="ndPickApp">📱 내 폰에서 앱 고르기</button></div>' +
     '<div class="pad" style="padding:14px 0 0"><div class="tiny" style="font-weight:800;color:var(--dim);margin-bottom:8px">직속 상관 — 누구 밑으로 넣을지</div>' +
     '<div class="pickbox" id="ndSup" data-sel="' + esc(s.parentId || '') + '">' + superiorPickerHtml(s.parentId || '', s.relayId) + '</div></div>' +
@@ -2545,10 +2566,11 @@ function openNodeSheet(s) {
         const acc = ($('#ndAcc', root).value || '').trim();
         const duty = ($('#ndDuty', root).value || '').replace(/\r/g, '').trim();
         const pkg = ($('#ndPkg', root).value || '').trim();
+        const aurl = ($('#ndUrl', root) ? ($('#ndUrl', root).value || '') : '').trim();
         if (!role) { toast('직책을 입력하거나 칩을 골라 주세요'); return; }
         const btn = $('#ndSave', root); btn.disabled = true; btn.textContent = '저장 중…';
         setStaffPkg(s, pkg);
-        const res = await saveMemberEdit(s, name, role, sup, acc, duty);
+        const res = await saveMemberEdit(s, name, role, sup, acc, duty, pkg, aurl);
         btn.disabled = false; btn.textContent = '저장 · 즉시 전환';
         if (res && res.ok) {
           addRole(role); Sheet.close(); render();
@@ -2567,37 +2589,47 @@ function openNodeSheet(s) {
       const pa = $('#ndPickApp', root);
       if (pa) pa.onclick = () => {
         openAppPickerSheet({
-          hint: '이 부대원이 쓰는 AI 앱을 고르면 아래 앱 패키지 칸에 채워집니다. 「저장 · 즉시 전환」을 누르면 적용됩니다.',
-          onPick: (app) => {
+          hint: '이 부대원이 쓰는 AI 앱을 고르면 아래 앱 패키지 칸에 채워집니다. 「저장 · 즉시 전환」을 누르면 적용됩니다.',          onPick: (app) => {
             const inp = $('#ndPkg', root);
             if (inp) inp.value = app.packageName;
             toast('📱 「' + (app.name || app.packageName) + '」 선택 — 저장을 누르면 적용됩니다');
           }
         });
       };
+      /* 주소를 넣는 순간 위 안내가 바로 바뀐다(✅/⚠️) */
+      const refreshWarn = () => {
+        const el = $('#ndWarn', root);
+        const u = $('#ndUrl', root);
+        if (el) el.innerHTML = sameKindLaunchNote(Object.assign({}, s, { appUrl: u ? (u.value || '').trim() : (s.appUrl || '') }));
+      };
+      ['ndUrl', 'ndPkg'].forEach(id => { const el = $('#' + id, root); if (el) el.addEventListener('input', refreshWarn); });
       $('#ndDel', root).onclick = () => { Sheet.close(); delMember(s); };
     }
   });
 }
 
 /* 직책·이름·직속 상관·계정·담당 임무 변경 → 로컬 반영 + 서버 members/update + 전환 명령 */
-async function saveMemberEdit(s, name, role, parentId, account, duty) {
+async function saveMemberEdit(s, name, role, parentId, account, duty, appPkg, appUrl) {
   const oldRole = s.title || '';
   const oldName = s.name || '';
   const oldSup = s.parentId || '';
   const sup = (parentId === undefined) ? oldSup : (parentId || '');
   const acc = (account === undefined) ? (s.account || '') : account;
   const dty = (duty === undefined) ? (s.duty || '') : duty;
+  const apk = (appPkg === undefined) ? staffPkg(s) : String(appPkg || '').trim();
+  const aurl = (appUrl === undefined) ? (s.appUrl || '') : String(appUrl || '').trim();
   if (!relayReady() || !s.relayId) {
-    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty; save();
+    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty; s.appUrl = aurl; save();
     toast('서버 미연결 — 이 기기에만 저장했습니다');
     return { ok: true };
   }
   try {
     const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/members/update',
-      { id: s.relayId, name, role, kind: s.kind || 'etc', superior: sup, account: acc, duty: dty }, masterHeaders());
+      { id: s.relayId, name, role, kind: s.kind || 'etc', superior: sup, account: acc, duty: dty,
+        /* v1.9.1 — 이 부대원만의 🚀 앱 패키지·바로가기 주소(서버에 저장 → 기기를 바꿔도 유지) */
+        appPkg: apk, appUrl: aurl }, masterHeaders());
     if (!d || !d.ok) throw new Error((d && d.error) || '서버 반영 실패');
-    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty;
+    s.name = name; s.title = role; s.parentId = sup; s.account = acc; s.duty = dty; s.appUrl = aurl;
     save();
     if (oldRole !== role || oldName !== name) {
       await relaySendOrder('[직책 변경] ' + name + ': 이전 직책「' + (oldRole || '없음') + '」 → 새 직책「' + role + '」. '
@@ -2610,7 +2642,7 @@ async function saveMemberEdit(s, name, role, parentId, account, duty) {
     }
     await relayPull(true).catch(() => { });
     const m = (state.relayMembers || []).find(x => x.id === s.relayId);
-    if (m) { m.name = name; m.role = role; m.superior = sup; m.account = acc; m.duty = dty; }
+    if (m) { m.name = name; m.role = role; m.superior = sup; m.account = acc; m.duty = dty; m.appPkg = apk; m.appUrl = aurl; }
     return { ok: true, fixed: d.fixed || null };
   } catch (e) {
     return { ok: false, error: '저장 실패: ' + e.message };
@@ -3301,8 +3333,10 @@ function relayApplyRoster(members) {
     s.quotaRemaining = m.quotaRemaining || '';
     s.quotaResetAt = m.quotaResetAt || '';
     s.quotaNote = m.quotaNote || '';
-    /* v1.2.3 — 📱 로 골라 둔 앱 패키지는 부대원 객체가 새로 만들어져도 살아남게 따로 보관한다 */
-    if (!s.appPkg && state.appPkgs && state.appPkgs[m.id]) s.appPkg = state.appPkgs[m.id];
+    /* v1.2.3 — 📱 로 골라 둔 앱 패키지는 부대원 객체가 새로 만들어져도 살아남게 따로 보관한다
+       v1.9.1 — 🚀 연결은 kind 가 아니라 부대원(id)별로 독립: 서버 저장값이 먼저, 없으면 이 기기 저장값 */
+    s.appPkg = m.appPkg || ((state.appPkgs && state.appPkgs[m.id]) || '') || s.appPkg || '';
+    s.appUrl = m.appUrl || s.appUrl || '';
     s.parentId = m.superior || '';          /* '' = 지휘관 직속 */
     s.order = m.sortOrder || 0;             /* 같은 상관 아래 서열 */
     s.lastRead = m.lastRead || 0;
@@ -3821,8 +3855,12 @@ function appTargetOf(s) {
   const base = AI_APP_TARGETS[k] || AI_APP_TARGETS.etc;
   const out = { label: base.label, pkgs: (base.pkgs || []).slice(), url: base.url || '' };
   const own = staffPkg(s);
+  const url = String((s && s.appUrl) || '').trim();
   if (own) out.pkgs.unshift(own);
-  if (s && s.appUrl) out.url = String(s.appUrl).trim();
+  /* v1.9.1 — 부대원별 바로가기 주소가 있으면 그 주소로만 간다.
+     같은 AI 앱(예: 뮤즈)을 여러 부대원이 쓰면 앱은 마지막 대화방만 열어서
+     3군단장·4군단장이 같은 방으로 가 버렸다. 주소를 넣으면 그 방으로 바로 가른다. */
+  if (url) { out.url = url; out.pkgs = []; }
   return out;
 }
 /* ================= v1.2.3 · 📱 내 폰에서 앱 고르기 =================
