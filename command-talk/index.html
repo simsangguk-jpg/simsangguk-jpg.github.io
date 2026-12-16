@@ -754,6 +754,107 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .ncard{align-items:flex-start}
 .ncard > .pf,.ncard > .avatar{margin-top:1px}
 .tkarea{width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1}
+/* ============================================================================
+ * v1.4.0 — 셋톡(SetTalk) 이식 UI : 방 서랍 · 전체 메뉴 · 결재함 · 공지 · 저장한 글
+ *          모아 보기 · 대화 정리 · 내보내기 · 화면(글자 크기 · 눈 편한 모드)
+ * ==========================================================================*/
+.noticebar{display:flex;align-items:flex-start;gap:8px;margin:10px var(--pad-x) 0;padding:10px 12px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(254,229,0,.14),rgba(254,229,0,.07));border:1px solid rgba(254,229,0,.34);color:#FBEFB0}
+.noticebar .nt{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.noticebar .ni{flex:0 0 auto;font-size:13px;line-height:1.4}
+.noticebar .nx{flex:0 0 auto;color:#C9BE79;font-weight:900;padding:0 2px}
+.noticebar.closed .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v14strip{display:flex;gap:8px;margin:10px var(--pad-x) 0}
+.v14strip button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line-s);color:#E9E9EC;font-size:12px;font-weight:800}
+.v14strip button.on{border-color:rgba(254,229,0,.5);background:rgba(254,229,0,.12);color:var(--kakao)}
+.v14strip .bdg{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#F87171;color:#1A0A0A;font-size:10.5px;font-weight:900}
+/* 방 서랍 */
+.sheet.drawer{max-height:92vh}
+.dw-prof{display:flex;align-items:center;gap:12px;padding:4px 4px 14px}
+.dw-prof .av{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(160deg,#FEE500,#E0C804);color:#1A1600;font-size:20px;font-weight:900;flex:0 0 auto}
+.dw-prof .nm{font-size:17px;font-weight:900;color:#F5F5F7;line-height:1.3}
+.dw-prof .sb{font-size:11.5px;color:var(--dim);margin-top:4px}
+.dw-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 4px;border-bottom:1px solid var(--line);text-align:left;color:#F0F0F2}
+.dw-row:last-child{border-bottom:0}
+.dw-row .ic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line-s);font-size:15px}
+.dw-row .tx{flex:1;min-width:0}
+.dw-row .t{font-size:14px;font-weight:800;line-height:1.35}
+.dw-row .s{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.4}
+.dw-row .ar{color:#5E5F66;font-weight:900}
+.dw-quad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 0 6px;border-bottom:1px solid var(--line)}
+.dw-quad button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px;border-radius:14px;background:var(--card2);border:1px solid var(--line-s);color:#EDEDF0;font-size:11.5px;font-weight:800}
+.dw-quad button .e{font-size:18px}
+.dw-quad button:active{background:var(--card3)}
+.dw-sec{font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.04em;padding:16px 4px 6px}
+.dw-lab{font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.04em;padding:14px 4px 4px}
+.dw-toggle{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.dw-toggle .tx{flex:1;min-width:0}
+.dw-toggle .t{font-size:14px;font-weight:800}
+.dw-toggle .s{font-size:11px;color:var(--dim);margin-top:3px}
+.sw{width:50px;height:29px;border-radius:999px;background:#3A3A40;position:relative;flex:0 0 auto;transition:background .16s}
+.sw:after{content:'';position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:left .16s}
+.sw.on{background:var(--ok)}
+.sw.on:after{left:24px}
+.dw-live{display:flex;align-items:center;gap:8px;padding:13px 4px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:#E7E7EA}
+.dw-live .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(74,222,128,.9)}
+.dw-live .sub{color:var(--dim);font-weight:600;font-size:11.5px}
+/* 결재·분장 카드 */
+.apc{border-radius:16px;border:1px solid rgba(254,229,0,.28);background:rgba(254,229,0,.07);padding:12px 13px;margin:2px 0 8px}
+.apc.done{border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.07)}
+.apc.rej{border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.07)}
+.apc .hd{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:900;color:#FBEFB0}
+.apc .tt{font-size:14.5px;font-weight:900;color:#F6F2DF;margin-top:6px;line-height:1.4}
+.apc .ln{font-size:12px;color:#D9D3BC;margin-top:5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.apc .ft{display:flex;gap:7px;margin-top:10px}
+.apc .ft .btn{flex:1;padding:9px 10px;font-size:12.5px}
+.v14list .it{display:flex;gap:10px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line)}
+.v14list .it:last-child{border-bottom:0}
+.v14list .ix{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line-s);font-size:14px}
+.v14list .tx{flex:1;min-width:0}
+.v14list .t{font-size:13px;font-weight:800;color:#F2F2F4;line-height:1.4;word-break:break-word}
+.v14list .s{font-size:11px;color:var(--dim);margin-top:3px}
+.v14list .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.v14list .bt .btn{padding:7px 11px;font-size:11.5px;border-radius:10px}
+.v14tab{display:flex;gap:6px;padding:2px 0 12px}
+.v14tab button{flex:1;padding:9px 6px;border-radius:11px;background:var(--card2);border:1px solid var(--line-s);color:#C9C9CE;font-size:12px;font-weight:800}
+.v14tab button.on{background:rgba(254,229,0,.14);border-color:rgba(254,229,0,.4);color:var(--kakao)}
+.medgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.medgrid .cell{position:relative;padding-top:100%;border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--line-s)}
+.medgrid .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dgbars{display:flex;align-items:flex-end;gap:5px;height:76px;padding:6px 2px 0}
+.dgbars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}
+.dgbars .b i{display:block;width:100%;max-width:26px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#FEE500,#B9A800)}
+.dgbars .b span{font-size:9px;color:var(--dim2);white-space:nowrap}
+.v14sum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:2px 0 10px}
+.v14sum .c{background:var(--card2);border:1px solid var(--line-s);border-radius:13px;padding:10px 8px;text-align:center}
+.v14sum .c b{display:block;font-size:17px;font-weight:900;color:#F6F6F8}
+.v14sum .c span{font-size:10.5px;color:var(--dim)}
+.v14seg{display:flex;gap:6px;padding:2px 0 10px}
+.v14seg button{flex:1;padding:11px 8px;border-radius:12px;background:var(--card2);border:1px solid var(--line-s);color:#DDDDE1;font-size:13px;font-weight:800}
+.v14seg button.on{background:rgba(254,229,0,.14);border-color:rgba(254,229,0,.4);color:var(--kakao)}
+.tbbtn{position:relative}
+.tbbtn .nb{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#F87171;color:#1A0A0A;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* 화면 설정 — 글자 크기 3단계 */
+html.v14-fs1 body{font-size:16px}
+html.v14-fs1 .bubble{font-size:15.6px}
+html.v14-fs1 .dw-row .t,html.v14-fs1 .v14list .t{font-size:15px}
+html.v14-fs1 .dw-row .s,html.v14-fs1 .v14list .s{font-size:12px}
+html.v14-fs2 body{font-size:17.5px}
+html.v14-fs2 .bubble{font-size:17px;line-height:1.6}
+html.v14-fs2 .dw-row .t,html.v14-fs2 .v14list .t{font-size:16.5px}
+html.v14-fs2 .dw-row .s,html.v14-fs2 .v14list .s{font-size:13px}
+html.v14-fs2 .tb-title{font-size:18.5px}
+html.v14-fs2 .topbar{min-height:76px}
+/* 눈 편한 모드 — 따뜻한 저채도(눈부심·청광 감소) */
+html.v14-eye{--bg:#16130F;--bg2:#1A1611;--card:#211C16;--card2:#28221B;--card3:#2F2820;
+  --txt:#EFE6D7;--dim:#AC9F8C;--dim2:#7E7364;--navy:#C6BAA6;
+  --ai-bg:#2B251E;--ai-tx:#F4EBDC;--me-bg:#E9C96A;--me-tx:#241D0E;--kakao:#E9C96A;--kakao-d:#C9A93F;
+  --line:rgba(255,238,214,.08);--line-s:rgba(255,238,214,.14)}
+html.v14-eye body{background:var(--bg)}
+html.v14-eye .topbar{background:rgba(22,19,15,.98);border-bottom-color:rgba(255,238,214,.09)}
+html.v14-eye .tabbar{background:#1A1611;border-top-color:rgba(255,238,214,.09)}
+html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),rgba(233,201,106,.08));border-color:rgba(233,201,106,.34);color:#F0DCA0}
 </style>
 </head>
 <body>
@@ -1811,13 +1912,17 @@ function renderTop() {
   const n = state.staff.length;
   /* v1.3.1 — 상태를 숨기지 않는다: 연결됨 / 확인 중 / 오류(↻ 다시 시도) */
   const rr = relayReady() ? relay() : null;
-  const sub = '심톡 · 부대원 ' + n + '명' + relayStatusText(rr);
+  const sub = '심톡 · 부대원 ' + n + '명' + relayStatusText(rr)
+    + (function () { try { const c = v14State().presence.count; return c ? ' · 보는 중 ' + c + '명' : ''; } catch (e) { return ''; } })();
   const cnt = '<span class="cnt">' + n + '</span>';
   const lock = '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
   if (ui.tab === 'chat') {
+    const ap = (function () { try { return v14State().approvalsPending || 0; } catch (e) { return 0; } })();
     t.innerHTML = '<div class="tb-main"><div class="tb-title">' + esc(room.name) + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
+      '<button class="tb-btn tbbtn" data-act="v14-all" title="전체 메뉴">⋯' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
+      '<button class="tb-btn" data-act="v14-drawer" title="방 메뉴">☰</button>' +
       '<button class="tb-btn" data-act="tab" data-tab="org" title="조직도">' + ICON.org + '</button>' +
       gear + lock;
   } else if (ui.tab === 'board') {
@@ -2067,7 +2172,7 @@ function chatHtml() {
   const msgs = roomMsgs(room.id);
   const rmsgs = relayMsgsFor(room.id);
   const relayOn = relayReady();
-  let out = situationBannerHtml() + '<div class="relaybar">' + relayStatusChip() +
+  let out = situationBannerHtml() + noticeBannerHtml() + v14ChatStripHtml() + '<div class="relaybar">' + relayStatusChip() +
     '<button class="btn sm ghost" data-act="add-open" style="padding:4px 9px;font-size:11.5px;margin-left:auto">＋ AI 추가</button>' +
     '<button class="btn sm ghost" data-act="relay-pull" style="padding:4px 9px;font-size:11.5px">↻</button></div>';
   out += '<div class="msgs" id="msgs">';
@@ -2393,6 +2498,7 @@ function openMsgMenu(mid) {
       (mine ? msmRow('msg-edit', mid, '✏️', '수정', 'strong') +
         msmRow('msg-del', mid, '🗑️', '삭제', 'danger') : '') +
       msmRow('reply', mid, '↩', '답장') +
+      msmRow('v14-save', mid, '⭐', '저장') +
       msmRow('msg-copy', mid, '📋', '복사') + '</div>'
   });
 }
@@ -3967,6 +4073,8 @@ async function relayPull(force, full) {
     } catch (e) { }
     if (d.poll) { r.poll = d.poll; if (!ui.poll) ui.poll = d.poll; }
     if (d.room) applyServerRoomName(d.room);
+    /* v1.4.0 — 셋톡 이식: 공지·뇌 공유·결재함·분장·저장한 글·보는 중 */
+    try { if (v14ApplyPoll(d)) { r.boardChanged = true; } } catch (e) { }
     if (doFull) r.fullAt = nowMs();
     r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     save();
@@ -4187,9 +4295,15 @@ function relayMsgsFor(localRoomId) {
 }
 function isMine(m) { return String((m && m.author) || '') === '지휘관' || String((m && m.memberId) || '') === 'commander'; }
 function relayMsgHtml(m, first) {
+  /* v1.4.0 — 결재 카드(승인·반려 버튼 포함) */
+  if (m && (m.kind === 'approval' || m.kind === 'approval-result')) {
+    try { return approvalCardHtml(m); } catch (e) { }
+  }
   const chips = m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
     : m.kind === 'question' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">질문</span>'
-      : '';
+      : m.kind === 'delegate' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">임무분장</span>'
+        : m.kind === 'notice' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">공지</span>'
+          : '';
   const st = staffByRelayId(m.memberId);
   const k = kindInfo(st ? st.kind : 'etc');
   if (isMine(m)) return meBubbleHtml(m.text, m.at, m.unreadCount, false, m);
@@ -5362,6 +5476,628 @@ async function callMember(s, mode) {
   }
   toast('📣 ' + label + ' 호출 — 확인하면 바로 보고합니다');
 }
+/* ============================================================================
+ * 심톡 v1.4.0 — 셋톡(SetTalk) 이식 UI
+ *  ① 방 서랍(뇌 공유·보는 중·공지/대화정리/내보내기/즐겨찾기·모아보기·작업 현황)
+ *  ② 전체 메뉴(결재함·저장한 글·화면·AI 관리·알림)
+ *  ③ 결재함(승인/반려 + 코멘트) ④ 임무 분장(작업 현황) ⑤ 공지 배너
+ *  ⑥ 저장한 글(꾹 눌러 저장) ⑦ 대화 정리 ⑧ 내보내기 ⑨ 다른 AI에게 보내기
+ *  ⑩ 화면 설정(글자 크기 3단계·눈 편한 모드) ⑪ 보는 중(presence)
+ * 서버 v1.10.0 과 짝을 이룬다. 기존 대화·조직도·상황판은 그대로 둔다.
+ * ==========================================================================*/
+const V14_FONTS = ['보통', '크게', '아주 크게'];
+function v14State() {
+  if (!state) return { notice: '', brainShare: true, approvals: [], approvalsPending: 0, delegations: [], bookmarks: [], presence: { count: 0, names: [] }, client: 'w', font: 0, eye: false };
+  if (!state.v14 || typeof state.v14 !== 'object') state.v14 = {};
+  const v = state.v14;
+  if (typeof v.notice !== 'string') v.notice = '';
+  if (typeof v.brainShare !== 'boolean') v.brainShare = true;
+  if (!Array.isArray(v.approvals)) v.approvals = [];
+  if (typeof v.approvalsPending !== 'number') v.approvalsPending = 0;
+  if (!Array.isArray(v.delegations)) v.delegations = [];
+  if (!Array.isArray(v.bookmarks)) v.bookmarks = [];
+  if (!v.presence || typeof v.presence !== 'object') v.presence = { count: 0, names: [] };
+  if (!v.client) v.client = 'w' + Math.random().toString(36).slice(2, 10);
+  if (typeof v.font !== 'number') v.font = 0;
+  if (typeof v.eye !== 'boolean') v.eye = false;
+  if (v.noticeClosed == null) v.noticeClosed = false;
+  return v;
+}
+function v14ApplyDisplay() {
+  const v = v14State();
+  const de = document.documentElement;
+  de.classList.remove('v14-fs1', 'v14-fs2', 'v14-eye');
+  if (v.font === 1) de.classList.add('v14-fs1');
+  if (v.font === 2) de.classList.add('v14-fs2');
+  if (v.eye) de.classList.add('v14-eye');
+}
+function v14RoomId() { const r = relay(); return (r && r.roomId) || 'main'; }
+function v14Api(path, method, body) {
+  return relayJson(method || 'GET', '/api/room/' + encodeURIComponent(v14RoomId()) + path, body || null, masterHeaders());
+}
+function v14When(ts) { return ts ? fmtTime(ts) : ''; }
+function v14Label(s) { return ((s && s.title) || (s && s.role) || (s && s.name) || '부대원') + ' ' + ((s && s.name) && (s.name !== (s.title || s.role)) ? s.name : ''); }
+function v14MemberText() { return (state.staff || []).length + 1; }
+/* ---------- 서버 응답 반영(폴링) ---------- */
+function v14ApplyPoll(d) {
+  if (!d || !state) return false;
+  const v = v14State();
+  let ch = false;
+  if (typeof d.notice === 'string' && d.notice !== v.notice) { v.notice = d.notice; v.noticeClosed = false; ch = true; }
+  if (typeof d.brainShare === 'boolean' && d.brainShare !== v.brainShare) { v.brainShare = d.brainShare; ch = true; }
+  if (Array.isArray(d.approvals)) {
+    const ids = (d.approvals || []).map(x => x.id + ':' + x.status).join(',');
+    if (ids !== (v._apSig || '')) { v._apSig = ids; v.approvals = d.approvals; ch = true; }
+    if (typeof d.approvalsPending === 'number' && d.approvalsPending !== v.approvalsPending) { v.approvalsPending = d.approvalsPending; ch = true; }
+  }
+  if (Array.isArray(d.delegations)) {
+    const sig = (d.delegations || []).map(x => x.id + ':' + x.status + ':' + x.updatedAt).join(',');
+    if (sig !== (v._dgSig || '')) { v._dgSig = sig; v.delegations = d.delegations; ch = true; }
+  }
+  if (Array.isArray(d.bookmarks)) {
+    const sig = (d.bookmarks || []).map(x => x.messageId).join(',');
+    if (sig !== (v._bmSig || '')) { v._bmSig = sig; v.bookmarks = d.bookmarks; ch = true; }
+  }
+  if (d.presence && typeof d.presence.count === 'number') {
+    v.presence = { count: d.presence.count, names: d.presence.names || [] };
+  }
+  return ch;
+}
+/* ---------- 채팅 상단: 공지 배너 + 결재 대기 줄 ---------- */
+function noticeBannerHtml() {
+  const v = v14State();
+  if (!v.notice) return '';
+  const closed = !!v.noticeClosed;
+  return '<div class="noticebar' + (closed ? ' closed' : '') + '" id="noticeBar">' +
+    '<span class="ni">📢</span>' +
+    '<div class="nt">' + esc(closed ? v.notice : ('공지 — ' + v.notice)) + '</div>' +
+    '<button class="nx" data-act="v14-notice-toggle" title="' + (closed ? '펼치기' : '접기') + '">' + (closed ? '▾' : '▴') + '</button>' +
+    '</div>';
+}
+function v14ChatStripHtml() {
+  const v = v14State();
+  const ap = v.approvalsPending || 0;
+  const dg = (v.delegations || []).filter(x => x.status !== 'done' && x.status !== 'declined').length;
+  if (!ap && !dg) return '';
+  return '<div class="v14strip">' +
+    (ap ? '<button data-act="v14-approvals"><span>🗂 결재 대기</span><span class="bdg">' + ap + '</span></button>' : '') +
+    (dg ? '<button data-act="v14-work"><span>🤝 임무 분장</span><span class="bdg" style="background:var(--kakao);color:#1A1600">' + dg + '</span></button>' : '') +
+    '</div>';
+}
+/* ---------- 방 서랍 ---------- */
+function openDrawer() {
+  const v = v14State();
+  const room = currentRoom() || { name: '지휘본부' };
+  const ppl = (state.staff || []).length;
+  const live = v.presence || { count: 0, names: [] };
+  const body =
+    '<div class="dw-prof"><div class="av">심</div><div style="flex:1;min-width:0"><div class="nm">' + esc(room.name) + '</div>' +
+    '<div class="sb">사람·AI ' + v14MemberText() + ' · 지휘관 심상국</div></div>' +
+    '<button class="btn sm ghost" data-act="all-open" style="padding:7px 10px;font-size:11.5px">전체</button></div>' +
+    '<div class="dw-toggle"><div class="tx"><div class="t">🧠 뇌 공유</div><div class="s">부대원이 전군 상황·서로의 보고를 함께 본다</div></div>' +
+    '<button class="sw' + (v.brainShare ? ' on' : '') + '" data-act="v14-brain" aria-label="뇌 공유"></button></div>' +
+    '<button class="dw-live" data-act="v14-work" style="width:100%;background:none;text-align:left">' +
+    '<span class="dot"></span><span>부대원 ' + ppl + ' · ' + (live.count || 0) + '명 보는 중</span>' +
+    '<span class="spacer"></span><span class="sub">' + esc((live.names || []).slice(0, 2).join(', ') || '') + ' ›</span></button>' +
+    '<div class="dw-quad">' +
+    '<button data-act="v14-notice"><span class="e">📢</span>공지</button>' +
+    '<button data-act="v14-digest"><span class="e">🧾</span>대화 정리</button>' +
+    '<button data-act="v14-export"><span class="e">⬇️</span>내보내기</button>' +
+    '<button data-act="v14-bookmarks"><span class="e">⭐</span>즐겨찾기</button>' +
+    '</div>' +
+    '<button class="dw-row" data-act="v14-copy-addr"><span class="ic">🔗</span><span class="tx"><span class="t">내 주소 복사</span><span class="s">다른 기기·사람에게 이 방 주소를 건넨다</span></span><span class="ar">›</span></button>' +
+    '<button class="dw-row" data-act="v14-send-ai"><span class="ic">✈️</span><span class="tx"><span class="t">다른 AI에게 보내기</span><span class="s">대화·상황을 붙여넣기 좋은 한 덩어리로 복사</span></span><span class="ar">›</span></button>' +
+    '<button class="dw-row" data-act="v14-media"><span class="ic">🖼</span><span class="tx"><span class="t">모아 보기</span><span class="s">이 방 사진 · 파일 · 링크</span></span><span class="ar">›</span></button>' +
+    '<div class="dw-lab">대화상대 · 작업 현황</div>' +
+    '<button class="dw-row" data-act="v14-work"><span class="ic">📋</span><span class="tx"><span class="t">작업 현황</span><span class="s">누가 지금 무엇을 · 받은 임무·양보까지</span></span><span class="ar">›</span></button>' +
+    '<button class="dw-row" data-act="v14-people"><span class="ic">👥</span><span class="tx"><span class="t">대화상대 보기</span><span class="s">사람 1 · AI ' + ppl + '명 · 초대 문장</span></span><span class="ar">›</span></button>';
+  Sheet.open({ title: '방 메뉴', cls: 'drawer', body });
+}
+function toggleBrain() {
+  const v = v14State();
+  const on = !v.brainShare;
+  v14Api('/brain', 'POST', { on }).then(d => {
+    if (!d || !d.ok) { toast('뇌 공유를 바꾸지 못했습니다: ' + ((d && d.error) || '서버 확인')); return; }
+    v.brainShare = !!d.brainShare;
+    save();
+    toast(v.brainShare ? '🧠 뇌 공유 켬 — 부대원이 서로의 보고를 함께 봅니다' : '🧠 뇌 공유 끔 — 각자 자기 것만 봅니다');
+    openDrawer();
+  }).catch(e => toast('뇌 공유 실패: ' + (e.message || '')));
+}
+/* ---------- 전체 메뉴 (셋톡 '전체' 탭) ---------- */
+function openAllMenu() {
+  const v = v14State();
+  const room = currentRoom() || { name: '지휘본부' };
+  const ap = v.approvalsPending || 0;
+  const bm = (v.bookmarks || []).length;
+  const body =
+    '<div class="dw-prof"><div class="av">심</div><div style="flex:1;min-width:0"><div class="nm">' + esc(room.name) + '</div>' +
+    '<div class="sb">지휘관 심상국 · 부대원 ' + (state.staff || []).length + '명</div></div></div>' +
+    '<div class="dw-lab">할 일</div>' +
+    '<button class="dw-row" data-act="v14-approvals"><span class="ic">🗂</span><span class="tx"><span class="t">결재함' +
+    (ap ? ' <span class="bdg" style="display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#F87171;color:#1A0A0A;font-size:10.5px;font-weight:900">' + ap + '</span>' : '') +
+    '</span><span class="s">' + (ap ? '기다리는 승인 ' + ap + '건' : '기다리는 승인이 없어요') + '</span></span><span class="ar">›</span></button>' +
+    '<div class="dw-lab">내 심톡</div>' +
+    '<button class="dw-row" data-act="v14-bookmarks"><span class="ic">⭐</span><span class="tx"><span class="t">저장한 글</span><span class="s">꾹 눌러 저장한 글 모아보기' + (bm ? ' · ' + bm + '개' : '') + '</span></span><span class="ar">›</span></button>' +
+    '<button class="dw-row" data-act="v14-display"><span class="ic">👁</span><span class="tx"><span class="t">화면</span><span class="s">글자 크기 · 눈 편한 모드</span></span><span class="ar">›</span></button>' +
+    '<button class="dw-row" data-act="v14-ai-manage"><span class="ic">🤖</span><span class="tx"><span class="t">AI 관리</span><span class="s">부대원 · 연결 상태 · 열쇠</span></span><span class="ar">›</span></button>' +
+    '<button class="dw-row" data-act="v14-notify"><span class="ic">🔔</span><span class="tx"><span class="t">알림</span><span class="s">이 기기 알림 · 확인 주기</span></span><span class="ar">›</span></button>' +
+    '<button class="dw-row" data-act="v14-notice"><span class="ic">📢</span><span class="tx"><span class="t">공지 관리</span><span class="s">' + (v.notice ? '지금 공지가 걸려 있습니다' : '공지 없음') + '</span></span><span class="ar">›</span></button>';
+  Sheet.open({ title: '전체', cls: 'drawer', body });
+}
+/* ---------- 공지 ---------- */
+function openNoticeSheet() {
+  const v = v14State();
+  Sheet.open({
+    title: '공지',
+    body: (v.notice ? '<div class="apc"><div class="hd">📢 지금 공지</div><div class="ln">' + esc(v.notice) + '</div></div>' : '<div class="muted tiny" style="padding:4px 2px 10px">아직 공지가 없습니다.</div>') +
+      '<div class="field"><label>새 공지 (비우면 해제)</label><textarea id="v14NoticeTa" rows="3" placeholder="예: 12/17 05:00 전군 점검 — 보고는 06:00 이후">' + esc(v.notice || '') + '</textarea></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>닫기</button><button class="btn primary" style="flex:1.2" id="v14NoticeOk">공지 걸기</button>',
+    onMount(root) {
+      $('#v14NoticeOk', root).onclick = async () => {
+        const t = String($('#v14NoticeTa', root).value || '').trim();
+        const b = $('#v14NoticeOk', root);
+        b.disabled = true; b.textContent = '저장 중…';
+        try {
+          const d = await v14Api('/notice', 'POST', t ? { text: t } : { text: '' });
+          if (!d || !d.ok) throw new Error((d && d.error) || '서버 확인');
+          v.notice = d.notice || ''; v.noticeClosed = false; save();
+          Sheet.close();
+          try { await relayKick('공지'); } catch (e) { render(); }
+          toast(t ? '📢 공지를 걸었습니다' : '공지를 해제했습니다');
+        } catch (e) {
+          b.disabled = false; b.textContent = '공지 걸기';
+          toast('공지 실패: ' + (e.message || ''));
+        }
+      };
+    }
+  });
+}
+/* ---------- 결재함 ---------- */
+function v14StatusChip(st) {
+  const map = { pending: ['대기', 'warn'], approved: ['승인', 'ok'], rejected: ['반려', 'bad'], assigned: ['분장', 'warn'], doing: ['진행', 'warn'], done: ['완료', 'ok'], declined: ['양보', 'gray'] };
+  const x = map[String(st)] || ['—', 'gray'];
+  return '<span class="chip ' + x[1] + '" style="padding:1px 7px;font-size:9.5px">' + x[0] + '</span>';
+}
+function approvalCardHtml(m) {
+  const txt = String(m.text || '');
+  const lines = txt.split('\n');
+  const head = (lines.shift() || '').replace(/^\[결재 요청\]\s*/, '');
+  const id = String(m.refId || '');
+  const pending = m.kind === 'approval';
+  const decided = m.kind === 'approval-result';
+  const cls = decided ? (/승인/.test(txt) ? 'done' : 'rej') : '';
+  return '<div class="msg" data-mid="' + esc(String(m.id)) + '" data-grp="1"><div class="body" style="max-width:100%">' +
+    '<div class="who"><span class="t">' + esc(m.role || '') + ' ' + esc(m.author || '') + '</span>' +
+    '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">' + (decided ? '결재 결과' : '결재 요청') + '</span></div>' +
+    '<div class="apc ' + cls + '">' +
+    '<div class="hd">🗂 ' + (decided ? (m.author === '지휘관' ? '지휘관 결재' : '결재') : '승인 요청') + ' · ' + v14When(m.at) + '</div>' +
+    '<div class="tt">' + esc(head) + '</div>' +
+    (lines.length ? '<div class="ln">' + esc(lines.join('\n')) + '</div>' : '') +
+    (pending && id ? '<div class="ft"><button class="btn primary" data-act="v14-ap" data-id="' + esc(id) + '" data-dec="approved">승인</button>' +
+      '<button class="btn" data-act="v14-ap" data-id="' + esc(id) + '" data-dec="rejected">반려</button></div>' : '') +
+    '</div></div></div>';
+}
+function openApprovals() {
+  const v = v14State();
+  const render1 = (list) => {
+    if (!(list || []).length) return '<div class="muted tiny" style="padding:6px 2px">기다리는 승인이 없어요.</div>';
+    return '<div class="v14list">' + list.map(a =>
+      '<div class="it"><div class="ix">' + (a.status === 'approved' ? '✅' : a.status === 'rejected' ? '⛔' : '🗂') + '</div><div class="tx">' +
+      '<div class="t">' + esc(a.title) + ' ' + v14StatusChip(a.status) + '</div>' +
+      '<div class="s">' + esc(a.requesterLabel || '') + ' · ' + fmtDT(a.createdAt) + '</div>' +
+      (a.reason ? '<div class="s">사유: ' + esc(a.reason) + '</div>' : '') +
+      (a.target ? '<div class="s">대상: ' + esc(a.target) + '</div>' : '') +
+      (a.detail ? '<div class="s">' + esc(a.detail) + '</div>' : '') +
+      (a.comment ? '<div class="s" style="color:#F5D98B">지휘관: ' + esc(a.comment) + '</div>' : '') +
+      (a.status === 'pending' ? '<div class="bt"><button class="btn sm primary" data-act="v14-ap" data-id="' + esc(a.id) + '" data-dec="approved">승인</button>' +
+        '<button class="btn sm" data-act="v14-ap" data-id="' + esc(a.id) + '" data-dec="rejected">반려</button></div>' : '') +
+      '</div></div>').join('') + '</div>';
+  };
+  Sheet.open({
+    title: '결재함',
+    body: '<div id="v14ApList">' + render1(v.approvals || []) + '</div>',
+    onMount(root) {
+      v14Api('/approval').then(d => {
+        const el = $('#v14ApList', root);
+        if (!el) return;
+        if (d && d.ok) { v.approvals = d.approvals || []; v.approvalsPending = d.pending || 0; save(); el.innerHTML = render1(v.approvals); }
+      }).catch(() => { });
+    }
+  });
+}
+function openApprovalDecide(id, dec) {
+  const v = v14State();
+  const a = (v.approvals || []).find(x => x.id === id) || {};
+  const yes = dec === 'approved';
+  Sheet.open({
+    title: yes ? '결재 승인' : '결재 반려',
+    cls: 'compact',
+    body: '<div class="apc' + (yes ? ' done' : ' rej') + '"><div class="tt">' + esc(a.title || '결재') + '</div>' +
+      (a.reason ? '<div class="ln">사유: ' + esc(a.reason) + '</div>' : '') + '</div>' +
+      '<div class="field"><label>지휘관 코멘트 (선택)</label><textarea id="v14ApCmt" rows="3" placeholder="' + (yes ? '예: 공개해라' : '예: 아직 안 된다 — 근거 보강') + '"></textarea></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn ' + (yes ? 'primary' : '') + '" style="flex:1.2" id="v14ApOk">' + (yes ? '승인' : '반려') + '</button>',
+    onMount(root) {
+      if (!yes) { const o = $('#v14ApOk', root); o.style.background = '#F87171'; o.style.color = '#1A0A0A'; o.style.borderColor = '#FCA5A5'; }
+      $('#v14ApOk', root).onclick = async () => {
+        const cmt = String($('#v14ApCmt', root).value || '').trim();
+        const b = $('#v14ApOk', root);
+        b.disabled = true; b.textContent = '처리 중…';
+        try {
+          const d = await v14Api('/approval', 'POST', { id, decision: dec, comment: cmt });
+          if (!d || !d.ok) throw new Error((d && d.error) || '서버 확인');
+          v.approvals = d.approvals || []; v.approvalsPending = d.pending || 0; save();
+          Sheet.close();
+          try { await relayKick('결재'); } catch (e) { render(); }
+          toast(yes ? '✅ 승인 — 방에 결재 결과를 남겼습니다' : '⛔ 반려 — 사유와 함께 남겼습니다');
+        } catch (e) {
+          b.disabled = false; b.textContent = yes ? '승인' : '반려';
+          toast('결재 실패: ' + (e.message || ''));
+        }
+      };
+    }
+  });
+}
+/* ---------- 저장한 글 ---------- */
+async function saveBookmark(mid) {
+  try {
+    const d = await v14Api('/bookmark', 'POST', { messageId: Number(mid) });
+    if (!d || !d.ok) throw new Error((d && d.error) || '서버 확인');
+    const v = v14State();
+    v.bookmarks = d.bookmarks || [];
+    v._bmSig = v.bookmarks.map(x => x.messageId).join(',');
+    save();
+    try { Sheet.close(); } catch (e) { }
+    toast('⭐ 저장한 글에 담았습니다');
+  } catch (e) { toast('저장 실패: ' + (e.message || '')); }
+}
+function openBookmarks() {
+  const v = v14State();
+  const list = v.bookmarks || [];
+  const body = list.length
+    ? '<div class="v14list">' + list.map(b =>
+      '<div class="it"><div class="ix">⭐</div><div class="tx"><div class="t">' + esc(excerpt(b.preview || '', 90)) + '</div>' +
+      '<div class="s">' + esc(b.author || '') + ' · ' + fmtDT(b.at) + '</div>' +
+      '<div class="bt"><button class="btn sm" data-act="jump" data-mid="' + esc(String(b.messageId)) + '">원문 보기</button>' +
+      '<button class="btn sm ghost" data-act="v14-bm-del" data-mid="' + esc(String(b.messageId)) + '">해제</button></div></div></div>').join('') + '</div>'
+    : '<div class="muted tiny" style="padding:8px 2px">저장한 글이 없습니다.<br>말풍선을 꾹 누르면 <b>⭐ 저장</b> 이 나옵니다.</div>';
+  Sheet.open({ title: '저장한 글', body });
+}
+/* ---------- 모아 보기 ---------- */
+function openMedia() {
+  Sheet.open({
+    title: '모아 보기',
+    body: '<div class="v14tab" id="v14MediaTab"><button class="on" data-act="v14-media-tab" data-tab="photos">사진</button>' +
+      '<button data-act="v14-media-tab" data-tab="files">파일</button>' +
+      '<button data-act="v14-media-tab" data-tab="links">링크</button></div>' +
+      '<div id="v14MediaBody"><div class="muted tiny" style="padding:10px 2px">불러오는 중…</div></div>',
+    onMount(root) {
+      v14Api('/media').then(d => {
+        const box = $('#v14MediaBody', root);
+        if (!box) return;
+        if (!d || !d.ok) { box.innerHTML = '<div class="muted tiny" style="padding:10px 2px">모아 보기를 불러오지 못했습니다.</div>'; return; }
+        ui.v14Media = { photos: d.photos || [], files: d.files || [], links: d.links || [], tab: 'photos' };
+        $('#v14MediaTab', root).addEventListener('click', e => {
+          const b = e.target.closest('[data-tab]');
+          if (!b) return;
+          ui.v14Media.tab = b.getAttribute('data-tab');
+          Array.prototype.forEach.call($('#v14MediaTab', root).querySelectorAll('button'), x => x.classList.toggle('on', x === b));
+          v14MediaList(root);
+        });
+        v14MediaList(root);
+      }).catch(() => {
+        const box = $('#v14MediaBody', root);
+        if (box) box.innerHTML = '<div class="muted tiny" style="padding:10px 2px">모아 보기를 불러오지 못했습니다.</div>';
+      });
+    }
+  });
+}
+function v14MediaList(root) {
+  const m = ui.v14Media || { photos: [], files: [], links: [], tab: 'photos' };
+  const box = $('#v14MediaBody', root);
+  if (!box) return;
+  if (m.tab === 'photos') {
+    if (!m.photos.length) { box.innerHTML = '<div class="muted tiny" style="padding:10px 2px">사진이 없습니다.</div>'; return; }
+    box.innerHTML = '<div class="medgrid">' + m.photos.map(p =>
+      '<button class="cell" data-act="att-img" data-fid="' + esc(p.id) + '"><img class="attim" data-fid="' + esc(p.id) + '" alt=""></button>').join('') + '</div>' +
+      '<div class="muted tiny" style="padding:8px 2px">사진 ' + m.photos.length + '장 · 눌러서 크게 보기</div>';
+    try { hydrateAtts(box); } catch (e) { }
+    return;
+  }
+  if (m.tab === 'files') {
+    if (!m.files.length) { box.innerHTML = '<div class="muted tiny" style="padding:10px 2px">파일이 없습니다.</div>'; return; }
+    box.innerHTML = '<div class="v14list">' + m.files.map(f =>
+      '<button class="it" data-act="att-file" data-fid="' + esc(f.id) + '" style="width:100%;background:none;text-align:left">' +
+      '<div class="ix">📄</div><div class="tx"><div class="t">' + esc(f.name || '이름 없는 파일') + '</div>' +
+      '<div class="s">' + attSizeTxt(f.size) + ' · ' + esc(f.author || '') + ' · ' + fmtDT(f.at) + '</div></div></button>').join('') + '</div>';
+    return;
+  }
+  if (!m.links.length) { box.innerHTML = '<div class="muted tiny" style="padding:10px 2px">링크가 없습니다.</div>'; return; }
+  box.innerHTML = '<div class="v14list">' + m.links.slice(0, 80).map(l =>
+    '<div class="it"><div class="ix">🔗</div><div class="tx"><div class="t">' + esc(l.url) + '</div>' +
+    '<div class="s">' + esc(l.author || '') + ' · ' + fmtDT(l.at) + '</div>' +
+    '<div class="bt"><a class="btn sm msg-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">열기</a>' +
+    '<button class="btn sm ghost" data-act="jump" data-mid="' + esc(String(l.messageId)) + '">원문</button></div></div></div>').join('') + '</div>';
+}
+/* ---------- 대화 정리 ---------- */
+function openDigest() {
+  Sheet.open({
+    title: '대화 정리',
+    body: '<div class="v14seg" id="v14DgSeg"><button class="on" data-act="v14-digest-days" data-days="1">오늘</button>' +
+      '<button data-act="v14-digest-days" data-days="7">7일</button><button data-act="v14-digest-days" data-days="30">30일</button></div>' +
+      '<div id="v14DgBody"><div class="muted tiny" style="padding:8px 2px">불러오는 중…</div></div>',
+    onMount(root) {
+      const load = (days) => {
+        v14Api('/digest?days=' + days).then(d => {
+          const box = $('#v14DgBody', root);
+          if (!box) return;
+          if (!d || !d.ok) { box.innerHTML = '<div class="muted tiny" style="padding:8px 2px">정리를 불러오지 못했습니다.</div>'; return; }
+          const max = Math.max.apply(null, (d.byDay || []).map(x => x.count).concat([1]));
+          const bars = (d.byDay || []).slice(-14).map(x =>
+            '<div class="b"><i style="height:' + Math.max(4, Math.round((x.count / max) * 58)) + 'px"></i><span>' + esc(String(x.day).slice(5)) + '</span></div>').join('');
+          const kinds = d.kinds || {};
+          const ktxt = Object.keys(kinds).map(k => ({ report: '보고', question: '질문', approval: '결재', 'approval-result': '결재결과', delegate: '분장', notice: '공지', msg: '대화' }[k] || k) + ' ' + kinds[k]).join(' · ');
+          box.innerHTML =
+            '<div class="v14sum"><div class="c"><b>' + (d.total || 0) + '</b><span>대화</span></div>' +
+            '<div class="c"><b>' + (d.approvals || 0) + '</b><span>결재</span></div>' +
+            '<div class="c"><b>' + (d.delegates || 0) + '</b><span>임무 분장</span></div></div>' +
+            '<div class="dgbars">' + (bars || '<span class="muted tiny">기간 내 대화 없음</span>') + '</div>' +
+            '<div class="dw-lab">많이 말한 사람</div>' +
+            '<div class="v14list">' + (d.byMember || []).slice(0, 8).map(x =>
+              '<div class="it"><div class="ix">·</div><div class="tx"><div class="t">' + esc(x.who) + '</div><div class="s">' + x.count + '건</div></div></div>').join('') + '</div>' +
+            (ktxt ? '<div class="dw-lab">종류</div><div class="tiny muted">' + esc(ktxt) + '</div>' : '') +
+            (d.links && d.links.length ? '<div class="dw-lab">기간 내 링크</div><div class="v14list">' + d.links.slice(0, 6).map(l =>
+              '<div class="it"><div class="ix">🔗</div><div class="tx"><div class="t">' + esc(l.url) + '</div></div></div>').join('') + '</div>' : '');
+        }).catch(() => { });
+      };
+      $('#v14DgSeg', root).addEventListener('click', e => {
+        const b = e.target.closest('[data-days]');
+        if (!b) return;
+        Array.prototype.forEach.call($('#v14DgSeg', root).querySelectorAll('button'), x => x.classList.toggle('on', x === b));
+        load(b.getAttribute('data-days'));
+      });
+      load(1);
+    }
+  });
+}
+/* ---------- 내보내기 ---------- */
+function openExport() {
+  const today0 = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return +d; })();
+  Sheet.open({
+    title: '내보내기',
+    body: '<div class="muted tiny" style="padding:2px 2px 10px">대화를 문서(Markdown/TXT)로 만듭니다. 복사해 붙여넣거나 파일로 저장하세요.</div>' +
+      '<div class="v14seg" id="v14ExFmt"><button class="on" data-fmt="md">Markdown</button><button data-fmt="txt">TXT</button></div>' +
+      '<div class="v14seg" id="v14ExRange"><button class="on" data-from="0">전체</button><button data-from="today">오늘</button><button data-from="7">최근 7일</button></div>' +
+      '<div class="tiny muted" id="v14ExInfo" style="padding:8px 2px">불러오는 중…</div>' +
+      '<div class="field"><label>미리보기</label><textarea id="v14ExTa" rows="8" readonly style="font-size:11.5px;line-height:1.5"></textarea></div>',
+    footer: '<button class="btn ghost" style="flex:1" id="v14ExDl">파일 저장</button><button class="btn primary" style="flex:1.2" id="v14ExCopy">전체 복사</button>',
+    onMount(root) {
+      let fmt = 'md', from = 0;
+      const load = async () => {
+        const info = $('#v14ExInfo', root);
+        try {
+          const q = '/export?format=' + fmt + '&limit=500' + (from ? '&from=' + from : '');
+          const d = await v14Api(q);
+          if (!d || !d.ok) throw new Error((d && d.error) || '서버 확인');
+          $('#v14ExTa', root).value = d.text || '';
+          info.textContent = (d.count || 0) + '건 · ' + fmt.toUpperCase() + (from ? ' · 기간 지정' : ' · 전체');
+        } catch (e) { info.textContent = '내보내기를 불러오지 못했습니다: ' + (e.message || ''); }
+      };
+      $('#v14ExFmt', root).addEventListener('click', e => {
+        const b = e.target.closest('[data-fmt]'); if (!b) return;
+        fmt = b.getAttribute('data-fmt');
+        Array.prototype.forEach.call($('#v14ExFmt', root).querySelectorAll('button'), x => x.classList.toggle('on', x === b));
+        load();
+      });
+      $('#v14ExRange', root).addEventListener('click', e => {
+        const b = e.target.closest('[data-from]'); if (!b) return;
+        const v = b.getAttribute('data-from');
+        from = v === 'today' ? ((() => { const d = new Date(); d.setHours(0, 0, 0, 0); return +d; })()) : v === '7' ? Date.now() - 7 * 86400000 : 0;
+        Array.prototype.forEach.call($('#v14ExRange', root).querySelectorAll('button'), x => x.classList.toggle('on', x === b));
+        load();
+      });
+      $('#v14ExCopy', root).onclick = () => {
+        const t = $('#v14ExTa', root).value || '';
+        copyText(t).then(ok => toast(ok ? '📋 내보낼 내용을 복사했습니다' : '복사 실패'));
+      };
+      $('#v14ExDl', root).onclick = async () => {
+        const t = $('#v14ExTa', root).value || '';
+        try {
+          const name = '심톡-' + v14RoomId() + '-' + new Date().toISOString().slice(0, 10) + '.' + (fmt === 'txt' ? 'txt' : 'md');
+          const blob = new Blob([t], { type: 'text/plain;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (e) { } }, 4000);
+          toast('⬇️ ' + name + ' 저장');
+        } catch (e) { toast('저장 실패 — 복사로 대신해 주세요'); }
+      };
+      load();
+    }
+  });
+}
+/* ---------- 다른 AI에게 보내기 ---------- */
+function openSendToAi() {
+  const room = currentRoom() || { name: '지휘본부' };
+  const msgs = relayMsgsFor(room.id).slice(-25);
+  const board = (state.situation && state.situation.teamBoard) || [];
+  const lines = msgs.map(m => '#' + m.id + ' ' + ((m.role || '') + ' ' + (m.author || '')).trim() + (m.kind === 'report' ? ' [보고]' : m.kind === 'approval' ? ' [결재]' : '') + ': ' + excerpt(String(m.text || ''), 220));
+  const tasks = (state.staff || []).map(s => '- ' + ((s.title || '') + ' ' + (s.name || '')).trim() + ' · 지금: ' + (s.currentTask || '(없음)') + (s.pendingTasks ? ' · 예정: ' + String(s.pendingTasks).replace(/\r?\n/g, ' / ') : '')).join('\n');
+  const prompt = '[심톡 「' + room.name + '」 대화 맥락]\n' + lines.join('\n') +
+    '\n\n[부대 현황]\n' + (tasks || '(없음)') +
+    '\n\n[요청] 위 상황을 검토하고, 중복·누락·위험 요소를 짚어 다음 조치를 제안해 주세요.';
+  Sheet.open({
+    title: '다른 AI에게 보내기',
+    body: '<div class="muted tiny" style="padding:2px 2px 10px">대화와 부대 현황을 한 덩어리 프롬프트로 만듭니다. 복사해 다른 AI 앱에 붙여 넣으세요.</div>' +
+      '<div class="field"><label>보낼 내용 (' + msgs.length + '개 대화)</label><textarea id="v14AiTa" rows="10" style="font-size:11.5px;line-height:1.5">' + esc(prompt) + '</textarea></div>',
+    footer: '<button class="btn ghost" style="flex:1" data-sc>닫기</button><button class="btn primary" style="flex:1.4" id="v14AiCopy">📋 복사</button>',
+    onMount(root) {
+      $('#v14AiCopy', root).onclick = () => {
+        copyText($('#v14AiTa', root).value || '').then(ok => toast(ok ? '📋 복사 — 다른 AI 앱에 붙여 넣으세요' : '복사 실패'));
+      };
+    }
+  });
+}
+/* ---------- 화면 설정 ---------- */
+function openDisplay() {
+  const v = v14State();
+  Sheet.open({
+    title: '화면',
+    body: '<div class="dw-lab">글자 크기</div>' +
+      '<div class="v14seg" id="v14FontSeg">' + V14_FONTS.map((f, i) =>
+        '<button class="' + (v.font === i ? 'on' : '') + '" data-act="v14-font" data-i="' + i + '">' + f + '</button>').join('') + '</div>' +
+      '<div class="dw-toggle" style="border-bottom:0"><div class="tx"><div class="t">👁 눈 편한 모드</div><div class="s">따뜻한 저채도 — 눈부심·청광을 줄입니다</div></div>' +
+      '<button class="sw' + (v.eye ? ' on' : '') + '" data-act="v14-eye" aria-label="눈 편한 모드"></button></div>' +
+      '<div class="muted tiny" style="padding:6px 2px">이 기기에만 적용됩니다(대화·조직도·상황판 전체).</div>'
+  });
+}
+function setFont(i) {
+  const v = v14State();
+  v.font = Math.max(0, Math.min(2, i | 0));
+  v14ApplyDisplay(); save();
+  openDisplay();
+  toast('글자 크기 — ' + V14_FONTS[v.font]);
+}
+function toggleEye() {
+  const v = v14State();
+  v.eye = !v.eye;
+  v14ApplyDisplay(); save();
+  openDisplay();
+  toast(v.eye ? '👁 눈 편한 모드 켬' : '눈 편한 모드 끔');
+}
+/* ---------- 작업 현황(임무 분장·부대원 상황) ---------- */
+function openWorkBoard() {
+  const v = v14State();
+  const members = state.staff || [];
+  const dgs = v.delegations || [];
+  const dgHtml = dgs.length ? '<div class="v14list">' + dgs.slice(0, 30).map(d =>
+    '<div class="it"><div class="ix">' + (d.status === 'done' ? '✅' : d.status === 'declined' ? '↩' : '🤝') + '</div><div class="tx">' +
+    '<div class="t">' + esc(d.title) + ' ' + v14StatusChip(d.status) + '</div>' +
+    '<div class="s">' + esc(d.fromLabel || '') + ' → ' + esc(d.toLabel || '') + ' · ' + fmtDT(d.updatedAt || d.createdAt) + '</div>' +
+    (d.detail ? '<div class="s">' + esc(d.detail) + '</div>' : '') +
+    (d.note ? '<div class="s" style="color:#F5D98B">↳ ' + esc(d.note) + '</div>' : '') +
+    (d.status !== 'done' && d.status !== 'declined' ? '<div class="bt"><button class="btn sm" data-act="v14-dg" data-id="' + esc(d.id) + '" data-st="doing">진행</button>' +
+      '<button class="btn sm primary" data-act="v14-dg" data-id="' + esc(d.id) + '" data-st="done">완료</button>' +
+      '<button class="btn sm ghost" data-act="v14-dg" data-id="' + esc(d.id) + '" data-st="declined">양보</button></div>' : '') +
+    '</div></div>').join('') + '</div>'
+    : '<div class="muted tiny" style="padding:6px 2px">아직 임무 분장이 없습니다. 부대원 카드의 ＋ 지시·📣 호출로 맡기거나, AI가 스스로 분장합니다.</div>';
+  const memHtml = '<div class="v14list">' + members.map(s =>
+    '<div class="it"><div class="ix">' + (s.kind === 'pickle' ? '🥒' : s.kind === 'muse' ? '🎵' : '🤖') + '</div><div class="tx">' +
+    '<div class="t">' + esc(((s.title || '') + ' ' + (s.name || '')).trim()) + '</div>' +
+    '<div class="s">🔄 ' + esc(s.currentTask || '(지금 하는 일 없음)') + '</div>' +
+    (s.pendingTasks ? '<div class="s">📅 ' + esc(String(s.pendingTasks).replace(/\r?\n/g, ' / ')) + '</div>' : '') +
+    (s.completedTasks ? '<div class="s">✅ ' + esc(String(s.completedTasks).replace(/\r?\n/g, ' / ')) + '</div>' : '') +
+    '</div></div>').join('') + '</div>';
+  Sheet.open({
+    title: '작업 현황',
+    body: '<div class="dw-lab">임무 분장 (' + dgs.filter(d => d.status !== 'done' && d.status !== 'declined').length + ' 진행)</div>' + dgHtml +
+      '<div class="dw-lab">부대원 상황 (' + members.length + '명)</div>' + memHtml
+  });
+}
+function delegateUpdate(id, st) {
+  v14Api('/delegate', 'POST', { id, status: st }).then(d => {
+    if (!d || !d.ok) { toast('변경 실패: ' + ((d && d.error) || '')); return; }
+    v14State().delegations = d.delegations || [];
+    save();
+    openWorkBoard();
+    toast(st === 'done' ? '✅ 완료 — 부대원 실시한 임무로 옮겼습니다' : st === 'declined' ? '↩ 양보로 표시했습니다' : '진행으로 표시했습니다');
+    try { relayKick('분장'); } catch (e) { }
+  }).catch(e => toast('변경 실패: ' + (e.message || '')));
+}
+/* ---------- 대화상대 ---------- */
+function openPeople() {
+  const members = state.staff || [];
+  const body = '<div class="dw-lab">사람 1 · AI ' + members.length + '명</div>' +
+    '<div class="v14list"><div class="it"><div class="ix">👑</div><div class="tx"><div class="t">지휘관 심상국</div><div class="s">방 주인</div></div></div>' +
+    members.map(s => '<div class="it"><div class="ix">' + (s.kind === 'pickle' ? '🥒' : s.kind === 'muse' ? '🎵' : '🤖') + '</div><div class="tx">' +
+      '<div class="t">' + esc(((s.title || '') + ' ' + (s.name || '')).trim()) + '</div>' +
+      '<div class="s">' + esc(s.account || '') + '</div>' +
+      '<div class="bt"><button class="btn sm" data-act="call-open" data-id="' + esc(s.relayId || '') + '">📣 호출</button>' +
+      '<button class="btn sm ghost" data-act="dir-new" data-id="' + esc(s.relayId || '') + '">＋ 지시</button></div></div></div>').join('') +
+    '</div>';
+  Sheet.open({ title: '대화상대', body });
+}
+/* ---------- 보는 중 하트비트 ---------- */
+let v14HbTimer = null;
+async function v14Heartbeat() {
+  if (!state || ui.locked || !relayReady()) return;
+  try {
+    const d = await v14Api('/presence', 'POST', { client: v14State().client, name: '지휘관' });
+    if (d && d.ok && d.presence) {
+      const v = v14State();
+      const before = v.presence && v.presence.count;
+      v.presence = d.presence;
+      if (before !== v.presence.count && !ui.locked) {
+        const sb = document.querySelector('.tb-sub');
+        if (sb && v.presence.count) sb.textContent = sb.textContent.replace(/ · 보는 중 \d+명$/, '') + ' · 보는 중 ' + v.presence.count + '명';
+      }
+    }
+  } catch (e) { }
+}
+function v14StartHeartbeat() {
+  if (v14HbTimer) clearInterval(v14HbTimer);
+  v14HbTimer = setInterval(v14Heartbeat, 60000);
+  setTimeout(v14Heartbeat, 2200);
+}
+/* ---------- 클릭 처리 ---------- */
+function v14OnAct(e) {
+  const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  const act = el.getAttribute('data-act') || '';
+  if (act.indexOf('v14-') !== 0) return;
+  ui.lastAct = Date.now();
+  switch (act) {
+    case 'v14-drawer': openDrawer(); break;
+    case 'v14-all': openAllMenu(); break;
+    case 'v14-brain': toggleBrain(); break;
+    case 'v14-notice': openNoticeSheet(); break;
+    case 'v14-notice-toggle': {
+      const v = v14State(); v.noticeClosed = !v.noticeClosed; save(); render(); break;
+    }
+    case 'v14-approvals': openApprovals(); break;
+    case 'v14-ap': openApprovalDecide(el.getAttribute('data-id') || '', el.getAttribute('data-dec') || 'approved'); break;
+    case 'v14-bookmarks': openBookmarks(); break;
+    case 'v14-bm-del': {
+      const mid = el.getAttribute('data-mid');
+      v14Api('/bookmark', 'POST', { messageId: Number(mid), action: 'remove' }).then(d => {
+        if (!d || !d.ok) { toast('해제 실패'); return; }
+        const v = v14State(); v.bookmarks = d.bookmarks || []; v._bmSig = v.bookmarks.map(x => x.messageId).join(','); save();
+        openBookmarks(); toast('저장을 해제했습니다');
+      }).catch(() => toast('해제 실패'));
+      break;
+    }
+    case 'v14-save': saveBookmark(el.getAttribute('data-mid') || ''); break;
+    case 'v14-media': openMedia(); break;
+    case 'v14-digest': openDigest(); break;
+    case 'v14-export': openExport(); break;
+    case 'v14-send-ai': openSendToAi(); break;
+    case 'v14-display': openDisplay(); break;
+    case 'v14-font': setFont(parseInt(el.getAttribute('data-i') || '0', 10)); break;
+    case 'v14-eye': toggleEye(); break;
+    case 'v14-work': openWorkBoard(); break;
+    case 'v14-dg': delegateUpdate(el.getAttribute('data-id') || '', el.getAttribute('data-st') || 'doing'); break;
+    case 'v14-people': openPeople(); break;
+    case 'v14-copy-addr': {
+      const room = currentRoom() || { name: '지휘본부' };
+      const url = 'https://simsangguk-jpg.github.io/command-talk/';
+      copyText('심톡 「' + room.name + '」 — ' + url + ' (지휘관 승인 후 부대원 토큰으로 입장)').then(ok => toast(ok ? '🔗 방 주소를 복사했습니다' : '복사 실패'));
+      break;
+    }
+    case 'v14-ai-manage': { Sheet.close(); ui.tab = 'settings'; render(); toast('설정에서 AI 연결·확인 주기를 봅니다'); break; }
+    case 'v14-notify': { Sheet.close(); ui.tab = 'settings'; render(); toast('설정에서 알림·확인 주기를 봅니다'); break; }
+    default: break;
+  }
+}
+/* ---------- 시작 ---------- */
+function v14Init() {
+  try { v14ApplyDisplay(); } catch (e) { }
+  try { document.addEventListener('click', v14OnAct, false); } catch (e) { }
+  try { v14StartHeartbeat(); } catch (e) { }
+  /* 화면 복귀·포커스 때 다시 알린다 */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { v14Heartbeat(); } catch (e) { } } });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v14Init);
+else v14Init();
 
 </script>
 </body>
