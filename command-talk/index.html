@@ -439,7 +439,14 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .dpick .d1 em{font-style:normal;font-weight:600;color:#9A9CA4;font-size:11px;margin-left:4px}
 .dpick .d2{font-size:10.5px;color:#9A9CA4;margin-top:3px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dpick .d2 b{color:#E8D466;font-weight:700}
-.dpick .d3{font-size:10.5px;color:#B7B9C0;margin-top:2px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dpick .d3{font-size:10.5px;color:#B7B9C0;margin-top:2px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* v1.3.10 — 지시 대상 줄의 임무 3단계 요약(잘리지 않는 한 줄 칩) */
+.dpick .d4{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;font-size:9.5px;font-weight:800;color:#9BA0AA}
+.dpick .d4 b{font-weight:900;padding:1px 5px;border-radius:6px}
+.dpick .d4 b.ok{color:#7EE0A8;background:rgba(126,224,168,.12)}
+.dpick .d4 b.go{color:#F7D488;background:rgba(247,212,136,.12)}
+.dpick .d4 b.pl{color:#8FC6FF;background:rgba(143,198,255,.12)}
+.dpick .d4 span.dup{color:#F7A3A3}
 .dpick .dchk{flex:0 0 auto;width:18px;height:18px;border-radius:6px;border:1px solid var(--line-s);display:grid;place-items:center;font-size:11px;color:#141400}
 .dpick .drow.on .dchk{background:var(--kakao);border-color:var(--kakao)}
 /* 📣 호출 시트 */
@@ -4845,7 +4852,8 @@ function dirPickRowHtml(value, on, opts) {
     (opts.pf || '') +
     '<div class="dbox"><div class="d1">' + (opts.all ? '📢 ' : '') + esc(opts.title || '') + (opts.name ? '<em>' + esc(opts.name) + '</em>' : '') + '</div>' +
     (opts.line2 ? '<div class="d2">' + opts.line2 + '</div>' : '') +
-    (opts.line3 ? '<div class="d3">' + esc(opts.line3) + '</div>' : '') + '</div>' +
+    (opts.line3 ? '<div class="d3">' + esc(opts.line3) + '</div>' : '') +
+    (opts.stat ? '<div class="d4">' + opts.stat + '</div>' : '') + '</div>' +
     '<div class="dchk">' + (on ? '✓' : '') + '</div></button>';
 }
 function openDirectiveSheet(preRelayId) {
@@ -4864,11 +4872,11 @@ function openDirectiveSheet(preRelayId) {
       pf: pbgHtml(s.title || s.name, s.kind, 'sm'),
       title: (s.title || '직책 없음'), name: s.name || '',
       line2: (acc ? '<b>🔑 ' + esc(acc) + '</b>' : '🔑 계정 미입력') + (kindInfo(s.kind).label ? ' · ' + esc(kindInfo(s.kind).label) : ''),
-      line3: (duty.length ? '📋 ' + duty[0] + (duty.length > 1 ? ' 외 ' + (duty.length - 1) : '') : '임무 미지정')
-        + ' · ✅ ' + splitTasks(s && s.completedTasks).length
-        + ' · 🔄 ' + (String((s && s.currentTask) || '').trim() ? 1 : 0)
-        + ' · 📅 ' + splitTasks(s && s.pendingTasks).length
-        + (cf.length ? ' · ⚠️ ' + cf.map(c => c.label).join('·') + ' 중복' : '')
+      line3: (duty.length ? '📋 ' + duty[0] + (duty.length > 1 ? ' 외 ' + (duty.length - 1) : '') : '임무 미지정'),
+      stat: '<b class="ok">✅ ' + splitTasks(s && s.completedTasks).length + '</b>'
+        + '<b class="go">🔄 ' + (String((s && s.currentTask) || '').trim() ? 1 : 0) + '</b>'
+        + '<b class="pl">📅 ' + splitTasks(s && s.pendingTasks).length + '</b>'
+        + (cf.length ? '<span class="dup">⚠️ ' + esc(cf.map(c => c.label).join('·')) + ' 중복</span>' : '')
     });
   })).join('');
   const body = '<div class="field"><label>지시 제목</label><input id="dirTitle" placeholder="예: 오늘 저녁 보고 전수 점검"></div>' +
