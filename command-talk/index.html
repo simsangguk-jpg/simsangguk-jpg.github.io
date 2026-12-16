@@ -327,13 +327,15 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 
 /* ===== v1.3.0 · 카톡식 드래그 답장 ===== */
 /* v1.3.1 — 메시지마다 will-change:transform 을 걸면 안드로이드 WebView 에서 레이어가 수백 개 생겨
-   스크롤·입력이 멈춘 것처럼 느려진다. 끌고 있는 말풍선에만 건다. */
+   스크롤·입력이 멈춘 것처럼 느려진다. 끌고 있는 말풍선에만 거는 것도 v1.3.5 에서 그만두었다.
+   v1.3.5 — 끄는 동안 붙이던 클래스 이름 .sw 가 설정 화면의 토글 스위치(.sw = 50×30px)와 겹쳐,
+   말풍선이 50px 로 줄며 글자가 한 자씩 세로로 쌓였다(실화면에서 확인). 클래스 이름을 .swp 로 바꿨다.
+   끄는 동안에는 transform 대신 상대 위치(left)로 밀어 합성 레이어를 만들지 않는다(폰 WebView 부담 줄임). */
 .msg{position:relative;touch-action:pan-y}
-.msg.sw{will-change:transform}
 .msg .swip{position:absolute;right:2px;left:auto;top:10px;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;
   background:rgba(254,229,0,.18);color:#FFE95C;font-size:12px;font-weight:900;opacity:0;pointer-events:none;transition:opacity .1s}
-.msg.sw .swip{opacity:1}
-.msg.sw.ready .swip{background:var(--kakao);color:#141400;box-shadow:0 0 10px rgba(254,229,0,.6);transform:scale(1.08)}
+.msg.swp .swip{opacity:1}
+.msg.swp.ready .swip{background:var(--kakao);color:#141400;box-shadow:0 0 10px rgba(254,229,0,.6);transform:scale(1.08)}
 /* v1.3.5 — 내 글의 ⋯ (수정·삭제). 말풍선 왼쪽 빈자리에 작게 두고, 누르는 판은 40px 로 넘긴다. */
 .msg .midx{position:absolute;left:2px;top:8px;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
   background:rgba(255,255,255,.06);color:#B9BBC2;font-size:13px;font-weight:900;line-height:1;letter-spacing:-.5px;opacity:.5;padding:0;z-index:2}
@@ -2161,19 +2163,22 @@ function bindSwipe() {
       if (dxl > 12 && dxl > Math.abs(dy) * 1.3) s.on = true;
       else return;
     }
-    if (dxl <= 0) { s.dx = 0; s.el.classList.remove('sw', 'ready'); s.el.style.transform = ''; return; }
+    if (dxl <= 0) { s.dx = 0; s.el.classList.remove('swp', 'ready'); s.el.style.left = ''; return; }
     s.dx = Math.min(SWIPE_MAX, dxl);
-    s.el.classList.add('sw');
+    s.el.classList.add('swp');
     s.el.classList.toggle('ready', s.dx >= SWIPE_DONE);
-    s.el.style.transform = 'translateX(-' + s.dx + 'px)';
+    /* v1.3.5 — transform 대신 상대 위치(left)로 민다. transform 은 안드로이드 WebView 에서
+       합성 레이어를 만들며, 손가락을 잠깐 멈추면 말풍선 글자가 1자 폭으로 다시 그려지는
+       현상이 실화면 캡처에서 확인됐다. left 오프셋은 레이어 없이 같은 모양으로 움직인다. */
+    s.el.style.left = '-' + s.dx + 'px';
   }, { passive: true });
   const finish = () => {
     const s = swipeSt;
     swipeSt = null;
     if (!s) return;
     clearTimeout(s.lp);
-    s.el.classList.remove('sw', 'ready');
-    s.el.style.transform = '';
+    s.el.classList.remove('swp', 'ready');
+    s.el.style.left = '';
     if (!s.dead && s.on && s.dx >= SWIPE_DONE) replyToMsgId(s.mid);
   };
   document.addEventListener('pointerup', finish, { passive: true });
@@ -2186,7 +2191,7 @@ function bindSwipe() {
     if (!s) return;
     swipeSt = null;
     clearTimeout(s.lp);
-    try { s.el.classList.remove('sw', 'ready'); s.el.style.transform = ''; } catch (e) { }
+    try { s.el.classList.remove('swp', 'ready'); s.el.style.left = ''; } catch (e) { }
   };
   document.addEventListener('scroll', cancelSwipe, { capture: true, passive: true });
   window.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) cancelSwipe(); }, { passive: true });
