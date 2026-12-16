@@ -2103,7 +2103,7 @@ function canEditMsg(m) { return !!(m && m.id != null && /^[0-9]+$/.test(String(m
 /* ================= v1.3.6 · 카톡식 초간단 메뉴 =================
    지휘관 지시 — "삭제 수정 등 메뉴인데 설명이 너무 길다. 심플하게 바꿔 카톡처럼".
    카톡 액션 메뉴처럼 작은 회색 라벨 + 미리보기 두 줄 + 한 줄짜리 메뉴만 남긴다.
-   '— 내용 고쳐서 다시 올리기' 같은 부연설명·닫기 버튼은 없앴다(바깥을 누르면 닫힌다). */
+   '— …' 로 붙던 부연설명·닫기 버튼은 없앴다(바깥을 누르면 닫힌다). */
 function msmRow(act, mmid, icon, label, cls) {
   return '<button class="msm-row' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-mid="' + esc(String(mmid)) + '">' +
     '<span class="ic">' + icon + '</span><span class="lb">' + label + '</span></button>';
