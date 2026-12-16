@@ -1912,8 +1912,7 @@ function renderTop() {
   const n = state.staff.length;
   /* v1.3.1 — 상태를 숨기지 않는다: 연결됨 / 확인 중 / 오류(↻ 다시 시도) */
   const rr = relayReady() ? relay() : null;
-  const sub = '심톡 · 부대원 ' + n + '명' + relayStatusText(rr)
-    + (function () { try { const c = v14State().presence.count; return c ? ' · 보는 중 ' + c + '명' : ''; } catch (e) { return ''; } })();
+  const sub = '심톡 · 부대원 ' + n + '명' + relayStatusText(rr);
   const cnt = '<span class="cnt">' + n + '</span>';
   const lock = '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
