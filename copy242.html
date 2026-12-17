@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>본문 복사 도구</title>
+<style>
+  body { font-family: sans-serif; padding: 24px; line-height: 1.6; }
+  textarea { width: 100%; height: 220px; font-size: 12px; }
+  button { font-size: 20px; padding: 14px 28px; margin-top: 16px; }
+  #status { font-size: 18px; margin-top: 12px; color: #0b7a3b; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>본문 복사</h1>
+<p>아래 버튼을 누르면 본문 HTML이 클립보드에 복사됩니다.</p>
+<textarea id="src" readonly></textarea>
+<button id="copy">클립보드에 복사</button>
+<div id="status">대기</div>
+<script>
+const URL_TXT = "https://raw.githubusercontent.com/simsangguk-jpg/simsangguk-jpg.github.io/main/tistory-assets/t242-body-temp.txt";
+const src = document.getElementById('src');
+const status_ = document.getElementById('status');
+fetch(URL_TXT + '?ts=' + Date.now())
+  .then(r => r.text())
+  .then(t => { src.value = t; status_.textContent = '불러옴 ' + t.length + '자'; })
+  .catch(e => { status_.textContent = '불러오기 실패: ' + e; });
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const t = src.value || await (await fetch(URL_TXT + '?ts=' + Date.now())).text();
+  try {
+    await navigator.clipboard.writeText(t);
+    status_.textContent = '복사 완료 ' + t.length + '자';
+  } catch (e) {
+    const r = document.createRange();
+    r.selectNodeContents(src);
+    const s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    const ok = document.execCommand('copy');
+    status_.textContent = ok ? '복사 완료(execCommand) ' + t.length + '자' : '복사 실패: ' + e;
+  }
+});
+</script>
+</body>
+</html>
