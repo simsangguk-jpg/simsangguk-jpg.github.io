@@ -40,6 +40,11 @@
   --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","SamsungColorEmoji","Samsung Color Emoji","EmojiOne Color","Android Emoji",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* v1.4.6 — 지휘관 지시: "메시지창 상단에 남는 공간이 많다 최소화"
+   APK(WebView) 안에서는 상태바·내비게이션바 여백을 MainActivity 가 이미 root 에 준다.
+   그 위에 웹이 safe-area-inset 을 또 더하면 위·아래가 이중으로 비어 보였다 → 앱 안에서만 0 으로 둔다.
+   (휴대폰 브라우저에서 여는 웹은 지금처럼 env(safe-area-inset-*) 를 그대로 쓴다) */
+html.ct-native{--safe-t:0px;--safe-b:0px}
 html,body{margin:0;padding:0;background:#0D0D0F;color:var(--txt);height:100%;overflow:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"SamsungOne","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Helvetica,Arial,system-ui,sans-serif;
   font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
@@ -1140,11 +1145,12 @@ html.v14-fs2 .bubble{font-size:16px;line-height:1.5}
 #topbar.topbar::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;
   background:linear-gradient(180deg,var(--bg) 0%,rgba(13,13,15,0) 100%)}
 html.v14-eye #topbar.topbar::after{background:linear-gradient(180deg,#1B1712 0%,rgba(27,23,18,0) 100%)}
-#topbar.topbar.one-line{--hd:44px}
+/* v1.4.6 — 채팅 헤더를 44 → 40px 로 컴팩트하게(대화가 그만큼 더 보인다). 숨통 2px + 가운데 정렬로 글자 잘림 없음 */
+#topbar.topbar.one-line{--hd:40px;--hd-pad:2px}
 html.v14-fs1 #topbar.topbar{--hd:58px}
-html.v14-fs1 #topbar.topbar.one-line{--hd:46px}
+html.v14-fs1 #topbar.topbar.one-line{--hd:42px}
 html.v14-fs2 #topbar.topbar{--hd:64px;--hd-pad:5px}
-html.v14-fs2 #topbar.topbar.one-line{--hd:54px}
+html.v14-fs2 #topbar.topbar.one-line{--hd:48px}
 html.v14-eye #topbar.topbar{background:#1B1712;border-bottom-color:#332C22;box-shadow:0 4px 14px rgba(0,0,0,.7)}
 #topbar .tb-main{flex:1 1 auto;min-width:0;padding:0;display:flex;flex-direction:column;justify-content:center}
 #topbar .tb-title{line-height:1.18}
@@ -1160,6 +1166,9 @@ html.v14-fs2 #topbar .tb-title{font-size:17.5px}
 </style>
 </head>
 <body>
+<script>/* v1.4.6 — APK(WebView, file://) 안에서는 MainActivity 가 상태바·내비바 여백을 직접 주므로
+   웹의 safe-area 를 0 으로(이중 여백 제거). 첫 페인트 전에 붙여 화면이 밀리지 않게 한다. */
+try { if (location.protocol === 'file:') document.documentElement.classList.add('ct-native'); } catch (e) { }</script>
 <div id="app">
   <header class="topbar" id="topbar"></header>
   <div id="noticeHost"></div>
@@ -2681,13 +2690,10 @@ function renderComposer(clear) {
         const want = /@[^\s]*$/.test(v) || /^\s*@\s*$/.test(v);
         if (want !== !!ui.mbOpen) { ui.mbOpen = want; try { syncMentionBar(); } catch (e) { } }
       });
-      /* v1.4.4 — 지휘관 지시: Enter 는 전송, Shift+Enter 는 줄바꿈(한글 조합 중 Enter 는 전송하지 않는다) */
+      /* v1.4.6 — 지휘관 지시: "엔터키 누르면 전송된다 줄바꿈되게" → Enter 는 다시 줄바꿈(기본 동작 그대로),
+         전송은 오른쪽 노란 ↑ 전송 버튼으로만 한다. Shift+Enter 도 줄바꿈. 한글 조합 중 Enter 도 줄바꿈. */
       ta.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
-          e.preventDefault();
-          ui.draft = ta.value;
-          doSend();
-        } else if (e.key === 'Enter') {
+        if (e.key === 'Enter') {
           setTimeout(() => { ui.draft = ta.value; autosizeTa(); }, 0);
         }
       });
@@ -5866,8 +5872,9 @@ async function sendAttachment(file, caption) {
  * v1.4.4 — 📎 미리보기 후 전송 (지휘관 지시: "이미지 누르면 바로 올라가지 않고 이미지가 올라가고
  * 글도 작성가능하게하고 엔터치면 전송되게하자")
  *  · 📎 로 고른 사진·파일은 서버에 바로 올리지 않고 입력줄 바로 위 미리보기 바에 먼저 둔다.
- *  · 그 상태로 글을 쓰고 Enter(또는 전송 버튼)를 누르면 미리보기와 글을 한 번에 보낸다.
- *  · Shift+Enter 는 줄바꿈. 글 없이 사진·파일만 보내는 것도 전송 버튼/Enter 로 가능.
+ *  · 그 상태로 글을 쓰고 전송 버튼(↑)을 누르면 미리보기와 글을 한 번에 보낸다.
+ *  · v1.4.6 — Enter 는 줄바꿈(지휘관 지시: "엔터키 누르면 전송된다 줄바꿈되게"). 전송은 ↑ 버튼으로만.
+ *  · 글 없이 사진·파일만 보내는 것도 전송 버튼으로 가능.
  * ==========================================================================*/
 const ATT_PEND_MAX = 5;
 function pendAtts() { if (!Array.isArray(ui.pend)) ui.pend = []; return ui.pend; }
@@ -5883,7 +5890,7 @@ function attPreviewHtml() {
   ).join('') + '</div>';
 }
 function composerPlaceholder() {
-  if (pendAtts().length) return '사진과 함께 보낼 글 — Enter 또는 전송';
+  if (pendAtts().length) return '사진과 함께 보낼 글 — ↑ 전송 버튼으로 보내기';
   return (state.staff || []).length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요';
 }
 function syncAttBar() {
