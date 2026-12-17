@@ -688,6 +688,49 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 #appPick .ap-n{display:block;font-size:13.5px;font-weight:800;color:#F4F4F6;line-height:1.3}
 #appPick .ap-p{display:block;font-size:10.5px;color:#8B8D95;margin-top:3px;word-break:break-all;line-height:1.4}
 #appPick .ap-empty{padding:20px 6px;text-align:center;font-size:12px;color:#8B8D95}
+/* ---------- v1.4.7 · 카톡식 컴팩트 말풍선 팝업 (내 글 관리 · 반응 남기기) ----------
+   지휘관 지시 — "이런 부분도 카톡처럼 심플하게 뜨게하자".
+   화면 절반을 덮던 바텀시트를 없애고, 누른 말풍선 바로 옆에 작게 뜨는 카드 하나로 바꾼다.
+   '내 글 관리' 제목 · 원문 미리보기 박스는 없앴다(누른 말풍선이 이미 화면에 보인다).
+   위 = 이모지 1줄(32px) · 아래 = 36px 메뉴 줄. 바깥 막은 옅게, 바깥을 누르면 즉시 닫힌다. */
+#popRoot{position:fixed;inset:0;z-index:86;display:none}
+#popRoot.on{display:block}
+.popbk{position:absolute;inset:0;background:rgba(0,0,0,.32);animation:fade .12s ease}
+.pop{position:absolute;left:0;top:0;width:226px;max-width:calc(100vw - 20px);box-sizing:border-box;
+  background:#1B1B1F;border:1px solid rgba(255,255,255,.105);border-radius:15px;padding:4px;
+  box-shadow:0 12px 30px rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.45);
+  transform-origin:var(--pop-o,50% 100%);animation:popIn .13s cubic-bezier(.2,.9,.3,1)}
+@keyframes popIn{from{opacity:.35;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+/* 카톡식 꼬리 — 팝업이 말풍선을 가리키게(--pop-tail: 꼬리 위치) */
+.pop.tail:after{content:'';position:absolute;left:var(--pop-tail,20px);width:12px;height:12px;background:#1B1B1F;
+  border:1px solid rgba(255,255,255,.105);transform:rotate(45deg)}
+.pop.tail.tailb:after{bottom:-7px;border-top:0;border-left:0;border-bottom-right-radius:2px}
+.pop.tail.tailt:after{top:-7px;border-bottom:0;border-right:0;border-top-left-radius:2px}
+.pop.emoji-only:after{display:none}
+.pop-rx{display:flex;justify-content:space-between;gap:2px;padding:1px 1px 4px;border-bottom:1px solid rgba(255,255,255,.075)}.pop-rx button{flex:1 1 0;min-width:0;height:32px;padding:0;border:0;border-radius:999px;background:transparent;
+  display:grid;place-items:center;font-size:19px;line-height:1;font-family:var(--emoji);font-variant-emoji:emoji;
+  transition:transform .06s ease,background .12s}
+.pop-rx button:active{transform:scale(.9);background:rgba(255,255,255,.13)}
+.pop-rx button.on{background:rgba(254,229,0,.16);box-shadow:0 0 0 1px rgba(254,229,0,.55) inset}
+.pop-list{display:flex;flex-direction:column;padding-top:3px}
+.pop-row{display:flex;align-items:center;gap:9px;width:100%;height:36px;padding:0 7px;background:none;border:0;
+  border-radius:9px;text-align:left;color:#EDEDEF;font-size:14px;font-weight:600;font-family:inherit;line-height:1.1}
+.pop-row:active{background:rgba(255,255,255,.09)}
+.pop-row .ic{flex:0 0 auto;width:19px;font-size:14px;text-align:center;font-family:var(--emoji);font-variant-emoji:emoji}
+.pop-row .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop-row.strong .lb{font-weight:700}
+.pop-row.danger .lb{color:#F87171;font-weight:700}
+/* 반응 남기기 — 메뉴 없이 이모지 6개만 있는 작은 알약 */
+.pop.emoji-only{width:auto;padding:4px 5px;border-radius:999px}
+.pop.emoji-only .pop-rx{padding:0;border:0;gap:2px;justify-content:flex-start}
+.pop.emoji-only .pop-rx button{flex:0 0 30px;width:30px;height:30px;font-size:17px}
+/* v1.4.7 — 「반응한 사람」 시트도 카톡 톤으로 조금 더 납작하게 */
+.sheet.compact .rxwho-head{padding:0 2px 6px}
+.sheet.compact .rxwho-head .re{font-size:26px}
+.sheet.compact .rxwho-head .rs{font-size:10.5px;line-height:1.45}
+.sheet.compact .rxwho-grp{padding:7px 2px 6px}
+.sheet.compact .rxwho-gh{margin-bottom:6px}
+.sheet.compact .rxwho-p{height:28px;font-size:11.5px}
 #toast{position:fixed;left:50%;bottom:calc(176px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
   background:#2A2A30;border:1px solid var(--line-s);color:#F2F2F4;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
   z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
@@ -1177,6 +1220,8 @@ try { if (location.protocol === 'file:') document.documentElement.classList.add(
   <div id="composerHost"></div>
 </div>
 <div id="sheetRoot"></div>
+<!-- v1.4.7 — 말풍선 꾹 누르기···· 메뉴: 바텀시트 대신 말풍선 옆에 뜨는 카톡식 컴팩트 팝업 -->
+<div id="popRoot"></div>
 <div id="toast"></div>
 <!-- v1.3.3 — 사진·파일 선택(APK 는 네이티브 파일 선택기, 웹은 브라우저 선택기) -->
 <input type="file" id="attImg" accept="image/*" hidden>
@@ -2226,6 +2271,8 @@ const ICON = {
 /* ================= shell ================= */
 function render() {
   if (ui.locked || !state) return;
+  /* v1.4.7 — 화면을 다시 그리면 말풍선 자리가 바뀌므로 열려 있던 말풍선 팝업은 닫는다(헛자리 방지) */
+  try { MsgPop.close(); } catch (e) { }
   renderTop(); renderTabs();
   try { const nh = $('#noticeHost'); if (nh) nh.innerHTML = noticeBannerHtml(); } catch (e) { }
   const main = $('#main');
@@ -2884,7 +2931,7 @@ function reactionWhoHtml(m, focusEmoji) {
   REACT_EMOJIS.concat(keys).forEach(k => { if (keys.indexOf(k) >= 0 && order.indexOf(k) < 0) order.push(k); });
   const head = '<div class="rxwho-head"><span class="re">' + esc(fo && keys.indexOf(fo) >= 0 ? fo : keys[0]) + '</span>' +
     '<div><div class="rc">반응한 사람 ' + Number(rx[fo && keys.indexOf(fo) >= 0 ? fo : keys[0]].count || 0) + '명</div>' +
-    '<div class="rs">누른 사람을 확인하고, 아래 버튼으로 나도 누르거나 취소할 수 있습니다.</div></div></div>';
+    '<div class="rs">나도 누르거나 취소할 수 있습니다.</div></div></div>';
   return head + order.map(k => {
     const c = rx[k] || {};
     const by = (c.by || []).filter(Boolean);
@@ -2909,21 +2956,15 @@ function openReactWhoSheet(mid, focusEmoji) {
     body: reactionWhoHtml(m, focusEmoji)
   });
 }
-function openReactPicker(mid) {
-  const m = findMsgById(mid);
-  if (!m) { toast('원문을 찾지 못했습니다'); return; }
-  Sheet.open({
-    title: '반응 남기기',
-    cls: 'compact',
-    noClose: true,
-    body: emojiBarHtml(m) + msmPreview(m, true)
-  });
+function openReactPicker(mid, anchor) {
+  /* v1.4.7 — 「반응 남기기」는 시트 대신 말풍선 옆 작은 이모지 알약(카톡과 같은 모양) */
+  MsgPop.open({ mid: mid, anchor: anchor, emojiOnly: true });
 }
-/* 시트 상단 이모지 막대 — 이미 내가 누른 이모지는 노란 테두리 */
-function emojiBarHtml(m) {
+/* 팝업·시트 위 이모지 막대 — 이미 내가 누른 이모지는 노란 테두리 */
+function emojiBarHtml(m, cls) {
   const mine = myReactionOf(m);
   const sid = String((m && m.id) == null ? '' : m.id);
-  return '<div class="msm-rx" id="msmRx">' + REACT_EMOJIS.map(e =>
+  return '<div class="' + (cls || 'msm-rx') + '">' + REACT_EMOJIS.map(e =>
     '<button class="' + (mine === e ? 'on' : '') + '" data-act="react" data-mid="' + esc(sid) + '" data-emoji="' + esc(e) + '"' +
     ' aria-label="' + esc(e) + '" title="' + esc(e) + '">' + e + '</button>').join('') + '</div>';
 }
@@ -2934,6 +2975,7 @@ async function reactToMsg(mid, emoji, keepSheet) {
   try {
     await relayReactMsg(mid, emoji);
     if (keepSheet) { render(); openReactWhoSheet(mid, emoji); return; }
+    try { MsgPop.close(); } catch (e) { }
     try { Sheet.close(); } catch (e) { }
     /* v1.3.8 — 지휘관 지시: 반응을 남겼다는 안내 메시지는 띄우지 않는다.
        카톡처럼 말풍선 아래 칩만 조용히 바뀐다(실패·네트워크 오류 때만 아래 catch 에서 알린다). */
@@ -2942,23 +2984,107 @@ async function reactToMsg(mid, emoji, keepSheet) {
     toast('반응 실패: ' + (e.message || '서버 연결을 확인해 주세요'));
   }
 }
-/* 내 글 메뉴(⋯ 또는 길게 누르기): 이모지 반응 + 수정 · 삭제 · 답장 · 복사 */
-function openMsgMenu(mid) {
-  const m = findMsgById(mid);
-  if (!m) { toast('원문을 찾지 못했습니다'); return; }
-  const mine = canEditMsg(m);
-  Sheet.open({
-    title: mine ? '내 글 관리' : '메시지',
-    cls: 'compact',
-    noClose: true,
-    body: emojiBarHtml(m) + msmPreview(m, true) +
-      '<div class="msm-list">' +
-      (mine ? msmRow('msg-edit', mid, '✏️', '수정', 'strong') +
-        msmRow('msg-del', mid, '🗑️', '삭제', 'danger') : '') +
-      msmRow('reply', mid, '↩', '답장') +
-      msmRow('v14-save', mid, '⭐', '저장') +
-      msmRow('msg-copy', mid, '📋', '복사') + '</div>'
-  });
+/* 내 글 메뉴(⋯ 또는 길게 누르기) — v1.4.7 카톡식 콤팩트 팝업:
+   말풍선 옆에 이모지 1줄 + 수정 · 삭제 · 답장 · 저장 · 복사만 담은 작은 카드 하나.
+   제목·원문 미리보기 박스는 없다(누른 말풍선이 이미 화면에 보인다). */
+function openMsgMenu(mid, anchor) {
+  MsgPop.open({ mid: mid, anchor: anchor });
+}
+/* ================= v1.4.7 · 카톡식 컴팩트 말풍선 팝업(내 글 관리) =================
+   지휘관 지시 — "이런 부분도 카톡처럼 심플하게 뜨게하자".
+   · 화면 하단 절반을 덮던 바텀시트 → 말풍선 바로 옆에 뜨는 작은 카드(폭 226px)
+   · 위: 이모지 1줄(높이 32px) · 아래: 36px 메뉴 줄 — 전체 높이가 예전의 절반 이하
+   · 바깥 막은 옅게(rgba .32) · 바깥 탭 · 스크롤 · Esc · 화면 회전이면 즉시 닫힌다 */
+const MsgPop = {
+  openedAt: 0,
+  isOpen() { const r = $('#popRoot'); return !!(r && r.classList.contains('on')); },
+  open(opt) {
+    opt = opt || {};
+    const root = $('#popRoot');
+    if (!root) return null;
+    const mid = String(opt.mid == null ? '' : opt.mid);
+    const m = findMsgById(mid);
+    if (!m) { toast('원문을 찾지 못했습니다'); return null; }
+    const mine = canEditMsg(m);
+    const emojiOnly = !!opt.emojiOnly;
+    /* 말풍선 자리 기준으로 띄운다 — 누른 요소(⋯·길게 누른 말풍선·반응 칩)를 그대로 받는다 */
+    let anchor = opt.anchor || null;
+    if (!anchor || !anchor.getBoundingClientRect) {
+      const all = document.querySelectorAll('#msgs .msg');
+      anchor = null;
+      for (let i = 0; i < all.length; i++) if (all[i].getAttribute('data-mid') === mid) { anchor = all[i]; break; }
+    }
+    const rows = emojiOnly ? '' : '<div class="pop-list">' +
+      (mine ? popRow('msg-edit', mid, '✏️', '수정', 'strong') +
+        popRow('msg-del', mid, '🗑️', '삭제', 'danger') : '') +
+      popRow('reply', mid, '↩', '답장') +
+      popRow('v14-save', mid, '⭐', '저장') +
+      popRow('msg-copy', mid, '📋', '복사') + '</div>';
+    root.innerHTML = '<div class="popbk"></div>' +
+      '<div class="pop' + (emojiOnly ? ' emoji-only' : ' tail') + '" role="dialog" aria-label="' + esc(mine ? '내 글 관리' : '메시지 메뉴') + '">' +
+      emojiBarHtml(m, 'pop-rx') + rows + '</div>';
+    root.classList.add('on');
+    root.querySelector('.popbk').onclick = function () {
+      /* 길게 누른 손을 떼며 생기는 같은 순간의 클릭은 무시한다(카톡처럼 손을 떼도 팝업이 남는다) */
+      if (Date.now() - MsgPop.openedAt < 120) return;
+      MsgPop.close();
+    };
+    MsgPop.place(root.querySelector('.pop'), anchor);
+    MsgPop.openedAt = Date.now();
+    return root;
+  },
+  /* 말풍선 위(자리가 없으면 아래)에 붙이고, 오른쪽 말풍선이면 그 말풍선 오른쪽 끝에 맞춘다 — 화면 밖으로 나가지 않게.
+     ⋯·길게 누르기는 .msg(행 전체)를 받으므로 가로 기준은 안쪽 .bubble, 세로 기준은 메시지 전체로 잡는다. */
+  place(pop, anchor) {
+    if (!pop) return;
+    const vw = window.innerWidth || 390, vh = window.innerHeight || 844;
+    const pw = pop.offsetWidth || 226, ph = pop.offsetHeight || 200;
+    let left = Math.round((vw - pw) / 2), top = Math.round((vh - ph) / 2), side = 'c';
+    let r = null, hb = null;
+    try {
+      r = anchor ? anchor.getBoundingClientRect() : null;
+      const bub = (anchor && anchor.querySelector) ? anchor.querySelector('.bubble') : null;
+      hb = bub ? bub.getBoundingClientRect() : null;
+    } catch (e) { r = null; hb = null; }
+    if (r && (r.width || r.height)) {
+      const bx = hb && (hb.width || hb.height) ? hb : r;
+      const rightSide = (bx.left + bx.width / 2) > vw / 2;
+      left = rightSide ? bx.right - pw : bx.left;
+      left = Math.max(10, Math.min(left, vw - pw - 10));
+      const above = r.top - ph - 8, below = r.bottom + 8;
+      if (above >= 10) { top = above; side = 'b'; }
+      else if (below + ph <= vh - 10) { top = below; side = 't'; }
+      else { top = Math.max(10, Math.min(above, vh - ph - 10)); side = 'b'; }
+    }
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+    pop.style.setProperty('--pop-o', side === 't' ? '50% 0%' : side === 'b' ? '50% 100%' : '50% 50%');
+    /* 꼬리는 말풍선 가로 가운데를 가리킨다(팝업이 위에 있으면 아래 꼬리, 아래에 있으면 위 꼬리) */
+    if (r) {
+      const bx = (hb && (hb.width || hb.height)) ? hb : r;
+      const tail = Math.max(16, Math.min(Math.round((bx.left + bx.width / 2) - left), pw - 28));
+      pop.style.setProperty('--pop-tail', tail + 'px');
+      pop.classList.toggle('tailb', side === 'b');
+      pop.classList.toggle('tailt', side === 't');
+    }
+  },
+  close() {
+    const r = $('#popRoot');
+    if (!r) return;
+    r.classList.remove('on');
+    r.innerHTML = '';
+  }
+};
+function popRow(act, mid, icon, label, cls) {
+  return '<button class="pop-row' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-mid="' + esc(String(mid)) + '" role="menuitem">' +
+    '<span class="ic">' + icon + '</span><span class="lb">' + label + '</span></button>';
+}
+/* 스크롤 · 화면 회전 · Esc → 팝업을 즉시 닫는다(카톡과 같은 동작) */
+function bindMsgPop() {
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && MsgPop.isOpen()) MsgPop.close(); });
+  document.addEventListener('scroll', () => { if (MsgPop.isOpen()) MsgPop.close(); }, { capture: true, passive: true });
+  window.addEventListener('resize', () => { if (MsgPop.isOpen()) MsgPop.close(); });
+  window.addEventListener('orientationchange', () => { if (MsgPop.isOpen()) MsgPop.close(); });
 }
 /* 수정 시트 — 지금 입력창 대신 깔끔한 한 판에서 고쳐 바로 저장한다 */
 function openMsgEditSheet(mid) {
@@ -3037,8 +3163,9 @@ function bindSwipe() {
     swipeSt.lp = setTimeout(() => {
       if (!swipeSt || swipeSt.dead || swipeSt.moved) return;
       swipeSt.dead = true;
-      /* v1.3.6 — 어떤 말풍선이든 꾹 누르면 카톡식 메뉴: 이모지 반응 바 + 수정·삭제·답장·복사 */
-      openMsgMenu(swipeSt.mid);
+      /* v1.3.6 — 어떤 말풍선이든 꾹 누르면 카톡식 메뉴: 이모지 반응 바 + 수정·삭제·답장·복사
+         v1.4.7 — 바텀시트 대신 누른 말풍선 옆 컴팩트 팝업(그 말풍선을 기준으로 자리를 잡는다) */
+      openMsgMenu(swipeSt.mid, swipeSt.el);
     }, 520);
   }, { passive: true });
   document.addEventListener('pointermove', e => {
@@ -3977,11 +4104,11 @@ function onAct(e) {
       render();
       break;
     }
-    case 'reply': try { Sheet.close(); } catch (e) { } replyToMsgId(el.getAttribute('data-mid')); break;
+    case 'reply': MsgPop.close(); try { Sheet.close(); } catch (e) { } replyToMsgId(el.getAttribute('data-mid')); break;
     /* v1.3.7 — '최신으로(↓)': 읽던 자리에서 맨 아래(새 보고)로 */
     case 'down-new': scrollBottom(); try { updateDownBtn(); } catch (e) { } break;
     /* v1.3.5 — 내가 올린 글 수정·삭제(⋯ 버튼·길게 누르기) */
-    case 'msg-menu': openMsgMenu(el.getAttribute('data-mid')); break;
+    case 'msg-menu': openMsgMenu(el.getAttribute('data-mid'), el.closest('.msg')); break;
     /* v1.3.6 — 카톡식 이모지 반응(이모지 바·반응 남기기 시트에서 토글) */
     case 'react': reactToMsg(el.getAttribute('data-mid'), el.getAttribute('data-emoji') || ''); break;
     /* v1.4.4 — 반응 칩 탭/꾹 누르기 → 「반응한 사람」 시트 · ＋ 칩 → 반응 남기기 · 시트 안 토글 */
@@ -3990,13 +4117,14 @@ function onAct(e) {
       openReactWhoSheet(el.getAttribute('data-mid'), el.getAttribute('data-emoji') || '');
       break;
     }
-    case 'react-add': openReactPicker(el.getAttribute('data-mid')); break;
+    case 'react-add': openReactPicker(el.getAttribute('data-mid'), el); break;
     case 'react-keep': reactToMsg(el.getAttribute('data-mid'), el.getAttribute('data-emoji') || '', true); break;
     /* v1.4.4 — 미리보기 바에서 첨부 제거 */
     case 'att-remove': removePendingAtt(el.getAttribute('data-idx')); break;
-    case 'msg-edit': openMsgEditSheet(el.getAttribute('data-mid')); break;
-    case 'msg-del': openMsgDeleteSheet(el.getAttribute('data-mid')); break;
+    case 'msg-edit': MsgPop.close(); openMsgEditSheet(el.getAttribute('data-mid')); break;
+    case 'msg-del': MsgPop.close(); openMsgDeleteSheet(el.getAttribute('data-mid')); break;
     case 'msg-copy': {
+      MsgPop.close();
       const mm = findMsgById(el.getAttribute('data-mid'));
       if (!mm) { toast('원문을 찾지 못했습니다'); break; }
       copyText(String(mm.text || '')).then(ok => { try { Sheet.close(); } catch (e) { } toast(ok ? '📋 글자를 복사했습니다' : '복사에 실패했습니다'); });
@@ -4370,6 +4498,8 @@ async function boot() {
   /* v1.3.0 — 카톡식 드래그 답장(손가락·마우스) 결선 */
   try { bindSwipe(); } catch (e) { }
   try { bindReactPress(); } catch (e) { }
+  /* v1.4.7 — 말풍선 팝업(카톡식 컴팩트 메뉴) 닫힘 결선: 스크롤·회전·Esc */
+  try { bindMsgPop(); } catch (e) { }
   try { applyViewport(); } catch (e) { }
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
@@ -6703,7 +6833,7 @@ function v14OnAct(e) {
       }).catch(() => toast('해제 실패'));
       break;
     }
-    case 'v14-save': saveBookmark(el.getAttribute('data-mid') || ''); break;
+    case 'v14-save': MsgPop.close(); saveBookmark(el.getAttribute('data-mid') || ''); break;
     case 'v14-media': openMedia(); break;
     case 'v14-digest': openDigest(); break;
     case 'v14-export': openExport(); break;
