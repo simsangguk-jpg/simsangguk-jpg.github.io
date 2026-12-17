@@ -956,6 +956,123 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 .dmg-t{font-size:13px;font-weight:800;color:#F0F0F2;word-break:keep-all}
 .dmg-s{font-size:10.5px;color:#9A9CA4;margin-top:3px;line-height:1.5}
 @media (max-width:359px){.bviewtabs .bvt{font-size:11.5px;padding:10px 4px}.dtools .btn{font-size:11px}}
+
+/* ============================================================================
+ * v1.4.3 — 카톡식 초심플 · 고밀도
+ *  지휘관 지시: "화면 상하단으로 가리는 공간이 너무 많은데 정리좀하자 … 필요시에만 보인다든지
+ *  … 진짜 카톡같은데 심플합니다 깔끔하고 메시지창에 글자들도 큰편인데 카톡 처럼 작게 많은 내용이 담기게 하자"
+ *  - 상단: 상황판·일일 체크 두 배너 → 한 줄 요약( 탭하면 펼침 )
+ *  - 하단: @호출 칩은 기본 숨김(@ 버튼·@ 입력 때만) · 입력줄·탭바 슬림
+ *  - 말풍선: 13.2px · 줄간격 1.42 · 패딩 축소 → 한 화면에 대화 6~8개
+ * ==========================================================================*/
+
+/* --- ① 상단 헤더 슬림 --- */
+.topbar{padding:calc(var(--safe-t) + 8px) 6px 8px 14px;min-height:54px;gap:2px}
+.tb-title{font-size:16px;gap:6px}
+.tb-title .cnt{min-width:19px;height:19px;padding:0 5px;font-size:11px}
+.tb-sub{font-size:10.5px;margin-top:3px}
+.tb-btn{width:34px;height:34px;border-radius:10px}
+.tb-btn svg{width:20px;height:20px}
+
+/* --- ② 한 줄 요약(상황 + 일일 체크) — 기본 점힘, 탭하면 펼침 --- */
+.statline{background:rgba(13,13,15,.98);border-bottom:1px solid rgba(255,255,255,.05)}
+.statline .sl-main{display:flex;align-items:center;gap:5px;width:100%;padding:5px 10px 5px 12px;text-align:left;
+  color:#C9CBD2;font-size:10px;font-weight:800;line-height:1;white-space:nowrap;overflow:hidden}
+.statline .sli{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:7px;
+  background:rgba(255,255,255,.06);color:#C6C8CE;font-size:9.5px;font-weight:800;flex:0 0 auto}
+.statline .sli b{font-size:10.5px;font-weight:900;color:#F2F2F4}
+.statline .sli.go{color:#F7D488;background:rgba(247,212,136,.12)}
+.statline .sli.pl{color:#9EC5FF;background:rgba(96,165,250,.14)}
+.statline .sli.ok{color:#8BE8B4;background:rgba(74,222,128,.12)}
+.statline .sli.dl{color:#FFEE8A;background:rgba(254,229,0,.12)}
+.statline .sli.bad{color:#F7A3A3;background:rgba(248,113,113,.16)}
+.statline .sl-ar{margin-left:auto;color:#7E8088;font-size:10px;flex:0 0 auto;padding-left:2px}
+.statline.open{border-bottom:1px solid rgba(254,229,0,.18)}
+.statline .sl-body{padding:2px 12px 10px;border-top:1px solid rgba(255,255,255,.06)}
+.statline .sl-row{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.statline .sl-row:last-child{border-bottom:0}
+.statline .st{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:7px;flex:0 0 auto}
+.statline .st.p{background:rgba(251,191,36,.16);color:#F7D488}
+.statline .st.i{background:rgba(96,165,250,.18);color:#9EC5FF}
+.statline .st.d{background:rgba(74,222,128,.16);color:#8BE8B4}
+.statline .sl-tx{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:#E6E7EA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.statline .sl-wh{font-size:9.5px;color:#9A9CA4;flex:0 0 auto;max-width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.statline .sl-acts{display:flex;align-items:center;gap:6px;padding-top:8px}
+.statline .sl-sync{flex:1;min-width:0;font-size:9.5px;color:#8A8B92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statline .dstrip{margin-top:8px;padding:6px 10px;font-size:11px;border-radius:10px}
+.statline .dstrip .ds-bar{height:5px}
+
+/* --- ③ 말풍선 고밀도(카톡 크기) --- */
+.msgs{padding:10px 12px 14px;gap:7px}
+.msg{gap:6px}
+.msg .body{gap:3px;max-width:calc(100% - 46px)}
+.bubble{padding:7px 11px;border-radius:15px;border-top-left-radius:4px;font-size:13.2px;line-height:1.42}
+.msg.me .bubble{border-top-left-radius:15px;border-top-right-radius:4px}
+.who{font-size:10.5px;gap:5px;padding-left:1px;line-height:1.25}
+.who .t{max-width:132px}
+.linerow{gap:4px}
+.meta{padding-bottom:1px;gap:1px}
+.meta .tm{font-size:9.5px;line-height:1.25}
+.meta .un{font-size:9.5px}
+.meta .ed{font-size:9px}
+.pf{width:27px}
+.pf .ava{width:27px;height:27px;border-radius:9px}
+.msg .pf{margin-top:1px}
+.msg.cont{padding-left:33px;margin-top:-3px}
+.msg.cont .body{max-width:calc(100% - 46px)}
+.whoc{gap:4px}
+.rbtn{width:20px;height:20px;font-size:10px;border-radius:7px}
+.rbtn:before{inset:-10px}
+.daysep{font-size:10px;padding:3px 10px;margin:6px 0 1px}
+.sysmsg{font-size:10.5px;padding:4px 11px;line-height:1.45}
+.quote{margin:0 0 4px;padding:4px 7px;border-radius:8px;border-left-width:2px;gap:1px}
+.quote .qa{font-size:9.5px}
+.quote .qt{font-size:10px}
+.rxbar{gap:4px;margin-top:0}
+.rx{height:22px;padding:0 7px;border-radius:11px;font-size:10.5px;gap:3px}
+.rx .e{font-size:11.5px}
+.rx .n{font-size:10px}
+.readmark{min-height:16px;margin:2px 0}
+.readmark .tx{font-size:9.5px;padding:3px 8px}
+.mcard{padding:9px 11px;border-radius:13px}
+.mcard .mt{font-size:11px}
+.mcard .mb{font-size:12.5px;line-height:1.45;margin-top:4px}
+.bridge{padding:9px 11px;border-radius:13px}
+.msg .swip{top:6px;width:22px;height:22px;font-size:11px}
+.msg .midx{top:5px;width:22px;height:22px;font-size:11px}
+.msg.me .linerow .bubble{max-width:100%}
+
+/* --- ④ 입력줄·@호출 칩 슬림(필요할 때만) --- */
+.composer{padding:6px 10px calc(6px + max(0px, var(--safe-b) - 20px))}
+.mentionbar{display:none;gap:6px;padding:0 2px 6px}
+.mentionbar.on{display:flex}
+.mentionbar .mtag{padding:6px 10px;font-size:11.5px}
+.inputrow{gap:6px}
+.inputbox{border-radius:19px;padding:2px 6px 2px 12px}
+.inputbox textarea,.inputbox textarea:focus{min-height:34px;max-height:96px;padding:6px 0;font-size:16px;line-height:1.35}
+.iconbtn{width:30px;height:30px;border-radius:9px;font-size:15px}
+.iconbtn.at{font-size:17px;font-weight:900;color:#C6C8CE;line-height:1}
+.iconbtn.at.on{background:rgba(254,229,0,.16);color:#FEE500}
+.send{width:38px;height:38px}
+.send svg{width:18px;height:18px}
+.attach{width:38px;height:38px;font-size:17px}
+.replybar{margin:0 2px 6px;padding:6px 8px;border-radius:10px}
+
+/* --- ⑤ 하단 탭바 슬림 --- */
+.tabbar{padding:3px 6px calc(3px + var(--safe-b))}
+.tab{gap:1px;padding:2px 2px;border-radius:10px;font-size:10.5px}
+.tab span{line-height:1.15}
+.tab svg{width:19px;height:19px}
+
+/* --- ⑥ 띄워진 버튼 위치 --- */
+.downbtn{bottom:78px}
+#toast{bottom:calc(128px + var(--safe-b) + var(--kb,0px))}
+
+/* --- ⑦ 글자 크기 옵션을 새 기본값에 맞춤(보통 13.2 · 크게 14.4 · 아주 크게 16) --- */
+html.v14-fs1 body{font-size:15.5px}
+html.v14-fs1 .bubble{font-size:14.4px;line-height:1.45}
+html.v14-fs2 body{font-size:16.5px}
+html.v14-fs2 .bubble{font-size:16px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1438,7 +1555,7 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.3.0 — 통합 상황판 배너 펼침 · 드래그 답장 대상
      v1.3.7 — 카톡식 읽음 구분선: 이번 세션의 기준점(markAfter) · 스크롤 예약(markFresh)
        markReady = 이번 세션의 읽음 지점을 아직 잡기 전에는 읽음으로 옮기지 않는다 */
-  sbOpen: false, reply: null, dirDelArm: null,
+  sbOpen: false, reply: null, dirDelArm: null, mbOpen: false,
   /* v1.4.1 — 상황판(지시) 폴더 접기/펴기 · 상황판 하위 보기(board|daily) · 일일 체크 삭제 확인 */
   boardView: 'board', dirFolders: { open: true, done: false }, dailyDelArm: null,
   markAfter: 0, markFirst: 0, markFresh: false, markReady: false };
@@ -2312,10 +2429,8 @@ function chatHtml() {
   const msgs = roomMsgs(room.id);
   const rmsgs = relayMsgsFor(room.id);
   const relayOn = relayReady();
-  let out = situationBannerHtml() + v14ChatStripHtml() + '<div class="relaybar">' + relayStatusChip() +
-    '<button class="btn sm ghost" data-act="add-open" style="padding:4px 9px;font-size:11.5px;margin-left:auto">＋ AI 추가</button>' +
-    '<button class="btn sm ghost" data-act="relay-pull" style="padding:4px 9px;font-size:11.5px">↻</button></div>';
-  out += '<div class="msgs" id="msgs">';
+  /* v1.4.3 — 채팅 상단은 1줄 요약 하나만(상황·일일 체크·동기화·AI 추가는 펼쳤을 때) */
+  let out = situationBannerHtml() + v14ChatStripHtml() + '<div class="msgs" id="msgs">';
   if (!msgs.length && !rmsgs.length) {
     out += '<div class="empty"><b>' + (relayReady() ? '아직 대화가 없습니다' : '서버에 연결되지 않았습니다') + '</b>' +
       (relayReady()
@@ -2399,7 +2514,8 @@ function autosizeTa() {
   const ta = $('#ta');
   if (!ta) return;
   ta.style.height = 'auto';
-  ta.style.height = Math.min(120, Math.max(42, ta.scrollHeight)) + 'px';
+  /* v1.4.3 — 입력칸 기본 높이를 카톡처럼 낮준다(42→34px) */
+  ta.style.height = Math.min(96, Math.max(34, ta.scrollHeight)) + 'px';
   syncComposerLayout();
 }
 function mentionHtml() {
@@ -2428,14 +2544,23 @@ function syncReplyBar() {
 }
 function composerHtml() {
   const staff = state.staff;
+  /* v1.4.3 — @호출 칩은 기본으로 점어 두고(@ 버튼·입력중 @ 로 열림) 입력줄을 카톡처럼 슬림하게 */
   return '<div class="composer">' +
     '<div id="replySlot">' + replyBarHtml() + '</div>' +
-    '<div class="mentionbar">' + mentionHtml() + '</div>' +
-    '<div class="inputrow"><button class="attach" data-act="attach" title="사진·파일 보내기">📎</button><div class="inputbox">' +
+    '<div class="mentionbar' + (ui.mbOpen ? ' on' : '') + '" id="mentionBar">' + mentionHtml() + '</div>' +
+    '<div class="inputrow"><button class="iconbtn at' + (ui.mbOpen ? ' on' : '') + '" data-act="mb-toggle" title="@직책 호출">@</button>' +
+    '<button class="attach" data-act="attach" title="사진·파일 보내기">📎</button><div class="inputbox">' +
     '<textarea id="ta" rows="1" enterkeyhint="enter" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
     (staff.length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요') + '">' + esc(ui.draft || '') + '</textarea>' +
     '</div>' +
     '<button class="send" data-act="send" title="전송"><svg viewBox="0 0 24 24"><path d="M12 19.5V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>';
+}
+/* v1.4.3 — @호출 칩 열기/닫기(입력줄은 다시 만들지 않는다) */
+function syncMentionBar() {
+  const mb = document.querySelector('#composerHost .mentionbar');
+  if (mb) { mb.innerHTML = mentionHtml(); mb.classList.toggle('on', !!ui.mbOpen); }
+  const at = document.querySelector('#composerHost .iconbtn.at');
+  if (at) at.classList.toggle('on', !!ui.mbOpen);
 }
 function renderComposer(clear) {
   const host = $('#composerHost');
@@ -2446,7 +2571,13 @@ function renderComposer(clear) {
     c = host.querySelector('.composer');
     const ta = $('#ta');
     if (ta) {
-      ta.addEventListener('input', () => { ui.draft = ta.value; autosizeTa(); });
+      ta.addEventListener('input', () => {
+        ui.draft = ta.value; autosizeTa();
+        /* v1.4.3 — 입력 끝이 @ 면 호출 칩을 저절로 연다(필요할 때만 보이는 카톡식) */
+        const v = String(ta.value || '');
+        const want = /@[^\s]*$/.test(v) || /^\s*@\s*$/.test(v);
+        if (want !== !!ui.mbOpen) { ui.mbOpen = want; try { syncMentionBar(); } catch (e) { } }
+      });
       /* v1.3.0 — Enter 는 줄바꿈만. 보내기는 오직 전송 버튼(#221). */
       ta.addEventListener('keydown', e => {
         if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
@@ -2459,8 +2590,7 @@ function renderComposer(clear) {
   } else {
     /* 입력 중에는 입력칸을 다시 만들지 않는다 — 포커스·커서·키보드가 유지되어 글이 계속 보인다 */
     syncReplyBar();
-    const mb = c.querySelector('.mentionbar');
-    if (mb) mb.innerHTML = mentionHtml();
+    syncMentionBar();
     const ta = $('#ta');
     if (ta && ta.value !== (ui.draft || '')) ta.value = ui.draft || '';
     if (ta) ta.placeholder = (state.staff || []).length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요';
@@ -2474,6 +2604,9 @@ function appendMention(who) {
   ta.focus();
   autosizeTa();
   ui.draft = ta.value;
+  /* v1.4.3 — 호출 칩을 하나 골랐으면 칩 줄은 다시 점는다 */
+  ui.mbOpen = false;
+  try { syncMentionBar(); } catch (e) { }
 }
 function doSend() {
   const ta = $('#ta'); if (!ta) return;
@@ -2486,6 +2619,9 @@ function doSend() {
 function commitSend(text) {
   ui.draft = '';
   const ta = $('#ta'); if (ta) { ta.value = ''; ta.style.height = 'auto'; }
+  /* v1.4.3 — 보내면 @호출 칩 줄은 점는다 */
+  ui.mbOpen = false;
+  try { syncMentionBar(); autosizeTa(); } catch (e) { }
   sendText(text);
 }
 function sendText(text) {
@@ -3648,6 +3784,14 @@ function onAct(e) {
       break;
     }
     /* v1.3.3 — 📎 사진·파일 첨부 */
+    /* v1.4.3 — @호출 칩 줄 열기/닫기(기본은 점혀 있음) */
+    case 'mb-toggle': {
+      ui.mbOpen = !ui.mbOpen;
+      try { syncMentionBar(); } catch (e) { }
+      const ta = document.querySelector('#composerHost .inputbox textarea');
+      if (ta && ui.mbOpen) { try { ta.focus(); } catch (e) { } }
+      break;
+    }
     case 'attach': openAttachSheet(); break;
     case 'att-pick': {
       const kind = el.getAttribute('data-kind') || 'file';
@@ -5015,36 +5159,46 @@ function situationLine() {
   return '지시 ' + open + '건 진행 · ' + w + '/' + n + '명 작업중' + (at ? ' · ' + fmtTime(at) + ' 동기화' : '');
 }
 
-/* ---------- 채팅 상단 접이식 배너 ---------- */
+/* ---------- 채팅 상단 1줄 요약(상황판 + 일일 체크) ----------
+   v1.4.3 — 지휘관 지시: "화면 상단으로 가리는 공간이 너무 많다 · 필요시에만 보인다".
+   예전의 「상황판 배너 + 오늘 일일 체크 줄」 두 줄을 한 줄(약 24px)로 합치고,
+   점혀 있을 때는 숫자만, 탭하면 지시 목록·일일 체크·동기화·AI 추가를 펼친다. */
 function situationBannerHtml() {
-  const ds = dirsOf(), open = ds.filter(d => d.status !== 'done');
+  const ds = dirsOf();
   const p = ds.filter(d => d.status === 'pending').length;
   const i = ds.filter(d => d.status === 'in_progress').length;
   const w = activeTaskCount(), n = (state.staff || []).length;
   const at = relay().lastAt || situationData().at || 0;
   const dup = staffDutyConflicts();
-  const rows = open.slice(0, 3).map(d =>
-    '<div class="sbb-row"><span class="st ' + dirStatusClass(d.status) + '">' + dirStatusLabel(d.status) + '</span>' +
-    '<span class="tx">' + (dirIsAll(d) ? '📢 ' : '') + esc(d.title || '') + '</span>' +
-    '<span class="wh">' + esc(dirWho(d) || '담당 없음') + '</span></div>').join('');
+  const daily = (typeof dailySummary === 'function') ? dailySummary() : {};
+  const dt = Number(daily.tasks || 0), dd = Number(daily.done || 0), dp = Number(daily.percent || 0);
+  const rows = ds.filter(d => d.status !== 'done').slice(0, 3).map(d =>
+    '<div class="sl-row"><span class="st ' + dirStatusClass(d.status) + '">' + dirStatusLabel(d.status) + '</span>' +
+    '<span class="sl-tx">' + (dirIsAll(d) ? '📢 ' : '') + esc(d.title || '') + '</span>' +
+    '<span class="sl-wh">' + esc(dirWho(d) || '담당 없음') + '</span></div>').join('');
   const dupRows = dup.slice(0, 3).map(c =>
-    '<div class="sbb-row"><span class="st" style="background:rgba(248,113,113,.18);color:#FCA5A5">중복</span>' +
-    '<span class="tx" style="color:#F3C9C9">' + esc(c.label) + '</span>' +
-    '<span class="wh">' + esc(c.who) + '</span></div>').join('');
-  return '<div class="sbwrap"><div class="sbb' + (ui.sbOpen ? ' open' : '') + '" id="sbBanner">' +
-    '<button class="sbb-h" data-act="sb-toggle" title="상황판 접기/펼치기">' +
-    '<span class="sbb-t">📋 상황판</span>' +
-    '<span class="sbb-c"><span class="c w">대기 ' + p + '</span><span class="c k">진행 ' + i + '</span><span class="c g">작업 ' + w + '/' + n + '</span>' +
-    (dup.length ? '<span class="c x">⚠️ 중복 ' + dup.length + '</span>' : '') + '</span>' +
-    '<span class="sbb-ar">' + (ui.sbOpen ? '▴' : '▾') + '</span></button>' +
-    (ui.sbOpen
-      ? '<div class="sbb-b">' + (rows || '<div class="sbb-row"><span class="tx" style="color:#8A8B92">내려진 지시가 없습니다 — ＋ 로 지시를 내리세요</span></div>') +
-      (dup.length ? dupRows : '') +
-      '<div class="sbb-f"><span class="sync">' + (at ? '동기화 ' + fmtTime(at) : '동기화 전') + ' · 부대원 ' + n + '명' +
-      (dup.length ? ' · ⚠️ 임무 중복 ' + dup.length + '건' : '') + '</span>' +
-      '<button class="btn sm" data-act="tab" data-tab="board" style="padding:5px 10px;font-size:11px">상황판 열기</button></div></div>'
-      : '') +
-    '</div>' + (typeof dailyChatStripHtml === 'function' ? dailyChatStripHtml() : '') + '</div>';
+    '<div class="sl-row"><span class="st" style="background:rgba(248,113,113,.18);color:#FCA5A5">중복</span>' +
+    '<span class="sl-tx" style="color:#F3C9C9">' + esc(c.label) + '</span>' +
+    '<span class="sl-wh">' + esc(c.who) + '</span></div>').join('');
+  /* v1.4.3 — 열었을 때만: 지시 목록 · ✅ 일일 체크 · ↻ 동기화 · ＋ AI 추가 */
+  const body = ui.sbOpen
+    ? '<div class="sl-body">' +
+      (rows || '<div class="sl-row"><span class="sl-tx" style="color:#8A8B92">내려진 지시가 없습니다 — AI 추가·화면 메뉴의 ＋로 지시를 내리세요</span></div>') +
+      dupRows +
+      (typeof dailyChatStripHtml === 'function' ? dailyChatStripHtml() : '') +
+      '<div class="sl-acts"><span class="sl-sync">' + (at ? '동기화 ' + fmtTime(at) : '동기화 전') + ' · 부대원 ' + n + '명' +
+      (dup.length ? ' · ⚠️ 중복 ' + dup.length + '건' : '') + '</span>' +
+      '<button class="btn sm ghost" data-act="relay-pull" style="padding:4px 8px;font-size:10.5px">↻ 동기화</button>' +
+      '<button class="btn sm ghost" data-act="add-open" style="padding:4px 8px;font-size:10.5px">＋ AI 추가</button></div></div>'
+    : '';
+  return '<div class="statline' + (ui.sbOpen ? ' open' : '') + '" id="statLine">' +
+    '<button class="sl-main" data-act="sb-toggle" title="상황·일일 체크 펼치기/점기">' +
+    (i ? '<span class="sli go">진행 <b>' + i + '</b></span>' : '') +
+    (p ? '<span class="sli pl">대기 <b>' + p + '</b></span>' : '') +
+    '<span class="sli ok">작업 <b>' + w + '</b>/' + n + '</span>' +
+    (dup.length ? '<span class="sli bad">⚠ <b>' + dup.length + '</b></span>' : '') +
+    (dt ? '<span class="sli dl">✅ <b>' + dd + '</b>/' + dt + ' · ' + dp + '%</span>' : '') +
+    '<span class="sl-ar">' + (ui.sbOpen ? '▴' : '▾') + '</span></button>' + body + '</div>';
 }
 
 /* ---------- 지시 카드 ---------- */
@@ -6463,6 +6617,9 @@ function dailyTaskRowHtml(m, t) {
       (!done ? '<button class="dmini go" data-act="daily-done" data-id="' + esc(t.id) + '" title="전체 완료로 표시">완료</button>' : '');
   }
   const meta = [];
+  const src = String(t.source || '');
+  /* v1.4.3 — 지휘관 지시로 자동으로 들어온 항목(한 문장)은 📣 지시 로 표시한다 */
+  if (src.indexOf('order:') === 0 || src.indexOf('directive:') === 0) meta.push('📣 지시');
   if (target > 1) meta.push('목표 ' + target + unit + (count && !done ? ' · 지금 ' + count + unit : ''));
   else meta.push('하루 1' + unit);
   if (t.checkedAt) meta.push(fmtTime(t.checkedAt) + (t.checkedByLabel ? ' ' + t.checkedByLabel : '') + ' 체크');
@@ -6593,7 +6750,8 @@ function openDailyManageSheet(memberId) {
   const rows = tasks.length ? tasks.map(t =>
     '<div class="dmg-row" data-task="' + esc(t.id) + '">' +
     '<div class="dmg-tx"><div class="dmg-t">' + esc(t.title || '') + '</div>' +
-    '<div class="dmg-s">목표 ' + Number(t.target || 1) + esc(t.unit || '회') + (t.source === 'auto' ? ' · 자동' : ' · 직접 추가') +
+    '<div class="dmg-s">목표 ' + Number(t.target || 1) + esc(t.unit || '회') +
+    ' · ' + (t.source === 'auto' ? '자동' : ((String(t.source || '').indexOf('order:') === 0 || String(t.source || '').indexOf('directive:') === 0) ? '지시 자동' : '직접 추가')) +
     (t.done ? ' · 오늘 완료' : (t.count ? ' · 오늘 ' + t.count + '/' + t.target : '')) + '</div></div>' +
     '<button class="dmini" data-act="daily-task-edit" data-id="' + esc(t.id) + '" title="수정">✏️</button>' +
     '<button class="dmini" data-act="daily-task-del" data-id="' + esc(t.id) + '" title="삭제" style="color:#F7A3A3">🗑</button></div>').join('')
