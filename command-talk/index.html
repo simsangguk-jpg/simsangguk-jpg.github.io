@@ -1206,6 +1206,17 @@ html.v14-fs2 #topbar .tb-title{font-size:17.5px}
 #noticeHost:empty{display:none}
 #composerHost{order:2;flex:0 0 auto}
 .tabbar{order:3;flex:0 0 auto}
+/* ---------- v1.4.8 · 부드러운 채팅(60fps) 최적화 ----------
+   지휘관 지시 — "채팅창이 살짝 버벅버벅 거리고 복사 같은 것도 버벅거리고 전체적으로 끊긴다 · 부드럽게 해줘".
+   ① 말풍선·목록에 contain: layout style — 말풍선 하나를 고쳐도 다른 말풍선 배치를 다시 계산하지 않는다
+      (paint 를 넣지 않는다 — 강조 테두리·그림자가 잘릴 수 있다)
+   ② 말풍선마다 들어가는 아바타(도형)에 걸린 무거운 box-shadow 두 겹 → 인셋 하이라이트 한 겹만
+   ③ 안드로이드 WebView 에서 프레임을 깎는 backdrop-filter/blur 는 쓰지 않는다(0건)
+   ④ 스크롤 영역은 관성 스크롤 + 바운스 차단 그대로  */
+.msgs{contain:layout style}
+.msg{contain:layout style}
+.pf .ava{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+#main{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -1841,7 +1852,7 @@ const Sheet = {
     if (opt.onMount) opt.onMount(root);
     return root;
   },
-  close() { const r = $('#sheetRoot'); r.classList.remove('on'); r.innerHTML = ''; }
+  close() { const r = $('#sheetRoot'); if (!r || (!r.classList.contains('on') && !r.firstChild)) return; r.classList.remove('on'); r.innerHTML = ''; }
 };
 function askText(title, label, value, cb, placeholder) {
   Sheet.open({
@@ -2185,9 +2196,9 @@ function lockNow(reason) {
   ui.pwMem = '';
   CryptoBox.forget();
   ui.locked = true; ui.gate = 'unlock';
-  $('#main').innerHTML = '';
-  $('#topbar').innerHTML = '';
-  $('#tabbar').innerHTML = '';
+  $('#main').innerHTML = ''; try { $('#main')._leadHtml = ''; } catch (e) { }
+  $('#topbar').innerHTML = ''; try { $('#topbar')._h = ''; } catch (e) { }
+  $('#tabbar').innerHTML = ''; try { $('#tabbar')._tab = ''; } catch (e) { }
   $('#composerHost').innerHTML = '';
   Sheet.close();
   /* v1.2.1 — '자동 잠금'은 화면만 가린다. 자동 로그인이 켜져 있으면 비밀번호 화면을 띄우지 않고,
@@ -2279,7 +2290,10 @@ function render() {
   if (ui.lastTab !== ui.tab) { main.scrollTop = 0; ui.lastTab = ui.tab; }
   main.style.paddingBottom = '';
   if (ui.tab === 'chat') {
-    main.innerHTML = chatHtml(); renderComposer();
+    main.innerHTML = chatHtml();
+    /* v1.4.8 — 다음 최소 패치가 비교할 수 있게 노드마다 키·지문을 찍는다 */
+    try { stampChatDom(main); } catch (e) { }
+    renderComposer();
     if (ui.markFresh) {
       /* v1.3.7 — 새로 켰을 때 맨 아래로 박지 않고 '여기까지 읽으셨습니다' 자리로 내려 준다 */
       ui.markFresh = false;
@@ -2306,6 +2320,7 @@ function render() {
 function renderTop() {
   const room = currentRoom();
   const t = $('#topbar');
+  if (!t || !room) return;
   const n = state.staff.length;
   /* v1.3.1 — 상태를 숨기지 않는다: 연결됨 / 확인 중 / 오류(↻ 다시 시도) */
   const rr = relayReady() ? relay() : null;
@@ -2313,36 +2328,37 @@ function renderTop() {
   const cnt = '<span class="cnt">' + n + '</span>';
   const lock = '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
+  let html = '', oneLine = false;
   if (ui.tab === 'chat') {
     const ap = (function () { try { return v14State().approvalsPending || 0; } catch (e) { return 0; } })();
     /* v1.4.4 — 지휘관 지시: 「지휘본부 13」 아래 서브텍스트를 없애고 숫자 옆 한 줄에 「· 심톡 · 서버 연결」로 합친다 */
-    t.classList.add('one-line');
-    t.innerHTML = '<div class="tb-main"><div class="tb-title"><span class="rm">' + esc(room.name) + '</span>' + cnt +
+    oneLine = true;
+    html = '<div class="tb-main"><div class="tb-title"><span class="rm">' + esc(room.name) + '</span>' + cnt +
       '<span class="tb-meta">· 심톡 · ' + esc(relayShortStatus(rr)) + '</span></div></div>' +
       '<button class="tb-btn tbbtn" data-act="v14-drawer" title="방 메뉴(서랍)">☰' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
       gear + lock;
   } else if (ui.tab === 'board') {
-    t.classList.remove('one-line');
     if (ui.boardView === 'daily') {
-      const ds = (typeof dailySummary === 'function') ? dailySummary() : {};
-      t.innerHTML = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
+      const ds = (typeof dailySummary === 'function') ? (dailySummary() || {}) : {};
+      html = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
         '<div class="tb-sub">' + esc('오늘 ' + (ds.done || 0) + '/' + (ds.tasks || 0) + ' 완료 · ' + (ds.percent || 0) + '%' + (ds.lastCheckAt ? ' · 마지막 ' + fmtTime(ds.lastCheckAt) : '')) + '</div></div>' +
         '<button class="tb-btn" data-act="daily-task-new" title="일일 임무 추가">' + ICON.plus + '</button>' + gear + lock;
     } else {
-      t.innerHTML = '<div class="tb-main"><div class="tb-title">상황판' + cnt + '</div>' +
+      html = '<div class="tb-main"><div class="tb-title">상황판' + cnt + '</div>' +
         '<div class="tb-sub">' + esc(situationLine()) + '</div></div>' +
         '<button class="tb-btn" data-act="dir-new" title="지시 추가">' + ICON.plus + '</button>' + gear + lock;
     }
   } else if (ui.tab === 'settings') {
-    t.classList.remove('one-line');
-    t.innerHTML = '<div class="tb-main"><div class="tb-title">설정</div>' +
+    html = '<div class="tb-main"><div class="tb-title">설정</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' + lock;
   } else {
-    t.classList.remove('one-line');
-    t.innerHTML = '<div class="tb-main"><div class="tb-title">조직도' + cnt + '</div>' +
+    html = '<div class="tb-main"><div class="tb-title">조직도' + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
       '<button class="tb-btn" data-act="add-open" title="AI 추가">' + ICON.plus + '</button>' + gear + lock;
   }
+  /* v1.4.8 — 헤더 내용이 그대로면 DOM 을 다시 만들지 않는다(폴링 패치 때 깜빡임·재배치 방지) */
+  t.classList.toggle('one-line', oneLine);
+  if (t._h !== html) { t._h = html; t.innerHTML = html; }
 }
 /* v1.4.4 — 1줄 헤더용 짧은 연결 상태(서버 연결 · 확인 중 · 오류 · 미연결) */
 function relayShortStatus(rr) {
@@ -2353,7 +2369,12 @@ function relayShortStatus(rr) {
   return '서버 확인 중…';
 }
 function renderTabs() {
-  $('#tabbar').innerHTML = TABS.map(t =>
+  const tb = $('#tabbar');
+  if (!tb) return;
+  /* v1.4.8 — 탭이 바뀐 때만 다시 그린다 */
+  if (tb._tab === ui.tab) return;
+  tb._tab = ui.tab;
+  tb.innerHTML = TABS.map(t =>
     '<button class="tab' + (ui.tab === t.id ? ' on' : '') + '" data-act="tab" data-tab="' + t.id + '">' +
     '<svg viewBox="0 0 24 24">' + t.icon + '</svg><span>' + t.label + '</span></button>').join('');
 }
@@ -2497,11 +2518,21 @@ function fitPfNames(scope) {
   const root = scope || document;
   if (!root.querySelectorAll) return;
   const els = root.querySelectorAll('.pf .ava .nm');
+  if (!els.length) return;
+  /* v1.4.8 — 도형(아바타)마다 '쓰고→읽고→쓰기' 를 반복하면 그 수만큼 강제 재배치가 일어난다.
+     한꺼번에 지우고(쓰기) → 한 번에 읽고(읽기) → 한꺼번에 적용(쓰기) 해 강제 재배치를 1회로 줄인다. */
+  const pairs = [];
   for (let i = 0; i < els.length; i++) {
     const el = els[i];
     const box = el.parentElement;
-    if (!box || !box.clientWidth || !el.firstChild) continue;
-    el.style.transform = '';
+    if (!box || !el.firstChild) continue;
+    pairs.push([el, box]);
+  }
+  for (let i = 0; i < pairs.length; i++) pairs[i][0].style.transform = '';
+  const todo = [];
+  for (let i = 0; i < pairs.length; i++) {
+    const el = pairs[i][0], box = pairs[i][1];
+    if (!box.clientWidth) continue;
     const rg = document.createRange();
     rg.selectNodeContents(el);
     const w = rg.getBoundingClientRect().width;
@@ -2509,8 +2540,9 @@ function fitPfNames(scope) {
     const avail = Math.max(8, box.clientWidth - 4);
     const k = Math.min(1, avail / w);
     const shift = Math.max(0, (box.clientWidth - w * k) / 2);
-    el.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scaleX(' + k.toFixed(3) + ')';
+    todo.push([el, 'translateX(' + shift.toFixed(2) + 'px) scaleX(' + k.toFixed(3) + ')']);
   }
+  for (let i = 0; i < todo.length; i++) todo[i][0].style.transform = todo[i][1];
 }
 /* 말풍선 왼쪽 프로필: 그림 + AI 이름 (withName=false 면 그림만 — 조직도·상황판 카드) */
 function avaHtml(kind, role, name, withName) {
@@ -2581,15 +2613,23 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     reactionBarHtml(m) +
     '</div></div>';
 }
-function chatHtml() {
+/* v1.4.8 — 채팅 상단 요약(상황 1줄 + 결재·분장 띠). 이 부분이 바뀌었을 때만 이 부분만 다시 그린다 */
+function chatLeadHtml() { return situationBannerHtml() + v14ChatStripHtml(); }
+/* v1.4.8 — 채팅 목록을 '키 + 지문 + HTML' 조각의 배열로 만든다(전체 innerHTML 대신 바뀐 말풍선만 패치하기 위해).
+   key  = 말풍선마다 고유한 이름(날짜 구분선·읽음 구분선 포함)
+   sig  = 그 말풍선을 다시 그려야 하는지 판단하는 지문(본문·수정시각·반응·안읽음·답장·첨부·묶음 여부) */
+let chatBuilt = null;
+function chatEntries() {
   const room = currentRoom();
   const msgs = roomMsgs(room.id);
   const rmsgs = relayMsgsFor(room.id);
   const relayOn = relayReady();
   /* v1.4.3 — 채팅 상단은 1줄 요약 하나만(상황·일일 체크·동기화·AI 추가는 펼쳤을 때) */
-  let out = situationBannerHtml() + v14ChatStripHtml() + '<div class="msgs" id="msgs">';
-  if (!msgs.length && !rmsgs.length) {
-    out += '<div class="empty"><b>' + (relayReady() ? '아직 대화가 없습니다' : '서버에 연결되지 않았습니다') + '</b>' +
+  const lead = chatLeadHtml();
+  const empty = !msgs.length && !rmsgs.length;
+  let emptyHtml = '';
+  if (empty) {
+    emptyHtml = '<div class="empty"><b>' + (relayReady() ? '아직 대화가 없습니다' : '서버에 연결되지 않았습니다') + '</b>' +
       (relayReady()
         ? '<span>＋ AI 추가로 부대원을 부르고, 아래에서 <span class="kbd">@직책</span>으로 호명하면 그 AI가 바로 답합니다.</span>'
         : '<span>이 앱은 APK에서 지휘 서버에 자동 연결됩니다. 공개 웹에서는 대화가 저장되지 않습니다.</span>') + '</div>';
@@ -2600,40 +2640,185 @@ function chatHtml() {
   const sentTexts = {};
   rmsgs.forEach(m => { if (isMine(m)) sentTexts[String(m.text || '').trim()] = 1; });
   msgs.forEach(m => {
-    if (m.type === 'sys') { items.push({ ts: m.ts, who: 'sys', html: '<div class="sysmsg">' + esc(m.text) + '</div>' }); return; }
+    if (m.type === 'sys') {
+      items.push({ ts: m.ts, who: 'sys', key: 's:' + String(m.id), html: '<div class="sysmsg">' + esc(m.text) + '</div>', sig: () => 'sys|' + String(m.text || '') });
+      return;
+    }
     if (m.from !== 'me') return;
     if (!relayOn || (m.temp && sentTexts[String(m.text || '').trim()])) return;
-    items.push({ ts: m.ts, who: 'me', render: () => meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp, m) });
+    items.push({
+      ts: m.ts, who: 'me', key: 'l:' + String(m.id),
+      render: () => meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp, m),
+      sig: () => JSON.stringify(['l', m.id, m.text, m.ts, m.unreadCount || 0, !!m.temp, m.editedAt || 0, m.replyTo || null, m.file || null])
+    });
   });
-  rmsgs.forEach(rm => items.push({
-    ts: rm.at,
-    rm: rm,
-    who: isMine(rm) ? 'me' : ('r:' + String(rm.memberId == null ? '' : rm.memberId)),
-    render: first => relayMsgHtml(rm, first)
-  }));
+  rmsgs.forEach(rm => {
+    const st = staffByRelayId(rm.memberId);
+    items.push({
+      ts: rm.at,
+      rm: rm,
+      key: 'r:' + String(rm.id),
+      who: isMine(rm) ? 'me' : ('r:' + String(rm.memberId == null ? '' : rm.memberId)),
+      render: first => relayMsgHtml(rm, first),
+      sig: first => JSON.stringify(['r', rm.id, rm.text, rm.at, rm.editedAt || 0, rm.unreadCount || 0, rm.reactions || null,
+        rm.replyTo ? [rm.replyTo.id, rm.replyTo.author, rm.replyTo.preview] : null, rm.file || null,
+        rm.role || '', rm.author || '', rm.kind || '', rm.memberId || '', isMine(rm) ? 1 : 0,
+        st ? st.kind : '', first ? 1 : 0])
+    });
+  });
   items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
   let prev = null;
   /* v1.3.7 — 세션 스냅샷(ui.markAfter) 이후 처음 나오는 '남의 글' 앞에 구분선을 그린다 */
   const markAfter = (ui.markAfter > 0) ? ui.markAfter : 0;
   let markDone = !markAfter;
+  const out = [];
   items.forEach(it => {
     const dk = dayKey(it.ts);
     const newDay = dk !== lastDay;
-    if (newDay) { out += '<div class="daysep">' + dayLabel(it.ts) + '</div>'; lastDay = dk; }
+    if (newDay) {
+      out.push({ key: 'day:' + dk, sig: dk, html: '<div class="daysep">' + dayLabel(it.ts) + '</div>' });
+      lastDay = dk;
+    }
     /* v1.3.7 — 카톡처럼 '마지막으로 읽은 글'과 '첫 안 읽은 글' 사이에 「여기까지 읽으셨습니다」 */
     if (!markDone && it.rm && !isMine(it.rm) && (Number(it.rm.id) || 0) > markAfter) {
-      out += readMarkHtml();
+      out.push({ key: 'mark', sig: 'mark:' + markAfter, html: readMarkHtml() });
       markDone = true;
     }
     /* v1.3.1 — 카톡식 묶음: 같은 AI 가 1분 안에 이어 말하면(사이에 다른 말 없음) 첫 줄만 프로필·이름 */
     const first = newDay || !prev || prev.who !== it.who || (it.ts || 0) - (prev.ts || 0) > 60000;
-    out += it.html || it.render(first);
+    out.push({ key: it.key, sig: it.sig(first), html: it.html || it.render(first) });
     prev = it;
   });
-  out += '</div>';
+  return { lead: lead, empty: empty, emptyHtml: emptyHtml, items: out };
+}
+function chatHtml() {
+  const c = chatEntries();
+  chatBuilt = c;
+  let out = c.lead + '<div class="msgs" id="msgs">';
+  if (c.empty) out += c.emptyHtml;
+  else c.items.forEach(it => { out += it.html; });
   /* v1.3.7 — 위로 올려 읽는 중이면 입력줄 바로 위에 '최신으로(↓)' 하나 */
-  out += downBtnHtml();
+  out += '</div>' + downBtnHtml();
   return out;
+}
+/* v1.4.8 — 전체 innerHTML 로 그린 뒤, 각 노드에 키·지문을 찍어 둔다(다음 패치의 비교 기준) */
+function stampChatDom(main) {
+  if (!main) return;
+  main._leadHtml = (chatBuilt && chatBuilt.lead) || chatLeadHtml();
+  const msgs = main.querySelector('#msgs');
+  if (!msgs || !chatBuilt || chatBuilt.empty) return;
+  const nodes = msgs.children;
+  const items = chatBuilt.items;
+  if (nodes.length !== items.length) return;
+  for (let i = 0; i < items.length; i++) {
+    nodes[i].setAttribute('data-ck', items[i].key);
+    nodes[i].setAttribute('data-csig', items[i].sig);
+  }
+}
+/* v1.4.8 — 채팅 화면 최소 DOM 패치.
+   지휘관 지시 — "채팅창이 살짝 버벅버벅 거리고 복사 같은 것도 버벅거리고 전체적으로 끊긴다 · 부드럽게 해줘".
+   · 달라진 것이 없으면 아무것도 건드리지 않는다(0 DOM 변경).
+   · 새 말풍선은 추가된 노드(날짜·읽음 구분선 포함)만 맨 뒤에 붙인다.
+   · 반응·수정·삭제로 내용이 바뀐 말풍선은 그 말풍선 노드 하나만 바꿔 끼운다.
+   · 상단 1줄 요약이 바뀌었을 때만 그 부분만 바꾼다 — #msgs·입력줄·스크롤은 그대로 둔다.
+   성공하면 true(패치 완료), 구조가 예상과 다르면 false(호출한 쪽이 전체 render 로 넘어간다). */
+function patchChat(opt) {
+  opt = opt || {};
+  if (ui.locked || !state || ui.tab !== 'chat') return false;
+  const main = $('#main');
+  if (!main || !main.querySelector) return false;
+  const msgs = main.querySelector('#msgs');
+  if (!msgs) return false;
+  const c = chatEntries();
+  if (c.empty) return false;                 /* 빈 화면에서 첫 대화 — 전체 그리기로 */
+  let dialed = 0;
+  /* 1) 상단 요약(statline·strip)이 바뀌었으면 그 부분만 */
+  try {
+    if (main._leadHtml !== c.lead) {
+      const tpl = document.createElement('template');
+      tpl.innerHTML = c.lead;
+      const wantLead = Array.prototype.slice.call(tpl.content.children);
+      const curLead = [];
+      for (let n = main.firstElementChild; n && n.id !== 'msgs'; n = n.nextElementSibling) curLead.push(n);
+      for (let i = 0; i < wantLead.length; i++) main.insertBefore(wantLead[i], msgs);
+      for (let m = 0; m < curLead.length; m++) main.removeChild(curLead[m]);
+      main._leadHtml = c.lead;
+      dialed++;
+    }
+  } catch (e) { }
+  /* 2) 말풍선 목록 최소 패치 */
+  const mkNode = (it) => {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = String(it.html || '').trim();
+    const n = tpl.content.firstElementChild;
+    if (!n) return null;
+    n.setAttribute('data-ck', it.key);
+    n.setAttribute('data-csig', it.sig);
+    return n;
+  };
+  const want = c.items;
+  const cur = Array.prototype.slice.call(msgs.children);
+  let j = 0, added = 0, replaced = 0, removed = 0;
+  const freshNodes = [];
+  for (let k = 0; k < want.length; k++) {
+    const it = want[k];
+    const node = cur[j];
+    if (node && node.getAttribute && node.getAttribute('data-ck') === it.key) {
+      if (node.getAttribute('data-csig') !== it.sig) {
+        const fresh = mkNode(it);
+        if (!fresh) return false;
+        msgs.replaceChild(fresh, node);
+        cur[j] = fresh; freshNodes.push(fresh); replaced++; dialed++;
+      }
+      j++; continue;
+    }
+    let found = -1;
+    for (let q = j + 1; q < cur.length; q++) {
+      if (cur[q].getAttribute && cur[q].getAttribute('data-ck') === it.key) { found = q; break; }
+    }
+    if (found > j) {
+      for (let q = j; q < found; q++) msgs.removeChild(cur[q]);
+      removed += (found - j);
+      cur.splice(j, found - j);
+      const nn = cur[j];
+      if (nn.getAttribute('data-csig') !== it.sig) {
+        const f2 = mkNode(it);
+        if (!f2) return false;
+        msgs.replaceChild(f2, nn);
+        cur[j] = f2; freshNodes.push(f2); replaced++;
+      }
+      dialed++; j++; continue;
+    }
+    const fresh = mkNode(it);
+    if (!fresh) return false;
+    msgs.insertBefore(fresh, cur[j] || null);
+    cur.splice(j, 0, fresh);
+    freshNodes.push(fresh); added++; dialed++; j++;
+  }
+  if (cur.length > j) {
+    for (let q = cur.length - 1; q >= j; q--) msgs.removeChild(cur[q]);
+    removed += (cur.length - j);
+    cur.length = j;
+    dialed++;
+  }
+  /* 3) 새로 붙은 노드만 사진 채우기·이름 맞춤(전체를 다시 훑지 않는다) */
+  if (freshNodes.length) {
+    for (let i = 0; i < freshNodes.length; i++) {
+      try { hydrateAtts(freshNodes[i]); } catch (e) { }
+      try { fitPfNames(freshNodes[i]); } catch (e) { }
+    }
+  }
+  /* 4) 열려 있던 말풍선 팝업·끌기가 노드 교체로 헛자리를 가리키지 않게 */
+  if ((replaced || removed) && MsgPop.isOpen()) { try { MsgPop.close(); } catch (e) { } }
+  if ((replaced || removed) && swipeSt && swipeSt.el && !document.body.contains(swipeSt.el)) {
+    try { clearTimeout(swipeSt.lp); } catch (e) { }
+    swipeSt = null;
+  }
+  if (dialed || opt.board || (opt.fresh && opt.fresh.length)) {
+    try { renderTop(); } catch (e) { }
+  }
+  try { updateDownBtn(); } catch (e) { }
+  return true;
 }
 /* ================= 입력줄 (키보드에 가려지지 않게) ================= */
 /* 레이아웃 화면과 보이는 화면(visualViewport)의 차이 = 키보드가 올라온 높이 */
@@ -2806,13 +2991,13 @@ function sendText(text) {
     /* 서버가 진짜 기록 — 기기에는 '전송 중' 표시만 잠깐 둔다 */
     pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, temp: true, replyTo: rep });
     ui.keepScroll = true;
-    render(); scrollBottom();
+    repaintChat(true);
     relaySendOrder(text, 'order', null, rep)
       .then(() => relayPull(true))
       /* v1.3.7 — 내가 글을 보내면 그 지점까지 읽은 것으로 옮긴다(다음에 켰을 때 그 뒤부터 구분선) */
       .then(() => { try { markSentRead(); } catch (e) { } })
       .then(() => pruneTemps(room.id))
-      .then(() => { if (ui.tab === 'chat') { ui.keepScroll = true; render(); scrollBottom(); } })
+      .then(() => { if (ui.tab === 'chat') { ui.keepScroll = true; repaintChat(true); } })
       .catch(() => { });
     save();
     return;
@@ -2820,8 +3005,20 @@ function sendText(text) {
   pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, replyTo: rep });
   addSys(room.id, '서버 미연결 — 이 기기에만 기록했습니다');
   ui.markAfter = 0; ui.markFirst = 0; ui.markFresh = false;
-  ui.keepScroll = true; render(); scrollBottom();
+  ui.keepScroll = true; repaintChat(true);
   save();
+}
+/* v1.4.8 — 채팅만 다시 맞춘다. 전체 render(innerHTML) 대신 바뀜 말풍선만 패치하고,
+   구조가 다르면(빈 화면→첫 대화 등) 예전처럼 전체 render 로 물러난다. */
+function repaintChat(keepBottom) {
+  let done = false;
+  try { done = patchChat({}); } catch (e) { done = false; }
+  if (done) { ui.keepScroll = false; if (keepBottom) scrollBottom(); return true; }
+  ui.keepScroll = true;
+  render();
+  if (keepBottom) scrollBottom();
+  ui.keepScroll = false;
+  return false;
 }
 
 /* ================= v1.3.0 · 카톡식 드래그 답장 ================= */
@@ -2978,8 +3175,12 @@ async function reactToMsg(mid, emoji, keepSheet) {
     try { MsgPop.close(); } catch (e) { }
     try { Sheet.close(); } catch (e) { }
     /* v1.3.8 — 지휘관 지시: 반응을 남겼다는 안내 메시지는 띄우지 않는다.
-       카톡처럼 말풍선 아래 칩만 조용히 바뀐다(실패·네트워크 오류 때만 아래 catch 에서 알린다). */
-    render();
+       카톡처럼 말풍선 아래 칩만 조용히 바뀐다(실패·네트워크 오류 때만 아래 catch 에서 알린다).
+       v1.4.8 — 전체를 다시 그리지 않고 바뀜 말풍선(반응 칩)만 패치한다 */
+    relay().msgDirty = false;
+    let done = false;
+    try { done = patchChat({}); } catch (e) { done = false; }
+    if (!done) render();
   } catch (e) {
     toast('반응 실패: ' + (e.message || '서버 연결을 확인해 주세요'));
   }
@@ -3071,6 +3272,8 @@ const MsgPop = {
   close() {
     const r = $('#popRoot');
     if (!r) return;
+    /* v1.4.8 — 닫혀 있을 때는 아무 일도 하지 않는다(render 마다 innerHTML='' 하던 것을 거둔다) */
+    if (!r.classList.contains('on') && !r.firstChild) return;
     r.classList.remove('on');
     r.innerHTML = '';
   }
@@ -3151,6 +3354,21 @@ function openMsgDeleteSheet(mid) {
   });
 }
 function bindSwipe() {
+  const MOVE_PX = 8;           /* v1.4.8 — 손가락이 8px 넘게 움직이면(스크롤·탭) 꾹 누르기를 취소한다 */
+  let swRaf = 0;
+  const applySwipe = () => {
+    swRaf = 0;
+    const s = swipeSt;
+    if (!s || s.dead || !s.on) return;
+    if (s.dx <= 0) { s.el.classList.remove('swp', 'ready'); s.el.style.left = ''; return; }
+    s.el.classList.add('swp');
+    s.el.classList.toggle('ready', s.dx >= SWIPE_DONE);
+    /* v1.3.5 — transform 대신 상대 위치(left)로 민다. transform 은 안드로이드 WebView 에서
+       합성 레이어를 만들며, 손가락을 잠깐 멈추면 말풍선 글자가 1자 폭으로 다시 그려지는
+       현상이 실화면 캡처에서 확인됐다. left 오프셋은 레이어 없이 같은 모양으로 움직인다.
+       v1.4.8 — 손가락이 움직일 때마다 배치를 다시 하지 않도록 프레임(rAF)에 한 번만 반영한다. */
+    s.el.style.left = '-' + s.dx + 'px';
+  };
   document.addEventListener('pointerdown', e => {
     if (ui.locked || ui.tab !== 'chat') return;
     const el = e.target && e.target.closest ? e.target.closest('#msgs .msg') : null;
@@ -3173,28 +3391,22 @@ function bindSwipe() {
     if (!s || s.dead) return;
     const dxl = s.x - e.clientX;              /* v1.3.5 — 왼쪽으로 끈 거리 */
     const dy = e.clientY - s.y;
-    if (!s.moved && (Math.abs(dxl) > 7 || Math.abs(dy) > 7)) { s.moved = true; clearTimeout(s.lp); }
+    if (!s.moved && (Math.abs(dxl) > MOVE_PX || Math.abs(dy) > MOVE_PX)) { s.moved = true; clearTimeout(s.lp); }
     if (!s.on) {
       /* 수직 스크롤과 싸우지 않게: 왼쪽으로 12px 넘고, 가로가 세로보다 확실히 클 때만 답장 끌기로 본다 */
       if (dxl > 12 && dxl > Math.abs(dy) * 1.3) s.on = true;
       else return;
     }
-    if (dxl <= 0) { s.dx = 0; s.el.classList.remove('swp', 'ready'); s.el.style.left = ''; return; }
-    s.dx = Math.min(SWIPE_MAX, dxl);
-    s.el.classList.add('swp');
-    s.el.classList.toggle('ready', s.dx >= SWIPE_DONE);
-    /* v1.3.5 — transform 대신 상대 위치(left)로 민다. transform 은 안드로이드 WebView 에서
-       합성 레이어를 만들며, 손가락을 잠깐 멈추면 말풍선 글자가 1자 폭으로 다시 그려지는
-       현상이 실화면 캡처에서 확인됐다. left 오프셋은 레이어 없이 같은 모양으로 움직인다. */
-    s.el.style.left = '-' + s.dx + 'px';
+    s.dx = dxl <= 0 ? 0 : Math.min(SWIPE_MAX, dxl);
+    if (!swRaf) swRaf = requestAnimationFrame(applySwipe);
   }, { passive: true });
   const finish = () => {
     const s = swipeSt;
     swipeSt = null;
+    if (swRaf) { try { cancelAnimationFrame(swRaf); } catch (e) { } swRaf = 0; }
     if (!s) return;
     clearTimeout(s.lp);
-    s.el.classList.remove('swp', 'ready');
-    s.el.style.left = '';
+    try { s.el.classList.remove('swp', 'ready'); s.el.style.left = ''; } catch (e) { }
     if (!s.dead && s.on && s.dx >= SWIPE_DONE) replyToMsgId(s.mid);
   };
   document.addEventListener('pointerup', finish, { passive: true });
@@ -3203,6 +3415,7 @@ function bindSwipe() {
   /* v1.3.1 — 목록을 위아래로 굴리는 동안에는 길게 누르기·끌기 판정을 취소한다.
      (스크롤 중에 길게 누르기가 생겨 답장 모드로 들어가며 키보드가 올라 오는 현상 방지) */
   const cancelSwipe = () => {
+    if (swRaf) { try { cancelAnimationFrame(swRaf); } catch (e) { } swRaf = 0; }
     const s = swipeSt;
     if (!s) return;
     swipeSt = null;
@@ -3210,7 +3423,15 @@ function bindSwipe() {
     try { s.el.classList.remove('swp', 'ready'); s.el.style.left = ''; } catch (e) { }
   };
   document.addEventListener('scroll', cancelSwipe, { capture: true, passive: true });
-  window.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) cancelSwipe(); }, { passive: true });
+  /* v1.4.8 — 터치 이동(touchmove)에서도 8px 넘으면 즉시 꾹 누르기 취소 · 두 손가락이면 끌기 취소 */
+  window.addEventListener('touchmove', e => {
+    if (e.touches && e.touches.length > 1) { cancelSwipe(); return; }
+    const s = swipeSt;
+    const t = e.touches && e.touches[0];
+    if (s && t && !s.moved && (Math.abs(t.clientX - s.x) > MOVE_PX || Math.abs(t.clientY - s.y) > MOVE_PX)) {
+      s.moved = true; clearTimeout(s.lp);
+    }
+  }, { passive: true });
 }
 /* v1.4.4 — 반응 칩을 꾹 누르면(420ms) 같은 「반응한 사람」 시트를 띄운다(카톡식 길게 누르기).
    짧게 탭해도 click(data-act="react-who")으로 열린다 — 여기서는 길게 누르기만 먼저 연다. */
@@ -3266,12 +3487,16 @@ const READMARK_TEXT = '여기까지 읽으셨습니다';
 function readMarkRoomKey() {
   try { return String(relay().roomId || 'main'); } catch (e) { return 'main'; }
 }
+let readMarkCache = null;
 function readMarkStore() {
+  /* v1.4.8 — 스크롤마다 localStorage 를 읽고 JSON.parse 하던 것을 메모리 사본으로 바꿈 */
+  if (readMarkCache) return readMarkCache;
   try {
     const raw = localStorage.getItem(READMARK_KEY);
     const d = raw ? JSON.parse(raw) : null;
-    return (d && typeof d === 'object') ? d : {};
-  } catch (e) { return {}; }
+    readMarkCache = (d && typeof d === 'object') ? d : {};
+  } catch (e) { readMarkCache = {}; }
+  return readMarkCache;
 }
 /* 방의 마지막 읽음 지점 — 브라우저 저장소와 기기 암호화 저장 중 앞선 값 */
 function readMarkGet(roomKey) {
@@ -3376,9 +3601,12 @@ function updateDownBtn() {
   if (!b) return;
   const host = $('#composerHost'), tab = $('#tabbar');
   const h = (host ? host.offsetHeight : 0) + (tab ? tab.offsetHeight : 0);
-  try { b.style.bottom = Math.round(h + (ui.kb || 0) + 10) + 'px'; } catch (e) { }
-  const show = ui.tab === 'chat' && !ui.locked && !!document.querySelector('#msgs .msg') && !nearBottom();
-  b.classList.toggle('on', show);
+  const bottom = Math.round(h + (ui.kb || 0) + 10);
+  /* v1.4.8 — 값이 바뀔 때만 쓴다(스크롤 프레임마다 스타일을 다시 쓰지 않게) */
+  if (b._bot !== bottom) { b._bot = bottom; try { b.style.bottom = bottom + 'px'; } catch (e) { } }
+  const msgs = document.getElementById('msgs');
+  const show = ui.tab === 'chat' && !ui.locked && !!(msgs && msgs.querySelector('.msg')) && !nearBottom();
+  if (b._on !== show) { b._on = show; b.classList.toggle('on', show); }
 }
 /* 맨 아래에 닿아 있으면 그 자리를 읽은 것으로 옮긴다(연속 스크롤에는 1.2초에 한 번 · 마지막 스크롤 뒤 한 번 더) */
 let readTouchAt = 0, readTouchTimer = null;
@@ -3414,6 +3642,12 @@ function markSentRead() {
 function chatScrollTick() {
   try { updateDownBtn(); } catch (e) { }
   try { markBottomRead(); } catch (e) { }
+}
+/* v1.4.8 — 스크롤 이벤트는 한 프레임에 수십 번 온다. 프레임당 한 번만 계산한다 */
+let chatScrollRaf = 0;
+function scheduleChatScrollTick() {
+  if (chatScrollRaf) return;
+  chatScrollRaf = requestAnimationFrame(() => { chatScrollRaf = 0; try { chatScrollTick(); } catch (e) { } });
 }
 /* ================= 조직도 · 다단계 위계 트리 (v1.2.0) =================
  * 지휘관 → 1군단장 → 사단장 → 여단장 … 임의 깊이.
@@ -4404,11 +4638,12 @@ function bindGlobal() {
   const tick = () => { ui.lastAct = Date.now(); };
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, tick, { passive: true }));
   document.addEventListener('scroll', tick, { capture: true, passive: true });
-  /* v1.3.7 — 채팅 스크롤: 위로 올려 읽으면 '최신으로(↓)' 를 띄우고, 맨 아래에 닿으면 그 자리를 읽음으로 옮긴다 */
+  /* v1.3.7 — 채팅 스크롤: 위로 올려 읽으면 '최신으로(↓)' 를 띄우고, 맨 아래에 닿으면 그 자리를 읽음으로 옮긴다
+     v1.4.8 — 스크롤 이벤트마다 바로 계산하지 않고 프레임(rAF)당 한 번만 계산한다 */
   document.addEventListener('scroll', e => {
     const t = e.target;
     if (!t || t.id !== 'main') return;
-    try { chatScrollTick(); } catch (err) { }
+    try { scheduleChatScrollTick(); } catch (err) { }
   }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -4673,10 +4908,16 @@ async function relayPull(force, full) {
     /* v1.8.0 — 통째로 받을 때는 서버 목록이 정본이다(지원 글은 서버가 이미 빠놓았다 → 되살아나지 않는다) */
     if (doFull) state.relayMsgs = [];
     const fresh = [];
+    /* v1.4.8 — 실제로 바뀐 것이 있을 때만 저장한다(예전에는 변화 없는 폴링에서도 매번 전체 상태를 암호화해 저장했다) */
+    let dirtyAny = false;
     incoming.forEach(m => {
       const old = state.relayMsgs.find(x => x.id === m.id);
-      if (old) { old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; if (m.editedAt) old.editedAt = m.editedAt; old.reactions = m.reactions || null; }
-      else { state.relayMsgs.push(m); fresh.push(m); }
+      if (old) {
+        if (old.unreadCount !== (m.unreadCount || 0) || old.text !== m.text || (m.file && old.file !== m.file) ||
+            (m.editedAt && old.editedAt !== m.editedAt) || JSON.stringify(old.reactions || null) !== JSON.stringify(m.reactions || null)) dirtyAny = true;
+        old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; if (m.editedAt) old.editedAt = m.editedAt; old.reactions = m.reactions || null;
+      }
+      else { state.relayMsgs.push(m); fresh.push(m); dirtyAny = true; }
     });
     /* v1.8.0 — 이미 받아 둔 글의 수정·삭제를 바로 맞춘다 */
     if (typeof d.chgLast === 'number') r.chg = d.chgLast;
@@ -4685,7 +4926,7 @@ async function relayPull(force, full) {
       d.deletedIds.forEach(id => { del[String(id)] = 1; });
       const before = state.relayMsgs.length;
       state.relayMsgs = state.relayMsgs.filter(m => !del[String(m.id)]);
-      if (state.relayMsgs.length !== before) { r.msgDirty = true; }
+      if (state.relayMsgs.length !== before) { r.msgDirty = true; dirtyAny = true; }
     }
     if (Array.isArray(d.updated) && d.updated.length) {
       d.updated.forEach(u => {
@@ -4700,7 +4941,7 @@ async function relayPull(force, full) {
         } else {
           state.relayMsgs.push(u); fresh.push(u);
         }
-        r.msgDirty = true;
+        r.msgDirty = true; dirtyAny = true;
       });
     }
     state.relayMsgs.sort((a, b) => (a.id || 0) - (b.id || 0));
@@ -4710,9 +4951,9 @@ async function relayPull(force, full) {
     if (d.rrev) r.rrev = d.rrev;
     if (d.brev) r.brev = d.brev;
     if (d.drev) r.drev = d.drev;
-    if (d.members) relayApplyRoster(d.members);
-    if (d.directives) state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, summary: d.situation || (state.situation || {}).summary, at: nowMs() });
-    if (d.teamBoard) state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() });
+    if (d.members) { relayApplyRoster(d.members); dirtyAny = true; }
+    if (d.directives) { state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, summary: d.situation || (state.situation || {}).summary, at: nowMs() }); dirtyAny = true; }
+    if (d.teamBoard) { state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() }); dirtyAny = true; }
     /* v1.3.0 — 상황판 내용이 바뀌면 화면을 다시 그린다(탭·배너)
        v1.4.2 — 지시 상태(pending→in_progress→done)·부대원 임무/상태 갱신 시각까지 지문에 넣는다.
        예전에는 d.members 가 안 왔을 때(지시만 바뀐 경우) 지문을 갱신하지 않아 화면이 늦게 바뀌었다. */
@@ -4721,17 +4962,17 @@ async function relayPull(force, full) {
         (state.situation || {}).directives || null,
         (state.staff || []).map(m => [m.relayId, m.completedTasks, m.currentTask, m.pendingTasks, m.quotaRemaining, m.quotaResetAt, m.lastActiveAt, m.statusUpdatedAt, m.duty])
       ]);
-      if (r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
+      if (r.sig !== sig) { r.sig = sig; r.boardChanged = true; dirtyAny = true; }
     } catch (e) { }
-    if (d.poll) { r.poll = d.poll; if (!ui.poll) ui.poll = d.poll; }
-    if (d.room) applyServerRoomName(d.room);
+    if (d.poll) { r.poll = d.poll; if (!ui.poll) { ui.poll = d.poll; dirtyAny = true; } }
+    if (d.room) { if (applyServerRoomName(d.room)) dirtyAny = true; }
     /* v1.4.0 — 셋톡 이식: 공지·뇌 공유·결재함·분장·저장한 글·보는 중 */
-    try { if (v14ApplyPoll(d)) { r.boardChanged = true; } } catch (e) { }
+    try { if (v14ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     /* v1.4.1 — 오늘 일일 체크(매일 실시 임무·체크 상태) */
-    try { if (typeof v141ApplyPoll === 'function' && v141ApplyPoll(d)) { r.boardChanged = true; } } catch (e) { }
+    try { if (typeof v141ApplyPoll === 'function' && v141ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     if (doFull) r.fullAt = nowMs();
     r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
-    save();
+    if (dirtyAny) save();
     return fresh;
   } catch (e) {
     /* v1.3.3 — 한 번 삑끗한 것을 곧바로 '오류'로 보이지 않는다(3회 연속 실패에서만 빨간불) */
@@ -4778,17 +5019,32 @@ function relayStartPoll() {
         const stale = !(relay().fullAt) || (nowMs() - (relay().fullAt || 0)) > 600000;
         got = await relayPull(false, stale);
         if ((got && got.length) || relay().boardChanged || relay().msgDirty) {
+          const boardCh = !!relay().boardChanged;
+          const msgCh = !!relay().msgDirty;
           relay().boardChanged = false;
           relay().msgDirty = false;
-          /* 입력 중이면 화면을 다시 그리지 않는다 — 키보드·커서가 튀지 않게 다음 차례에 그린다 */
-          if (!typing) {
+          /* v1.4.8 — 채팅 화면은 전체 render(innerHTML) 대신 바뀐 말풍선만 최소 패치한다.
+             · 달라진 것이 없으면 DOM 변경 0회
+             · 새 말풍선은 추가분만, 반응·수정 말풍선은 그 노드 하나만 바꿔 끼운다
+             패치가 안 되면(빈 화면→첫 대화 등) 예전처럼 render 로 물러난다.
+             입력 중에도 패치는 입력줄(#composerHost)을 건드리지 않으므로 안전하다 — 글·커서가 유지된다. */
+          let patched = false;
+          if (!ui.locked && ui.tab === 'chat' && typeof patchChat === 'function') {
+            try { patched = patchChat({ fresh: got || [], board: boardCh, msgDirty: msgCh }); } catch (e) { patched = false; }
+          }
+          if (patched) {
+            try { pruneTemps(ui.roomId || 'rm_main'); } catch (e) { }
+            if (atBottom) scrollBottom();
+          } else if (!typing) {
             try { pruneTemps(ui.roomId || 'rm_main'); } catch (e) { }
             ui.keepScroll = true;
             render();
             if (ui.tab === 'chat' && atBottom) scrollBottom();
             ui.keepScroll = false;
           } else {
+            /* 입력 중이고 패치도 안 되는 경우에만 다음 차례로 미룬다(키보드·커서 유지) */
             relay().boardChanged = true;
+            if (msgCh) relay().msgDirty = true;
           }
         }
       }
@@ -4821,10 +5077,24 @@ async function relayKick(reason, arm) {
       if (arm) { try { armReadMark(); } catch (e) { } }
       const atBottom = nearBottom();
       const freshMark = !!ui.markFresh;      /* render 가 이 값을 쓰고 지운다 */
-      ui.keepScroll = true;
-      render();
-      if (ui.tab === 'chat' && atBottom && !freshMark) scrollBottom();
-      ui.keepScroll = false;
+      const boardCh = !!relay().boardChanged;
+      const msgCh = !!relay().msgDirty;
+      relay().boardChanged = false;
+      relay().msgDirty = false;
+      /* v1.4.8 — 포커스·복귀 때도 전체를 다시 그리지 않는다. 달라진 말풍선만 패치하고,
+         새 읽음 구분선(freshMark)이 필요하거나 패치가 안 될 때만 전체 render. */
+      let patched = false;
+      if (!freshMark && ui.tab === 'chat' && typeof patchChat === 'function') {
+        try { patched = patchChat({ fresh: got || [], board: boardCh, msgDirty: msgCh }); } catch (e) { patched = false; }
+      }
+      if (!patched) {
+        ui.keepScroll = true;
+        render();
+        if (ui.tab === 'chat' && atBottom && !freshMark) scrollBottom();
+        ui.keepScroll = false;
+      } else if (ui.tab === 'chat' && atBottom && !freshMark) {
+        scrollBottom();
+      }
     }
   } catch (e) {
     try { toast('화면 갱신 오류: ' + (e.message || e)); } catch (_) { }
