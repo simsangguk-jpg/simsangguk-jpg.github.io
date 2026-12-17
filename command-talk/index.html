@@ -14,6 +14,12 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
+/* ===== v1.4.10 — 하단 탭바와 안드로이드 제스처 드래그바 겹침 수정 =====
+   지휘관 지시: "사진보면 하단에 조직도와 그 드래그바가 있어서 조금 겹치는데 안 겹치게 잘 배치해줘"
+   ① 네이티브(MainActivity.kt): WindowInsets mandatorySystemGestures().bottom 까지 비교해
+      root 하단 패딩 = maxOf(systemBars, mandatorySystemGestures, ime) · 하단 여백은 탭바색 #101012 로 이어진다
+   ② 웹(html.ct-native .tabbar): APK 에서는 탭바 아래 여백 12px 로 제스처 바에 바짝 붙지 않게 한다
+   ※ v1.4.5 헤더 잘림 · v1.4.6 Enter 줄바꿈/여백 · v1.4.9 스크롤 앵커·반응 유지는 그대로 둔다. */
 /* ===== v1.4.9 — 이모지 반응 유지(최신 글 반응 누락 수정) · 키보드 올라올 때 보던 글 자리 고정 =====
    ① 서버 v1.13.3: 반응 조회를 앞 100개만 하던 것을 80개씩 끊어 전부 조회(최신 20개 반응이 사라지던 원인)
    ② 앱: 복귀·포커스마다 전체(since=0)를 다시 받지 않고 10분 안쪽이면 증분만 · 요청 세대(pullSeq)로
@@ -1158,6 +1164,10 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 
 /* --- ⑤ 하단 탭바 슬림 --- */
 .tabbar{padding:3px 6px calc(3px + var(--safe-b))}
+/* v1.4.10 — 지휘관 지시: "하단에 조직도와 그 드래그바가 있어서 조금 겹치는데 안 겹치게 잘 배치해줘"
+   APK(ct-native)에서는 MainActivity 가 제스처 인셋만큼 WebView 를 먼저 위로 올리고,
+   여기서는 탭바가 제스처 바에 바짝 붙지 않도록 아래 여백 12px로 상·하 균형을 준다(기존 슬림 레이아웃 유지) */
+html.ct-native .tabbar{padding:4px 6px 12px}
 .tab{gap:1px;padding:2px 2px;border-radius:10px;font-size:10.5px}
 .tab span{line-height:1.15}
 .tab svg{width:19px;height:19px}
