@@ -1,0 +1,173 @@
+<div style="padding-bottom:2.2em;">12월 16일 밤에 지인에게서 카톡이 왔습니다. "아이폰 접는 거 살까, 갤럭시 접는 거 살까." 회사에서 아이폰을 계속 써야 하는 사람이라, 다른 폰으로 갈아타는 게 쉬운 결정은 아니라고 했습니다. 그런데 다음 문장이 더 오래 남았습니다. "가격이 300 넘던데, 100만 원 더 내고 뭐가 좋은지 모르겠어서."</div>
+
+<div style="padding-bottom:2.2em;">그래서 12월 17일 오전, 두 기기의 결제창을 같은 시간대에 나란히 열었습니다. 아이폰 듀오 256GB와 갤럭시 Z 폴드8 256GB입니다. 둘 다 자급제, 할부 없는 일시불 기준입니다. 확인한 곳은 애플 공식 사양 페이지, 삼성닷컴 구매 화면, 쿠팡·G마켓·11번가·더현대닷컴·롯데백화점 가격, 그리고 삼성전자서비스 소모품샵과 애플 보증 제외 수리비 안내입니다.</div>
+
+<div style="padding-bottom:2.2em;">숫자를 먼저 말하면 이렇습니다. 이 글을 쓰는 시점에 두 기기의 오늘 결제가는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">아이폰 듀오 3,190,000원, 갤럭시 Z 폴드8 2,141,400원</mark>입니다. 차액은 104만 8,600원. 그 100만 원이 어디로 가는지, 그리고 2년 뒤에 얼마가 더 붙는지까지 계산해 봤습니다.</div>
+
+<h2>"100만 원 더 내면 뭐가 좋아지나" — 출고가와 오늘 결제가는 다릅니다</h2>
+
+<div style="padding-bottom:2.2em;">출고가만 보면 차이는 101만 1,900원입니다. 아이폰 듀오 256GB가 329만 원, 갤럭시 Z 폴드8 256GB가 227만 8,100원입니다. 그런데 오늘 실제 결제가는 이 차이가 조금 더 벌어집니다. 폴드8에는 삼성닷컴 12월 혜택(즉시 할인 3%, 12월 1일~31일)과 판매처 할인이 붙어 있고, 아이폰 듀오는 애플 공식 할인이 없기 때문입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">구분 (256GB 자급제)</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">아이폰 듀오</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">갤럭시 Z 폴드8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">출고가</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">3,290,000원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">2,278,100원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">삼성닷컴 12월 혜택가</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">해당 없음</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">2,208,700원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">쿠팡 판매가 (12/17 오전)</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">3,190,000원</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">2,141,400원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">카드 즉시할인 적용 예</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">2,983,210원 (현대백화점카드 7%, ~12/20)</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">2,142,439원 (삼성카드 3%)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dfe4ec;padding:10px;">오늘 결제가 차액</td>
+<td style="border:1px solid #dfe4ec;padding:10px;text-align:right;" colspan="2"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1,048,600원</mark> (쿠팡 기준)</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;">여기서 한 가지는 짚고 가야 합니다. 보도자료에 적힌 329만 원과 227만 8,100원만 비교하면 "101만 원 차이"로 끝나지만, 12월 17일에 실제로 결제 버튼을 누를 때 보이는 금액은 104만 8,600원 차이입니다. 폴드8의 12월 할인은 31일까지라, 1월에 사면 이 차이는 다시 101만 원대로 돌아갑니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t241-price-20261217.jpg" alt="2026년 12월 17일 아이폰 듀오와 갤럭시 Z 폴드8 256GB 자급제 결제가 비교" style="width:100%;height:auto;" /></div>
+
+<h2>화면 크기는 같은 19.3cm인데, 100만 원은 다른 데로 갑니다</h2>
+
+<div style="padding-bottom:2.2em;">두 제품의 안쪽 화면은 표기상 둘 다 19.3cm급입니다. 그래서 "더 큰 화면 값"으로 100만 원을 설명할 수 없습니다. 다른 것은 화면비와 그 밖의 조건입니다. 아이폰 듀오는 1.4:1(1878×2670)이라 영상을 볼 때 위아래 여백이 적고, 폴드8은 4:3(2448×1848)이라 펼쳤을 때 작은 태블릿에 가깝습니다. 어느 쪽이 좋은지는 보는 콘텐츠에 따라 갈립니다.</div>
+
+<div style="padding-bottom:2.2em;">확실하게 갈리는 항목은 따로 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">무게 254g 대 201g, 접었을 때 두께 11.3mm 대 9.7mm</mark>입니다. 반대로 아이폰 듀오만 되는 것은 방수·방진 등급(IP68, 최대 6m 30분), 반쯤 접어 세워 두는 거치, 애플 펜슬입니다. 폴드8은 삼성닷컴 FAQ에 "S펜 미지원", "플렉스모드 미지원"이 명시돼 있습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">항목</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">아이폰 듀오</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">갤럭시 Z 폴드8</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">안쪽 화면</td><td style="border:1px solid #dfe4ec;padding:10px;">19.3cm, 1878×2670, 1.4:1</td><td style="border:1px solid #dfe4ec;padding:10px;">193.2mm, 2448×1848, 4:3</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">바깥 화면</td><td style="border:1px solid #dfe4ec;padding:10px;">13.6cm, 1398×2034</td><td style="border:1px solid #dfe4ec;padding:10px;">138.4mm, 1972×1248</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">무게 / 두께(접음)</td><td style="border:1px solid #dfe4ec;padding:10px;">254g / 11.3mm</td><td style="border:1px solid #dfe4ec;padding:10px;">201g / 9.7mm</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">방수·방진</td><td style="border:1px solid #dfe4ec;padding:10px;">IP68, 최대 6m 30분</td><td style="border:1px solid #dfe4ec;padding:10px;">IP48, 1.5m 담수 30분(먼지·모래에 강하지 않음)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">세워 두기</td><td style="border:1px solid #dfe4ec;padding:10px;">반쯤 접어 거치 가능</td><td style="border:1px solid #dfe4ec;padding:10px;">플렉스모드 미지원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">펜</td><td style="border:1px solid #dfe4ec;padding:10px;">애플 펜슬 USB-C 119,000원 별매(iOS 27.2부터)</td><td style="border:1px solid #dfe4ec;padding:10px;">S펜 미지원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">유심</td><td style="border:1px solid #dfe4ec;padding:10px;">eSIM 전용</td><td style="border:1px solid #dfe4ec;padding:10px;">나노 유심 + eSIM</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">배터리(제조사 영상 재생)</td><td style="border:1px solid #dfe4ec;padding:10px;">안쪽 31시간 / 바깥 44시간</td><td style="border:1px solid #dfe4ec;padding:10px;">26시간</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">충전</td><td style="border:1px solid #dfe4ec;padding:10px;">60W 이상 어댑터로 20분에 50%(어댑터 별매)</td><td style="border:1px solid #dfe4ec;padding:10px;">30분에 63%</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">보안 업데이트</td><td style="border:1px solid #dfe4ec;padding:10px;">애플 미공개</td><td style="border:1px solid #dfe4ec;padding:10px;">2033년 7월 31일, OS 최대 7회</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t241-spec-20261217.jpg" alt="아이폰 듀오와 갤럭시 Z 폴드8 스펙 비교표" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">여기서 실무적인 차이가 하나 더 있습니다. 아이폰 듀오는 한국 모델도 eSIM 전용입니다. 애플 안내 기준 국내 eSIM 개통을 지원하는 곳은 SK텔레콤·KT·LG유플러스이고, 알뜰폰은 목록에 없습니다. 알뜰폰 유심을 쓰고 있다면 개통부터 확인해야 합니다. 폴드8은 쓰던 유심을 그대로 꽂으면 됩니다.</div>
+
+<h2>53g이 매일 어떻게 느껴지는지, 써 본 사람들 말</h2>
+
+<div style="padding-bottom:2.2em;">스펙표의 53g은 숫자로는 작아 보이지만, 매일 손에 드는 물건에서는 다르게 느껴집니다. 클리앙에 한 달 사용기를 올린 사용자는 전신 필름과 강화유리를 붙인 상태로 280g, 정품 폴리오 케이스를 붙이면 330g이라고 적었습니다. "매일 들 때마다 이 무게의 폰을 쓰는 게 맞나 싶다"는 문장이 그대로 남습니다.</div>
+
+<div style="padding-bottom:2.2em;">반대 평가도 있습니다. 아이폰 18 프로 맥스를 쓰다 넘어온 사용자는 "프맥 쓰던 사람은 무게 걱정 안 해도 된다"고 했습니다. 기준이 어디에 있느냐의 문제입니다. 폴드8에서 넘어온 사용자들은 대체로 무게와 파지(손에 쥐는 느낌)를 첫 번째 단점으로 꼽았고, "펼쳐 쓰는 비율이 10%도 안 된다"는 후기도 있었습니다. 큰 화면을 얼마나 쓰느냐가 만족도를 가른다는 뜻입니다.</div>
+
+<div style="padding-bottom:2.2em;">소프트웨어 쪽 지적도 나옵니다. 한 달 사용기에서는 사파리를 펼쳐 쓰면 오른쪽이 비어 실제로 보이는 면적이 폴드8보다 작다고 했고, 게임·금융 앱의 듀오 대응이 늦다는 점을 꼽았습니다. 10월 말 이후 iOS 27.2로 애플 펜슬(USB-C) 지원이 추가되면서 필기 용도는 쓸 만해졌다는 평가가 늘었습니다.</div>
+
+<h2>배터리는 실측이 갈렸습니다</h2>
+
+<div style="padding-bottom:2.2em;">제조사 숫자만 보면 아이폰 듀오가 압도합니다. 안쪽 화면 31시간, 바깥 화면 44시간이고 폴드8은 26시간입니다. 다만 측정 조건이 다릅니다. 그래서 같은 조건에서 두 기기를 함께 돌린 시험을 따로 봤습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">시험</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">조건</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">아이폰 듀오</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">폴드8</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">Engadget</td><td style="border:1px solid #dfe4ec;padding:10px;">로컬 영상 재생, 꺼질 때까지</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">28시간 48분</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">28시간 14분</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">Tom's Guide</td><td style="border:1px solid #dfe4ec;padding:10px;">5G 웹 서핑</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">13시간 20분</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">10시간 6분</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">CNET</td><td style="border:1px solid #dfe4ec;padding:10px;">시험 후 잔량</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">99%</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">93%</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;">세 시험 모두 아이폰 듀오가 조금 더 갑니다. 영상 재생에서는 30분 차이로 거의 같고, 5G를 계속 쓰는 조건에서는 3시간 넘게 벌어집니다. 폴더블을 하루 종일 들고 다니며 지도·메신저·영상을 쓰는 사람이라면 이 차이가 체감될 수 있습니다. 다만 시험마다 조건이 달라 "몇 배"라고 말할 근거는 없습니다.</div>
+
+<h2>2년 쓰면 125만 원 차이 — 케어까지 넣은 계산</h2>
+
+<div style="padding-bottom:2.2em;">접는 폰은 케어 서비스를 넣느냐로 총액이 크게 달라집니다. 아이폰 듀오의 애플케어플러스 2년형은 549,000원 일시불입니다. 폴드8은 자급제 구매 시 'New 갤럭시 AI 구독클럽' 2년형에 월 9,900원, 24개월 총 237,600원입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">2년 총액 계산 (256GB)</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">아이폰 듀오</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">갤럭시 Z 폴드8</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">기기 (오늘 결제가)</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">3,190,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">2,141,400원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">케어 2년</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">549,000원 (일시불)</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">237,600원 (월 9,900원 × 24)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">화면 1회 수리 자기부담</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">120,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">232,200원 (수리비의 30%)</td></tr>
+<tr style="background:#fffdf0;"><td style="border:1px solid #dfe4ec;padding:10px;"><b>합계</b></td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>3,859,000원</b></td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>2,611,200원</b></td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;">자기부담 방식이 서로 반대라서 그대로 비교하긴 어렵습니다. 아이폰은 정액(내부 화면 12만 원, 외부 화면 4만 원), 삼성은 수리비의 30%(최소 3만 원)입니다. 그래도 같은 조건에서 계산하면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2년에 1,247,800원 차이</mark>가 납니다. 이 금액에는 통신 요금과 액세서리는 들어 있지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t241-total-20261217.jpg" alt="아이폰 듀오와 갤럭시 Z 폴드8 기기값, 케어, 화면 수리 자기부담 합계 비교" style="width:100%;height:auto;" /></div>
+
+<h2>보증이 끝난 뒤 화면이 깨지면 — 165만 원과 77만 원</h2>
+
+<div style="padding-bottom:2.2em;">폴더블을 사기 전에 꼭 봐야 하는 표입니다. 애플은 보증 제외 예상 수리비를 원화로 공개했습니다. 안쪽 화면 1,649,000원, 바깥 화면 559,000원, 화면과 경첩을 통째로 바꾸는 기타 손상이 2,469,000원입니다. 배터리 349,000원, 후면 카메라 339,000원, 후면 유리 299,000원입니다.</div>
+
+<div style="padding-bottom:2.2em;">삼성은 모델별 수리비 표를 한꺼번에 공개하지 않습니다. 대신 삼성전자서비스 소모품샵의 부품가로 가늠할 수 있습니다. 12월 7일 확인 기준 안쪽 메인 화면 부품이 94만 원, 깨진 화면을 반납하면 73만 4,000원입니다. 애플이 공개한 금액은 공임이 포함된 수리비이고, 삼성 부품가는 공임이 빠진 값이라 그대로 나란히 놓기는 어렵습니다. 업계 보도에서는 폴드8 안쪽 화면 교체 예상치를 774,000원(부품 회수 조건)으로 제시했습니다.</div>
+
+<div style="padding-bottom:2.2em;">아이폰 듀오에는 예외가 하나 있습니다. 안쪽 화면을 덮는 보호층(애플이 말하는 커버 레이어)만 손상됐다면 화면 전체를 갈지 않고 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">79,000원</mark>에 교체합니다. 애플케어플러스에 들면 이 비용이 29,000원으로 내려갑니다. 주름이 생기는 부위를 따로 관리하는 구조라고 보면 됩니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t241-repair-20261217.jpg" alt="아이폰 듀오와 갤럭시 Z 폴드8 화면 수리비 비교" style="width:100%;height:auto;" /></div>
+
+<h2>12월 17일 현재, 아이폰 듀오에서 남은 변수</h2>
+
+<div style="padding-bottom:2.2em;">출시 직후 아이폰 듀오는 '크랙게이트'로 불리는 화면 균열 논란을 겪었습니다. 애플은 10월 26일 "소수의 아이폰 듀오 제품에서 내부 디스플레이에 영향을 미치는 문제가 있음을 인지하고 있다"며 교체 방침을 밝혔습니다. 그런데 11월 말부터는 완제품 교체보다 디스플레이·힌지 조립체·배터리 등 부품 수리를 먼저 하는 방향으로 서비스 방식이 바뀌었다고 여러 매체가 전했습니다.</div>
+
+<div style="padding-bottom:2.2em;">중요한 것은 아직 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">결함의 원인과 발생 비율이 공개되지 않았다</mark>는 점입니다. 같은 위치에 균열이 생겨도 제조 결함인지 사용자 과실인지 판정 기준을 알 수 없어, 애플케어플러스에 가입하지 않았다면 164만 9,000원을 부담할 수 있습니다. 가입자라면 12만 원입니다. 수리 부품 재고가 부족하다는 보도도 12월 초까지 이어졌습니다.</div>
+
+<div style="padding-bottom:2.2em;">이 사안 때문에 중고 시장에서 가격이 내려갔고, 일부 사전예약 취소도 있었다고 합니다. 아이폰 듀오를 고민한다면 지금 시점에서는 애플케어플러스 가입을 전제로 총액을 계산하는 편이 안전합니다. 549,000원을 아끼려다 화면 한 번에 164만 9,000원이 나가는 구조이기 때문입니다.</div>
+
+<h2>그래서 어느 쪽을 사야 하나</h2>
+
+<div style="padding-bottom:2.2em;">계산을 마치고 나니 답은 세 갈래로 갈렸습니다.</div>
+
+<div style="padding-bottom:2.2em;"><b>1) 아이폰을 계속 써야 한다면</b> — 100만 원 차액에는 "iOS를 유지하는 값"이 포함돼 있습니다. 여기에 방수·방진(IP68 6m), 반쯤 접어 세우기, 애플 펜슬(119,000원 별매), 2TB까지의 용량이 붙습니다. 물을 많이 쓰는 현장이나 아이가 쓰는 집이라면 이 두 가지는 값어치가 있습니다. 대신 무게 254g, eSIM 전용, 아직 정리되지 않은 앱 최적화를 감수해야 합니다. 애플케어플러스까지 넣으면 2년 총액은 385만 원대가 됩니다.</div>
+
+<div style="padding-bottom:2.2em;"><b>2) 아이폰이 필수가 아니라면</b> — 지금 가격에서는 폴드8이 합리적입니다. 201g, 유심 그대로, 12월 혜택 3%. 다만 S펜이 없고 플렉스모드(반쯤 접어 세우기)도 지원하지 않는다는 점은 공식 FAQ에 명시돼 있습니다. 필기나 거치가 목적이라면 이 두 가지가 없는 폴더블을 사는 의미가 줄어듭니다.</div>
+
+<div style="padding-bottom:2.2em;"><b>3) 예산이 300만 원대라면</b> — 눈을 폴드8 울트라로 돌려볼 만합니다. 256GB 출고가 2,577,300원(12월 혜택가 2,498,700원)이고, 8.0인치 화면에 2억 화소 카메라, 망원, 플렉스모드가 들어갑니다. 같은 돈으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">폴드8 1TB(쿠팡 2,963,400원)를 사고도 20만 원이 남습니다</mark>. 아이폰 듀오 256GB 한 대 값이 319만 원이니, 용량과 기능을 함께 보면 선택지가 하나 더 생깁니다.</div>
+
+<div style="padding-bottom:2.2em;">마지막으로 확인할 것 세 가지입니다. 첫째, 알뜰폰을 쓴다면 아이폰 듀오의 eSIM 개통 가능 여부를 통신사에 먼저 물어보세요. 둘째, 폴드8의 12월 혜택은 12월 31일에 끝나니 1월 구매라면 금액이 달라집니다. 셋째, 두 제품 모두 수리비가 본체 가격의 20~75%에 이르는 만큼 케어 서비스 가입을 전제로 예산을 잡는 편이 안전합니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 300만 원대 예산으로 폴드8 울트라와 아이폰 듀오 1TB를 놓고, 카메라와 용량까지 포함해 다시 계산해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 접는 폰을 쓰고 계신다면, 하루에 몇 번 펼쳐서 쓰시나요? 저는 하루 두세 번이면 충분하다는 후기와 10%도 안 된다는 후기가 같이 나와서, 실제 사용 패턴이 궁금해졌습니다. 댓글로 알려 주시면 다음 글의 기준으로 삼겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 폴더블 케이스와 펜, 충전기 관련 제품은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 17일 오전에 확인한 애플·삼성 공식 자료와 판매처 화면, 삼성전자서비스 부품가, 언론 보도를 기준으로 직접 정리했습니다. 가격은 판매처와 시점에 따라 달라질 수 있습니다.</div>
