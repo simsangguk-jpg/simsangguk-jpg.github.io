@@ -36,6 +36,8 @@
   --tree:rgba(255,255,255,.22); --tree-top:rgba(254,229,0,.34);
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
   --kb:0px;
+  /* v1.4.4 — 컬러 이모지 글꼴 우선(카톡처럼 선명한 색) */
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","SamsungColorEmoji","Samsung Color Emoji","EmojiOne Color","Android Emoji",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#0D0D0F;color:var(--txt);height:100%;overflow:hidden;
@@ -294,6 +296,7 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .pf.kd-adot .ava{background:linear-gradient(155deg,#FF7A7A 0%,#C81E3A 100%)}
 .pf.kd-eeum .ava{background:linear-gradient(155deg,#5EEAD4 0%,#0F766E 100%)}
 .pf.kd-kakao .ava{background:linear-gradient(155deg,#F7CE46 0%,#9A7B00 100%)}
+.pf.kd-bird .ava{background:linear-gradient(155deg,#A78BFA 0%,#4F7CF7 55%,#22D3EE 100%)}
 /* 조직도·상황판 카드용 — 같은 색·같은 그림, 이름은 카드 글이 적으므로 그림만 */
 .pf.sm{width:30px}
 .pf.sm .ava{width:30px;height:30px;border-radius:10px}
@@ -601,20 +604,59 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 /* v1.3.6 — 카톡식 이모지 반응 막대(말풍선을 꾹 누르면 시트 상단) */
 .msm-rx{display:flex;gap:6px;padding:2px 0 10px}
 .msm-rx button{flex:1 1 0;min-width:0;height:46px;padding:0;border-radius:14px;background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;font-size:22px;line-height:1;font-family:inherit;
-  transition:transform .06s ease,background .15s}
+  border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;font-size:23px;line-height:1;font-family:var(--emoji);
+  font-variant-emoji:emoji;transition:transform .06s ease,background .15s}
 .msm-rx button:active{transform:translateY(1px)}
 .msm-rx button.on{border-color:var(--kakao);background:rgba(254,229,0,.16);box-shadow:0 0 0 1px rgba(254,229,0,.35) inset}
-/* v1.3.6 — 말풍선 아래 리액션 칩 (🫡 2 · 👍 1). 내가 누른 것은 노란 테두리 */
-.rxbar{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px;max-width:100%}
+/* v1.4.4 — 카톡식 반응 칩: 컬러 이모지 + 다크 카톡 알약. 탭/꾹 누르면 「반응한 사람」 시트 */
+.rxbar{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;max-width:100%;align-items:center}
 .msg.me .rxbar{justify-content:flex-end}
-.rx{display:inline-flex;align-items:center;gap:4px;height:27px;padding:0 9px;border-radius:14px;background:#1E1E22;
-  border:1px solid rgba(255,255,255,.15);color:#E9E9EC;font-size:12px;font-weight:700;font-family:inherit;line-height:1;transition:transform .06s ease}
-.rx:active{transform:translateY(1px)}
-.rx .e{font-size:13.5px;line-height:1}
-.rx .n{font-size:11.5px;font-weight:800;color:#C9CBD1}
-.rx.mine{border-color:var(--kakao);background:rgba(254,229,0,.13)}
-.rx.mine .n{color:#FFEE8A}
+.rx{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 7px;border-radius:13px;background:#242428;
+  border:1px solid rgba(255,255,255,.10);color:#ECECEF;font-size:12px;font-weight:800;font-family:inherit;line-height:1;
+  transition:transform .06s ease,background .15s,border-color .15s}
+.rx:active{transform:scale(.96);background:#303035}
+.rx .e{font-family:var(--emoji);font-size:15px;line-height:1;font-weight:400;font-variant-emoji:emoji;display:inline-block}
+.rx .n{font-size:11px;font-weight:800;color:#D6D7DC;letter-spacing:0}
+.rx.mine{border-color:rgba(254,229,0,.85);background:rgba(254,229,0,.14)}
+.rx.mine .n{color:#FFE95C}
+.rx.add{width:26px;padding:0;justify-content:center;color:#A0A2A9;font-size:13px;font-weight:800}
+/* v1.4.4 — 반응한 사람 시트 */
+.rxwho-head{display:flex;align-items:center;gap:10px;padding:2px 2px 8px}
+.rxwho-head .re{font-family:var(--emoji);font-size:32px;line-height:1;flex:0 0 auto;font-variant-emoji:emoji}
+.rxwho-head .rc{font-size:14px;font-weight:900;color:#F2F2F4}
+.rxwho-head .rs{font-size:11px;color:#9A9CA4;margin-top:2px}
+.rxwho-grp{padding:10px 2px 8px;border-top:1px solid rgba(255,255,255,.07)}
+.rxwho-grp:first-of-type{border-top:0}
+.rxwho-gh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rxwho-gh .e{font-family:var(--emoji);font-size:22px;line-height:1;font-variant-emoji:emoji}
+.rxwho-gh .t{font-size:12.5px;font-weight:800;color:#F0F0F2;flex:1;min-width:0}
+.rxwho-gh .t em{font-style:normal;color:#9A9CA4;font-weight:700;font-size:11px;margin-left:5px}
+.rxwho-tg{height:30px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+  color:#DCDDE1;font-size:11.5px;font-weight:800;font-family:inherit;flex:0 0 auto}
+.rxwho-tg.on{border-color:var(--kakao);background:rgba(254,229,0,.16);color:#FFE95C}
+.rxwho-list{display:flex;flex-wrap:wrap;gap:6px}
+.rxwho-p{display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 10px 0 5px;border-radius:999px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.09);font-size:12px;font-weight:700;color:#EDEDF0}
+.rxwho-p.nopf{padding-left:10px}
+.rxwho-p .pf{width:22px}
+.rxwho-p .pf .ava{width:22px;height:22px;border-radius:7px}
+.rxwho-p b{font-weight:800}
+.rxwho-empty{font-size:12px;color:#9A9CA4;padding:2px 2px}
+/* v1.4.4 — 📎 미리보기 바(전송 전) */
+.attbar{display:flex;flex-direction:column;gap:4px;margin:0 2px 6px}
+.attbar .att-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:12px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.12)}
+.attbar .att-th,.attbar .att-ic{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+.attbar .att-th{object-fit:cover;display:block;background:#1E1E22}
+.attbar .att-ic{display:grid;place-items:center;background:rgba(254,229,0,.12);border:1px solid rgba(254,229,0,.25);font-size:17px}
+.attbar .att-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.attbar .att-nm{font-size:12px;font-weight:800;color:#ECECEF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attbar .att-sub{font-size:10px;color:#9A9CA4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attbar .att-x{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.08);border:0;color:#E6E7EA;font-size:12px;font-weight:900;flex:0 0 auto;display:grid;place-items:center;padding:0}
+.attbar .att-x:active{background:rgba(255,255,255,.18)}
+/* v1.4.4 — 상단 헤더 1줄(지휘본부 13 · 심톡 · 서버 연결) */
+.topbar.one-line{padding:calc(var(--safe-t) + 3px) 6px 3px 14px;min-height:38px}
+.tb-title .tb-meta{font-size:10.5px;font-weight:700;color:#8E9097;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tb-title .rm{flex:0 0 auto}
 /* v1.3.6 — 카톡식 첨부 메뉴: 2열 큰 아이콘 + 한 단어(사진 · 파일), 설명줄 없음 */
 .att2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 0 2px}
 .att-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:106px;border-radius:16px;
@@ -1028,10 +1070,11 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 .quote{margin:0 0 4px;padding:4px 7px;border-radius:8px;border-left-width:2px;gap:1px}
 .quote .qa{font-size:9.5px}
 .quote .qt{font-size:10px}
-.rxbar{gap:4px;margin-top:0}
-.rx{height:22px;padding:0 7px;border-radius:11px;font-size:10.5px;gap:3px}
-.rx .e{font-size:11.5px}
-.rx .n{font-size:10px}
+.rxbar{gap:4px;margin-top:1px}
+.rx{height:24px;padding:0 8px 0 6px;border-radius:12px;font-size:10.5px;gap:3px}
+.rx .e{font-size:14px}
+.rx .n{font-size:10.5px}
+.rx.add{width:24px;padding:0;font-size:12px}
 .readmark{min-height:16px;margin:2px 0}
 .readmark .tx{font-size:9.5px;padding:3px 8px}
 .mcard{padding:9px 11px;border-radius:13px}
@@ -1410,7 +1453,9 @@ const EM = {
   /* v1.3.6 — 지원부대 3종(모두의 AI) */
   adot: '<path d="M3.5 11.3 7 3.1l3.5 8.2M4.9 8.5h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="11.6" cy="11.2" r=".8" fill="currentColor"/>',
   eeum: '<rect x="2.6" y="3.9" width="8.8" height="6.2" rx="3.1" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4.6 7c.9-1.4 2.4-1.4 3.3 0s2.4 1.4 3.3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>',
-  kakao: '<path d="M7 2.5c-2.7 0-4.6 1.7-4.6 4 0 1.5.9 2.8 2.2 3.5l-.5 1.9 2-1c.3.06.6.09.9.09 2.7 0 4.6-1.7 4.6-4s-1.9-3.99-4.6-3.99Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>'
+  kakao: '<path d="M7 2.5c-2.7 0-4.6 1.7-4.6 4 0 1.5.9 2.8 2.2 3.5l-.5 1.9 2-1c.3.06.6.09.9.09 2.7 0 4.6-1.7 4.6-4s-1.9-3.99-4.6-3.99Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+  /* v1.4.4 — 버드(8군단장 버드1) */
+  bird: '<path d="M2.2 8.8c1.9 0 3.2-1.5 4.1-3.1.4-.8 1.2-1.4 2.1-1.4 1.2 0 2.1.8 2.4 2l1.8.8-1.9.7c-.4 1.9-2 3.2-4.1 3.2-1.8 0-3.3-.7-4.4-2.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" fill="none"/><circle cx="8.9" cy="5.4" r=".6" fill="currentColor"/>'
 };
 const AI_KINDS = [
   { k: 'pickle', label: '피클', prefix: '피클', mark: 'ㅅ', emblem: EM.siot, tip: '피클 앱. 초대 문장을 그대로 붙여넣으면 들어옵니다.' },
@@ -1427,6 +1472,8 @@ const AI_KINDS = [
   { k: 'adot', label: '에이닷올(SKT)', prefix: '에이닷올', mark: 'A', emblem: EM.adot, tip: 'SKT 모두의 AI(A.) — 전화 대신 걸기·증명서 79종·KTX·이력서' },
   { k: 'eeum', label: '이음큐브(KT)', prefix: '이음큐브', mark: 'E', emblem: EM.eeum, tip: 'KT 모두의 AI — 혜택알리미·국민비서·부동산·교육(콴다)·금융' },
   { k: 'kakao', label: '톡톡박사(카카오)', prefix: '톡톡박사', mark: 'T', emblem: EM.kakao, tip: '카카오 모두의 AI — 카톡 선톡·증명서·HWP·연말정산·건강' },
+  /* v1.4.4 — 버드(8군단장 버드1): 매일 날씨·네이버페이 포인트·장바구니 쿠폰·주말 맛집 */
+  { k: 'bird', label: '버드', prefix: '버드', mark: 'B', emblem: EM.bird, tip: '버드 AI — 매일 날씨 · 잠자는 네이버페이 포인트 찾기 · 장바구니 쿠폰 · 주말 맛집 예약' },
   { k: 'custom', label: '직접입력', prefix: '', mark: '+', emblem: EM.plus, tip: '목록에 없는 AI 앱.' }
 ];
 function kindInfo(k) { return AI_KINDS.find(x => x.k === k) || AI_KINDS[AI_KINDS.length - 1]; }
@@ -2171,11 +2218,14 @@ function renderTop() {
   const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
   if (ui.tab === 'chat') {
     const ap = (function () { try { return v14State().approvalsPending || 0; } catch (e) { return 0; } })();
-    t.innerHTML = '<div class="tb-main"><div class="tb-title">' + esc(room.name) + cnt + '</div>' +
-      '<div class="tb-sub">' + esc(sub) + '</div></div>' +
+    /* v1.4.4 — 지휘관 지시: 「지휘본부 13」 아래 서브텍스트를 없애고 숫자 옆 한 줄에 「· 심톡 · 서버 연결」로 합친다 */
+    t.classList.add('one-line');
+    t.innerHTML = '<div class="tb-main"><div class="tb-title"><span class="rm">' + esc(room.name) + '</span>' + cnt +
+      '<span class="tb-meta">· 심톡 · ' + esc(relayShortStatus(rr)) + '</span></div></div>' +
       '<button class="tb-btn tbbtn" data-act="v14-drawer" title="방 메뉴(서랍)">☰' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
       gear + lock;
   } else if (ui.tab === 'board') {
+    t.classList.remove('one-line');
     if (ui.boardView === 'daily') {
       const ds = (typeof dailySummary === 'function') ? dailySummary() : {};
       t.innerHTML = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
@@ -2187,13 +2237,23 @@ function renderTop() {
         '<button class="tb-btn" data-act="dir-new" title="지시 추가">' + ICON.plus + '</button>' + gear + lock;
     }
   } else if (ui.tab === 'settings') {
+    t.classList.remove('one-line');
     t.innerHTML = '<div class="tb-main"><div class="tb-title">설정</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' + lock;
   } else {
+    t.classList.remove('one-line');
     t.innerHTML = '<div class="tb-main"><div class="tb-title">조직도' + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
       '<button class="tb-btn" data-act="add-open" title="AI 추가">' + ICON.plus + '</button>' + gear + lock;
   }
+}
+/* v1.4.4 — 1줄 헤더용 짧은 연결 상태(서버 연결 · 확인 중 · 오류 · 미연결) */
+function relayShortStatus(rr) {
+  if (!relayReady() || !rr) return '서버 미연결';
+  if (rr.ok) return '서버 연결';
+  const fail = rr.fail || 0;
+  if (fail >= 3) return '서버 오류';
+  return '서버 확인 중…';
 }
 function renderTabs() {
   $('#tabbar').innerHTML = TABS.map(t =>
@@ -2545,13 +2605,15 @@ function syncReplyBar() {
 function composerHtml() {
   const staff = state.staff;
   /* v1.4.3 — @호출 칩은 기본으로 점어 두고(@ 버튼·입력중 @ 로 열림) 입력줄을 카톡처럼 슬림하게 */
+  /* v1.4.4 — 📎 미리보기 바를 입력줄 바로 위에 둔다(전송 전까지 여기 머문다) */
   return '<div class="composer">' +
     '<div id="replySlot">' + replyBarHtml() + '</div>' +
+    '<div id="attSlot">' + attPreviewHtml() + '</div>' +
     '<div class="mentionbar' + (ui.mbOpen ? ' on' : '') + '" id="mentionBar">' + mentionHtml() + '</div>' +
     '<div class="inputrow"><button class="iconbtn at' + (ui.mbOpen ? ' on' : '') + '" data-act="mb-toggle" title="@직책 호출">@</button>' +
     '<button class="attach" data-act="attach" title="사진·파일 보내기">📎</button><div class="inputbox">' +
     '<textarea id="ta" rows="1" enterkeyhint="enter" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
-    (staff.length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요') + '">' + esc(ui.draft || '') + '</textarea>' +
+    esc(composerPlaceholder()) + '">' + esc(ui.draft || '') + '</textarea>' +
     '</div>' +
     '<button class="send" data-act="send" title="전송"><svg viewBox="0 0 24 24"><path d="M12 19.5V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>';
 }
@@ -2578,10 +2640,13 @@ function renderComposer(clear) {
         const want = /@[^\s]*$/.test(v) || /^\s*@\s*$/.test(v);
         if (want !== !!ui.mbOpen) { ui.mbOpen = want; try { syncMentionBar(); } catch (e) { } }
       });
-      /* v1.3.0 — Enter 는 줄바꿈만. 보내기는 오직 전송 버튼(#221). */
+      /* v1.4.4 — 지휘관 지시: Enter 는 전송, Shift+Enter 는 줄바꿈(한글 조합 중 Enter 는 전송하지 않는다) */
       ta.addEventListener('keydown', e => {
         if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
-          /* 기본 동작(줄바꿈)을 그대로 둔다 */
+          e.preventDefault();
+          ui.draft = ta.value;
+          doSend();
+        } else if (e.key === 'Enter') {
           setTimeout(() => { ui.draft = ta.value; autosizeTa(); }, 0);
         }
       });
@@ -2590,10 +2655,11 @@ function renderComposer(clear) {
   } else {
     /* 입력 중에는 입력칸을 다시 만들지 않는다 — 포커스·커서·키보드가 유지되어 글이 계속 보인다 */
     syncReplyBar();
+    try { syncAttBar(); } catch (e) { }
     syncMentionBar();
     const ta = $('#ta');
     if (ta && ta.value !== (ui.draft || '')) ta.value = ui.draft || '';
-    if (ta) ta.placeholder = (state.staff || []).length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요';
+    if (ta) ta.placeholder = composerPlaceholder();
   }
   autosizeTa();
 }
@@ -2611,9 +2677,12 @@ function appendMention(who) {
 function doSend() {
   const ta = $('#ta'); if (!ta) return;
   const text = ta.value.trim();
-  if (!text) return;
-  const hits = scanSensitive(text);
-  if (hits.length) { openSensitiveGate(text, hits); return; }
+  const pend = (Array.isArray(ui.pend) ? ui.pend : []);
+  if (!text && !pend.length) return;
+  if (text) {
+    const hits = scanSensitive(text);
+    if (hits.length) { openSensitiveGate(text, hits); return; }
+  }
   commitSend(text);
 }
 function commitSend(text) {
@@ -2622,6 +2691,15 @@ function commitSend(text) {
   /* v1.4.3 — 보내면 @호출 칩 줄은 점는다 */
   ui.mbOpen = false;
   try { syncMentionBar(); autosizeTa(); } catch (e) { }
+  /* v1.4.4 — 미리보기 첨부가 있으면 글과 함께 한 번에 보낸다(사진만 보내기도 가능) */
+  const pend = (Array.isArray(ui.pend) ? ui.pend.slice() : []);
+  if (pend.length) {
+    ui.pend = [];
+    try { syncAttBar(); } catch (e) { }
+    sendPendingAtts(pend, text);
+    return;
+  }
+  if (!String(text || '').trim()) return;
   sendText(text);
 }
 function sendText(text) {
@@ -2724,7 +2802,7 @@ function myReactionOf(m) {
   for (let i = 0; i < ks.length; i++) { if (rx[ks[i]] && rx[ks[i]].mine) return ks[i]; }
   return '';
 }
-/* 말풍선 아래 리액션 칩 — 누르면 토글(같은 이모지 다시 누르면 해제) */
+/* 말풍선 아래 리액션 칩 — v1.4.4: 탭하거나 꾹 누르면 「반응한 사람」 시트, ＋ 칩은 반응 추가 */
 function reactionBarHtml(m) {
   const rx = (m && m.reactions) || {};
   m = m || {};
@@ -2734,9 +2812,65 @@ function reactionBarHtml(m) {
   return '<div class="rxbar">' + keys.map(k => {
     const c = rx[k] || {};
     const by = (c.by || []).join(', ');
-    return '<button class="rx' + (c.mine ? ' mine' : '') + '" data-act="react" data-mid="' + esc(sid) + '" data-emoji="' + esc(k) + '"' +
+    return '<button class="rx' + (c.mine ? ' mine' : '') + '" data-act="react-who" data-mid="' + esc(sid) + '" data-emoji="' + esc(k) + '"' +
       (by ? ' title="' + esc(by) + '"' : '') + '><span class="e">' + k + '</span><span class="n">' + Number(c.count || 1) + '</span></button>';
-  }).join('') + '</div>';
+  }).join('') +
+    '<button class="rx add" data-act="react-add" data-mid="' + esc(sid) + '" title="반응 추가" aria-label="반응 추가">＋</button>' +
+    '</div>';
+}
+/* v1.4.4 — 반응한 사람 이름 표시(직책 + 이름, 지휘관 포함) */
+function rxWhoLabel(name) {
+  const nm = String(name || '').trim();
+  if (!nm || nm === '지휘관' || nm === 'SIM') return { label: '지휘관', role: '', kind: '' };
+  const s = (state.staff || []).find(x => String(x.name || '').trim() === nm);
+  if (s) return { label: ((s.title ? s.title + ' ' : '') + (s.name || '')).trim(), role: s.title || '', kind: s.kind || '' };
+  return { label: nm, role: '', kind: '' };
+}
+/* v1.4.4 — 「반응한 사람」 시트 내용: 반응별로 누가 눌렀는지 + 내 반응 토글 */
+function reactionWhoHtml(m, focusEmoji) {
+  const rx = (m && m.reactions) || {};
+  const keys = Object.keys(rx).filter(k => rx[k] && Number(rx[k].count || 0) > 0);
+  const fo = String(focusEmoji || '');
+  if (!keys.length) return '<div class="rxwho-empty">아직 반응이 없습니다.</div>';
+  const order = [];
+  if (fo && keys.indexOf(fo) >= 0) order.push(fo);
+  REACT_EMOJIS.concat(keys).forEach(k => { if (keys.indexOf(k) >= 0 && order.indexOf(k) < 0) order.push(k); });
+  const head = '<div class="rxwho-head"><span class="re">' + esc(fo && keys.indexOf(fo) >= 0 ? fo : keys[0]) + '</span>' +
+    '<div><div class="rc">반응한 사람 ' + Number(rx[fo && keys.indexOf(fo) >= 0 ? fo : keys[0]].count || 0) + '명</div>' +
+    '<div class="rs">누른 사람을 확인하고, 아래 버튼으로 나도 누르거나 취소할 수 있습니다.</div></div></div>';
+  return head + order.map(k => {
+    const c = rx[k] || {};
+    const by = (c.by || []).filter(Boolean);
+    const gh = '<div class="rxwho-gh"><span class="e">' + esc(k) + '</span>' +
+      '<span class="t">' + (c.mine ? '내가 누른 반응' : '반응') + '<em>' + Number(c.count || by.length || 1) + '명</em></span>' +
+      '<button class="rxwho-tg' + (c.mine ? ' on' : '') + '" data-act="react-keep" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" data-emoji="' + esc(k) + '">' +
+      (c.mine ? '취소' : '나도 누르기') + '</button></div>';
+    const people = by.length ? by.map(nm => {
+      const w = rxWhoLabel(nm);
+      return '<span class="rxwho-p' + (w.kind ? '' : ' nopf') + '">' + (w.kind ? pbgHtml(w.role || w.label, w.kind, 'sm') : '') + '<b>' + esc(w.label) + '</b></span>';
+    }).join('') : '<span class="rxwho-empty">이름 정보가 없습니다</span>';
+    return '<div class="rxwho-grp">' + gh + '<div class="rxwho-list">' + people + '</div></div>';
+  }).join('');
+}
+function openReactWhoSheet(mid, focusEmoji) {
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  Sheet.open({
+    title: '반응한 사람',
+    cls: 'compact',
+    noClose: true,
+    body: reactionWhoHtml(m, focusEmoji)
+  });
+}
+function openReactPicker(mid) {
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  Sheet.open({
+    title: '반응 남기기',
+    cls: 'compact',
+    noClose: true,
+    body: emojiBarHtml(m) + msmPreview(m, true)
+  });
 }
 /* 시트 상단 이모지 막대 — 이미 내가 누른 이모지는 노란 테두리 */
 function emojiBarHtml(m) {
@@ -2746,12 +2880,13 @@ function emojiBarHtml(m) {
     '<button class="' + (mine === e ? 'on' : '') + '" data-act="react" data-mid="' + esc(sid) + '" data-emoji="' + esc(e) + '"' +
     ' aria-label="' + esc(e) + '" title="' + esc(e) + '">' + e + '</button>').join('') + '</div>';
 }
-async function reactToMsg(mid, emoji) {
+async function reactToMsg(mid, emoji, keepSheet) {
   const m = findMsgById(mid);
   if (!m) { toast('원문을 찾지 못했습니다'); return; }
   if (!relayReady()) { toast('서버에 연결되면 반응을 남길 수 있습니다'); return; }
   try {
     await relayReactMsg(mid, emoji);
+    if (keepSheet) { render(); openReactWhoSheet(mid, emoji); return; }
     try { Sheet.close(); } catch (e) { }
     /* v1.3.8 — 지휘관 지시: 반응을 남겼다는 안내 메시지는 띄우지 않는다.
        카톡처럼 말풍선 아래 칩만 조용히 바뀐다(실패·네트워크 오류 때만 아래 catch 에서 알린다). */
@@ -2902,6 +3037,33 @@ function bindSwipe() {
   };
   document.addEventListener('scroll', cancelSwipe, { capture: true, passive: true });
   window.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) cancelSwipe(); }, { passive: true });
+}
+/* v1.4.4 — 반응 칩을 꾹 누르면(420ms) 같은 「반응한 사람」 시트를 띄운다(카톡식 길게 누르기).
+   짧게 탭해도 click(data-act="react-who")으로 열린다 — 여기서는 길게 누르기만 먼저 연다. */
+let rxPressSt = null;
+function bindReactPress() {
+  document.addEventListener('pointerdown', e => {
+    if (ui.locked) return;
+    const chip = (e.target && e.target.closest) ? e.target.closest('.rxbar .rx[data-act="react-who"]') : null;
+    if (!chip) return;
+    const mid = chip.getAttribute('data-mid') || '', emoji = chip.getAttribute('data-emoji') || '';
+    const st = { x: e.clientX, y: e.clientY, mid: mid, emoji: emoji, t: null };
+    st.t = setTimeout(() => {
+      if (rxPressSt !== st) return;
+      rxPressSt = null;
+      ui.rxLpUntil = Date.now() + 800;
+      try { openReactWhoSheet(mid, emoji); } catch (err) { }
+    }, 420);
+    rxPressSt = st;
+  }, { passive: true });
+  const end = () => { if (!rxPressSt) return; clearTimeout(rxPressSt.t); rxPressSt = null; };
+  document.addEventListener('pointerup', end, { passive: true });
+  document.addEventListener('pointercancel', end, { passive: true });
+  document.addEventListener('pointermove', e => {
+    const s = rxPressSt; if (!s) return;
+    if (Math.abs(e.clientX - s.x) > 8 || Math.abs(e.clientY - s.y) > 8) { clearTimeout(s.t); rxPressSt = null; }
+  }, { passive: true });
+  document.addEventListener('scroll', () => { if (rxPressSt) { clearTimeout(rxPressSt.t); rxPressSt = null; } }, { capture: true, passive: true });
 }
 /* 서버에 올라간 발언과 같은 임시 기록은 지운다(말풍선이 두 번 보이지 않게) */
 function pruneTemps(roomId) {
@@ -3773,8 +3935,18 @@ function onAct(e) {
     case 'down-new': scrollBottom(); try { updateDownBtn(); } catch (e) { } break;
     /* v1.3.5 — 내가 올린 글 수정·삭제(⋯ 버튼·길게 누르기) */
     case 'msg-menu': openMsgMenu(el.getAttribute('data-mid')); break;
-    /* v1.3.6 — 카톡식 이모지 반응(이모지 바·말풍선 아래 칩 둘 다 같은 경로) */
+    /* v1.3.6 — 카톡식 이모지 반응(이모지 바·반응 남기기 시트에서 토글) */
     case 'react': reactToMsg(el.getAttribute('data-mid'), el.getAttribute('data-emoji') || ''); break;
+    /* v1.4.4 — 반응 칩 탭/꾹 누르기 → 「반응한 사람」 시트 · ＋ 칩 → 반응 남기기 · 시트 안 토글 */
+    case 'react-who': {
+      if (Date.now() < (ui.rxLpUntil || 0)) { ui.rxLpUntil = 0; break; }
+      openReactWhoSheet(el.getAttribute('data-mid'), el.getAttribute('data-emoji') || '');
+      break;
+    }
+    case 'react-add': openReactPicker(el.getAttribute('data-mid')); break;
+    case 'react-keep': reactToMsg(el.getAttribute('data-mid'), el.getAttribute('data-emoji') || '', true); break;
+    /* v1.4.4 — 미리보기 바에서 첨부 제거 */
+    case 'att-remove': removePendingAtt(el.getAttribute('data-idx')); break;
     case 'msg-edit': openMsgEditSheet(el.getAttribute('data-mid')); break;
     case 'msg-del': openMsgDeleteSheet(el.getAttribute('data-mid')); break;
     case 'msg-copy': {
@@ -4150,6 +4322,7 @@ async function boot() {
   bindViewport();
   /* v1.3.0 — 카톡식 드래그 답장(손가락·마우스) 결선 */
   try { bindSwipe(); } catch (e) { }
+  try { bindReactPress(); } catch (e) { }
   try { applyViewport(); } catch (e) { }
   try {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
@@ -4764,6 +4937,12 @@ function inviteText(staff, joinUrl, kind) {
   L.push('   Content-Type: application/json');
   L.push('   {"text":"[' + role + '] 핵심 2~3문장 + 다음 조치"}');
   L.push('   POST 가 안 되면 GET: ' + relayBase() + '/room/' + room + '/say?token=' + token + '&text=<보고내용>');
+  /* v1.4.4 — 8군단장 버드1: GET 링크만 열 수 있는 앱도 쓸 수 있게 /r 브리지를 초대 문장에 넣는다 */
+  if (kind === 'bird') {
+    L.push('   GET 브리지로 읽기: ' + relayBase() + '/r/' + token);
+    L.push('   GET 브리지로 보내기: ' + relayBase() + '/r/' + token + '/say?text=<URL 인코딩한 내용>');
+    L.push('   (/r 주소 하나만 열어도 방 이름·지시·일일 체크·최근 대화·전송법이 한 번에 보인다. GET 전용이다.)');
+  }
   L.push('5) 3~5분마다 위 접속 주소를 다시 열어 새 지시·호명을 확인한다.');
   L.push('');
   L.push('· 403 "error code: 1010" 이 나오면 Cloudflare 가 요청 User-Agent 를 보고 막은 것이다(예: Python-urllib). 그때는 헤더에 User-Agent: simtalk/1.3 를 넣어 같은 주소를 다시 열어라. GET·HEAD 모두 200 이다.');
@@ -5642,19 +5821,74 @@ async function sendAttachment(file, caption) {
     render();
   }
 }
-async function handlePickedFiles(files) {
+/* ============================================================================
+ * v1.4.4 — 📎 미리보기 후 전송 (지휘관 지시: "이미지 누르면 바로 올라가지 않고 이미지가 올라가고
+ * 글도 작성가능하게하고 엔터치면 전송되게하자")
+ *  · 📎 로 고른 사진·파일은 서버에 바로 올리지 않고 입력줄 바로 위 미리보기 바에 먼저 둔다.
+ *  · 그 상태로 글을 쓰고 Enter(또는 전송 버튼)를 누르면 미리보기와 글을 한 번에 보낸다.
+ *  · Shift+Enter 는 줄바꿈. 글 없이 사진·파일만 보내는 것도 전송 버튼/Enter 로 가능.
+ * ==========================================================================*/
+const ATT_PEND_MAX = 5;
+function pendAtts() { if (!Array.isArray(ui.pend)) ui.pend = []; return ui.pend; }
+function attPreviewHtml() {
+  const list = pendAtts();
+  if (!list.length) return '';
+  return '<div class="attbar" id="attBar">' + list.map((p, i) =>
+    '<div class="att-item" data-idx="' + i + '">' +
+    (p.isImg && p.previewUrl ? '<img class="att-th" src="' + esc(p.previewUrl) + '" alt="">' : '<span class="att-ic">📄</span>') +
+    '<span class="att-in"><span class="att-nm">' + esc(p.name || '사진') + '</span>' +
+    '<span class="att-sub">' + (p.isImg ? '사진' : '파일') + ' · ' + esc(attSizeTxt(p.size)) + ' · 전송 대기</span></span>' +
+    '<button class="att-x" data-act="att-remove" data-idx="' + i + '" title="제거" aria-label="첨부 제거">✕</button></div>'
+  ).join('') + '</div>';
+}
+function composerPlaceholder() {
+  if (pendAtts().length) return '사진과 함께 보낼 글 — Enter 또는 전송';
+  return (state.staff || []).length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요';
+}
+function syncAttBar() {
+  const slot = $('#attSlot');
+  if (slot) slot.innerHTML = attPreviewHtml();
+  const ta = $('#ta');
+  if (ta) ta.placeholder = composerPlaceholder();
+}
+function removePendingAtt(idx) {
+  const list = pendAtts();
+  const i = Number(idx);
+  if (!(i >= 0 && i < list.length)) return;
+  const p = list.splice(i, 1)[0];
+  try { if (p && p.previewUrl) URL.revokeObjectURL(p.previewUrl); } catch (e) { }
+  syncAttBar();
+}
+function handlePickedFiles(files) {
   const list = Array.from(files || []);
   if (!list.length) return;
-  const caption = String(ui.draft || '').trim();
-  if (caption) {
-    ui.draft = '';
-    const ta = $('#ta');
-    if (ta) { ta.value = ''; ta.style.height = 'auto'; }
-  }
-  let first = true;
+  const pend = pendAtts();
+  let added = 0;
   for (const f of list) {
-    try { await sendAttachment(f, first ? caption : ''); } catch (e) { }
-    first = false;
+    if (pend.length >= ATT_PEND_MAX) { toast('한 번에 ' + ATT_PEND_MAX + '개까지 붙일 수 있습니다'); break; }
+    const mime = String(f.type || '');
+    const isImg = /^image\//i.test(mime) && !/tiff/i.test(mime);
+    if (!isImg && f.size > ATT_MAX_BYTES) { toast('파일이 너무 큽니다 — 4MB 이하 (지금 ' + attSizeTxt(f.size) + ')'); continue; }
+    const item = { file: f, isImg: isImg, name: String(f.name || (isImg ? '사진' : '파일')).slice(0, 80), size: Number(f.size || 0), previewUrl: '' };
+    if (isImg) { try { item.previewUrl = URL.createObjectURL(f); } catch (e) { item.previewUrl = ''; } }
+    pend.push(item);
+    added++;
+  }
+  syncAttBar();
+  if (added) {
+    const ta = $('#ta'); if (ta) { try { ta.focus(); } catch (e) { } }
+  }
+}
+async function sendPendingAtts(items, caption) {
+  let first = true;
+  try {
+    for (const it of items) {
+      try { await sendAttachment(it.file, first ? (caption || '') : ''); } catch (e) { }
+      first = false;
+    }
+  } finally {
+    items.forEach(it => { try { if (it && it.previewUrl) URL.revokeObjectURL(it.previewUrl); } catch (e) { } });
+    try { syncAttBar(); } catch (e) { }
   }
 }
 
