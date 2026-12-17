@@ -1,0 +1,71 @@
+<style>#s68 div[style]{line-height:1.95;font-size:17.5px}#s68 h2{margin:2.6em 0 1.1em !important;font-size:1.38em;line-height:1.5;letter-spacing:-.02em}#s68 figure{margin:0 0 2.2em}#s68 img{width:100%;display:block;border-radius:6px}#s68 figcaption{margin:.6em 0 0;color:#666;font-size:13px;line-height:1.6;text-align:center}#s68 table{width:100%;border-collapse:collapse;margin:0 0 2.2em;font-size:15.5px}#s68 th,#s68 td{border:1px solid #e3e3e3;padding:10px 12px;text-align:left;vertical-align:top}#s68 th{background:#f6f4ef;width:26%;font-weight:600}#s68 .sg-quote{background:#faf7ef;border-left:4px solid #d9b451;padding:16px 18px;margin:0 0 1.6em;border-radius:0 6px 6px 0}#s68 .sg-quote b{display:block;font-size:16px;color:#8a6a1f;font-weight:600;margin-bottom:6px}</style>
+<div id="s68">
+<div style="padding-bottom:2.2em;">금요일 저녁 다섯 시는 요즘 넷플릭스 앞에서 가장 조용한 시간입니다. 저녁을 먹고 소파에 앉아 리모컨을 드는 순간, 지난주에 끊긴 자리에서 이야기가 다시 시작되니까요. 이번 주 금요일(12월 18일)도 그렇습니다. 〈천천히 강렬하게〉 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">파트2 9화부터 15화까지 일곱 편</mark>이 한꺼번에 열립니다.</div>
+<div style="padding-bottom:2.2em;">파트1을 본 분이라면 마지막 장면이 아직 남아 있을 겁니다. 클럽 지하실 쪽방에 홀로 앉아 민희를 떠올리던 민자(송혜교)의 얼굴이요. 그 장면 다음에 무엇이 오는지, 이번 글에서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">공개 시간과 회차, 파트1 결말, 파트2 관전 포인트, 그리고 '실화냐'는 질문의 답</mark>까지 한 번에 정리했습니다. 결말 이야기가 나오는 대목에는 미리 표시를 해 두었습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post68/sg68-cover.jpg" alt="천천히 강렬하게 공식 포스터 송혜교 공유 김설현 차승원"><figcaption>〈천천히 강렬하게〉 공식 포스터. 턴테이블을 중심으로 인물들의 20년이 파노라마처럼 펼쳐집니다. (자료 · 넷플릭스)</figcaption></figure>
+<h2>파트2 공개 시간 — 12월 18일 금요일 오후 5시, 9~15화</h2>
+<div style="padding-bottom:2.2em;">가장 많이 검색되는 것부터 답하겠습니다. 파트2는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2026년 12월 18일 금요일</mark> 공개되고, 회차는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">9화부터 15화까지 일곱 편</mark>입니다. 시각은 오후 5시로 보도됐습니다.</div>
+<div style="padding-bottom:2.2em;">여기서 한 가지는 정확히 해 두겠습니다. 넷플릭스 공식 발표에는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">파트1(12월 11일)만 '오후 5시'가 명시</mark>돼 있고, 파트2·파트3는 날짜(18일·25일)만 적혀 있습니다. 18일과 25일도 오후 5시라는 건 복수 매체 보도 기준입니다. 그동안 넷플릭스 한국 오리지널이 대부분 금요일 오후 5시(미국 서부 시간 자정)에 열렸으니 그대로 진행될 가능성이 높지만, 앱을 아침에 열었는데 9화가 안 보인다면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">오후 5시까지 기다리시면 됩니다</mark>.</div>
+<table>
+<tr><th>파트1</th><td>1~8화 · 2026년 12월 11일(금) 오후 5시 · 공개 완료</td></tr>
+<tr><th>파트2</th><td>9~15화 (7편) · 2026년 12월 18일(금) 오후 5시(시각은 보도 기준)</td></tr>
+<tr><th>파트3</th><td>16~22화 (7편) · 2026년 12월 25일(금) 오후 5시(시각은 보도 기준) · 크리스마스 완결</td></tr>
+<tr><th>전체</th><td>총 22부작 · 넷플릭스 독점 · 전 회차 청소년 관람불가</td></tr>
+<tr><th>러닝타임</th><td>파트1 8회 6시간 51분(넷플릭스 집계 기준)</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">'몇부작'으로 검색하시는 분이 많은데, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">총 22부작을 3주에 나눠 세 번에 걸쳐 공개</mark>하는 구조입니다. 8편·7편·7편입니다. 12월 25일 파트3까지 나오면 그날로 완결입니다.</div>
+<h2>22부작을 3주에 쪼갠 이유 — 노희경이 22부작을 쓴 까닭</h2>
+<div style="padding-bottom:2.2em;">보통 넷플릭스 시리즈는 전편을 하루에 풀거나, 시즌을 나눠 1년 뒤에 다음 편을 내놓습니다. 이 작품은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3주 연속 금요일, 파트 단위 분할 공개</mark>라는, 넷플릭스 한국 오리지널에서는 드문 방식을 택했습니다. 22부작이라는 긴 호흡을 한 번에 쏟아내면 초반의 느린 전개에서 이탈하는 시청자가 생긴다는 판단이 깔린 것으로 읽힙니다.</div>
+<div style="padding-bottom:2.2em;">노희경 작가는 제작발표회에서 분량을 의식하지 않았다고 말했습니다. "그냥 이번 드라마는 마음 가는 대로 썼다. 내가 하고자 하는 이야기가 있었고, 그걸 필요한 분량만큼 썼다"는 겁니다. 22부작이 된 건 계산이 아니라 이야기가 그만큼 필요했기 때문이라는 설명입니다.</div>
+<div style="padding-bottom:2.2em;">제목의 뜻도 이 구조와 맞닿아 있습니다. 노 작가는 "세상에서 가장 중요한 것들은 늘 천천히 이루어지는 것 같다"며 "인물들의 성공이 아주 천천히 준비되어진 것들"이라는 이야기를 하고 싶었다고 했습니다. 이윤정 감독은 "될 듯, 말 듯하면서 인물이 계속 성장해 나가는 작품"이라며 "천천히 하루하루를 가고 이 힘이 모여서 강렬한 엔딩을 맞겠구나"라는 게 연출의 기준이었다고 밝혔습니다. 파트2는 그 '모이는 힘'이 처음으로 눈에 보이기 시작하는 구간입니다.</div>
+<h2>파트1 8화는 어디서 끊겼나 — 클럽, 그리고 지하실 쪽방</h2>
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">여기부터 파트1 결말 이야기가 나옵니다.</mark> 아직 8화까지 못 보신 분은 다음 소제목('파트2 관전 포인트')으로 건너뛰셔도 됩니다.</div>
+<div style="padding-bottom:2.2em;">파트1은 8회 가운데 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1화부터 6화까지가 아이들의 시간</mark>입니다. 전후 미군 기지촌 마을 '하주'에서 우산을 팔며 자란 민자(아역 정서연)와 동구(이재희), 도박장과 사채업 부모 밑에서 자란 재관(최은준)의 유년기가 촘촘하게 쌓입니다. 송혜교와 공유는 7화에서야 어른의 얼굴로 등장합니다.</div>
+<div style="padding-bottom:2.2em;">8화에서 성인이 된 두 사람은 10년 만에 재회해 나이트클럽에서 함께 일하기 시작합니다. 민자가 동구에게 "나 혼자는 안 돼도 너랑 같이면"이라고 말하는 장면이 파트1의 마지막 도착점이고, 곧바로 클럽 지하실 쪽방에서 민자가 어린 민희를 떠올리는 장면으로 닫힙니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"꿈을 꾸는 것까지는 좋은데, 그 꿈값은 누가 내나"</mark> 하는 질문을 남긴 채 끝나는 셈입니다.</div>
+<div style="padding-bottom:2.2em;">재미있는 건 1화의 오프닝입니다. 이야기는 유년기가 아니라 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">어른이 된 뒤의 취조실 장면</mark>에서 시작합니다. 검사가 민자에게 동구를 "니가 하는 기획사 부장"이라고 부르고, 재관을 애인으로 몰아세우자 민자는 "애인 아니고 동창"이라고 짧게 답합니다. 세 사람이 마지막에 어디에 서 있는지를 먼저 보여 준 뒤 과거로 돌아간 구조라, 파트2·파트3에서 지켜볼 것은 결말이 아니라 '그 자리까지 가는 과정'입니다.</div>
+<h2>파트2 9~15화 관전 포인트 다섯 가지</h2>
+<div style="padding-bottom:2.2em;">12월 14일 공개된 파트2 예고편(1분 41초)과 보도 스틸, 넷플릭스 인물 소개로 확인되는 흐름은 이렇습니다. 파트1이 '뿌리'였다면 파트2는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">돈이 되는 판에 처음 발을 들이는 구간</mark>입니다.</div>
+<div style="padding-bottom:2.2em;"><b>첫째, 제인킴의 돈가방.</b> 예고편은 민자의 한마디로 시작합니다. "촉이 와. 제인킴의 돈가방, 혹시 모르잖아. 우리도 가질 수 있을지." 두 사람은 잠시 맡은 제인킴(김국희)의 '모찌'(매니저) 일을 하면서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">출연료가 든 돈가방을 처음 손에 쥐고</mark>, 이 일이 돈이 된다는 걸 몸으로 알아버립니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post68/sg68-still-gate.jpg" alt="천천히 강렬하게 파트2 스틸 송혜교 공유 작곡가 집 앞"><figcaption>민자(송혜교)와 동구(공유)가 작곡가 석길여의 집 문 앞에 선 모습. 파트2 보도 스틸입니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;"><b>둘째, 민희를 첫 가수로.</b> 민자는 애증으로 얽힌 민희(김설현)를 자기네 첫 번째 가수로 키우기로 합니다. 민희는 엄마 양자(이하늬)의 재능을 물려받은 아이이고, 어린 시절 민자를 따라다니던 그 아이입니다. 넷플릭스 인물 소개는 민자와 민희의 관계를 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">'훗날은 독이 된 밀착'</mark>이라고 적어 두었습니다. 가수와 매니저로 끝나지 않을 관계라는 뜻입니다.</div>
+<div style="padding-bottom:2.2em;"><b>셋째, 석길여 설득하기.</b> 세 사람은 당대 최고 작곡가 석길여(차승원)의 집 문을 두드립니다. 파트1에서 클럽에 잠깐 스쳐 가던 인물이 파트2에서 본격적으로 등장합니다. 예고편에는 문전박대를 당하고도 "지가 베토벤이야 뭐야"라고 투덜대는 두 사람과, 민희가 "내가 성공하면 선생님이 나한테 당할 수도 있죠"라고 받아치는 장면이 나옵니다. 노래를 알아보는 사람과 돈을 아는 사람이 부딪히는 자리입니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post68/sg68-still-seok.jpg" alt="천천히 강렬하게 파트2 스틸 차승원 석길여 녹음실"><figcaption>녹음실에서 지휘하는 작곡가 석길여 역의 차승원. 파트2의 새로운 축입니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;"><b>넷째, 라디오 PD가 된 재관.</b> 김정우가 연기하는 재관은 어엿한 라디오 PD가 되어 두 사람 앞에 다시 나타나고, 민자에게 "자주 보자, 내 첫사랑"이라고 말합니다. 어린 시절 떼려야 뗄 수 없던 세 사람이 성인이 되어 다시 만났을 때 관계가 어떻게 어긋나는지가 파트2의 감정선입니다. 방송국에서 생각에 잠긴 재관의 스틸은 그가 신념과 현실 사이에서 무엇을 고를지 암시합니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post68/sg68-still-friends.jpg" alt="천천히 강렬하게 파트2 스틸 민자 동구 재관 술자리"><figcaption>한자리에 모인 민자·동구·재관. 10년 만의 재회 뒤 세 사람의 관계가 흔들립니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;"><b>다섯째, 성공의 값.</b> 예고편은 희망과 자조를 나란히 붙여 놓았습니다. "혼자면 몰라도 우리 둘이면 될 거야"라고 말한 직후, 피를 흘린 채 비를 맞으며 "우리 같은 것들이 무슨 꿈"이라고 중얼거리는 민자가 나옵니다. 유흥업소 난투극에 휘말려 유치장 신세를 지는 장면도 스쳐 갑니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">파트1이 '꿈을 꾸게 된 이유'를 쌓았다면, 파트2는 '꿈의 청구서'를 보여 주는 쪽</mark>입니다.</div>
+<h2>실화일까 — 노희경이 1년 동안 만난 50여 명</h2>
+<div style="padding-bottom:2.2em;">이 작품을 검색하다 보면 꼭 따라붙는 질문이 '실화냐'입니다. 결론부터 말하면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">특정 실존 인물이나 사건을 모델로 삼은 작품은 아닙니다.</mark> 노희경 작가가 제작발표회에서 직접 "특정 실존 인물이나 사건을 직접적인 모델로 삼지는 않았다"고 밝혔습니다.</div>
+<div style="padding-bottom:2.2em;">대신 철저하게 취재했습니다. 노 작가는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1년 동안 당시 가수와 매니저, 작곡가 등 50여 명을 인터뷰</mark>했습니다. 그중에서도 신인 가수 민희 캐릭터를 빚는 데는 가수 혜은이의 인터뷰가 큰 도움이 됐다고 여러 차례 말했습니다. 윤복희, 방송인 이상벽의 인터뷰도 참고했습니다. 실존 인물의 삶을 옮긴 게 아니라, 그 시대를 살아낸 사람들의 생각과 말투를 최대한 반영해 캐릭터를 만든 방식입니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post68/sg68-still-minja.jpg" alt="천천히 강렬하게 스틸 송혜교 민자 봉제공장"><figcaption>봉제 공장에서 일하던 시절의 민자(송혜교). 파트1의 가난이 파트2의 욕망을 만듭니다. (자료 · 넷플릭스)</figcaption></figure>
+<div style="padding-bottom:2.2em;">시대 재현도 자료로 쌓았습니다. 채경선 미술감독이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3,000평 규모의 1960~70년대 명동 세트</mark>를 세우고 간판 400여 개를 걸었다는 보도가 있었고, 홍수희 의상감독과 최성권·김지수 음악감독이 함께했습니다. 극중 인물들이 부르는 노래도 팝송을 빼면 대부분 새로 만들었습니다. 미8군 공연장, 나이트클럽, 음반 제작 현장이 이렇게 복원됐습니다.</div>
+<div style="padding-bottom:2.2em;">제작 규모도 화제였습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">제작비 약 800억 원</mark>으로 올해 국내 최대 규모 작품으로 꼽힙니다(매체에 따라 700억 원대 표기도 있습니다). 제작은 지티스트·스튜디오드래곤·이매지너스가 맡았습니다.</div>
+<h2>성적표 — 국내 1위, 글로벌 비영어권 6위</h2>
+<div style="padding-bottom:2.2em;">흥행은 이미 숫자로 확인됐습니다. 파트1 공개 다음 날인 12월 12일 넷플릭스 대한민국 시리즈 TOP10 1위에 올랐고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 17일 현재까지 1위</mark>를 지키고 있습니다. OTT 통합 순위에서도 1위입니다.</div>
+<div style="padding-bottom:2.2em;">글로벌 성적은 12월 16일 넷플릭스가 공개한 주간 집계(12월 7~13일)에서 확인됩니다. 공개 사흘 만에 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">비영어권 TV 부문 6위</mark>, 시청 수 190만 회, 시청 시간 1,310만 시간입니다. 같은 주 4위였던 〈기프트〉(시청 수 200만·860만 시간)보다 시청 수는 적지만 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">총 시청 시간은 450만 시간 더 많습니다</mark>. 회차가 길어서 생긴 차이입니다.</div>
+<table>
+<tr><th>글로벌</th><td>비영어권 TV 6위 · 시청 수 190만 회 · 1,310만 시간 (12월 7~13일)</td></tr>
+<tr><th>1위 국가</th><td>한국 · 홍콩 · 베트남</td></tr>
+<tr><th>TOP10 진입</th><td>인도네시아·대만 3위, 필리핀·태국 4위, 싱가포르 6위, 말레이시아 8위, 방글라데시 9위 — 모두 10개국</td></tr>
+<tr><th>국내</th><td>넷플릭스 대한민국 시리즈 1위 (12월 12일 이후 유지, 12월 17일 기준)</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">영어권 시청자 반응도 나쁘지 않습니다. 해외 커뮤니티에서는 공개 전부터 "또 하나의 〈폭싹 속았수다〉가 온다"는 기대가 있었고, 공개 뒤에는 인도 매체 DMTalkies가 별 4개를 주며 "밝고 아름다운 만듦새, 두 주연의 호흡은 첫 장면부터 통한다"고 평했습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post68/sg68-still-minhee.jpg" alt="천천히 강렬하게 스틸 김설현 민희 무대 노래"><figcaption>가수로 무대에 서는 민희(김설현). 파트2에서 민자·동구가 키우는 첫 가수입니다. (자료 · 넷플릭스)</figcaption></figure>
+<h2>호평과 혹평 — 별점은 3점부터 5점까지</h2>
+<div style="padding-bottom:2.2em;">평가는 갈립니다. 한쪽에서는 아역 배우들의 연기와 시대 재현을 최고로 꼽고, 다른 쪽에서는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">8회 중 6회가 유년기라는 느린 전개</mark>와 표현 수위를 문제 삼습니다.</div>
+<div style="padding-bottom:2.2em;">씨네플레이 기자 세 명의 별점이 이 갈림을 잘 보여 줍니다. 주성철 편집장은 별 3.5개를 주며 "노희경 작가와 1960년대의 만남, 제2의 〈폭싹 속았수다〉와 같고도 다른 길"이라고 평했고, 김지연 기자는 별 5개를 주며 "인간과 세상의 그늘과 드라마까지 담은 진짜 드라마"라고 썼습니다. 반면 성찬얼 기자는 별 3개로 "깊이 있는 서사와 불필요한 묘사의 딜레마"라며 "드라마의 진가는 민자와 동구가 본격적으로 쇼 비즈니스에 합류하는 2부부터 볼 수 있을 것"이라고 짚었습니다.</div>
+<div style="padding-bottom:2.2em;">해외 평론도 비슷하게 갈립니다. K-waves and Beyond는 별 4개, Binged는 10점 만점에 5.5점을 주며 "어린 시절이 너무 길고 연예계 이야기는 아직 부족하다"고 했습니다. 국내에서도 티브이데일리는 "천천히 지치고 강렬하게 불편해요"라는 제목으로 혹평을 냈습니다.</div>
+<div style="padding-bottom:2.2em;">가장 큰 쟁점은 역시 아역 배우들의 흡연과 욕설입니다. "그 시대가 원래 그랬다"는 쪽과 "아역에게 이런 연기를 시켜도 되나"라는 쪽이 맞섰고, 넷플릭스는 "촬영은 출연진의 신체적·정서적 안전을 최우선으로 진행했고, 아역과 노약자 배우를 관리하는 담당 프로듀서가 현장에 상주했다"고 밝혔습니다. 제작진은 전 회차 청소년 관람불가 등급에 대해 "선정성이나 노출 때문이 아니라 1960~80년대 시대 배경을 반영한 표현과 묘사 때문"이라고 설명했습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post68/sg68-still-yangja.jpg" alt="천천히 강렬하게 스틸 이하늬 양자 미8군 공연 아이들"><figcaption>미8군 무대에 선 양자(이하늬)와 하주의 아이들. 1~6화를 이끄는 유년기 서사입니다. (자료 · 넷플릭스)</figcaption></figure>
+<h2>파트2부터가 본편 — 12월 25일 파트3까지</h2>
+<div style="padding-bottom:2.2em;">연출을 맡은 이윤정 감독은 세 파트를 이렇게 설명했습니다. 파트1은 민자의 어린 시절, 파트2는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">어른이 된 민자와 동구가 다시 만나 꿈의 무대에 오르려 애쓰는 과정</mark>, 파트3는 그 안에서 겪는 일들입니다. 즉 예고편에서 본 '음반 사업' 이야기의 본편이 이번 주 금요일에 시작됩니다.</div>
+<div style="padding-bottom:2.2em;">그래서 파트1을 중간에 멈춘 분께는 이렇게 권합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">7화부터 다시 보세요.</mark> 송혜교와 공유가 본격적으로 나오는 지점이고, 8화에서 두 사람이 클럽에 서는 장면까지 보면 파트2가 바로 이어집니다. 1~6화가 무겁게 느껴진 건 정상입니다. 노 작가도 "이 사람들의 삶을 아파하지 말고 그저 구경했으면 좋겠다"고 말했을 정도로, 이 작품은 동정이 아니라 관람을 요청하는 드라마입니다.</div>
+<div style="padding-bottom:2.2em;">파트3는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 25일 크리스마스에 16~22화로 완결</mark>됩니다. 회차 제목과 세부 줄거리는 아직 공개되지 않았습니다. 파트2가 열리는 대로 회차별로 무엇이 달라졌는지, 결말까지 어떻게 이어지는지 이 블로그에서 다시 정리해 올리겠습니다.</div>
+<div class="sg-quote"><b>파트2 예고편 · 민자(송혜교)</b>"혼자면 몰라도 우리 둘이면 될 거야."</div>
+<div style="padding-bottom:2.2em;">이 한 문장이 파트2 전체를 설명합니다. 혼자서는 아무것도 못 했던 두 사람이 서로를 믿고 판에 뛰어드는 이야기. 그런데 1화 취조실에서 민자는 재관을 "애인 아니고 동창"이라고 잘라 말했습니다. 그 취조실까지 오는 동안 세 사람 사이에 무엇이 있었는지가 남은 두 파트의 몫입니다.</div>
+<h2>마무리 — 이번 주 금요일, 어디서 끊고 보실 건가요</h2>
+<div style="padding-bottom:2.2em;">정리하면 이렇습니다. 파트2는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 18일 금요일 오후 5시, 9~15화 일곱 편</mark>. 전체 22부작은 12월 25일 파트3로 완결됩니다. 실화는 아니지만 50여 명의 증언이 재료가 됐고, 국내 1위·글로벌 비영어권 6위라는 성적표를 이미 받았습니다.</div>
+<div style="padding-bottom:2.2em;">다음 글에서는 파트2를 다 보고 나서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">9~15화에서 실제로 무엇이 바뀌었는지, 석길여와 민희의 관계가 어디까지 가는지</mark> 정리해 올리겠습니다. 연말에 볼 작품을 고민하고 계셨다면, 이 시리즈는 파트2부터 시작해도 늦지 않습니다. 구독과 알림을 켜 두시면 파트3 완결 리뷰도 놓치지 않으실 겁니다.</div>
+<div style="padding-bottom:2.2em;">궁금한 점 하나만 여쭙겠습니다. <b>여러분은 파트2를 9화부터 정주행하실 건가요, 아니면 파트3까지 다 나온 뒤 크리스마스에 몰아서 보실 건가요?</b> 댓글로 알려 주시면 다음 글에 반영하겠습니다.</div>
+<div style="padding-bottom:2.2em;margin-top:2.2em;"><a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener" style="display:block;text-align:center;background:#f6f4ef;border:1px solid #e3e3e3;border-radius:8px;padding:16px 14px;color:#3b3b3b;text-decoration:none;font-weight:600;">🎁 드라마 보면서 필요한 것들, 네이버 크리에이터샵에서 모아 봤습니다 →</a></div>
+<div style="padding-bottom:2.2em;color:#777;font-size:13.5px;line-height:1.8;">이 글에는 네이버 크리에이터샵 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다. 콘텐츠에는 작품의 공식 포스터·보도 스틸이 포함되어 있으며 저작권은 넷플릭스에 있습니다.</div>
+</div>
