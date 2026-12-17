@@ -14,6 +14,13 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
+/* ===== v1.4.9 — 이모지 반응 유지(최신 글 반응 누락 수정) · 키보드 올라올 때 보던 글 자리 고정 =====
+   ① 서버 v1.13.3: 반응 조회를 앞 100개만 하던 것을 80개씩 끊어 전부 조회(최신 20개 반응이 사라지던 원인)
+   ② 앱: 복귀·포커스마다 전체(since=0)를 다시 받지 않고 10분 안쪽이면 증분만 · 요청 세대(pullSeq)로
+      늦게 온 옛 응답이 방금 단 반응을 덮어쓰지 못하게 막는다
+   ③ 앱: #main 높이가 바뀌기 전에 보던 말풍선(data-ck)을 잡고 바뀐 직후 같은 자리로 되돌린다(애니메이션 없이)
+   ④ 앱: visualViewport·resize·focusin 이 연달아 와도 프레임당 1회만 적용(rAF) · 앱(ct-native)은 ime 이중 적용 차단
+   ※ v1.3.8 의 말풍선·카톡 다크 테마와 v1.4.8 의 최소 DOM 패치·60fps 최적화는 그대로 둔다. */
 /* ===== 심톡 v1.3.8 — 말풍선 속 URL 자동 링크 · 반응 안내 토스트 제거 (완전 블랙 · 카카오톡 다크 테마) =====
    v1.3.5 의 답장 잘림 수정 · 우→좌 드래그 답장 · 내 글 수정/삭제는 그대로 둔다.
    여백 기준: 4 · 8 · 12 · 16 · 20 · 24px (v1.3.4 기준 그대로)
@@ -2402,6 +2409,47 @@ function nearBottom() {
   if (!m) return true;
   return (m.scrollHeight - m.scrollTop - m.clientHeight) < 140;
 }
+/* ================= v1.4.9 — 보던 자리 고정(스크롤 앵커) =================
+   지휘관 지시 — "글을 보다 채팅 입력창을 누르면 다른 메시지 위치로 갑자기 이동하거나 버벅거리는" 오류.
+   키보드가 올라오면 #main 의 clientHeight 가 줄어드는데(웹은 --kb 패딩, APK 는 MainActivity 의 ime 패딩)
+   예전에는 scrollTop 만 그대로 두어 읽던 글이 화면 밖으로 밀려나 엉뚱한 자리로 이동한 것처럼 보였다.
+   → 높이가 바뀌기 전에 보던 자리를 잡고, 바뀐 직후 같은 자리로 되돌린다(애니메이션 없이).
+   · 맨 아래에 있었으면 → 맨 아래 유지
+   · 위로 올려 읽고 있었으면 → 화면 맨 위에 걸친 그 말풍선(data-ck)이 같은 y 위치에 머문다 */
+function captureChatAnchor() {
+  const m = $('#main');
+  if (!m || !m.clientHeight) return null;
+  const fromBottom = m.scrollHeight - m.scrollTop - m.clientHeight;
+  if (fromBottom < 140) return { bottom: true, fromBottom: fromBottom };
+  const mr = m.getBoundingClientRect();
+  const nodes = m.querySelectorAll('[data-ck]');
+  for (let i = 0; i < nodes.length; i++) {
+    const r = nodes[i].getBoundingClientRect();
+    if (r.bottom > mr.top + 0.5) {
+      return { bottom: false, ck: nodes[i].getAttribute('data-ck'), top: r.top - mr.top, fromBottom: fromBottom };
+    }
+  }
+  return { bottom: false, ck: '', top: 0, fromBottom: fromBottom };
+}
+function restoreChatAnchor(a) {
+  const m = $('#main');
+  if (!m || !a) return false;
+  if (a.bottom) { m.scrollTop = m.scrollHeight; return true; }
+  if (a.ck) {
+    const nodes = m.querySelectorAll('[data-ck]');
+    for (let i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute('data-ck') === a.ck) {
+        const mr = m.getBoundingClientRect();
+        const dy = Math.round(nodes[i].getBoundingClientRect().top - mr.top - (a.top || 0));
+        if (Math.abs(dy) > 1) m.scrollTop = m.scrollTop + dy;
+        return true;
+      }
+    }
+  }
+  /* 그 말풍선이 사라졌으면(삭제·교체) 바닥에서의 거리로 되돌린다 */
+  m.scrollTop = Math.max(0, m.scrollHeight - m.clientHeight - (a.fromBottom || 0));
+  return true;
+}
 function titleOf(s) { return s ? (s.title ? s.title + ' ' + s.name : s.name) : '알 수 없음'; }
 function excerpt(s, n) { s = String(s || '').replace(/\s+/g, ' '); return s.length > n ? s.slice(0, n) + '…' : s; }
 /* 같은 직책이 둘 이상이면 이름으로 구분해 호명한다 (피클1·피클2) */
@@ -2822,30 +2870,63 @@ function patchChat(opt) {
 }
 /* ================= 입력줄 (키보드에 가려지지 않게) ================= */
 /* 레이아웃 화면과 보이는 화면(visualViewport)의 차이 = 키보드가 올라온 높이 */
+/* v1.4.9 — 기준 높이: 키보드가 없을 때의 창 높이(가장 큰 값). APK(ct-native)에서 MainActivity 가
+   이미 WebView 를 키보드 위로 줄였는지 판단하는 기준으로 쓴다. */
+let _vpBaseH = 0;
 function kbOffset(vv) {
   vv = vv || (window.visualViewport || null);
   const ih = Math.round(window.innerHeight || 0);
   if (!vv || !vv.height) return 0;
-  const kb = Math.round(ih - (vv.height + (vv.offsetTop || 0)));
+  let kb = Math.round(ih - (vv.height + (vv.offsetTop || 0)));
+  /* v1.4.9 — ct-native(APK): MainActivity 가 ime 인셋만큼 WebView 높이를 직접 줄인다.
+     그러면 innerHeight 가 이미 줄어 vv 와 같아지므로 차이가 0 이고 이중 적용이 없다.
+     다만 중간 프레임에서 창이 먼저 줄고 vv 가 늦게 따라오면 그 차이를 키보드로 오인해
+     --kb 를 한 번 더 줄 수 있다 → 네이티브에서 창 높이가 기준보다 줄었으면 키보드 높이는 0 으로 본다. */
+  try {
+    if (document.documentElement.classList.contains('ct-native') && _vpBaseH && ih <= _vpBaseH - 24) kb = 0;
+  } catch (e) { }
   return kb > 24 ? kb : 0;
 }
 function isTaFocused() { const a = document.activeElement; return !!(a && a.id === 'ta'); }
 /* 키보드 높이를 CSS(--kb)에 싣고, 입력 중이면 탭바를 감추고 입력줄을 키보드 바로 위에 붙인다 */
 function applyViewport(kb) {
+  const ih = Math.round(window.innerHeight || 0);
+  if (ih > _vpBaseH && !isTaFocused() && !((ui.kb || 0) > 60)) _vpBaseH = ih;
   const v = (typeof kb === 'number') ? Math.max(0, Math.round(kb)) : kbOffset();
+  const prev = (typeof ui.kb === 'number') ? ui.kb : -1;
+  /* 높이가 실제로 바뀌는 경우에만 보던 자리를 잡는다(매 이벤트마다 레이아웃을 읽지 않는다) */
+  const main = $('#main');
+  const anchor = (v !== prev && main && ui.tab === 'chat' && !ui.locked) ? captureChatAnchor() : null;
   ui.kb = v;
   try { document.documentElement.style.setProperty('--kb', v + 'px'); } catch (e) { }
   document.body.classList.toggle('typing', v > 60 || isTaFocused());
   syncComposerLayout();
+  if (anchor) {
+    restoreChatAnchor(anchor);                 /* 즉시(애니메이션 없이) 같은 자리로 */
+    requestAnimationFrame(() => {              /* WebView 가 한 프레임 늦게 배치를 끝내는 경우 한 번 더 맞춘다 */
+      try { restoreChatAnchor(anchor); } catch (e) { }
+      try { updateDownBtn(); } catch (e) { }
+    });
+  }
   try { updateDownBtn(); } catch (e) { }
 }
+/* v1.4.9 — visualViewport·resize·focusin·focusout 이 연달아 오면 프레임당 1회로 합친다
+   (예전에는 호출마다 --kb 를 다시 적용해 화면이 출렁이고 입력이 버벅거렸다). */
+let _vpRaf = 0;
+function applyViewportSoon() {
+  if (_vpRaf) return;
+  _vpRaf = requestAnimationFrame(() => {
+    _vpRaf = 0;
+    try { applyViewport(); } catch (e) { }
+  });
+}
 function bindViewport() {
-  const h = () => applyViewport();
+  const h = () => applyViewportSoon();
   try { const vv = window.visualViewport; if (vv) { vv.addEventListener('resize', h, { passive: true }); vv.addEventListener('scroll', h, { passive: true }); } } catch (e) { }
   window.addEventListener('resize', h, { passive: true });
   window.addEventListener('orientationchange', h, { passive: true });
   document.addEventListener('focusin', e => { if (e.target && e.target.id === 'ta') setTimeout(h, 30); }, true);
-  document.addEventListener('focusout', e => { if (e.target && e.target.id === 'ta') setTimeout(h, 140); }, true);
+  document.addEventListener('focusout', e => { if (e.target && e.target.id === 'ta') setTimeout(h, 120); }, true);
 }
 /* v1.3.0 — 레이아웃이 flex 기둥이라 입력줄이 대화 영역을 밀어 올린다. 여백을 따로 계산하지 않는다. */
 function syncComposerLayout() {
@@ -2929,7 +3010,7 @@ function renderComposer(clear) {
           setTimeout(() => { ui.draft = ta.value; autosizeTa(); }, 0);
         }
       });
-      ta.addEventListener('focus', () => applyViewport());
+      ta.addEventListener('focus', () => applyViewportSoon());
     }
   } else {
     /* 입력 중에는 입력칸을 다시 만들지 않는다 — 포커스·커서·키보드가 유지되어 글이 계속 보인다 */
@@ -4779,6 +4860,8 @@ function relay() {
   if (r.fullAt == null) r.fullAt = 0;
   if (typeof r.chg !== 'number') r.chg = 0;      /* v1.8.0 — 수정·삭제 알림 위치 */
   if (r.msgDirty == null) r.msgDirty = false;
+  /* v1.4.9 — 요청 세대 번호: 늦게 도착한 옛 응답이 새 상태(방금 단 이모지 등)를 덮어쓰지 못하게 막는다 */
+  if (typeof r.pullSeq !== 'number') r.pullSeq = 0;
   if (!Array.isArray(state.relayMsgs)) state.relayMsgs = [];
   if (!Array.isArray(state.relayMembers)) state.relayMembers = [];
   /* v1.3.7 — 방별 마지막 읽음 지점(기기 보관) */
@@ -4894,6 +4977,10 @@ async function relayPull(force, full) {
   if (r.busy && (!r.busyAt || (nowMs() - r.busyAt) > 20000)) { r.busy = false; r.busyAt = 0; }
   if (r.busy && !force) return null;
   r.busy = true; r.busyAt = nowMs();
+  /* v1.4.9 — 이 요청의 세대 번호. 응답이 늦게 도착했는데 그 사이 더 새 요청이 출발했다면
+     이 응답은 버린다(예전에는 옛 전체 응답이 최신 화면·반응을 덮어써 이모지가 사라졌다). */
+  const seq = (r.pullSeq = (r.pullSeq || 0) + 1);
+  const alive = () => (r.pullSeq === seq);
   try {
     /* v1.3.3 — 증분 폴링: 기기에 이미 있는 대화는 다시 받지 않는다.
        예전에는 매번 since=0&limit=120(약 100KB)을 통째로 받아, 느린 회선에서 자주 끊기고 APK 의
@@ -4902,6 +4989,7 @@ async function relayPull(force, full) {
     const doFull = !!full || !haveLocal;
     const q = relayPollPath(doFull ? 120 : 60, doFull);
     const d = await relayJson('GET', q, null, masterHeaders());
+    if (!alive()) return null;            /* 더 새 요청이 이미 출발했다 — 이 응답은 버린다 */
     if (!d || !d.ok) throw new Error((d && d.error) || 'pull 실패');
     const incoming = d.messages || [];
     if (!Array.isArray(state.relayMsgs)) state.relayMsgs = [];
@@ -4975,6 +5063,7 @@ async function relayPull(force, full) {
     if (dirtyAny) save();
     return fresh;
   } catch (e) {
+    if (!alive()) return null;
     /* v1.3.3 — 한 번 삑끗한 것을 곧바로 '오류'로 보이지 않는다(3회 연속 실패에서만 빨간불) */
     r.busy = false; r.busyAt = 0; r.ok = false; r.fail = (r.fail || 0) + 1; r.err = e.message || '연결 실패';
     return null;
@@ -5071,7 +5160,12 @@ async function relayKick(reason, arm) {
   const r = relay();
   r.busy = false; r.busyAt = 0;                 /* 이전 요청이 멈춰 있어도 새 요청을 보낸다 */
   let got = null;
-  try { got = await relayPull(true); } catch (e) { got = null; }
+  /* v1.4.9 — 예전에는 복귀·포커스마다 전체(since=0&limit=120)를 다시 받아, 그 사이 화면에 있던
+     120개 글과 이모지 반응이 통째로 새로 깔렸다(진행 중 폴링과 경합해 늦게 온 옛 응답이 덮어쓰기도 했다).
+     이제 로컬 대화가 있고 10분 안쪽이면 증분으로만 받는다 — 새 글·바뀐 반응만 와서 화면이 흔들리지 않는다. */
+  const haveLocal = !!(state.relayMsgs && state.relayMsgs.length);
+  const stale = !haveLocal || !(r.fullAt) || (nowMs() - (r.fullAt || 0)) > 600000;
+  try { got = await relayPull(true, stale); } catch (e) { got = null; }
   try {
     if (!ui.locked) {
       if (arm) { try { armReadMark(); } catch (e) { } }
