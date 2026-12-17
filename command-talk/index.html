@@ -1125,10 +1125,10 @@ html.v14-fs2 .bubble{font-size:16px;line-height:1.5}
  *  조치: ① 헤더는 완전 불투명한 고정 띠(#0E0E11) + 1px 구분선 + 그림자 (sticky 해제, z-index 60)
  *        ② flex 세로 기둥에서 [헤더 flex:0 0 auto] / [대화 flex:1; min-height:0; overflow-y:auto]
  *           로 높이를 정확히 나눠 갖게 해 겹침을 원천 차단
- *        ③ 높이 46px(+상단 안전영역) · 위아래 5px 숨통 → 글자·아이콘이 가운데에 또렷하게
- *           (조직도·상황판·설정처럼 2줄 헤더는 56px)
+ *        ③ 높이 44px(+상단 안전영역) · 위아래 4px 숨통 → 글자·아이콘이 가운데에 또렷하게
+ *           (조직도·상황판·설정처럼 2줄 헤더는 54px)
  * ==========================================================================*/
-#topbar.topbar{--hd:56px;--hd-pad:5px;
+#topbar.topbar{--hd:54px;--hd-pad:4px;
   position:sticky;top:0;left:auto;right:auto;bottom:auto;
   flex:0 0 auto;align-self:stretch;order:0;z-index:60;
   height:calc(var(--hd) + var(--safe-t));min-height:calc(var(--hd) + var(--safe-t));max-height:calc(var(--hd) + var(--safe-t));
@@ -1140,11 +1140,11 @@ html.v14-fs2 .bubble{font-size:16px;line-height:1.5}
 #topbar.topbar::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;
   background:linear-gradient(180deg,var(--bg) 0%,rgba(13,13,15,0) 100%)}
 html.v14-eye #topbar.topbar::after{background:linear-gradient(180deg,#1B1712 0%,rgba(27,23,18,0) 100%)}
-#topbar.topbar.one-line{--hd:46px}
-html.v14-fs1 #topbar.topbar{--hd:60px}
-html.v14-fs1 #topbar.topbar.one-line{--hd:48px}
-html.v14-fs2 #topbar.topbar{--hd:66px;--hd-pad:6px}
-html.v14-fs2 #topbar.topbar.one-line{--hd:56px}
+#topbar.topbar.one-line{--hd:44px}
+html.v14-fs1 #topbar.topbar{--hd:58px}
+html.v14-fs1 #topbar.topbar.one-line{--hd:46px}
+html.v14-fs2 #topbar.topbar{--hd:64px;--hd-pad:5px}
+html.v14-fs2 #topbar.topbar.one-line{--hd:54px}
 html.v14-eye #topbar.topbar{background:#1B1712;border-bottom-color:#332C22;box-shadow:0 4px 14px rgba(0,0,0,.7)}
 #topbar .tb-main{flex:1 1 auto;min-width:0;padding:0;display:flex;flex-direction:column;justify-content:center}
 #topbar .tb-title{line-height:1.18}
