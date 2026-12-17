@@ -751,6 +751,20 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .tkstat b.pl{color:#8FC6FF;background:rgba(143,198,255,.12)}
 .tkstat .tkstat-cur{flex:1 1 100%;color:#FFEE8A;font-weight:700;font-size:10.5px;line-height:1.5;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+/* ===== v1.4.2 — 임무 실시간 추적 줄(진행중·완료·대기 + 마지막 갱신 시각) ===== */
+.strack{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px;font-size:10px;font-weight:800;color:#9BA0AA;line-height:1.5}
+.strack .sb{padding:1px 6px;border-radius:7px}
+.strack .sb.go{color:#F7D488;background:rgba(247,212,136,.12)}
+.strack .sb.ok{color:#7EE0A8;background:rgba(126,224,168,.12)}
+.strack .sb.pl{color:#8FC6FF;background:rgba(143,198,255,.12)}
+.strack b{font-weight:900}
+.strack .cur{flex:1 1 100%;color:#FFEE8A;font-weight:700;font-size:10.5px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.strack .ago{color:#8A8B92;font-weight:700}
+.strack .more{color:#8A8B92;font-weight:700}
+.ncard .strack{font-size:9.5px;margin-top:5px;gap:4px}
+.team .strack{font-size:10.5px}
+.profilebox .strack{font-size:11px}
 .ncard{align-items:flex-start}
 .ncard > .pf,.ncard > .avatar{margin-top:1px}
 .tkarea{width:100%;background:#0C1119;border:1px solid var(--line-s);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;color:#DCDDE1}
@@ -969,6 +983,35 @@ const fmtTime = ts => { const d = new Date(ts); let h = d.getHours(); const ap =
 const fmtDate = ts => { const d = new Date(ts); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); };
 const fmtDT = ts => { const d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
 const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+/* v1.4.2 — 상태·임무를 마지막으로 갱신한 시각을 사람 말로: 방금 전 / N분 전 / N시간 전 / N일 전 */
+const agoText = ts => {
+  const t = Number(ts || 0);
+  if (!t) return '기록 없음';
+  const d = Date.now() - t;
+  if (d < 0) return '방금 전';
+  const m = Math.floor(d / 60000);
+  if (m < 1) return '방금 전';
+  if (m < 60) return m + '분 전';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + '시간 전';
+  const dd = Math.floor(h / 24);
+  if (dd < 7) return dd + '일 전';
+  return fmtDate(t);
+};
+/* 화면의 <span data-ago="시각"> 글자를 다시 계산한다(전체를 다시 그리지 않고 20초마다) */
+function refreshAgoLabels(root) {
+  const box = root || document;
+  let n = 0;
+  try {
+    box.querySelectorAll('[data-ago]').forEach(el => {
+      const ts = Number(el.getAttribute('data-ago') || 0);
+      const txt = agoText(ts);
+      if (el.textContent !== txt) el.textContent = txt;
+      n++;
+    });
+  } catch (e) { }
+  return n;
+}
 const dayLabel = ts => {
   if (dayKey(ts) === dayKey(Date.now())) return '오늘';
   if (dayKey(ts) === dayKey(Date.now() - 864e5)) return '어제';
@@ -3037,6 +3080,8 @@ function orgNodeHtml(s, map, idx, total) {
     (String(s.appUrl || '').trim() ? ' · <b class="acc">🚀 주소</b>' : (staffPkg(s) ? ' · <b class="acc">🚀 앱</b>' : '')) + '</div>' +
     /* v1.3.10 — 담당 임무 1개씩 + ✅·🔄·📅 한 줄 요약(자세한 건 프로필·상황판에서) */
     taskBlockHtml(s, { maxDuty: 6, compact: true }) +
+    /* v1.4.2 — 진행중/완료 지시 수 + 마지막 상태 갱신(방금 전·N분 전) */
+    statusTrackHtml(s) +
     /* v1.3.9 — 이 부대원에게 걸린 임무·계정 중복을 카드에서 바로 알린다 */
     (function () {
       const cf = conflictsOf(s);
@@ -3165,6 +3210,8 @@ function openNodeSheet(s) {
     '<div class="profilebox">' +
       (s.account ? '<div class="row" style="gap:6px;align-items:center"><span class="chip gray" style="padding:1px 7px;font-size:9.5px">계정</span><b style="font-size:11.5px;color:#E8E8EA">' + esc(s.account) + '</b></div>' : '') +
       /* v1.3.10 — 프로필: 담당 임무 · 실시한 임무 · 진행중 · 실시 예정을 전부 */
+      /* v1.4.2 — 지시 진행/완료 수 + 마지막 상태 갱신 시각 */
+      '<div style="margin-top:10px">' + statusTrackHtml(s) + '</div>' +
       '<div class="tkfull" style="' + (s.account ? 'margin-top:10px' : '') + '">' + taskBlockHtml(s, { full: true }) + '</div></div>' +
     '<div class="field" style="margin-top:12px"><label>직책 (이대로 부르고, 이 이름으로 전환됩니다)</label>' +
     '<input id="ndRole" value="' + esc(s.title || '') + '" placeholder="직책을 쓰거나 아래에서 고르세요"></div>' +
@@ -3502,7 +3549,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.1 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.2 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -3920,6 +3967,11 @@ function bindGlobal() {
     if (ui.locked || !state) return;
     autoLockTick(0);
   }, 15000);
+  /* v1.4.2 — 「방금 전·N분 전」 라벨을 전체 재그리기 없이 20초마다 다시 계산한다 */
+  setInterval(() => {
+    if (ui.locked || !state) return;
+    try { refreshAgoLabels(); } catch (e) { }
+  }, 20000);
   window.__ctBack = function () {
     try {
       if (ui.locked) return false;
@@ -4063,6 +4115,7 @@ function relayApplyRoster(members) {
     s.currentTask = m.currentTask || '';
     s.pendingTasks = m.pendingTasks || '';
     s.lastActiveAt = m.lastActiveAt || m.lastSeen || 0;
+    s.statusUpdatedAt = m.statusUpdatedAt || m.status_updated_at || s.lastActiveAt || 0;   /* v1.4.2 — 상태·임무 갱신 시각 */
     s.quotaRemaining = m.quotaRemaining || '';
     s.quotaResetAt = m.quotaResetAt || '';
     s.quotaNote = m.quotaNote || '';
@@ -4166,10 +4219,15 @@ async function relayPull(force, full) {
     if (d.members) relayApplyRoster(d.members);
     if (d.directives) state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, summary: d.situation || (state.situation || {}).summary, at: nowMs() });
     if (d.teamBoard) state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() });
-    /* v1.3.0 — 상황판 내용이 바뀌면 화면을 다시 그린다(탭·배너) */
+    /* v1.3.0 — 상황판 내용이 바뀌면 화면을 다시 그린다(탭·배너)
+       v1.4.2 — 지시 상태(pending→in_progress→done)·부대원 임무/상태 갱신 시각까지 지문에 넣는다.
+       예전에는 d.members 가 안 왔을 때(지시만 바뀐 경우) 지문을 갱신하지 않아 화면이 늦게 바뀌었다. */
     try {
-      const sig = JSON.stringify([(state.situation || {}).directives, (d.members || []).map(m => [m.id, m.completedTasks, m.currentTask, m.pendingTasks, m.quotaRemaining, m.quotaResetAt, m.lastActiveAt, m.duty])]);
-      if (d.members && r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
+      const sig = JSON.stringify([
+        (state.situation || {}).directives || null,
+        (state.staff || []).map(m => [m.relayId, m.completedTasks, m.currentTask, m.pendingTasks, m.quotaRemaining, m.quotaResetAt, m.lastActiveAt, m.statusUpdatedAt, m.duty])
+      ]);
+      if (r.sig !== sig) { r.sig = sig; r.boardChanged = true; }
     } catch (e) { }
     if (d.poll) { r.poll = d.poll; if (!ui.poll) ui.poll = d.poll; }
     if (d.room) applyServerRoomName(d.room);
@@ -4905,6 +4963,39 @@ function conflictsOf(s) {
 }
 function dupCount() { return staffDutyConflicts().length; }
 function activeTaskCount() { return (state.staff || []).filter(s => String(s.currentTask || '').trim()).length; }
+/* v1.4.2 — 이 부대원에게 걸린 지시 수(진행중·완료 구분) — 카드에서 바로 추적한다 */
+function dirAppliesTo(d, s) {
+  if (!d || !s) return false;
+  if (dirIsAll(d)) return true;
+  if (d.targetMemberId && d.targetMemberId === s.relayId) return true;
+  const who = ((s.title || '') + ' ' + (s.name || '')).trim();
+  const nm = String(s.name || '').trim();
+  if (d.assignedTo && (d.assignedTo === who || (nm && d.assignedTo === nm))) return true;
+  if (d.targetRole && d.targetRole === (s.title || '')) return true;
+  return false;
+}
+function dirCountsOf(s) {
+  const c = { pending: 0, in_progress: 0, done: 0 };
+  dirsOf().filter(d => dirAppliesTo(d, s)).forEach(d => {
+    const st = d.status === 'done' ? 'done' : (d.status === 'in_progress' ? 'in_progress' : 'pending');
+    c[st]++;
+  });
+  return c;
+}
+/* 진행중 임무·마지막 상태 갱신을 한 줄로 — 조직도·상황판·프로필 공통 */
+function statusTrackHtml(s, opts) {
+  opts = opts || {};
+  const c = dirCountsOf(s);
+  const at = Number((s && (s.statusUpdatedAt || s.lastActiveAt)) || 0);
+  const cur = String((s && s.currentTask) || '').trim();
+  return '<div class="strack">' +
+    '<span class="sb go">🔄 진행중 <b>' + c.in_progress + '</b></span>' +
+    '<span class="sb ok">✅ 완료 <b>' + c.done + '</b></span>' +
+    '<span class="sb pl">🗓 대기 <b>' + c.pending + '</b></span>' +
+    (cur ? '<span class="cur">지금 · ' + esc(cur) + '</span>' : '') +
+    '<span class="ago">' + (at ? '<span data-ago="' + at + '">' + esc(agoText(at)) + '</span> 갱신' : '갱신 기록 없음') + '</span>' +
+    (opts.more ? '<span class="more">' + opts.more + '</span>' : '') + '</div>';
+}
 function staffByRelay(id) { return (state.staff || []).find(s => s.relayId === id); }
 function dirWho(d) {
   const m = d.targetMemberId && d.targetMemberId !== '__all__' ? staffByRelay(d.targetMemberId) : null;
@@ -4990,10 +5081,12 @@ function teamRowHtml(s) {
     (acc ? '<div><span class="acc2" title="사용 계정">🔑 ' + esc(acc) + '</span></div>' : '') +
     /* v1.3.10 — 📋 담당 임무(1개씩) · ✅ 실시한 임무 · 🔄 진행중 · 📅 실시 예정 */
     taskBlockHtml(s, { maxDuty: 4, max: 3 }) +
+    /* v1.4.2 — 지시 진행/완료 수 + 마지막 상태 갱신(방금 전·N분 전) */
+    statusTrackHtml(s) +
     (cf.length ? '<div><span class="dupbadge" title="' + esc(cf.map(c => c.text).join(' / ')) + '">⚠️ ' + esc(cf.map(c => c.label).join(' · ')) + ' 중복</span></div>' : '') +
     '<div class="q">' + (q ? '<span class="qq">쿼터 ' + esc(q) + '</span>' : '<span class="qq" style="color:#8A8B92;background:rgba(255,255,255,.06);border-color:var(--line-s)">쿼터 미보고</span>') +
     (reset ? '<span class="qn">재출전 ' + esc(reset) + '</span>' : '') +
-    (last ? '<span class="qn">· ' + esc(fmtTime(last)) + ' 활동</span>' : '<span class="qn">· 접속 기록 없음</span>') + '</div>' +
+    (last ? '<span class="qn">· 활동 ' + esc(fmtTime(last)) + '</span>' : '<span class="qn">· 접속 기록 없음</span>') + '</div>' +
     (s.quotaNote ? '<div class="qn" style="margin-top:3px;color:#9A9CA4">' + esc(s.quotaNote) + '</div>' : '') +
     '</div>' +
     '<div class="acts">' +
