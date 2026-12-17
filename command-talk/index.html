@@ -1116,6 +1116,47 @@ html.v14-fs1 body{font-size:15.5px}
 html.v14-fs1 .bubble{font-size:14.4px;line-height:1.45}
 html.v14-fs2 body{font-size:16.5px}
 html.v14-fs2 .bubble{font-size:16px;line-height:1.5}
+
+/* ============================================================================
+ * v1.4.5 — 상단 헤더 잘림 · 채팅 겹침 0
+ *  지휘관 지시: "상단의 화면이 잘린다" · "글자를 더위로 올려서 채팅창에 안 겹치게 해"
+ *  원인: 헤더가 min-height 38px + 위 3px 여백이라 글자가 화면 맨 위에 붙어 잘려 보이고,
+ *        바로 아래에서 스크롤된 말풍선이 잘린 채 붙어 있어 한 덩어리로 겹쳐 보였다.
+ *  조치: ① 헤더는 완전 불투명한 고정 띠(#0E0E11) + 1px 구분선 + 그림자 (sticky 해제, z-index 60)
+ *        ② flex 세로 기둥에서 [헤더 flex:0 0 auto] / [대화 flex:1; min-height:0; overflow-y:auto]
+ *           로 높이를 정확히 나눠 갖게 해 겹침을 원천 차단
+ *        ③ 높이 46px(+상단 안전영역) · 위아래 5px 숨통 → 글자·아이콘이 가운데에 또렷하게
+ *           (조직도·상황판·설정처럼 2줄 헤더는 56px)
+ * ==========================================================================*/
+#topbar.topbar{--hd:56px;--hd-pad:5px;
+  position:sticky;top:0;left:auto;right:auto;bottom:auto;
+  flex:0 0 auto;align-self:stretch;order:0;z-index:60;
+  height:calc(var(--hd) + var(--safe-t));min-height:calc(var(--hd) + var(--safe-t));max-height:calc(var(--hd) + var(--safe-t));
+  margin:0;padding:calc(var(--safe-t) + var(--hd-pad)) 4px var(--hd-pad) 14px;
+  background:#0E0E11;border-bottom:1px solid #2C2C33;
+  box-shadow:0 4px 14px rgba(0,0,0,.66);
+  display:flex;align-items:center;gap:2px;overflow:visible}
+/* 헤더 바로 아래 10px는 바탕색이 살짝 덮여 스크롤된 글자가 부드럽게 사라진다(잘린 글자가 헤더에 붙어 보이지 않게) */
+#topbar.topbar::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(13,13,15,0) 100%)}
+html.v14-eye #topbar.topbar::after{background:linear-gradient(180deg,#1B1712 0%,rgba(27,23,18,0) 100%)}
+#topbar.topbar.one-line{--hd:46px}
+html.v14-fs1 #topbar.topbar{--hd:60px}
+html.v14-fs1 #topbar.topbar.one-line{--hd:48px}
+html.v14-fs2 #topbar.topbar{--hd:66px;--hd-pad:6px}
+html.v14-fs2 #topbar.topbar.one-line{--hd:56px}
+html.v14-eye #topbar.topbar{background:#1B1712;border-bottom-color:#332C22;box-shadow:0 4px 14px rgba(0,0,0,.7)}
+#topbar .tb-main{flex:1 1 auto;min-width:0;padding:0;display:flex;flex-direction:column;justify-content:center}
+#topbar .tb-title{line-height:1.18}
+#topbar .tb-btn{width:34px;height:34px;flex:0 0 auto}
+html.v14-fs2 #topbar .tb-title{font-size:17.5px}
+/* 대화 영역은 헤더 "아래"에서만 그린다 — 스크롤된 말풍선이 헤더 뒤로 비치지 않는다 */
+#main{position:relative;z-index:1;flex:1 1 auto;min-height:0;order:1;
+  overflow-y:auto;overflow-x:hidden;scroll-padding-top:0;overscroll-behavior:contain}
+#noticeHost{flex:0 0 auto;order:0;position:relative;z-index:5}
+#noticeHost:empty{display:none}
+#composerHost{order:2;flex:0 0 auto}
+.tabbar{order:3;flex:0 0 auto}
 </style>
 </head>
 <body>
