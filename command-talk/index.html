@@ -1310,6 +1310,72 @@ html.v14-fs2 #topbar .tb-title{font-size:17.5px}
 .cr-star{color:#FFE98A;font-weight:900;background:rgba(254,229,0,.2);border-radius:4px;padding:0 2px}
 .cr-key{color:#FFEE8A;font-weight:900;background:rgba(254,229,0,.16);border-radius:4px;padding:0 2px}
 .cr-time{color:#93C5FD;font-weight:800}
+
+/* ============================================================================
+ * v1.4.13 — 📊 부대별 담당·수익 실적표 배너 · 표(직책 서열순)
+ *   상황판 상단 배너 + 📊 실적표 탭. 390px 는 카드형, 480px 이상은 2열 표.
+ * ==========================================================================*/
+#bviewtabs .bvt{padding:10px 4px;font-size:11.6px;gap:4px}
+#bviewtabs .bvt .vb{padding:1px 5px;font-size:10px}
+@media (min-width:480px){#bviewtabs .bvt{padding:11px 8px;font-size:12.5px;gap:6px}#bviewtabs .bvt .vb{padding:1px 7px;font-size:10.5px}}
+.rvban{display:block;width:calc(100% - 2 * var(--pad-x));margin:10px var(--pad-x) 0;padding:11px 13px;text-align:left;border-radius:15px;
+  background:linear-gradient(150deg,rgba(127,219,255,.14),var(--card) 62%);border:1px solid rgba(127,219,255,.34)}
+.rvban:active{background:rgba(127,219,255,.2)}
+.rvban .rvb1{display:flex;align-items:center;gap:7px}
+.rvban .rvb-ic{flex:0 0 auto;font-size:15px}
+.rvban .rvb-t{flex:1;min-width:0;font-size:12.5px;font-weight:900;color:#CFEFFF;word-break:keep-all}
+.rvban .rvb-ar{flex:0 0 auto;font-size:13px;color:#7FB9D6}
+.rvban .rvb2{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:4px;font-size:10.5px;color:#9FB3BF}
+.rvban .rvb2 b{color:#FFEE8A;font-weight:900}
+.rvtop{margin:12px var(--pad-x) 0;padding:13px 14px;border-radius:16px;
+  background:linear-gradient(150deg,rgba(127,219,255,.12),var(--card) 62%);border:1px solid rgba(127,219,255,.26)}
+.rvtop .rvt1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rvtop .rvd{font-size:12px;font-weight:800;color:#C6C8CE}
+.rvtop .rvp{font-size:21px;font-weight:900;color:#9BE1FF;line-height:1}
+.rvtop .rvsum{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:8px;font-size:11px;color:#B7B9C0}
+.rvtop .rvsum b{color:#F2F2F4;font-weight:900}
+.rvtop .rvtiny{font-size:10.5px;color:#8A8B92;margin-top:7px;line-height:1.55}
+.rvtbl{margin:10px var(--pad-x) 0;border-radius:15px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.rvhead{display:none;padding:8px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);
+  font-size:10px;font-weight:900;letter-spacing:.02em;color:#8FA0AC}
+.rvrow{display:block;padding:11px 12px;border-top:1px solid var(--line)}
+.rvrow:first-of-type{border-top:0}
+.rvrow.rv0{background:linear-gradient(150deg,rgba(255,214,107,.09),transparent 62%)}
+.rvrow.rv1{background:linear-gradient(150deg,rgba(127,219,255,.06),transparent 62%)}
+.rvleft,.rvright{min-width:0}
+.rvrow .rvh1{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.rvrk{flex:0 0 auto;font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em}
+.rvrk.r0{background:rgba(255,214,107,.2);color:#FFD86B;border:1px solid rgba(255,214,107,.45)}
+.rvrk.r1{background:rgba(127,219,255,.18);color:#9BE1FF;border:1px solid rgba(127,219,255,.42)}
+.rvrk.r2{background:rgba(96,165,250,.16);color:#A8C8FF;border:1px solid rgba(96,165,250,.38)}
+.rvrk.r3{background:rgba(167,139,250,.16);color:#C4B5FD;border:1px solid rgba(167,139,250,.36)}
+.rvrk.r4{background:rgba(255,255,255,.08);color:#C6C8CE;border:1px solid var(--line-s)}
+.rvnm{font-size:13px;font-weight:900;color:#F0F0F2;white-space:nowrap}
+.rvst{margin-left:auto;flex:0 0 auto;font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.08);color:#C6C8CE}
+.rvst.done{background:rgba(74,222,128,.16);color:#8BE8B4}
+.rvst.prog{background:rgba(254,229,0,.14);color:#FFEE8A}
+.rvst.none{background:rgba(255,255,255,.06);color:#8A8B92}
+.rvch{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:6px}
+.rvchip{font-size:10px;font-weight:800;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line-s);color:#C9CCD3;white-space:nowrap}
+.rvchnone{font-size:10px;color:#7E8088}
+.rvitems{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.rvitem{display:flex;align-items:flex-start;gap:5px;font-size:11px;line-height:1.45;color:#D9DCE1;word-break:keep-all;overflow-wrap:anywhere;min-width:0;text-decoration:none}
+a.rvitem{color:#D9DCE1}
+a.rvitem:active{color:#9BE1FF}
+.rvitem .rve{flex:0 0 auto;font-size:11px}
+.rvitem .rvtt{flex:1;min-width:0}
+.rvitem .rvtm{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#FFE98A;background:rgba(254,229,0,.12);border-radius:5px;padding:0 5px;white-space:nowrap}
+.rvitem .rvct{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#9EC5FF;background:rgba(96,165,250,.16);border-radius:5px;padding:0 5px;white-space:nowrap}
+.rvempty{font-size:10.5px;color:#7E8088;margin-top:2px}
+@media (min-width:480px){
+  .rvhead{display:grid;grid-template-columns:158px minmax(0,1fr);gap:10px}
+  .rvrow{display:grid;grid-template-columns:158px minmax(0,1fr);gap:10px;align-items:start}
+  .rvch{margin-top:6px}
+  .rvitems{margin-top:0}
+}
+@media (max-width:359px){.rvnm{font-size:12px}.rvitem{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -1806,6 +1872,7 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   boardView: 'board', dirFolders: { open: true, done: false }, dailyDelArm: null,
   /* v1.4.12 — 일일 체크 보기(기본 카테고리별 · 기존 부대원별) + 카테고리 펼침 상태 */
   dailyView: 'category', dailyCatOpen: {},
+  /* v1.4.13 — 📊 실적표 하위 보기(board|daily|revenue) */
   markAfter: 0, markFirst: 0, markFresh: false, markReady: false };
 let state = null;
 let saveTimer = null;
@@ -2438,6 +2505,11 @@ function renderTop() {
       html = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
         '<div class="tb-sub">' + esc('오늘 ' + (ds.done || 0) + '/' + (ds.tasks || 0) + ' 완료 · ' + (ds.percent || 0) + '%' + (ds.lastCheckAt ? ' · 마지막 ' + fmtTime(ds.lastCheckAt) : '')) + '</div></div>' +
         '<button class="tb-btn" data-act="daily-task-new" title="일일 임무 추가">' + ICON.plus + '</button>' + gear + lock;
+    } else if (ui.boardView === 'revenue') {
+      /* v1.4.13 — 📊 실적표 하위 보기 헤더 */
+      const rs = (typeof revenueData === 'function') ? (revenueData().summary || {}) : {};
+      html = '<div class="tb-main"><div class="tb-title">📊 수익 실적표' + cnt + '</div>' +
+        '<div class="tb-sub">' + esc('완료 실적 ' + (rs.items || 0) + '건 · 임무 ' + (rs.done || 0) + '/' + (rs.tasks || 0) + ' · ' + (rs.percent || 0) + '%') + '</div></div>' + gear + lock;
     } else {
       html = '<div class="tb-main"><div class="tb-title">상황판' + cnt + '</div>' +
         '<div class="tb-sub">' + esc(situationLine()) + '</div></div>' +
@@ -3833,8 +3905,14 @@ function staffByParent() {
     const p = (s.parentId && ids[s.parentId]) ? s.parentId : '';
     (map[p] = map[p] || []).push(s);
   });
-  Object.keys(map).forEach(k => map[k].sort((a, b) =>
-    (a.order || 0) - (b.order || 0) || (a.created || 0) - (b.created || 0)));
+  Object.keys(map).forEach(k => map[k].sort((a, b) => {
+    /* v1.4.13 — 조직도·호출 목록도 직책 서열순(참모장 → 군단장 → 사단장 → 참모 → 지원) */
+    if (typeof roleRankCmp === 'function') {
+      const c = roleRankCmp({ role: a.title, name: a.name, order: a.order, created: a.created }, { role: b.title, name: b.name, order: b.order, created: b.created });
+      if (c) return c;
+    }
+    return (a.order || 0) - (b.order || 0) || (a.created || 0) - (b.created || 0);
+  }));
   return map;
 }
 function kidsOf(map, pid) { return map[pid] || []; }
@@ -4936,7 +5014,7 @@ document.addEventListener('DOMContentLoaded', boot);
 const RELAY_DEFAULT_URL = 'https://commandtalk.simsangguk.workers.dev';
 
 function relay() {
-  if (!state.relay) state.relay = { url: RELAY_DEFAULT_URL, roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false, fail: 0, rrev: '', brev: '', drev: '', fullAt: 0, dcrev: '' };
+  if (!state.relay) state.relay = { url: RELAY_DEFAULT_URL, roomId: 'main', localRoomId: 'rm_main', master: '', auto: true, since: 0, lastAt: 0, ok: false, err: '', busy: false, fail: 0, rrev: '', brev: '', drev: '', fullAt: 0, dcrev: '', rbrev: '' };
   const r = state.relay;
   if (!r.url) r.url = RELAY_DEFAULT_URL;
   if (!r.roomId) r.roomId = 'main';
@@ -4947,6 +5025,7 @@ function relay() {
   if (r.brev == null) r.brev = '';
   if (r.drev == null) r.drev = '';
   if (r.dcrev == null) r.dcrev = '';      /* v1.4.1 — 일일 체크 판 번호 */
+  if (r.rbrev == null) r.rbrev = '';      /* v1.4.13 — 📊 실적표 판 번호 */
   if (r.fullAt == null) r.fullAt = 0;
   if (typeof r.chg !== 'number') r.chg = 0;      /* v1.8.0 — 수정·삭제 알림 위치 */
   if (r.msgDirty == null) r.msgDirty = false;
@@ -5033,6 +5112,8 @@ function relayApplyRoster(members) {
     s.relayToken = m.token || s.relayToken || '';
     ordered.push(s);
   });
+  /* v1.4.13 — 부대원 목록·@멘션·상황판·조직도 모두 직책 서열순으로 고정 */
+  if (typeof roleRankCmp === 'function') { try { ordered.sort(roleRankCmp); } catch (e) { } }
   state.staff = ordered;
   state.relayMembers = act;
   save();
@@ -5129,6 +5210,7 @@ async function relayPull(force, full) {
     if (d.rrev) r.rrev = d.rrev;
     if (d.brev) r.brev = d.brev;
     if (d.drev) r.drev = d.drev;
+    if (d.rbrev) r.rbrev = d.rbrev;   /* v1.4.13 — 📊 실적표 판 번호 */
     if (d.members) { relayApplyRoster(d.members); dirtyAny = true; }
     if (d.directives) { state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, summary: d.situation || (state.situation || {}).summary, at: nowMs() }); dirtyAny = true; }
     if (d.teamBoard) { state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() }); dirtyAny = true; }
@@ -5148,6 +5230,8 @@ async function relayPull(force, full) {
     try { if (v14ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     /* v1.4.1 — 오늘 일일 체크(매일 실시 임무·체크 상태) */
     try { if (typeof v141ApplyPoll === 'function' && v141ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
+    /* v1.4.13 — 📊 부대별 담당·수익 실적표 */
+    try { if (typeof v1413ApplyPoll === 'function' && v1413ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     if (doFull) r.fullAt = nowMs();
     r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     if (dirtyAny) save();
@@ -5169,6 +5253,8 @@ function relayPollPath(limit, full) {
     if (r.drev) q += '&drev=' + encodeURIComponent(r.drev);
     /* v1.4.1 — 오늘 일일 체크 판이 바뀔 때만 전체 목록을 다시 받는다 */
     if (r.dcrev) q += '&dcrev=' + encodeURIComponent(r.dcrev);
+    /* v1.4.13 — 📊 실적표 판이 바뀔 때만 실적표를 받는다 */
+    if (r.rbrev) q += '&rbrev=' + encodeURIComponent(r.rbrev);
     /* v1.8.0 — 받아 둔 글의 수정·삭제 위치(다음에 물을 때부터 이 위치 이후 변화만 받는다) */
     if (r.chg) q += '&chg=' + encodeURIComponent(r.chg);
   }
@@ -6072,6 +6158,8 @@ function dupBoxHtml() {
 function boardHtml() {
   /* v1.4.1 — 상황판 | ✅ 일일 체크 하위 보기 */
   if (ui.boardView === 'daily' && typeof dailyHtml === 'function') return dailyHtml();
+  /* v1.4.13 — 📊 실적표 하위 보기 */
+  if (ui.boardView === 'revenue' && typeof revenueHtml === 'function') return revenueHtml();
   const ds = dirsOf();
   const p = ds.filter(d => d.status === 'pending').length;
   const i = ds.filter(d => d.status === 'in_progress').length;
@@ -6079,6 +6167,8 @@ function boardHtml() {
   const staff = state.staff || [];
   const at = relay().lastAt || situationData().at || 0;
   let out = (typeof boardSubTabsHtml === 'function' ? boardSubTabsHtml() : '');
+  /* v1.4.13 — 📊 한눈에 보는 부대별 담당·수익 실적표 배너 */
+  out += (typeof revenueBannerHtml === 'function' ? revenueBannerHtml() : '');
   out += '<div class="bstat">' +
     '<div class="b p"><div class="v">' + p + '</div><div class="k">대기</div></div>' +
     '<div class="b i"><div class="v">' + i + '</div><div class="k">진행중</div></div>' +
@@ -7379,6 +7469,9 @@ function dailyApplyPayload(d) {
     summary: dc.summary || {}, members: dc.members || [], at: Date.now(), sig: sig
   };
   if (rev) { try { relay().dcrev = rev; } catch (e) { } }
+  /* v1.4.13 — 일일 체크 응답에 함께 온 📊 실적표도 반영 */
+  if (d.revenueBoard && typeof revenueApplyPayload === 'function') { try { revenueApplyPayload(d.revenueBoard); } catch (e) { } }
+  if (d.rbrev) { try { relay().rbrev = d.rbrev; } catch (e) { } }
   return changed;
 }
 function v141ApplyPoll(d) {
@@ -7453,12 +7546,15 @@ function dirFoldersHtml(ds) {
  * ② ✅ 일일 체크 — 상황판 상단 보기 전환 + 채팅 배너 바로가기
  * ==========================================================================*/
 function boardSubTabsHtml() {
-  const view = (ui.boardView === 'daily') ? 'daily' : 'board';
+  const view = (ui.boardView === 'daily') ? 'daily' : (ui.boardView === 'revenue' ? 'revenue' : 'board');
   const s = dailySummary();
   const tot = Number(s.tasks || 0), dn = Number(s.done || 0);
+  const rv = (typeof revenueData === 'function') ? (revenueData().summary || {}) : {};
   return '<div class="bviewtabs" id="bviewtabs">' +
     '<button class="bvt' + (view === 'board' ? ' on' : '') + '" data-act="board-view" data-view="board">📌 상황판</button>' +
     '<button class="bvt' + (view === 'daily' ? ' on' : '') + '" data-act="board-view" data-view="daily">✅ 일일 체크<span class="vb">' + dn + '/' + tot + '</span></button>' +
+    /* v1.4.13 — 📊 부대별 담당·수익 실적표 탭 */
+    '<button class="bvt' + (view === 'revenue' ? ' on' : '') + '" data-act="board-view" data-view="revenue">📊 실적표<span class="vb">' + Number(rv.items || 0) + '</span></button>' +
     '</div>';
 }
 function dailyChatStripHtml() {
@@ -7804,11 +7900,13 @@ function v141OnAct(e) {
   switch (act) {
     case 'board-view': {
       const v = el.getAttribute('data-view') || 'board';
-      ui.boardView = (v === 'daily') ? 'daily' : 'board';
+      ui.boardView = (v === 'daily') ? 'daily' : (v === 'revenue' ? 'revenue' : 'board');
       ui.tab = 'board';
       try { Sheet.close(); } catch (err) { }
       render();
       if (ui.boardView === 'daily' && !(dailyData().members || []).length) { try { dailyRefresh(true); } catch (err) { } }
+      /* v1.4.13 — 📊 실적표: 열 때마다 최신으로 조용히 새로고침(이미 있는 자료는 그대로 보여 준다) */
+      if (ui.boardView === 'revenue' && typeof revenueRefresh === 'function') { try { revenueRefresh(!!(revenueData().members || []).length); } catch (err) { } }
       break;
     }
     case 'daily-view': {
@@ -7925,6 +8023,184 @@ function v141Init() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v141Init);
 else v141Init();
+
+
+/* ============================================================================
+ * 심톡 v1.4.13 — 📊 부대별 담당·수익 실적표 배너·표 + 직책 서열순 정렬
+ *  서버 v1.14.2: GET /room/:rid/revenue-board · /poll rbrev · /daily-checks revenueBoard
+ * ==========================================================================*/
+function roleRankOf(role) {
+  const raw = String(role || '').replace(/\s+/g, '');
+  if (!raw) return [5, 0];
+  if (raw.indexOf('참모장') >= 0) return [0, 0];
+  let m = raw.match(/^(\d+)군단장/);
+  if (m) return [1, parseInt(m[1], 10) || 99];
+  m = raw.match(/^(\d+)사단장/);
+  if (m) return [2, parseInt(m[1], 10) || 99];
+  if (raw.indexOf('지원') === 0) {
+    m = raw.match(/지원(\d+)/);
+    return [4, m ? (parseInt(m[1], 10) || 99) : 99];
+  }
+  if (/참모|총무|과장|부대장|주임/.test(raw)) return [3, 0];
+  return [5, 0];
+}
+function roleRankCmp(a, b) {
+  const roleOf = x => String((x && (x.role || x.title)) || '');
+  const ra = roleRankOf(roleOf(a)), rb = roleRankOf(roleOf(b));
+  if (ra[0] !== rb[0]) return ra[0] - rb[0];
+  if (ra[1] !== rb[1]) return ra[1] - rb[1];
+  const num = (x, k1, k2, k3) => Number((x && (x[k1] != null ? x[k1] : (x[k2] != null ? x[k2] : x[k3]))) || 0);
+  const oa = num(a, 'sort_order', 'sortOrder', 'order'), ob = num(b, 'sort_order', 'sortOrder', 'order');
+  if (oa !== ob) return oa - ob;
+  const ca = num(a, 'created_at', 'createdAt', 'created'), cb = num(b, 'created_at', 'createdAt', 'created');
+  if (ca !== cb) return ca - cb;
+  const na = String((a && a.name) || ''), nb = String((b && b.name) || '');
+  return na < nb ? -1 : (na > nb ? 1 : 0);
+}
+/* ---------- 📊 실적표 데이터 ---------- */
+function revenueData() {
+  if (!state) return { date: '', today: '', summary: {}, rss: {}, members: [], at: 0 };
+  if (!state.revenue || typeof state.revenue !== 'object') state.revenue = { date: '', today: '', summary: {}, rss: {}, members: [], at: 0 };
+  const d = state.revenue;
+  if (!Array.isArray(d.members)) d.members = [];
+  if (!d.summary || typeof d.summary !== 'object') d.summary = {};
+  if (!d.rss || typeof d.rss !== 'object') d.rss = {};
+  return d;
+}
+/* 서버 /revenue-board · /poll · /daily-checks 응답을 state.revenue 에 반영. 실제로 바뀌면 true */
+function revenueApplyPayload(rb) {
+  if (!rb || !state) return false;
+  let src = null;
+  if (rb.revenueBoard && Array.isArray(rb.revenueBoard.members)) src = rb.revenueBoard;
+  else if (Array.isArray(rb.members)) src = rb;
+  if (!src) return false;
+  const cur = revenueData();
+  const sig = JSON.stringify((src.members || []).map(m => [m.id, m.role, m.name, m.channelText || '',
+    (m.items || []).map(it => [it.cat, it.time, it.title, it.link || '', (it.times || []).join(',')])]));
+  const changed = sig !== (cur.sig || '');
+  state.revenue = {
+    date: src.date || cur.date || '', today: src.today || src.date || cur.today || '',
+    summary: src.summary || {}, rss: src.rss || cur.rss || {}, members: src.members || [],
+    at: Date.now(), sig: sig
+  };
+  if (rb.rbrev || src.rbrev) { try { relay().rbrev = rb.rbrev || src.rbrev; } catch (e) { } }
+  return changed;
+}
+function v1413ApplyPoll(d) {
+  if (!d || !state) return false;
+  let ch = false;
+  if (d.rbrev) { try { relay().rbrev = d.rbrev; } catch (e) { } }
+  if (d.revenueBoard) ch = revenueApplyPayload(d.revenueBoard) || ch;
+  return ch;
+}
+async function revenueRefresh(silent) {
+  if (!relayReady()) { if (!silent) toast('서버에 연결되면 실적표를 불러올 수 있습니다'); return null; }
+  try {
+    const d = await dailyApi('/revenue-board', 'GET');
+    if (!d || !d.ok) throw new Error((d && d.error) || '불러오기 실패');
+    revenueApplyPayload(d);
+    save();
+    if (!ui.locked) render();
+    return d;
+  } catch (e) {
+    if (!silent) toast('실적표 불러오기 실패: ' + (e.message || ''));
+    return null;
+  }
+}
+/* ---------- 📊 실적표 UI ---------- */
+function revenueBannerHtml() {
+  const d = revenueData();
+  const sm = d.summary || {};
+  let ms = (d.members || []).slice();
+  try { ms.sort(roleRankCmp); } catch (e) { }
+  const top = ms.filter(m => (m.items || []).length).slice(0, 3).map(m => m.name || m.role || '').filter(Boolean).join(' · ');
+  return '<button class="rvban" id="revBanner" data-act="board-view" data-view="revenue" title="📊 부대별 담당·수익 실적표 열기">' +
+    '<div class="rvb1"><span class="rvb-ic">📊</span><span class="rvb-t">부대별 담당 · 수익 실적표</span><span class="rvb-ar">›</span></div>' +
+    '<div class="rvb2"><span>완료 <b>' + Number(sm.items || 0) + '</b>건</span><span>실적 부대원 <b>' + Number(sm.withItems || 0) + '</b>/' + ms.length + '명</span>' +
+    '<span>임무 <b>' + Number(sm.done || 0) + '</b>/' + Number(sm.tasks || 0) + '</span><span>오늘 <b>' + Number(sm.percent || 0) + '%</b></span>' +
+    (top ? '<span>' + esc(top) + ' 등</span>' : '') + '</div></button>';
+}
+function revenueItemHtml(it) {
+  const emoji = esc(it.emoji || '•');
+  const title = esc(it.title || it.short || '');
+  const times = (Array.isArray(it.times) && it.times.length) ? it.times : (it.time ? [it.time] : []);
+  const timeHtml = times.length ? '<span class="rvtm">🕒 ' + esc(times.slice(0, 4).join(' · ')) + '</span>' : '';
+  const cnt = (it.source === 'daily' && it.count != null && Number(it.target || 1) > 1)
+    ? '<span class="rvct">' + Number(it.count) + '/' + Number(it.target) + '</span>' : '';
+  const inner = '<span class="rve">' + emoji + '</span><span class="rvtt">' + title + '</span>' + cnt + timeHtml;
+  if (it.link && /^https?:/i.test(String(it.link))) {
+    return '<a class="rvitem" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+  }
+  return '<div class="rvitem">' + inner + '</div>';
+}
+function revenueRowHtml(m) {
+  const rank = Array.isArray(m.rank) ? m.rank : roleRankOf(m.role || m.name);
+  const ri = (rank && rank[0] != null) ? Number(rank[0]) : 5;
+  const rkCls = 'r' + Math.max(0, Math.min(4, ri));
+  const items = m.items || [];
+  const st = String(m.state || '');
+  const stCls = st === '완료' ? 'done' : (st === '진행중' ? 'prog' : 'none');
+  const stTxt = (st === '완료' ? '✅ ' : (st === '진행중' ? '🔄 ' : '⬜ ')) + (st || '미발행') + ' ' + Number(m.doneCount || 0) + '/' + Number(m.totalCount || 0);
+  const chips = (m.channels || []).length
+    ? m.channels.map(c => '<span class="rvchip">' + esc((c.emoji ? c.emoji + ' ' : '') + (c.label || '')) + '</span>').join('')
+    : (m.channelText ? '<span class="rvchip">' + esc(m.channelText) + '</span>' : '<span class="rvchnone">담당 미지정</span>');
+  const itemHtml = items.length ? items.map(revenueItemHtml).join('')
+    : '<div class="rvempty">오늘 완료한 수익 실적 없음' + ((m.unfinished || []).length ? ' · 미완료 ' + (m.unfinished || []).length + '건' : '') + '</div>';
+  return '<div class="rvrow rv' + Math.max(0, Math.min(5, ri)) + '" data-member="' + esc(m.id || '') + '" data-role="' + esc(m.role || '') + '">' +
+    '<div class="rvleft"><div class="rvh1"><span class="rvrk ' + rkCls + '">' + esc(m.role || '부대원') + '</span>' +
+    '<span class="rvnm">' + esc(m.name || '') + '</span><span class="rvst ' + stCls + '">' + esc(stTxt) + '</span></div>' +
+    '<div class="rvch">' + chips + '</div></div>' +
+    '<div class="rvright"><div class="rvitems">' + itemHtml + '</div></div></div>';
+}
+function revenueHtml() {
+  const d = revenueData();
+  let ms = (d.members || []).slice();
+  try { ms.sort(roleRankCmp); } catch (e) { }
+  const sm = d.summary || {};
+  let out = boardSubTabsHtml();
+  out += '<div class="dtools"><button class="btn sm primary" data-act="revenue-refresh" title="오늘 실적표 · RSS 새로고침">↻ 실적표 새로고침</button>' +
+    '<span class="tiny muted" style="align-self:center">RSS 실시간 · 일일 체크 · 방 보고 종합</span></div>';
+  out += '<div class="rvtop" id="revenueTop"><div class="rvt1"><span class="rvd">' + esc(d.date || '오늘') + ' 부대별 담당 · 수익 실적표</span>' +
+    '<span class="rvp">' + Number(sm.percent || 0) + '%</span></div>' +
+    '<div class="rvsum"><span>부대원 <b>' + Number(sm.members || ms.length) + '</b>명</span>' +
+    '<span>완료 실적 <b>' + Number(sm.items || 0) + '</b>건</span>' +
+    '<span>임무 완료 <b>' + Number(sm.done || 0) + '</b>/' + Number(sm.tasks || 0) + '</span>' +
+    '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span></div>' +
+    '<div class="rvtiny">직책 서열순 — 참모장 → 군단장 → 사단장 → 지원. 각 줄: 담당 채널 · 오늘 완료한 수익 작업(제목 · 시각).</div></div>';
+  if (!ms.length) {
+    out += '<div class="empty" style="padding:22px 16px"><b>실적표를 불러오지 못했습니다</b><span>↻ 실적표 새로고침을 누르거나 서버 연결을 확인해 주세요.</span></div>';
+    return out;
+  }
+  out += '<div class="rvtbl" id="revenueTable"><div class="rvhead"><span>직책 · 이름 · 담당 채널</span><span>오늘 완료한 수익 작업 (제목 · 🕒 시각)</span></div>' +
+    ms.map(revenueRowHtml).join('') + '</div>';
+  out += '<div class="dfoot tiny muted">실적은 티스토리·네이버 RSS 실시간 글, 오늘 일일 체크 완료 내역, 부대원 완료 보고(쇼츠·릴스 링크)를 합쳐 표시합니다. 제목을 누르면 원문으로 이동합니다.</div>';
+  return out;
+}
+/* ---------- 📊 실적표 버튼 동작 ---------- */
+const V1413_ACTS = ['revenue-refresh'];
+function v1413OnAct(e) {
+  const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  const act = el.getAttribute('data-act') || '';
+  if (V1413_ACTS.indexOf(act) < 0) return;
+  ui.lastAct = Date.now();
+  if (act === 'revenue-refresh') {
+    revenueRefresh(false).then(d => { if (d) toast('↻ 실적표를 새로 불러왔습니다'); });
+  }
+}
+function v1413Init() {
+  try { document.addEventListener('click', v1413OnAct, false); } catch (e) { }
+  /* 실적표를 보고 있는 동안 1분마다 조용히 최신화(새 완료 보고·일일 체크 반영) */
+  try {
+    setInterval(() => {
+      try {
+        if (state && !ui.locked && !document.hidden && relayReady() && ui.tab === 'board' && ui.boardView === 'revenue') relayKick('revenue');
+      } catch (e) { }
+    }, 60000);
+  } catch (e) { }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v1413Init);
+else v1413Init();
 
 </script>
 </body>
