@@ -1,0 +1,112 @@
+<div style="padding-bottom:2.2em;">연말 세일 배너만 보면 반값처럼 보입니다. 다이슨은 '정상가 대비 반값', 로보락은 '68% 할인 9만 4,000원'. 그런데 장바구니에 담고 결제창까지 가면 숫자가 달라지는 경우가 많습니다. '최대 혜택가'가 카드 청구할인을 포함한 값이라, 쓰지 않는 카드로는 그 가격이 나오지 않기 때문입니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 18일 오전, 두 회사의 공식몰과 다나와·쿠팡을 같이 열어 무선청소기 7종의 값을 나란히 놓았습니다. 다이슨은 '홀리데이 카운트다운 딜'(12월 1~23일)의 18일 10시 새 딜, 로보락은 네이버 '홀리데이+세일'(12월 10~24일)의 공식 스토어 표시가입니다. 확인한 곳은 다이슨 코리아 행사·제품 페이지, 네이버 로보락 공식 스토어, 다나와 가격비교(12월 17~18일 갱신), 쿠팡 가격 기록 사이트, 두 회사의 반품 약관입니다.</div>
+
+<div style="padding-bottom:2.2em;">그사이 18일 10시에 다이슨 딜이 바뀌었습니다. 오전 9시대까지만 해도 V8 플러피가 34만 5,000원(최대 혜택가 29만 3,250원)이었는데, 10시에 새 주말 딜이 열리자 57만 9,000원으로 돌아갔습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">오전에 본 값이 점심에는 사라질 수 있다는 게 카운트다운 딜의 성격</mark>입니다. 이 글의 값은 모두 18일 10시 이후 화면을 기준으로 다시 확인했습니다.</div>
+
+<div style="padding-bottom:2.2em;">먼저 결론입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">다이슨의 '최대 혜택가'는 정상제품가가 아니라 '오늘 값'에서 카드 청구할인(15% 또는 10%)을 뺀 금액</mark>이고, 그 값보다 다나와·쿠팡 최저가가 더 싼 품목이 적지 않습니다. 반대로 로보락은 공식 스토어 표시가가 이미 최저가와 같아 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">대부분 쿠팡과 가격 차이가 없습니다</mark>. 다만 H60 Pro처럼 쿠팡 값이 스토어보다 훨씬 비싼 품목도 있습니다.</div>
+
+<h2>7종을 같은 표에 놓으면</h2>
+
+<div style="padding-bottom:2.2em;">다이슨 쪽은 무선청소기 세 종입니다. 입문형 V8 플러피(정상제품가 57만 9,000원), 자동 먼지 비움 거치대를 묶은 V10 옵틱 + 오토 엠티 독(99만 원), 1.9kg 슬림형 디지털 슬림(59만 9,000원)입니다. 로보락은 네이버 공식 스토어에서 H60, H60 Pro, H60 Hub Plus, H60 Hub Ultra 네 종을 세일 중입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t243-lineup-20261218.jpg" alt="다이슨 V8 플러피·V10 옵틱·디지털 슬림과 로보락 H60·H60 Pro·H60 Hub Plus·H60 Hub Ultra 가격 비교표" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표에서 눈여겨볼 것은 '정상가 대비' 열입니다. 다이슨 V10 옵틱 + 오토 엠티 독은 정상제품가 99만 원에서 34% 내려간 65만 7,000원이 최대 혜택가이고, 디지털 슬림은 48%, 로보락 H60은 정가 29만 9,000원에서 69% 내려간 9만 4,000원입니다. V8 플러피는 10시에 딜이 끝나 정상제품가(57만 9,000원)로 돌아갔고, 여기에 카드 15%를 적용한 49만 2,150원이 오늘 공식몰 최저선입니다. 숫자만 보면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">로보락 H60이 다이슨 V8 플러피보다 5분의 1 가격</mark>입니다. 그런데 두 회사의 '정상가'가 실제 시장가와 같은지부터 따져야 합니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">정상가</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">오늘 값</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">최대 혜택가</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">할인 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">다이슨 V8 플러피</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">579,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">579,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>492,150원</b></td><td style="border:1px solid #dfe4ec;padding:10px;">카드 15% 청구할인 (12/17 딜 종료)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">다이슨 V10 옵틱 + 오토 엠티 독</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">990,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">730,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>657,000원</b></td><td style="border:1px solid #dfe4ec;padding:10px;">카드 10% 청구할인</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">다이슨 디지털 슬림</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">599,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">363,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>308,550원</b></td><td style="border:1px solid #dfe4ec;padding:10px;">카드 15% 청구할인</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">로보락 H60</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">299,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>94,000원</b></td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">94,000원</td><td style="border:1px solid #dfe4ec;padding:10px;">스토어 표시가</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">로보락 H60 Pro</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">349,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>160,000원</b></td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">160,000원</td><td style="border:1px solid #dfe4ec;padding:10px;">스토어 표시가</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">로보락 H60 Hub Plus</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">449,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>329,000원</b></td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">329,000원</td><td style="border:1px solid #dfe4ec;padding:10px;">스토어 표시가</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">로보락 H60 Hub Ultra</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">499,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>429,000원</b></td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">429,000원</td><td style="border:1px solid #dfe4ec;padding:10px;">스토어 표시가</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;">다이슨은 같은 딜 안에서도 카드 할인율이 다릅니다. V8 플러피와 디지털 슬림은 15%, V10 옵틱은 10%입니다. 결제창에서 '즉시할인 받기'나 '쿠폰선택'을 눌러야 적용되고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">간편결제(카카오페이·네이버페이 등)로 결제하면 즉시할인도 청구할인도 받지 못합니다</mark>. 대상 카드는 하나(하나BC 제외), 삼성, 롯데, 현대, 신한, 국민입니다.</div>
+
+<div style="padding-bottom:2.2em;">로보락은 이와 다르게 동작합니다. 12월 10일 보도자료는 "H60은 쿠폰 적용 시 최대 46% 할인"이라고 밝혔는데, 18일 오전 네이버 공식 스토어에 찍힌 가격은 정가 299,000원에서 68% 내려간 94,000원입니다. 여기에 행사 기간 구매 금액별 데일리 쿠폰(1만 원 이상 10%·최대 5,000원, 10만 원 이상 7%·최대 2만 원, 30만 원 이상 5%·최대 7만 원)과 하루 세 차례 선착순 쿠폰도 따로 풀립니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스토어 표시가에 쿠폰이 겹쳐 붙는지는 결제창에서 확인</mark>하셔야 합니다.</div>
+
+<h2>'최대 혜택가'와 진짜 최저가를 바꿔 놓으면</h2>
+
+<div style="padding-bottom:2.2em;">다이슨의 '최대 혜택가'는 얼마나 믿을 만한 숫자일까요. 같은 모델을 다나와 가격비교와 쿠팡에서 찾아 나란히 놓았습니다. 위 줄이 공식몰 최대 혜택가, 아래 줄이 그날 확인한 최저가입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t243-price-20261218.jpg" alt="다이슨 V8 플러피·디지털 슬림·V10 옵틱과 로보락 H60 시리즈 공식몰 최대 혜택가 대 다나와·쿠팡 최저가 비교" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">V8 플러피가 대표적입니다. 18일 10시에 딜이 교체되면서 공식몰 표시가는 579,000원으로 돌아갔고, 카드 15%를 적용해도 492,150원입니다. 그런데 다나와 최저가는 265,240원으로 226,910원 더 쌉니다. 옥션·G마켓에서 삼성카드로 결제하면 249,150원까지 내려갑니다. 전날까지의 딜(345,000원, 최대 혜택가 293,250원)과 비교해도 다나와 최저가가 28,010원 더 쌌습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">'정상제품가 579,000원 → 293,250원'이라는 49% 할인은 실제 시장가보다 출발선이 높은 숫자</mark>였습니다.</div>
+
+<div style="padding-bottom:2.2em;">디지털 슬림도 비슷합니다. 최대 혜택가 308,550원보다 다나와 최저가(291,200원, G마켓·옥션)가 17,350원 싸고, 11번가도 291,210원입니다. 반면 로보락 H60과 H60 Pro, Hub Plus는 공식 스토어 표시가가 곧 다나와 최저가입니다. H60 Pro는 쿠팡이 249,000원으로 89,000원이나 비쌉니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">'쿠팡이 무조건 싸다'는 공식이 이번 세일에서는 깨집니다</mark>.</div>
+
+<div style="padding-bottom:2.2em;">V10 옵틱 + 오토 엠티 독은 예외적으로 다이슨 쪽이 만만합니다. 최대 혜택가 657,000원과 다나와 최저가 651,000원(쿠팡)의 차이는 6,000원뿐이고, NH농협카드를 쓰면 631,000원입니다. 다만 쿠팡에서는 12월 17일 618,450원까지 내려간 기록이 있어, 결제 직전에 한 번 더 확인할 값은 있습니다. 18일 오전 기준 쿠팡 표시가는 651,000원입니다.</div>
+
+<div style="padding-bottom:2.2em;">정리하면 이렇습니다. 다이슨 공식몰의 카드 할인을 받을 수 있으면 공식몰을 보고, 그 카드가 없거나 간편결제를 쓴다면 다나와·쿠팡 최저가를 먼저 보세요. 로보락은 공식 스토어부터 확인하고, H60 Pro처럼 쿠팡과 차이가 큰 모델만 오픈마켓 가격을 대조하면 됩니다.</div>
+
+<h2>흡입력 숫자는 단위부터 다릅니다</h2>
+
+<div style="padding-bottom:2.2em;">값 다음은 성능입니다. 다이슨은 '에어와트(AW)', 로보락은 'W'로 흡입력을 표기합니다. 측정 조건도 달라서 숫자만으로 우열을 가릴 수는 없지만, 제조사가 공개한 값을 같은 표에 놓으면 제품 성격은 드러납니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t243-spec-20261218.jpg" alt="다이슨 V8 플러피·V10 옵틱·디지털 슬림과 로보락 H60 시리즈 흡입력·무게·사용시간·스테이션 스펙 비교" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">다이슨 V8 플러피는 115AW, 먼지통 0.54L, 최대 40분(2단계 모드), 충전 5시간, 무게 2.5kg입니다. V10 옵틱은 150AW, 15개 싸이클론, 먼지통 0.5L, 핸디 모드 기준 에코 60분·일반 30분·부스트 5분, 충전 4시간, 무게 2.37kg입니다. 디지털 슬림은 100AW, 1.9kg, 0.3L, 40분(부스트 5분), 충전 3.5시간으로 가벼움에 집중한 모델입니다.</div>
+
+<div style="padding-bottom:2.2em;">로보락은 어떨까요. H60은 115W·3kg·최대 60분, H60 Pro는 170W·3.5kg·최대 80분입니다. H60 Hub Plus는 170W·2.97kg·80분에 자동 먼지 비움 도크(2L 봉투, 최대 60일), H60 Hub Ultra는 210W·1.8kg(본체)·90분에 도크(3L 봉투, 최대 100일)를 붙였습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">무선 스틱 중에서는 H60 Hub Ultra의 210W가 가장 높고, 무게도 가장 가볍습니다</mark>. 다만 그 1.8kg은 본체 기준이고, 스틱과 헤드를 붙이면 약 3kg입니다(해외 리뷰 실측).</div>
+
+<div style="padding-bottom:2.2em;">표에 적은 사용시간은 제조사가 공개한 최댓값입니다. 실제로는 이보다 훨씬 짧습니다. 해외 리뷰(TechRadar)가 H60 Hub Ultra를 재보니 미드는 25분, 최대 모드는 8분 38초였습니다. 국내 소비자 평가에서도 '배터리가 빨리 닳는다', '최대로 올리면 5분 남짓'이라는 지적이 반복됩니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">'최대 90분'은 에코 모드에서 틈새 브러시를 끼웠을 때의 숫자</mark>라고 읽으셔야 합니다.</div>
+
+<h2>무게와 스테이션에서 갈립니다</h2>
+
+<div style="padding-bottom:2.2em;">청소기를 매일 드는 사람에게는 무게가 성능보다 중요합니다. 이번 7종을 무게 순으로 세우면 디지털 슬림 1.9kg, H60 Hub Ultra 1.8kg(본체), V10 옵틱 2.37kg, V8 플러피 2.5kg, H60 Hub Plus 2.97kg, H60 3kg, H60 Pro 3.5kg 순입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">H60 Pro(3.5kg)는 가볍지 않아, 팔을 뻗어 쓰는 집이라면 실물을 한 번 들어보고 결정</mark>하시는 게 좋습니다.</div>
+
+<div style="padding-bottom:2.2em;">자동 먼지 비움이 붙은 모델은 V10 옵틱 + 오토 엠티 독, H60 Hub Plus, H60 Hub Ultra 세 가지입니다. V10 옵틱은 독에 세우면 먼지통(0.5L)을 비우고 2.5L 봉투에 최대 60일 분량을 밀폐 보관합니다. 툴 3개를 독에 꽂아 둘 수 있고, 독은 280×280mm 바닥에 높이 1,206mm입니다. H60 Hub Plus와 Hub Ultra는 각각 2L·3L 봉투로 최대 60일·100일을 버티고, 도크 높이는 843~848mm로 더 낮습니다.</div>
+
+<div style="padding-bottom:2.2em;">자동 먼지 비움은 편하지만 대신 자리를 차지합니다. V10 옵틱 독은 높이 1.2m가 넘으니 콘센트와 벽면 여유 공간을 먼저 재 보셔야 합니다. V8 플러피와 디지털 슬림, H60, H60 Pro는 벽걸이 충전 거치대만 들어오고 먼지통은 직접 비워야 합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">먼지통 비우는 게 싫은 사람만 자동 비움 모델 값을 더 내는 게 맞습니다</mark>.</div>
+
+<div style="padding-bottom:2.2em;">👉 이번 비교에 나온 무선청소기와 소모품(먼지봉투·필터 등)은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다.</div>
+
+<h2>로봇청소기는 어떨까</h2>
+
+<div style="padding-bottom:2.2em;">무선청소기만 있는 게 아닙니다. 다이슨은 r2 뉴로비 워시앤드라이 로봇청소기를 정상제품가 136만 9,000원에서 99만 원으로 내렸고, 4만 원 상당의 물걸레 패드를 줍니다. 쿠팡 최저가는 12월 17일 기준 100만 5,550원이라 공식몰이 15,000원가량 싸고, 여기에 4만 원짜리 패드까지 붙습니다.</div>
+
+<div style="padding-bottom:2.2em;">로보락은 S10 MaxV Ultra Steam(화이트 단품)을 정가 189만 원에서 12% 내린 166만 원에 팔고 있습니다. 매일 풀리는 5% 쿠폰(최대 7만 원)을 받으면 159만 원까지 내려갑니다. 다만 이 제품은 지난 12월 11일 #230에서도 다룬 그 로봇청소기이고, 가격 기록을 보면 세일가가 최저가보다 높았던 날도 있었습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">로봇청소기는 오늘 값보다 가격 기록을 먼저 보는 게 안전합니다</mark>.</div>
+
+<h2>마감과 조건 — 여기서 견적이 갈립니다</h2>
+
+<div style="padding-bottom:2.2em;">두 행사의 끝나는 날이 다릅니다. 다이슨 홀리데이 카운트다운 딜은 12월 23일, 로보락 네이버 홀리데이+세일은 12월 24일입니다. 다이슨은 매일 오전 10시에 딜이 바뀝니다. 12월 18일 10시에 연 주말 딜(V10 옵틱 + 독, 디지털 슬림, 에어랩 코안다2x, 에어스트레이트)은 12월 21일 10시까지 이어집니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t243-deadline-20261218.jpg" alt="다이슨 홀리데이 카운트다운 딜 12월 23일 마감, 로보락 홀리데이+세일 12월 24일 마감 일정과 결제 조건" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">결제 전에 확인할 조건이 셋 있습니다. 첫째, 다이슨 '최대 혜택가'는 카드 청구할인을 포함한 값이므로 대상 카드(삼성·롯데·하나·현대·국민·신한)로 결제해야 하고, 간편결제로는 받을 수 없습니다. 청구할인은 카드 자체 할인과 중복되지 않습니다. 둘째, 다이슨 카운트다운 딜은 24시간 단위(이번 주말 딜은 12월 21일 10시까지)라 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">오늘 본 값이 내일 없을 수 있습니다</mark>. 사은품은 재고가 소진되면 본품만 나갑니다. 셋째, 반품 조건입니다.</div>
+
+<div style="padding-bottom:2.2em;">다이슨 공식몰은 상품을 받은 뒤 7일 안에 단순 변심으로 취소할 수 있고, 반품 배송비는 회사가 부담합니다. 대신 증정품도 함께 돌려보내야 하고, 묶음 상품의 일부만 반품하는 것은 안 됩니다. 로보락 공식몰은 수령 후 30일 안에 반품·교환이 가능하다고 안내하지만, 제품 페이지에는 7일 이내·구매자 부담이라고 적힌 곳도 있어 결제 전에 해당 제품 페이지의 반품 안내를 확인하는 게 좋습니다. 다이슨 품질보증은 2년, 로보락은 1년입니다.</div>
+
+<h2>그래서, 어디서 무엇을 사나</h2>
+
+<div style="padding-bottom:2.2em;">10만 원 안팎으로 청소기 하나를 새로 들이려면 로보락 H60(94,000원)이 가장 먼저 눈에 들어옵니다. 115W, 최대 60분, 3kg입니다. 무겁고 최대 모드 배터리가 짧다는 후기가 있지만, 이 값이면 3년 쓰고 버린다는 계산이 나옵니다. 여유를 두고 싶다면 6만 원을 더해 H60 Pro(160,000원, 170W·80분·디스플레이)가 낫습니다.</div>
+
+<div style="padding-bottom:2.2em;">30만 원대에서는 성격이 둘로 갈립니다. 가볍고 손목 부담이 적은 쪽은 다이슨 디지털 슬림(공식 최대 혜택가 308,550원, 다나와 291,200원, 1.9kg·100AW)이고, 자동 먼지 비움이 필요하면 로보락 H60 Hub Plus(329,000원, 170W·80분·2L 도크)입니다. 자동 비움이 없어도 된다면 H60 Pro(160,000원)를 20만 원 아래로 보는 게 먼저이고, 다이슨 입문기와 비교한다면 V8 플러피는 공식몰 579,000원(카드 15% 492,150원)보다 다나와 최저가(265,240원) 쪽이 훨씬 쌉니다.</div>
+
+<div style="padding-bottom:2.2em;">40만 원대에서 성능을 보려면 H60 Hub Ultra(429,000원)입니다. 210W·90분·3L 도크(최대 100일)로 이번 비교에서 가장 강한 스펙입니다. 반대로 자동 먼지 비움이 꼭 필요하고 브랜드를 다이슨으로 하고 싶다면 V10 옵틱 + 오토 엠티 독(최대 혜택가 657,000원, 다나와 651,000원)입니다. 다만 V10의 일반 모드 사용시간은 30분이므로, 넓은 집이라면 에코 모드나 중간 충전을 각오하셔야 합니다.</div>
+
+<h2>정리하면</h2>
+
+<div style="padding-bottom:2.2em;">이번 세일에서 가장 조심해야 할 것은 '정상가 대비 할인율'입니다. 다이슨의 '최대 혜택가'는 가격표의 48%·34%처럼 보이지만, 실제로는 카드 조건을 채워야 나오는 값이고 다나와 최저가보다 비싼 품목이 있습니다. V8 플러피는 딜이 끝나 정상가로 돌아갔고, 다나와 최저가는 그보다 22만 원 넘게 쌉니다. 로보락은 표시가가 이미 최저가 수준이라 계산이 단순한 대신, 브랜드 간 가격 차이가 크다는 점을 기억하세요. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">다이슨 공식 최대 혜택가보다 다나와 최저가가 더 싼 3종, 로보락은 공식 스토어가 곧 최저가</mark>라는 게 이번 비교의 결론입니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 이번 세일에서 함께 눈에 띈 공기청정기·가습기 가격을 같은 방식으로 대조해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">여러분 집에서 지금 쓰는 청소기는 무선 스틱인지, 로봇청소기인지, 그리고 다음에 바꿀 때 가장 아쉬웠던 점이 무엇인지 궁금합니다. 댓글로 남겨 주시면 다음 비교의 기준으로 삼겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 무선청소기와 먼지봉투·필터 같은 소모품은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 18일 오전에 확인한 다이슨 코리아 행사·제품 페이지, 네이버 로보락 공식 스토어, 다나와 가격비교, 쿠팡 가격 기록, 두 회사의 판매 약관·반품 안내를 기준으로 직접 정리했습니다. 가격과 재고·쿠폰은 판매처와 시점에 따라 달라질 수 있으며, 실제 결제 전에 각 판매처에서 다시 확인하시길 권합니다.</div>
