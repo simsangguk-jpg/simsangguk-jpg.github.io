@@ -14,6 +14,17 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
+/* ===== v1.4.11 — 하단 검은 여백(베젤) 축소 =====
+   지휘관 지시: "하단의 베젤을 너무 올린 거 같은데 검은창이 많음 검은화면을 줄이자"
+   v1.4.10 은 One UI 의 mandatorySystemGestures().bottom 전체(약 36dp)를 하단 패딩으로 잡아
+   12px 웹 여백까지 합쳐 탭 글자 아래 검은 여백이 41.6dp 까지 커졌다.
+   ① 네이티브(MainActivity.kt): 기본은 bars.bottom(systemBars+displayCutout), 키보드는 ime.bottom.
+      bars.bottom < gestures.bottom 일 때만 minOf(gestures.bottom, dp(8)) 만 더한다.
+   ② 웹(html.ct-native .tabbar): APK 탭바 아래 여백을 12px → 3px, 탭 안쪽 위·아래 2px → 1px 로 줄인다.
+   ③ 입력줄: 위·아래 6px → 3px · 입력칸 최소 34px → 32px · 전송/첨부 38px → 36px (53px → 47px).
+      → 제스처 핸들과 탭 글자 사이 4dp, 고정 막대(헤더 40 + 입력 47 + 탭 41 = 128px)만 남고
+        채팅 영역이 화면(836dp)의 84.7% 로 넓어진다.
+   ※ v1.4.5 헤더 잘림 · v1.4.6 Enter 줄바꿈/여백 · v1.4.9 스크롤 앵커·반응 유지 · v1.4.10 배경 이어짐은 그대로 둔다. */
 /* ===== v1.4.10 — 하단 탭바와 안드로이드 제스처 드래그바 겹침 수정 =====
    지휘관 지시: "사진보면 하단에 조직도와 그 드래그바가 있어서 조금 겹치는데 안 겹치게 잘 배치해줘"
    ① 네이티브(MainActivity.kt): WindowInsets mandatorySystemGestures().bottom 까지 비교해
@@ -1146,29 +1157,33 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 .msg .midx{top:5px;width:22px;height:22px;font-size:11px}
 .msg.me .linerow .bubble{max-width:100%}
 
-/* --- ④ 입력줄·@호출 칩 슬림(필요할 때만) --- */
-.composer{padding:6px 10px calc(6px + max(0px, var(--safe-b) - 20px))}
+/* --- ④ 입력줄·@호출 칩 슬림(필요할 때만) ---
+   v1.4.11 — "채팅창에 최대한 집중하도록" 입력줄 높이를 더 줄인다(53px → 47px):
+   위·아래 6px → 3px · 입력칸 최소 34px → 32px(안쪽 6px → 5px) · 전송/첨부 38px → 36px.
+   터치 판(가로 36~38px · 탭 칸 97×34px)과 글자 16px 는 그대로 쓸 수 있게 유지한다. */
+.composer{padding:3px 10px calc(3px + max(0px, var(--safe-b) - 20px))}
 .mentionbar{display:none;gap:6px;padding:0 2px 6px}
 .mentionbar.on{display:flex}
 .mentionbar .mtag{padding:6px 10px;font-size:11.5px}
 .inputrow{gap:6px}
 .inputbox{border-radius:19px;padding:2px 6px 2px 12px}
-.inputbox textarea,.inputbox textarea:focus{min-height:34px;max-height:96px;padding:6px 0;font-size:16px;line-height:1.35}
+.inputbox textarea,.inputbox textarea:focus{min-height:32px;max-height:96px;padding:5px 0;font-size:16px;line-height:1.35}
 .iconbtn{width:30px;height:30px;border-radius:9px;font-size:15px}
 .iconbtn.at{font-size:17px;font-weight:900;color:#C6C8CE;line-height:1}
 .iconbtn.at.on{background:rgba(254,229,0,.16);color:#FEE500}
-.send{width:38px;height:38px}
+.send{width:36px;height:36px}
 .send svg{width:18px;height:18px}
-.attach{width:38px;height:38px;font-size:17px}
+.attach{width:36px;height:36px;font-size:17px}
 .replybar{margin:0 2px 6px;padding:6px 8px;border-radius:10px}
 
 /* --- ⑤ 하단 탭바 슬림 --- */
 .tabbar{padding:3px 6px calc(3px + var(--safe-b))}
-/* v1.4.10 — 지휘관 지시: "하단에 조직도와 그 드래그바가 있어서 조금 겹치는데 안 겹치게 잘 배치해줘"
-   APK(ct-native)에서는 MainActivity 가 제스처 인셋만큼 WebView 를 먼저 위로 올리고,
-   여기서는 탭바가 제스처 바에 바짝 붙지 않도록 아래 여백 12px로 상·하 균형을 준다(기존 슬림 레이아웃 유지) */
-html.ct-native .tabbar{padding:4px 6px 12px}
-.tab{gap:1px;padding:2px 2px;border-radius:10px;font-size:10.5px}
+/* v1.4.11 — 지휘관 지시: "하단의 베젤을 너무 올린 거 같은데 검은창이 많음 검은화면을 줄이자"
+   APK(ct-native)에서는 MainActivity 가 최소한의 제스처 여백(dp 8)만 주므로,
+   웹 탭바 아래 여백을 12px → 3px 로 줄이고 탭 안쪽 위·아래도 2px → 1px 로 슬림하게 한다.
+   탭바 높이 45px → 41px. 제스처 핸들과 탭 글자 사이 = 8(native)+3(tabbar)+1(tab) = 12dp → 핸들 위 4dp. */
+html.ct-native .tabbar{padding:3px 6px 3px}
+.tab{gap:1px;padding:1px 2px;border-radius:10px;font-size:10.5px}
 .tab span{line-height:1.15}
 .tab svg{width:19px;height:19px}
 
