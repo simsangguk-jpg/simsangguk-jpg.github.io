@@ -1376,6 +1376,51 @@ a.rvitem:active{color:#9BE1FF}
   .rvitems{margin-top:0}
 }
 @media (max-width:359px){.rvnm{font-size:12px}.rvitem{font-size:10.5px}}
+
+/* ============================================================================
+ * v1.4.14 — 숫자 요약 배너(상황판·실적표 맨 위) + 채팅 마크다운 표(다크) + 실적표 1줄 1건
+ *  지휘관 지시 #2526 "딱 눈에 들어오게 숫자로 · 표로 먼저", #2528 "한 줄에 한 개로"
+ * ==========================================================================*/
+.numban{margin:10px var(--pad-x) 0;padding:12px 12px 10px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(127,219,255,.12),rgba(255,255,255,.02) 58%,var(--card));
+  border:1px solid rgba(127,219,255,.30)}
+.numban .nb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.numban .nb-cell{border-radius:12px;padding:8px 4px 7px;text-align:center;border:1px solid var(--line);background:rgba(255,255,255,.03);min-width:0}
+.numban .nb-cell.done{background:rgba(74,222,128,.10);border-color:rgba(74,222,128,.34)}
+.numban .nb-cell.prog{background:rgba(254,229,0,.08);border-color:rgba(254,229,0,.30)}
+.numban .nb-cell.todo{background:rgba(255,255,255,.04);border-color:var(--line-s)}
+.numban .nb-n{font-size:25px;font-weight:900;line-height:1.05;letter-spacing:-.02em;color:#F2F2F4;font-variant-numeric:tabular-nums}
+.numban .nb-cell.done .nb-n{color:#8BE8B4}
+.numban .nb-cell.prog .nb-n{color:#FFEE8A}
+.numban .nb-cell.todo .nb-n{color:#C6C8CE}
+.numban .nb-k{margin-top:3px;font-size:10px;font-weight:800;color:#AEB4BE;white-space:nowrap}
+.numban .nb-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.numban .nb-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-s);border-radius:8px;padding:3px 7px;color:#C9CCD3;white-space:nowrap}
+.numban .nb-chip .nb-val{display:inline-flex;align-items:baseline;gap:0;margin-left:1px}
+.numban .nb-chip b{color:#FFEE8A;font-weight:900;font-size:11.5px}
+.numban .nb-chip small{font-size:9px;color:#7E8088;font-weight:700;margin-left:-1px}
+.numban .nb-sub{margin-top:7px;font-size:10px;color:#8A8B92}
+.numban .nb-sub b{color:#CFEFFF;font-weight:900}
+@media (min-width:480px){.numban .nb-n{font-size:28px}.numban .nb-k{font-size:11px}}
+/* ---------- 채팅 말풍선 안 마크다운 표(다크) ---------- */
+.mdt-wrap{display:block;max-width:100%;overflow-x:auto;margin:5px 0 3px;-webkit-overflow-scrolling:touch}
+table.mdt{width:100%;border-collapse:collapse;border-spacing:0;font-size:11.5px;line-height:1.4;
+  white-space:normal;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.mdt th{background:rgba(127,219,255,.16);color:#CFEFFF;font-weight:900;font-size:11px;padding:5px 7px;
+  border:1px solid rgba(127,219,255,.22);text-align:left;white-space:nowrap}
+table.mdt td{padding:4px 7px;border:1px solid var(--line);color:#DDE1E6;vertical-align:middle;word-break:keep-all}
+table.mdt th:not(:first-child),table.mdt td:not(:first-child){text-align:center;white-space:nowrap}
+table.mdt tbody tr:nth-child(even) td{background:rgba(255,255,255,.022)}
+table.mdt tbody tr.sum td{background:rgba(254,229,0,.09);color:#FFEE8A;font-weight:900}
+table.mdt tbody tr.sum td:first-child{color:#FFE98A}
+.cr-tbl{display:block;margin:3px 0 2px}
+/* ---------- 실적표 1줄 1건 (이모지 + 제목 + 시각, 줄바꿈·겹침 없이) ---------- */
+.rvitem{align-items:center;flex-wrap:nowrap;white-space:nowrap;padding:3px 0;line-height:1.35}
+.rvitems>.rvitem:first-child{padding-top:0}
+.rvitems>.rvitem+.rvitem{border-top:1px dashed rgba(255,255,255,.06)}
+.rvitem .rvtt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal;min-width:0}
+.rvitem .rvtm,.rvitem .rvct{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -2696,7 +2741,7 @@ function linkifyEsc(raw) {
   out += esc(raw.slice(last));
   return out;
 }
-function richText(text, mine) {
+function richTextInline(text, mine) {
   const raw = String(text == null ? '' : text);
   let out = '', last = 0, m;
   URL_RE.lastIndex = 0;
@@ -2707,6 +2752,68 @@ function richText(text, mine) {
   }
   out += mentionEsc(raw.slice(last), mine);
   return out;
+}
+/* ================= v1.4.14 · 채팅 말풍선 마크다운 표 렌더링 =================
+   참모장·부대원이 올린 파이프 표(| 채널 | 완료 | 진행중 | 미발행 |)를 다크 테이블로 그린다.
+   · 머리줄 + 구분줄(|---|) 다음의 | 로 시작하는 줄을 표 행으로 모은다.
+   · 모든 셀은 esc() 를 거친다(XSS 없음). 표가 아니면 기존 글자 렌더 그대로. */
+function pipeCells(line) {
+  const s = String(line == null ? '' : line).trim();
+  if (!s || s.charAt(0) !== '|') return null;
+  if (s.indexOf('|', 1) < 0) return null;
+  let x = s;
+  if (x.charAt(x.length - 1) === '|') x = x.slice(0, -1);
+  x = x.slice(1);
+  const parts = x.split('|');
+  if (parts.length < 2) return null;
+  return parts.map(p => p.trim());
+}
+function isPipeSep(cells) {
+  if (!cells || cells.length < 2) return false;
+  return cells.every(c => /^:?-{2,}:?$/.test(String(c).replace(/\s+/g, '')));
+}
+function mdTableHtml(rows, cellFn) {
+  if (!rows || !rows.length) return '';
+  const fn = (typeof cellFn === 'function') ? cellFn : function (t) { return esc(String(t == null ? '' : t)); };
+  const cols = rows.reduce((a, r) => Math.max(a, r.length || 0), 0);
+  if (cols < 2) return '';
+  const norm = r => { const o = (r || []).slice(0, cols); while (o.length < cols) o.push(''); return o; };
+  const head = norm(rows[0]);
+  let h = '<div class="mdt-wrap"><table class="mdt"><thead><tr>';
+  head.forEach(c => { h += '<th>' + fn(c) + '</th>'; });
+  h += '</tr></thead><tbody>';
+  rows.slice(1).map(norm).forEach(r => {
+    const sum = /합계|총계/.test(String(r[0] || ''));
+    h += '<tr' + (sum ? ' class="sum"' : '') + '>';
+    r.forEach(c => { h += '<td>' + fn(c) + '</td>'; });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+function richText(text, mine) {
+  const raw = String(text == null ? '' : text);
+  if (raw.indexOf('|') < 0) return richTextInline(raw, mine);
+  const lines = raw.split(/\r?\n/);
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const hc = pipeCells(lines[i]);
+    const sc = (i + 1 < lines.length) ? pipeCells(lines[i + 1]) : null;
+    if (hc && sc && isPipeSep(sc)) {
+      const rows = [hc];
+      let j = i + 2;
+      while (j < lines.length) {
+        const rc = pipeCells(lines[j]);
+        if (!rc) break;
+        rows.push(rc); j++;
+      }
+      out.push(mdTableHtml(rows, function (t) { return richTextInline(t, mine); }));
+      i = j - 1;
+      continue;
+    }
+    out.push(richTextInline(lines[i], mine));
+  }
+  return out.join('\n');
 }
 /* ---------- v1.3.2 · 카톡 소형 프로필 (#62825) ----------
    도형(스퀴클) 34px 안에 AI 종류별 그림 + AI 이름(피클1 · 뮤즈1 · 제미나이1)을 넣고,
@@ -6167,6 +6274,8 @@ function boardHtml() {
   const staff = state.staff || [];
   const at = relay().lastAt || situationData().at || 0;
   let out = (typeof boardSubTabsHtml === 'function' ? boardSubTabsHtml() : '');
+  /* v1.4.14 — 맨 위 숫자 요약 배너(완료·진행중·미발행 + 채널별 건수 칩) */
+  out += (typeof boardNumberSummaryHtml === 'function' ? boardNumberSummaryHtml() : '');
   /* v1.4.13 — 📊 한눈에 보는 부대별 담당·수익 실적표 배너 */
   out += (typeof revenueBannerHtml === 'function' ? revenueBannerHtml() : '');
   out += '<div class="bstat">' +
@@ -7872,19 +7981,37 @@ function reportInline(raw) {
 function reportBodyHtml(text) {
   const lines = String(text == null ? '' : text).split(/\r?\n/);
   let out = '<div class="cr">';
-  lines.forEach(raw => {
+  for (let li = 0; li < lines.length; li++) {
+    const raw = lines[li];
     const line = String(raw || '').trim();
-    if (!line) { out += '<div class="cr-gap"></div>'; return; }
+    if (!line) { out += '<div class="cr-gap"></div>'; continue; }
+    /* v1.4.14 — 파이프 표(| 채널 | 완료 | 진행중 | 미발행 |) 다크 테이블 렌더 */
+    if (typeof pipeCells === 'function') {
+      const hc = pipeCells(line);
+      const sc = (li + 1 < lines.length) ? pipeCells(String(lines[li + 1] || '')) : null;
+      if (hc && sc && isPipeSep(sc)) {
+        const rows = [hc];
+        let j = li + 2;
+        while (j < lines.length) {
+          const rc = pipeCells(lines[j]);
+          if (!rc) break;
+          rows.push(rc); j++;
+        }
+        out += '<div class="cr-tbl">' + mdTableHtml(rows, reportInline) + '</div>';
+        li = j - 1;
+        continue;
+      }
+    }
     if (/^(\[[^\]\n]{1,14}\]\s*)?■/.test(line)) {
       let h = reportInline(line);
       h = h.replace(/^\[([^\[\]<>]{1,14})\]\s*/, '<span class="cr-role">[$1]</span> ');
-      out += '<div class="cr-h1">' + h + '</div>'; return;
+      out += '<div class="cr-h1">' + h + '</div>'; continue;
     }
-    if (/^\d+\.\s/.test(line)) { out += '<div class="cr-h2">' + reportInline(line) + '</div>'; return; }
-    if (/^[가-하]\.\s/.test(line)) { out += '<div class="cr-h3">' + reportInline(line) + '</div>'; return; }
-    if (/^[–—\-·•]\s?/.test(line)) { out += '<div class="cr-li">' + reportInline(line) + '</div>'; return; }
+    if (/^\d+\.\s/.test(line)) { out += '<div class="cr-h2">' + reportInline(line) + '</div>'; continue; }
+    if (/^[가-하]\.\s/.test(line)) { out += '<div class="cr-h3">' + reportInline(line) + '</div>'; continue; }
+    if (/^[–—\-·•]\s?/.test(line)) { out += '<div class="cr-li">' + reportInline(line) + '</div>'; continue; }
     out += '<div class="cr-p">' + reportInline(line) + '</div>';
-  });
+  }
   return out + '</div>';
 }
 
@@ -8076,7 +8203,8 @@ function revenueApplyPayload(rb) {
   if (!src) return false;
   const cur = revenueData();
   const sig = JSON.stringify((src.members || []).map(m => [m.id, m.role, m.name, m.channelText || '',
-    (m.items || []).map(it => [it.cat, it.time, it.title, it.link || '', (it.times || []).join(',')])]));
+    (m.items || []).map(it => [it.cat, it.time, it.title, it.link || '', (it.times || []).join(',')])]))
+    + '|' + JSON.stringify(src.summary || {});   /* v1.4.14 — 숫자 요약만 바뀌어도 갱신 */
   const changed = sig !== (cur.sig || '');
   state.revenue = {
     date: src.date || cur.date || '', today: src.today || src.date || cur.today || '',
@@ -8127,7 +8255,8 @@ function revenueItemHtml(it) {
   const timeHtml = times.length ? '<span class="rvtm">🕒 ' + esc(times.slice(0, 4).join(' · ')) + '</span>' : '';
   const cnt = (it.source === 'daily' && it.count != null && Number(it.target || 1) > 1)
     ? '<span class="rvct">' + Number(it.count) + '/' + Number(it.target) + '</span>' : '';
-  const inner = '<span class="rve">' + emoji + '</span><span class="rvtt">' + title + '</span>' + cnt + timeHtml;
+  const fullT = esc(it.title || it.short || '');
+  const inner = '<span class="rve">' + emoji + '</span><span class="rvtt" title="' + fullT + '">' + title + '</span>' + cnt + timeHtml;
   if (it.link && /^https?:/i.test(String(it.link))) {
     return '<a class="rvitem" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
   }
@@ -8158,6 +8287,8 @@ function revenueHtml() {
   try { ms.sort(roleRankCmp); } catch (e) { }
   const sm = d.summary || {};
   let out = boardSubTabsHtml();
+  /* v1.4.14 — 맨 위 숫자 요약 배너(완료·진행중·미발행 + 채널별 건수 칩) */
+  out += (typeof boardNumberSummaryHtml === 'function' ? boardNumberSummaryHtml() : '');
   out += '<div class="dtools"><button class="btn sm primary" data-act="revenue-refresh" title="오늘 실적표 · RSS 새로고침">↻ 실적표 새로고침</button>' +
     '<span class="tiny muted" style="align-self:center">RSS 실시간 · 일일 체크 · 방 보고 종합</span></div>';
   out += '<div class="rvtop" id="revenueTop"><div class="rvt1"><span class="rvd">' + esc(d.date || '오늘') + ' 부대별 담당 · 수익 실적표</span>' +
@@ -8201,6 +8332,59 @@ function v1413Init() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v1413Init);
 else v1413Init();
+
+
+/* ============================================================================
+ * 심톡 v1.4.14 — 상황판·실적표 맨 위 📊 숫자 요약 배너
+ *  서버 v1.14.3: revenue-board summary.total {done,inProgress,todo}
+ *                · summary.byCategory {tistory,naver,youtube,instagram,etc}
+ *  지휘관 지시 #2526 "완료 몇건 진행중 몇건 유튜브 몇건 블로그 몇건 이건 일단 표로 먼저"
+ * ==========================================================================*/
+function boardNumberModel() {
+  const rv = revenueData();
+  const sm = rv.summary || {};
+  if (sm.total && sm.byCategory) return { total: sm.total, byCategory: sm.byCategory, source: 'revenue' };
+  /* 서버가 아직 total/byCategory 를 안 내려주면 일일 체크 자료로 직접 센다 */
+  const d = (typeof dailyData === 'function') ? dailyData() : {};
+  const t = { done: 0, inProgress: 0, todo: 0 };
+  const by = { tistory: { done: 0, inProgress: 0, todo: 0, total: 0 }, naver: { done: 0, inProgress: 0, todo: 0, total: 0 },
+    youtube: { done: 0, inProgress: 0, todo: 0, total: 0 }, instagram: { done: 0, inProgress: 0, todo: 0, total: 0 }, etc: { done: 0, inProgress: 0, todo: 0, total: 0 } };
+  (d.members || []).forEach(m => (m.tasks || []).forEach(tk => {
+    const raw = String(tk.category || 'etc');
+    const k = (raw === 'insta') ? 'instagram' : (by[raw] ? raw : 'etc');
+    const kind = tk.done ? 'done' : ((Number(tk.count || 0) > 0) ? 'inProgress' : 'todo');
+    t[kind]++; by[k][kind]++; by[k].total++;
+  }));
+  if (!(t.done + t.inProgress + t.todo)) return null;
+  return { total: t, byCategory: by, source: 'daily' };
+}
+function boardNumberSummaryHtml() {
+  const m = boardNumberModel();
+  if (!m) return '';
+  const t = m.total || {};
+  const done = Number(t.done || 0), prog = Number(t.inProgress || 0), todo = Number(t.todo || 0);
+  const all = done + prog + todo;
+  const bc = m.byCategory || {};
+  const cats = [['tistory', '📝', '티스토리'], ['naver', '📗', '네이버'], ['youtube', '🎬', '유튜브'],
+    ['instagram', '📱', '인스타'], ['etc', '⚙️', '기타']];
+  let out = '<div class="numban" id="numBanner">';
+  out += '<div class="nb-row">' +
+    '<div class="nb-cell done"><div class="nb-n" id="nbDone">' + done + '</div><div class="nb-k">✅ 완료</div></div>' +
+    '<div class="nb-cell prog"><div class="nb-n" id="nbProg">' + prog + '</div><div class="nb-k">🔄 진행중</div></div>' +
+    '<div class="nb-cell todo"><div class="nb-n" id="nbTodo">' + todo + '</div><div class="nb-k">⬜ 미발행</div></div>' +
+    '</div>';
+  out += '<div class="nb-chips">' + cats.map(c => {
+    const v = bc[c[0]] || {};
+    const d0 = Number(v.done || 0);
+    const tot = (v.total != null) ? Number(v.total) : (d0 + Number(v.inProgress || 0) + Number(v.todo || 0));
+    return '<span class="nb-chip ' + c[0] + '" data-cat="' + c[0] + '" title="' + c[2] + ' · 완료 ' + d0
+      + ' · 진행중 ' + Number(v.inProgress || 0) + ' · 미발행 ' + Number(v.todo || 0) + '"><span class="nb-cn">' + c[1] + ' ' + c[2]
+      + '</span> <span class="nb-val"><b>' + d0 + '</b><small>/' + tot + '</small></span></span>';
+  }).join('') + '</div>';
+  out += '<div class="nb-sub">전체 <b>' + all + '</b>건 · 완료율 <b>' + (all ? Math.round(done / all * 100) : 0) + '%</b> · 한눈에 보는 오늘 숫자</div>';
+  out += '</div>';
+  return out;
+}
 
 </script>
 </body>
