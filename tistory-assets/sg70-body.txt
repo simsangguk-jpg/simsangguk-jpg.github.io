@@ -1,0 +1,115 @@
+<style>#s70 div[style]{line-height:1.95;font-size:17.5px}#s70 h2{margin:2.6em 0 1.1em !important;font-size:1.38em;line-height:1.5;letter-spacing:-.02em}#s70 figure{margin:0 0 2.2em}#s70 img{width:100%;display:block;border-radius:6px}#s70 figcaption{margin:.6em 0 0;color:#666;font-size:13px;line-height:1.6;text-align:center}#s70 table{width:100%;border-collapse:collapse;margin:0 0 2.2em;font-size:15.5px}#s70 th,#s70 td{border:1px solid #e3e3e3;padding:10px 12px;text-align:left;vertical-align:top}#s70 th{background:#f6f4ef;width:26%;font-weight:600}#s70 .sg-note{background:#faf7ef;border-left:4px solid #d9b451;padding:16px 18px;margin:0 0 1.8em;border-radius:0 6px 6px 0}#s70 .sg-spoiler{background:#fff5f5;border:1px solid #f0d4d4;border-radius:8px;padding:14px 18px;margin:0 0 2.2em;color:#8a3b3b;font-size:15px}</style>
+<div id="s70">
+<div style="padding-bottom:2.2em;">12월 9일 수요일, 넷플릭스에 〈호프〉가 올라온 다음 날이었습니다. 극장 개봉이 7월 15일이었으니 다섯 달 만의 안방 공개인데, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">공개 이튿날 '오늘의 대한민국 TOP 10 영화' 1위</mark>에 올랐습니다. 여름에 극장에서 이미 460만 명이 본 영화가 다시 1등을 한 겁니다.</div>
+<div style="padding-bottom:2.2em;">그런데 7월에 이 영화를 본 사람들의 기억은 반으로 갈려 있습니다. 어떤 사람은 "한국 영화에서 이런 액션은 처음"이라며 두 번, 세 번 봤다고 하고, 어떤 사람은 "155분을 뭘 본 건지 모르겠다"며 고개를 갸웃합니다. 넷플릭스에서 처음 보는 사람들은 결말과 쿠키영상부터 검색하게 되더군요.</div>
+<div style="padding-bottom:2.2em;">이 글은 공식 포스터와 보도 스틸, 배급사·KOBIS·넷플릭스 공식 집계, 그리고 공개된 관객 평을 토대로 정리했습니다. 아직 못 보신 분도 읽을 수 있게 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">결말 부분은 따로 문을 달아 두었습니다.</mark> 제가 직접 본 소감이 아니라 확인된 사실과 해석을 구분해서 적었으니, 관람 전 정보가 필요한 분은 그대로 읽으셔도 됩니다.</div>
+
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-cover.jpg" alt="호프 영화 한국 공식 포스터 나홍진 감독 황정민 조인성 정호연"><figcaption>〈호프(HOPE)〉 한국 공식 포스터. 제79회 칸국제영화제 경쟁부문 초청작. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+
+<h2>호프 영화, 어떤 작품인가 — 156분·15세·나홍진 10년 만의 신작</h2>
+<div style="padding-bottom:2.2em;">먼저 기본 정보부터 정리하겠습니다. 검색창에 가장 많이 오르는 것들이 러닝타임, 등급, 출연진입니다. 영화진흥위원회 영화정보 기준 러닝타임은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">156분 25초</mark>입니다. 칸에서 먼저 공개된 버전은 160분이었고, 극장 개봉판은 156분으로 다듬었습니다. 넷플릭스에서도 같은 156분 버전입니다.</div>
+<table>
+<tr><th>제목</th><td>호프 (HOPE)</td></tr>
+<tr><th>감독 · 각본</th><td>나홍진</td></tr>
+<tr><th>출연</th><td>황정민 · 조인성 · 정호연 · 마이클 패스벤더 · 알리시아 비칸데르 · 테일러 러셀 · 캐머런 브리턴</td></tr>
+<tr><th>장르</th><td>SF · 액션 · 스릴러 (크리처)</td></tr>
+<tr><th>러닝타임</th><td>156분 25초 (KOBIS 기준) · 15세이상관람가</td></tr>
+<tr><th>국내 개봉</th><td>2026년 7월 15일(수) · 플러스엠 엔터테인먼트</td></tr>
+<tr><th>넷플릭스 공개</th><td>2026년 12월 9일(수)</td></tr>
+<tr><th>칸 영화제</th><td>제79회 칸국제영화제 경쟁부문 (2026년 5월 17일)</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">감독은 〈추격자〉, 〈황해〉, 〈곡성〉을 만든 나홍진입니다. 〈곡성〉 이후 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">10년 만의 장편</mark>이고, 그의 네 번째 장편입니다. 특이하게도 이 네 편이 모두 칸 영화제에서 소개됐고, 경쟁부문에 오른 건 〈호프〉가 처음입니다.</div>
+<div style="padding-bottom:2.2em;">무대는 비무장지대 인근의 작은 항구 마을 '호포항'입니다. 노인들만 남은 마을의 파출소장 범석(황정민)은 사냥꾼이자 육촌 동생인 성기(조인성) 일행에게서 도로 한복판에 소가 죽어 있다는 신고를 받습니다. 신임 순경 성애(정호연)가 합류하고, 산불 진압에 인력이 빠진 사이 마을은 통신까지 끊겨 고립됩니다. 그 안에서 청년들은 괴수를 잡겠다고 산에 올랐다가 오히려 쫓기는 신세가 되는데, 이 뒤로 장르가 계속 바뀝니다.</div>
+
+<h2>개봉 5개월 만에 넷플릭스 1위 — 글로벌 210만 시청</h2>
+<div style="padding-bottom:2.2em;">넷플릭스 성적부터 보겠습니다. 12월 9일 공개된 〈호프〉는 이튿날 국내 영화 순위 1위에 올랐고, 넷플릭스 공식 집계 기준 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">12월 7일~13일 주간 한국 영화 TOP 10 1위</mark>를 차지했습니다. 12월 18일 기준으로도 국내 넷플릭스 영화 1위 자리를 지키고 있습니다.</div>
+<div style="padding-bottom:2.2em;">해외 반응도 나쁘지 않습니다. 같은 주간 글로벌 비영어권 영화 차트에서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">6위, 210만 시청(조회수 540만 시간)</mark>을 기록했습니다. 1위는 920만 회를 기록한 〈프록시스(Proxies)〉, 2위는 510만 회의 〈씬(Scene)〉이었습니다. 한국 영화가 넷플릭스 글로벌 차트에서 이 정도 숫자를 남긴 건 최근 몇 년 사이 드문 일입니다.</div>
+<table>
+<tr><th>지표</th><td>호프</td></tr>
+<tr><th>한국 넷플릭스 영화</th><td>12월 7~13일 주간 1위 (신규 진입)</td></tr>
+<tr><th>글로벌 비영어권 영화</th><td>6위 · 210만 시청</td></tr>
+<tr><th>글로벌 시청 시간</th><td>540만 시간</td></tr>
+<tr><th>12월 18일 오뜨랑</th><td>한국 넷플릭스 영화 1위 · TMDB 7.1</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">국내 지표와 글로벌 지표를 나란히 보면 재미있는 점이 있습니다. 넷플릭스는 국가별 시청 수치를 공개하지 않아 국내 조회수를 알 수 없지만, 순위만 놓고 보면 한국 1위인 작품이 글로벌 비영어권에서는 6위입니다. 한국에서 워낙 강하게 1위를 달리고 있다는 뜻이기도 하지만, 그만큼 다른 나라의 스트리밍 경쟁이 만만치 않다는 뜻이기도 합니다.</div>
+
+<h2>극장에서는 어땠나 — 460만 관객과 손익분기점</h2>
+<div style="padding-bottom:2.2em;">극장 성적을 모르시는 분을 위해 짧게 짚겠습니다. 〈호프〉는 7월 15일 개봉해 첫날 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">33만 3,918명</mark>을 모았습니다. 2026년 개봉작 가운데 가장 높은 오프닝 스코어였고, 〈곡성〉(31만)을 포함한 나홍진 감독 역대 작품 중에서도 최고 기록입니다.</div>
+<div style="padding-bottom:2.2em;">이후 3일 만에 100만, 5일 만에 200만, 11일 만에 300만을 돌파했고 8월 2일 400만을 넘겼습니다. 12월 8일 기준 최종 누적 관객은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">4,606,237명</mark>, 극장 매출은 약 493억 원입니다. 올해 개봉작 가운데 다섯 손가락에 드는 성적이지만, 이 영화의 계산표에서는 아쉬운 숫자입니다.</div>
+<table>
+<tr><th>개봉일</th><td>7월 15일 33만 3,918명 · 2026년 최고 오프닝</td></tr>
+<tr><th>100만</th><td>개봉 3일</td></tr>
+<tr><th>200만</th><td>개봉 5일 (7월 19일)</td></tr>
+<tr><th>300만</th><td>개봉 11일</td></tr>
+<tr><th>400만</th><td>8월 2일</td></tr>
+<tr><th>최종 누적</th><td>4,606,237명 (12월 8일 기준) · 매출 약 493억 원</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">순제작비는 약 500억 원으로 알려졌습니다. 업계에서 말하는 총제작비는 600억~700억 원대이고, 손익분기점은 대략 600만~800만 관객 사이로 추정됩니다. 460만은 그 선에 닿지 못했습니다. 다만 개봉 전 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">200여 개국에 선판매</mark>되며 순제작비의 상당 부분을 먼저 회수했고, 카이에 뒤 시네마가 선정한 '올해의 영화 톱 10' 9위에 오르는 등 작품 평가는 극장 성적과 다른 방향으로 흘렀습니다.</div>
+<div style="padding-bottom:2.2em;">해외 성적도 함께 보겠습니다. 〈호프〉는 9월 9일 북미에서 1,560개 스크린으로 개봉해 첫날 110만 달러로 박스오피스 2위에 올랐고, 첫 주말 322만 달러를 모았습니다. 1,000개 이상 상영관에서 개봉한 첫 한국 영화라는 기록도 붙었습니다. 2주 차에 69% 하락하며 순위가 내려갔지만, 10월 초 누적 802만 달러로 한국 영화 북미 흥행 3위에 이름을 올렸습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-poster-global.jpg" alt="호프 HOPE 영화 글로벌 포스터"><figcaption>〈호프〉 글로벌 티저 포스터. 칸 경쟁부문 공식 초청 문구가 들어가 있습니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+
+<h2>평점은 왜 갈렸나 — 로튼 79%, 에그 81~84%, 네이버 7점대</h2>
+<div style="padding-bottom:2.2em;">평가를 숫자로 보면 이렇습니다. 12월 9일 기준 로튼토마토 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">평론가 지수 79%</mark>, 관객 지수 77%입니다. 〈호프〉치고는 평론가 점수가 더 높다는 게 특징입니다. 국내에서는 CGV 골든에그지수가 개봉 직후 89%에서 출발해 81~84% 사이를 오갔고, 네이버 실관람객 평점은 7.1~7.3점대, 다음 전문가 평점은 6.8점, 네티즌 평점은 5.1점이었습니다.</div>
+<table>
+<tr><th>로튼토마토 평론가</th><td>79% (관객 77%)</td></tr>
+<tr><th>CGV 골든에그</th><td>개봉 직후 89% → 81~84%</td></tr>
+<tr><th>네이버 실관람객</th><td>7.1~7.3점대</td></tr>
+<tr><th>다음 영화</th><td>전문가 6.8점 · 네티즌 5.1점</td></tr>
+<tr><th>칸 영화제</th><td>공식 상영 후 약 7분 기립박수 · 수상은 무관</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">좋았다는 쪽의 이유는 대체로 하나로 모입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">한국 영화에서 보기 힘든 속도감과 규모의 액션</mark>입니다. 조인성이 말을 타고 총을 쏘며 도주하고, 괴수가 사족보행으로 고속도로를 달려 쫓아오는 장면은 칸에서도 극찬을 받았습니다. "숨 돌릴 틈이 없다", "한국 영화의 수준을 넘어섰다"는 평이 여기서 나옵니다.</div>
+<div style="padding-bottom:2.2em;">아쉽다는 쪽은 세 가지를 꼽습니다. 첫째는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">156분의 긴 러닝타임과 반복되는 추격</mark>입니다. 둘째는 대사가 1차원적이라는 지적입니다. 나홍진 감독은 후반 작업에서 욕설을 200개쯤 걷어냈는데도 "씨"로 시작하는 감탄사가 백몇십 개 남았다고 농담처럼 말했습니다. 셋째는 마지막까지 설명을 미루는 결말입니다. 기승전결을 기대하고 본 관객에게는 허탈할 수 있는 구조입니다.</div>
+<div style="padding-bottom:2.2em;">작품을 평가한 감독들의 반응도 엇갈리는 지점을 보여줍니다. 나홍진의 스승이었던 이창동 감독은 "긴장감, 서스펜스, 타격감, 속도감 등 모든 요소를 한계치 이상으로 보여주는 오락성의 극점에 있는 영화"라고 했고, 봉준호 감독은 "초반 62분 동안 인간들의 비루함과 비겁함이 차근차근 빌드업된다"고 짚었습니다. 한편으로는 재미, 한편으로는 불편함인 셈입니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-still-police.jpg" alt="호프 영화 황정민 정호연 순찰차 보도 스틸"><figcaption>파출소장 범석(황정민)과 신임 순경 성애(정호연). 마을을 지키는 두 사람이 이야기를 끌고 갑니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-still-forest.jpg" alt="호프 영화 황정민 숲 보도 스틸"><figcaption>호포항 인근 숲. 이 영화의 배경인 비무장지대 인근 항구 마을은 안개와 나무가 사건의 절반을 만듭니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+
+<h2>줄거리 — 호랑이 신고에서 시작해 다른 이야기로 번진다 (스포 없음)</h2>
+<div style="padding-bottom:2.2em;">줄거리를 스포 없이 정리하면 이렇습니다. 소사체의 상처를 본 사냥꾼들은 호랑이 소행이라 믿지만, 곧 가축과 농장주가 잇달아 죽습니다. 산불 때문에 지원 인력은 갔고 통신도 끊긴 상태에서, 범석은 은퇴한 대령 안낙연(이상희)과 함께 괴수를 쫓다가 어두운 건물 안에서 주민을 괴수로 오인해 쏘는 사고까지 낸 뒤 괴수에게 마을이 초토화됩니다.</div>
+<div style="padding-bottom:2.2em;">이때 신임 순경 성애가 유탄발사기를 들고 나타나 괴수의 다리를 날리며 범석을 구합니다. 사냥꾼 성기와 청년들은 산에서 괴수를 쫓다 오히려 사냥감이 되고, 그 과정에서 이 이야기가 단순한 괴수 영화가 아니라는 사실이 드러납니다. 이 이상은 스포일러가 되니 아래의 '결말' 문단에서 이어 가겠습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-still-horse.jpg" alt="호프 영화 조인성 말 추격 보도 스틸"><figcaption>말을 타고 쫓기고 쫓는 고성기(조인성). 이 영화의 대표 액션 장면입니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-still-market.jpg" alt="호프 영화 호포항 시장 혼란 보도 스틸"><figcaption>괴수가 들이닥친 호포항 시장. 노인들만 남은 마을이 한순간에 아수라장이 됩니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+
+<h2>스포일러 — 호프 결말 해석, 괴수는 외계인이었다</h2>
+<div class="sg-spoiler">⚠️ 여기부터는 본편 결말과 쿠키영상 내용입니다. 아직 못 보셨다면 아래의 '쿠키영상'과 '명대사'로 건너뛰세요.</div>
+<div style="padding-bottom:2.2em;">결론부터 말하면 마을을 덮친 괴수는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">호랑이가 아니라 불시착한 우주선에서 나온 외계 생명체</mark>입니다. 처음 마을을 쑥대밭으로 만든 건 바미게레(캐머런 브리턴)라는 존재이고, 뒤이어 무리를 이끄는 여왕 자우르(알리시아 비칸데르)와 전사 마베이요(마이클 패스벤더), 수하 아이도보르(테일러 러셀)가 등장합니다. 이들이 지구에서 찾던 건 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">잃어버린 자기들의 새끼</mark>였습니다.</div>
+<div style="padding-bottom:2.2em;">그 새끼가 어디에 있었는지가 영화의 비극을 완성합니다. 마을의 별난 목수 양배(음문석)가 냉동고에 보관하고 있던 것이 그 유아였고, 범석은 양배의 무지가 모든 재앙의 씨앗이었다는 사실을 깨닫습니다. 그렇다고 양배를 악인으로 그리지도 않습니다. 아무 악의 없이 한 행동 하나가 걷잡을 수 없는 결과로 번진다는 게 이 영화의 구조입니다.</div>
+<div style="padding-bottom:2.2em;">결말의 핵심은 고속도로 추격전입니다. 성기는 유탄발사기를 쏴 마베이요를 쓰러뜨리고 모두가 환호하지만, 차창 밖으로 몸을 내민 채 기뻐하던 순간 표지판과 충돌해 차 밖으로 떨어집니다. 그 직후 또 다른 우주선이 하늘에서 추락해 산에 충돌하고, 그 충격파에 범석 일행의 차도 도로 밖으로 날아갑니다. 영화는 범석과 성애가 마을로 걸어가는 모습, 그리고 자우르와 마베이요가 남은 대화를 나누는 모습을 교차하며 끝납니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-still-ship.jpg" alt="호프 영화 하늘 우주선 보도 스틸"><figcaption>하늘에 나타난 거대한 함선. 이 장면에서 영화의 장르가 한 번 더 바뀝니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+<div style="padding-bottom:2.2em;">마지막 대화의 열쇠는 '믿음'입니다. 마베이요는 자신의 심장을 꺼내 보이며 그걸로 새끼를 되살리겠다고 말하지만, 자우르는 지난밤 꿈에 나타난 존재가 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">"믿음은 보이지 않는 것들의 증거"</mark>라고 말했다며 심장을 받지 않습니다. 이 문장은 신약성경 히브리서 11장 1절의 구절입니다. 그리고 "지금 내게 보이는 것은 증거가 아니다"라며 마베이요에게 "운명을 바꿔라"고 말합니다. 인간 쪽이 지친 끝에 "운명의 장난"이라고 말하는 것과 정확히 대비되는 장면입니다.</div>
+<div style="padding-bottom:2.2em;">이 결말을 두고 "속편을 위한 밑밥"이라는 해석이 많습니다. 실제로 나홍진 감독은 이 작품이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">원래 6부작 드라마로 기획됐다가</mark> 투자 측과 의견이 갈려 장편 영화가 됐고, 처음부터 3부작 규모의 세계관을 염두에 뒀다고 밝혔습니다. 다만 후속편 제작은 공식 확정된 바 없고, 감독은 "이 정도 규모의 영화를 다시 만들 수 있을지 모르겠다"는 현실적인 이야기도 함께 했습니다. 12월 넷플릭스 글로벌 성적이 후속편의 운명을 가를 변수로 남아 있습니다.</div>
+<div style="padding-bottom:2.2em;">제목의 뜻도 함께 보면 좋습니다. 무대는 '호포항'이고 영제는 'HOPE(희망)'입니다. 〈곡성〉이 실제 지명에 다른 의미를 겹쳐 놓은 것처럼, 이 영화도 두 단어를 겹쳐 놓았습니다. 그리고 영화 내내 소음처럼 들리던 외계인의 말이 마지막에 이르러 처음으로 알아듣게 되는 순간, 그들의 '희망'이 비로소 들려옵니다.</div>
+
+<h2>쿠키영상은 1개 — 1차 크레딧 직후, 성기가 살아 있다</h2>
+<div style="padding-bottom:2.2em;">쿠키영상 이야기를 하겠습니다. 〈호프〉의 쿠키영상은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1개</mark>입니다. 본편이 끝나고 1차 크레딧이 올라간 뒤에 나오고, 그 장면이 끝나면 영화 제목 'HOPE' 타이틀이 화면을 가득 채웁니다. 긴 엔딩 크레딧 끝까지 기다릴 필요는 없습니다.</div>
+<table>
+<tr><th>개수</th><td>1개</td></tr>
+<tr><th>위치</th><td>본편 종료 후 1차 크레딧이 올라간 직후</td></tr>
+<tr><th>내용</th><td>죽은 줄 알았던 성기가 신발 한 짝을 잃은 채 나뭇가지를 짚고 절뚝이며 걸어가는 모습</td></tr>
+<tr><th>마무리</th><td>HOPE 타이틀 컷</td></tr>
+</table>
+<div style="padding-bottom:2.2em;">새로운 괴물이나 액션 장면은 나오지 않습니다. 다만 "죽은 줄 알았던" 성기가 살아 있다는 사실만으로도 결말의 무게가 달라집니다. 고속도로에서 그가 환호하다 떨어진 뒤, 범석과 성애는 그를 잃은 것으로 받아들였으니까요. 쿠키를 보고 나면 "성기가 저렇게 걷고 있는데 마을 사람들은 모르겠다"는 씁쓸한 여운이 남습니다.</div>
+
+<h2>명대사 다섯 줄 — 이 영화가 남긴 말</h2>
+<div style="padding-bottom:2.2em;">〈호프〉의 대사는 짧고 직설적입니다. 그런데 그 짧은 말들이 영화의 주제를 거의 다 담고 있어서, 개봉 후 커뮤니티에서 가장 많이 해석된 것도 대사였습니다.</div>
+<div class="sg-note"><b>1. "해술이 아저씨가 말했으면 진짜예요." / "해술이가 말했으면 진짜야."</b><br>성기와 낙연의 대사입니다. 설명이나 논리보다 한 사람에 대한 믿음으로 움직이는 마을 사람들의 태도를 압축합니다. 〈곡성〉이 '의심'을 다뤘다면 〈호프〉는 '믿음'을 다룬다는 해석이 여기서 나옵니다.</div>
+<div class="sg-note"><b>2. "지구인을 건들면 어떻게 되는지 보여줄게."</b><br>정체 모를 존재 앞에서 성기가 결투를 신청하며 던지는 말입니다. 압도적인 힘 차이 앞에서도 물러서지 않는 조인성 특유의 저돌함이 만들어 낸 장면입니다.</div>
+<div class="sg-note"><b>3. "믿음은 보이지 않는 것들의 증거."</b><br>자우르가 꿈에서 들었다고 전하는 말이자, 결말의 주제어입니다. 히브리서 11장 1절의 구절을 그대로 인용했습니다.</div>
+<div class="sg-note"><b>4. "지금 그게 중요한 게 아니잖아요!"</b><br>성애가 절망적인 상황에서 외치는 말입니다. 〈곡성〉의 "뭣이 중헌디"를 떠올리게 하는 대사로, 무엇을 붙잡아야 하는지 묻는 외침으로 읽힙니다.</div>
+<div class="sg-note"><b>5. "하나도 안 아파!" / "미끄덩 미끄덩 찐득 찐득해유"</b><br>성기와 양배의 말입니다. 무서운 장면 사이사이에 배치된 웃음 포인트로, 나홍진 감독 특유의 블랙 유머가 진하게 묻어납니다.</div>
+
+<h2>관전 포인트와 비하인드 — 보기 전에 알면 좋은 것들</h2>
+<div style="padding-bottom:2.2em;">첫째, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">장르가 계속 바뀝니다.</mark> 전반부는 스릴러, 중반은 크리처 액션, 후반은 SF와 코미디가 섞입니다. "괴수 영화"라고 생각하고 보면 중반 이후가 낯설 수 있고, "나홍진 영화"라고 생각하고 보면 액션의 비중이 크게 느껴질 수 있습니다.</div>
+<div style="padding-bottom:2.2em;">둘째, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">하필 156분</mark>입니다. 물과 음료는 입장 전에 정리하시고, 저녁에 보신다면 졸음이 오기 쉬운 시간대라는 점을 염두에 두세요. 넷플릭스에서 본다면 나눠 보셔도 흐름이 끊기지 않습니다.</div>
+<div style="padding-bottom:2.2em;">셋째, 할리우드 배우들의 얼굴이 안 나오는 이유입니다. 마이클 패스벤더, 알리시아 비칸데르, 테일러 러셀은 모션 캡처와 페이셜 캡처로 외계인 캐릭터를 연기했습니다. 나홍진 감독은 후속편까지 염두에 두고 이들을 캐스팅했다고 알려졌습니다.</div>
+<div style="padding-bottom:2.2em;">넷째, 극장에서 다시 보고 싶은 분은 일정을 확인하세요. CGV가 12월 4일부터 닷새간 전국 40개 극장에서 〈호프〉 특별상영을 진행했고, 용산 아이맥스에서도 사흘간 스크린에 걸렸습니다. 넷플릭스 공개와 극장 재상영이 겹치며 두 번째 흥행 몰이를 노린 시도였습니다.</div>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-still-rifle.jpg" alt="호프 영화 조인성 총 보도 스틸"><figcaption>총을 든 고성기(조인성). 승마와 사격을 결합한 액션을 조인성이 직접 소화했습니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+<figure><img src="https://simsangguk-jpg.github.io/tistory-assets/post70/sg70-still-shoot.jpg" alt="호프 영화 정호연 사격 보도 스틸"><figcaption>순찰차에서 사격하는 성애(정호연). 칸 공식 상영 당시 상영 중 박수와 환호를 받은 장면입니다. (자료 · 플러스엠 엔터테인먼트)</figcaption></figure>
+
+<h2>마무리 — 지금 넷플릭스에서 볼까 말까</h2>
+<div style="padding-bottom:2.2em;">정리하겠습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">한국 영화에서 보기 힘든 규모의 액션을 보고 싶다면 강력 추천, 완결된 이야기를 기대한다면 별점 세 개.</mark> 극장에서 이미 460만 명이 봤고, 넷플릭스에서도 한국 1위·글로벌 6위에 오른 작품이니 후회 없는 선택이 되려면 기대치를 어디에 두느냐가 관건입니다.</div>
+<div style="padding-bottom:2.2em;">제 판단으로는 이 영화의 값어치는 '무엇을 보여 줬나'보다 '무엇을 남겼나'에 있습니다. 마을을 지키려던 사람들과 새끼를 잃은 존재가 서로를 이해하지 못한 채 갈라서는 마지막 장면, 그리고 크레딧 뒤에 홀로 걷는 성기의 뒷모습이 오래 남습니다. 이런 여운을 좋아하신다면 넷플릭스에서 지금 보셔도 좋습니다.</div>
+<div style="padding-bottom:2.2em;">다음 글에서는 이번 주말에 새로 올라온 넷플릭스 영화와 드라마 가운데 평이 갈리는 작품을 골라 정리해 올리겠습니다. 연말에 볼 것 목록을 만들고 계셨다면 참고가 되길 바랍니다. 구독과 알림을 켜 두시면 새 글을 놓치지 않으실 겁니다.</div>
+<div style="padding-bottom:2.2em;">궁금한 점 하나만 여쭙겠습니다. <b>여러분은 〈호프〉의 결말을 보고 어떻게 해석하셨나요? "속편을 위한 첫 장"이라고 보시나요, 아니면 그것대로 완결된 비극이라고 보시나요?</b> 댓글로 알려 주시면 다음 글에 반영하겠습니다.</div>
+<div style="padding-bottom:2.2em;margin-top:2.2em;"><a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener" style="display:block;text-align:center;background:#f6f4ef;border:1px solid #e3e3e3;border-radius:8px;padding:16px 14px;color:#3b3b3b;text-decoration:none;font-weight:600;">🎁 집에서 영화 볼 때 필요한 것들, 네이버 크리에이터샵에서 모아 봤습니다 →</a></div>
+<div style="padding-bottom:2.2em;color:#777;font-size:13.5px;line-height:1.8;">이 글에는 네이버 크리에이터샵 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다. 콘텐츠에는 작품의 공식 포스터·보도 스틸이 포함되어 있으며 저작권은 플러스엠 엔터테인먼트에 있습니다.</div>
+</div>
