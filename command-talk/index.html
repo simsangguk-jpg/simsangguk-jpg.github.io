@@ -1249,6 +1249,67 @@ html.v14-fs2 #topbar .tb-title{font-size:17.5px}
 .msg{contain:layout style}
 .pf .ava{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 #main{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* ============================================================================
+ * v1.4.12 — 상황판 카테고리별 보기(기본) + 부대원별 보기 전환 + 참모장 보고 컬러 강조
+ *   카테고리 5개(티스토리·네이버 블로그·유튜브 쇼츠·인스타 릴스·기타·지시)를 컴팩트 카드로 정리하고
+ *   대제목(■ 골드) · 중제목(1. 시안) · 소제목(가. 연회색) · 상태 배지([완료] 초록·[진행중] 노랑·[미발행] 빨강)를
+ *   채팅 말풍선 안에서 바로 구분해 읽게 한다. */
+.dvt{display:flex;gap:6px;padding:8px var(--pad-x) 0}
+.dvt .dvtb{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:6px 8px;border-radius:11px;
+  background:var(--card);border:1px solid var(--line);color:#AEB1B8;font-size:11.5px;font-weight:800;white-space:nowrap}
+.dvt .dvtb.on{background:rgba(127,219,255,.14);border-color:rgba(127,219,255,.42);color:#9BE1FF}
+.dcat{margin:9px var(--pad-x) 0;border-radius:15px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.dcat.all{border-color:rgba(74,222,128,.35);background:linear-gradient(160deg,rgba(74,222,128,.07),var(--card) 55%)}
+.dcat-h{display:flex;align-items:center;gap:7px;width:100%;min-height:42px;padding:8px 11px;text-align:left}
+.dcat-h:active{background:rgba(255,255,255,.04)}
+.dcat-e{flex:0 0 auto;font-size:14px}
+.dcat-n{flex:0 0 auto;font-size:12.5px;font-weight:900;color:#F0F0F2;word-break:keep-all}
+.dcat-b{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:999px;background:rgba(254,229,0,.16);color:#FFEE8A}
+.dcat-b.done{background:rgba(74,222,128,.18);color:#8BE8B4}
+.dcat-p{flex:0 0 auto;font-size:10px;font-weight:800;color:#8A8B92;white-space:nowrap}
+.dcat-a{flex:0 0 auto;font-size:10px;color:#9A9CA4}
+.dcat-list{padding:1px 9px 6px;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.dcat-empty{padding:10px 2px;font-size:11px;color:#7E8088}
+.citem{display:flex;align-items:center;gap:7px;padding:4px 0;min-height:44px;border-top:1px solid rgba(255,238,214,.05)}
+.citem:first-child{border-top:0}
+.citem .cchk{flex:0 0 auto;width:36px;height:36px;border-radius:11px;border:2px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:16px;font-weight:900;color:#141400;line-height:1}
+.citem .cchk:active{transform:scale(.94)}
+.citem .cchk.on{background:var(--kakao);border-color:var(--kakao);box-shadow:0 2px 0 #9d8c00;color:#141400}
+.citem .cchk .plus{color:#9A9CA4;font-size:16px;font-weight:700}
+.citem .ctx{flex:1;min-width:0}
+.citem .ctn{font-size:12px;font-weight:800;color:#EDEFF2;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.citem.done .ctn{color:#9A9CA4;text-decoration:line-through;text-decoration-color:rgba(154,156,164,.55)}
+.citem .cmeta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;margin-top:2px;font-size:10px;color:#8A8B92;line-height:1.4}
+.citem .cowner{color:#A8ABB3;font-weight:700}
+.citem .cprog{font-size:9.5px;font-weight:900;padding:0 5px;border-radius:6px;background:rgba(96,165,250,.16);color:#9EC5FF;white-space:nowrap}
+.citem .cprog.on{background:rgba(74,222,128,.16);color:#8BE8B4}
+.citem .ctime{font-size:9.5px;font-weight:800;color:#FFE98A;background:rgba(254,229,0,.12);border-radius:6px;padding:0 5px;white-space:nowrap}
+.citem .cmini{flex:0 0 auto;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:var(--card2);
+  border:1px solid var(--line-s);color:#D6D8DC;font-size:10.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.citem .cmini.go{background:rgba(254,229,0,.16);border-color:rgba(254,229,0,.4);color:#FFEE8A}
+@media (max-width:359px){.dcat-n{font-size:11.5px}.citem .ctn{font-size:11.5px}}
+/* ---------- v1.4.12 · 참모장 종합 보고 · 부대원 완료 보고 컬러 강조 (공문서 양식) ---------- */
+.bubble.crb{border:1px solid rgba(255,214,107,.34);background:linear-gradient(165deg,rgba(255,214,107,.09),var(--ai-bg) 46%)}
+.cr{display:block}
+.cr-gap{height:5px}
+.cr-h1{font-size:13.5px;font-weight:900;line-height:1.45;color:#FFD86B;letter-spacing:-.01em;
+  border-left:3px solid #FFD86B;padding:1px 0 1px 7px;margin:1px 0 4px;word-break:keep-all}
+.cr-h1 .cr-role{display:inline-block;font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px;
+  background:rgba(127,219,255,.2);color:#9BE1FF;border:1px solid rgba(127,219,255,.4);vertical-align:2px;margin-right:2px}
+.cr-h2{margin-top:7px;padding:2px 0 2px;font-size:12px;font-weight:900;color:#7FDBFF;border-bottom:1px solid rgba(127,219,255,.28);word-break:keep-all}
+.cr-h3{margin-top:5px;font-size:11.5px;font-weight:900;color:#E3E6EA;word-break:keep-all}
+.cr-h3::before{content:'';display:inline-block;width:5px;height:5px;border-radius:2px;background:#AAB0B8;margin-right:5px;vertical-align:2px}
+.cr-li{font-size:11.5px;line-height:1.58;color:#D9DCE1;padding:1px 0 1px 1px;word-break:keep-all;overflow-wrap:anywhere}
+.cr-p{font-size:11.5px;line-height:1.55;color:#C6C9CF;padding:2px 0;word-break:keep-all}
+.cr-badge{display:inline-block;font-size:9.5px;font-weight:900;padding:0 4px;border-radius:5px;margin:0 1px;vertical-align:1px;letter-spacing:-.01em}
+.cr-badge.ok{background:rgba(52,211,153,.24);color:#6EE7B7;border:1px solid rgba(52,211,153,.5)}
+.cr-badge.warn{background:rgba(251,191,36,.22);color:#FCD34D;border:1px solid rgba(251,191,36,.5)}
+.cr-badge.bad{background:rgba(248,113,113,.24);color:#FDA4A4;border:1px solid rgba(248,113,113,.55)}
+.cr-star{color:#FFE98A;font-weight:900;background:rgba(254,229,0,.2);border-radius:4px;padding:0 2px}
+.cr-key{color:#FFEE8A;font-weight:900;background:rgba(254,229,0,.16);border-radius:4px;padding:0 2px}
+.cr-time{color:#93C5FD;font-weight:800}
 </style>
 </head>
 <body>
@@ -1743,6 +1804,8 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   sbOpen: false, reply: null, dirDelArm: null, mbOpen: false,
   /* v1.4.1 — 상황판(지시) 폴더 접기/펴기 · 상황판 하위 보기(board|daily) · 일일 체크 삭제 확인 */
   boardView: 'board', dirFolders: { open: true, done: false }, dailyDelArm: null,
+  /* v1.4.12 — 일일 체크 보기(기본 카테고리별 · 기존 부대원별) + 카테고리 펼침 상태 */
+  dailyView: 'category', dailyCatOpen: {},
   markAfter: 0, markFirst: 0, markFresh: false, markReady: false };
 let state = null;
 let saveTimer = null;
@@ -2673,6 +2736,8 @@ function meBubbleHtml(text, ts, un, pending, m) {
 function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
   m = m || {};
   const cont = first === false;
+  /* v1.4.12 — 참모장 종합 보고 · 공문서형 완료 보고는 컬러 강조 렌더러로 그린다 */
+  const crb = (typeof useReportRenderer === 'function') && useReportRenderer(m, text);
   const rbtn = '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button>';
   const roleTxt = String(role || '').trim() || String(name || '').trim();
   return '<div class="msg' + (cont ? ' cont' : '') + '"' + msgAttr(m) + ' data-grp="' + (cont ? '0' : '1') + '">' +
@@ -2682,7 +2747,7 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     (cont
       ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, false) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
+    '<div class="linerow"><div class="bubble' + (crb ? ' crb' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + (crb ? reportBodyHtml(text) : richText(text, false)) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
     '</div></div>';
 }
@@ -5344,7 +5409,8 @@ function relayMsgHtml(m, first) {
   if (m && (m.kind === 'approval' || m.kind === 'approval-result')) {
     try { return approvalCardHtml(m); } catch (e) { }
   }
-  const chips = m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
+  const chips = m.kind === 'chief' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">종합보고</span>'
+    : m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
     : m.kind === 'question' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">질문</span>'
       : m.kind === 'delegate' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">임무분장</span>'
         : m.kind === 'notice' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">공지</span>'
@@ -7306,7 +7372,7 @@ function dailyApplyPayload(d) {
   else if (d.date && Array.isArray(d.members) && d.summary) dc = { date: d.date, today: d.today || d.date, summary: d.summary, members: d.members };
   if (!dc) return false;
   const cur = dailyData();
-  const sig = JSON.stringify((dc.members || []).map(m => [m.id, (m.tasks || []).map(t => [t.id, t.title, t.target, t.count, t.done ? 1 : 0, t.checkedAt, t.note])]));
+  const sig = JSON.stringify((dc.members || []).map(m => [m.id, (m.tasks || []).map(t => [t.id, t.title, t.target, t.count, t.done ? 1 : 0, t.checkedAt, t.note, t.category || '', (t.completedTimes || []).join(',')])]));
   const changed = sig !== (cur.sig || '');
   state.daily = {
     date: dc.date || cur.date || '', today: dc.today || dc.date || cur.today || '',
@@ -7461,6 +7527,8 @@ function dailyHtml() {
   const date = d.date || d.today || '';
   const total = Number(sm.tasks || 0), done = Number(sm.done || 0), pct = Number(sm.percent || 0);
   let out = boardSubTabsHtml();
+  /* v1.4.12 — 카테고리별 보기(기본) | 부대원별 보기(기존 그대로) 전환 */
+  out += dailyViewToggleHtml();
   out += '<div class="dtools">' +
     '<button class="btn sm primary" data-act="daily-task-new">＋ 임무 추가</button>' +
     '<button class="btn sm" data-act="daily-sync" title="담당 임무(duty)에서 매일 실시 임무를 다시 불러옵니다">🔄 담당 임무로 채우기</button>' +
@@ -7477,12 +7545,18 @@ function dailyHtml() {
     out += '<div class="empty" style="padding:22px 16px"><b>불러온 일일 임무가 없습니다</b><span>↻ 새로고침을 누르거나 서버 연결을 확인해 주세요.</span></div>';
     return out;
   }
-  const withT = ms.filter(m => (m.tasks || []).length > 0);
-  const noT = ms.filter(m => !(m.tasks || []).length);
-  out += withT.map(dailyMemberCardHtml).join('');
-  if (noT.length) {
-    out += '<div class="sec"><h3>일일 임무 없는 부대원</h3><span class="hint">' + noT.length + '명 · ＋ 임무로 추가</span></div>';
-    out += '<div class="pad">' + noT.map(dailyEmptyMemberHtml).join('') + '</div>';
+  if (dailyViewMode() === 'member') {
+    /* v1.4.1 그대로 — 부대원별 카드 보기(기존 기능 절대 유지) */
+    const withT = ms.filter(m => (m.tasks || []).length > 0);
+    const noT = ms.filter(m => !(m.tasks || []).length);
+    out += withT.map(dailyMemberCardHtml).join('');
+    if (noT.length) {
+      out += '<div class="sec"><h3>일일 임무 없는 부대원</h3><span class="hint">' + noT.length + '명 · ＋ 임무로 추가</span></div>';
+      out += '<div class="pad">' + noT.map(dailyEmptyMemberHtml).join('') + '</div>';
+    }
+  } else {
+    /* v1.4.12 — 카테고리별 보기(기본): 티스토리·네이버 블로그·유튜브 쇼츠·인스타 릴스·기타·지시 */
+    out += dailyCategoryViewHtml();
   }
   out += '<div class="dfoot tiny muted">임무 옆 체크박스를 누르면 바로 체크됩니다. 여러 번 하는 임무는 체크박스로 +1, − 로 빼고, 완료로 한 번에 끝낼 수 있습니다. ' +
     '항목 추가·수정·삭제는 ✏️ 에서, 부대원은 자기 토큰으로 POST /room/main/daily-check 로 스스로 체크합니다.</div>';
@@ -7508,6 +7582,10 @@ function openDailyTaskSheet(memberId, taskId) {
     '<div class="field"><label>임무 이름</label><input id="dtTitle" value="' + esc(editing ? editing.title : '') + '" placeholder="예: 블로그 글 3회"></div>' +
     '<div class="field"><label>목표 횟수 (하루에 몇 번?)</label><input id="dtTarget" type="number" inputmode="numeric" min="1" max="999" value="' + (editing ? Number(editing.target || 1) : 1) + '"></div>' +
     '<div class="field"><label>단위</label><input id="dtUnit" value="' + esc(editing ? (editing.unit || '회') : '회') + '" placeholder="회"></div>' +
+    '<div class="field"><label>카테고리</label><select id="dtCat">' +
+    '<option value=""' + (!(editing && editing.categoryExplicit) ? ' selected' : '') + '>자동 분류 (제목·채널 기준)</option>' +
+    DAILY_CATS_C.map(c => '<option value="' + c.id + '"' + ((editing && editing.categoryExplicit && editing.category === c.id) ? ' selected' : '') + '>' + c.emoji + ' ' + esc(c.label) + '</option>').join('') +
+    '</select></div>' +
     (editing ? '<div class="tiny muted" style="padding:2px 0 4px">항목을 바꾸면 오늘 체크 기록은 그대로 남고 목표에 맞춰 다시 계산됩니다.</div>'
       : '<div class="tiny muted" style="padding:2px 0 4px">추가한 임무는 오늘부터 바로 체크할 수 있습니다.</div>');
   Sheet.open({
@@ -7525,8 +7603,9 @@ function openDailyTaskSheet(memberId, taskId) {
         if (!mid) { toast('부대원을 골라 주세요'); return; }
         go.disabled = true; go.textContent = '저장 중…';
         try {
-          const payload = editing ? { action: 'update', id: editing.id, title: title, target: target, unit: unit }
-            : { action: 'create', memberId: mid, title: title, target: target, unit: unit };
+          const cat = ($('#dtCat', root) && $('#dtCat', root).value) || '';
+          const payload = editing ? { action: 'update', id: editing.id, title: title, target: target, unit: unit, category: cat }
+            : { action: 'create', memberId: mid, title: title, target: target, unit: unit, category: cat };
           const r = await dailyApi('/daily-task', 'POST', payload);
           if (!r || !r.ok) throw new Error((r && r.error) || '저장 실패');
           dailyApplyPayload(r);
@@ -7551,7 +7630,8 @@ function openDailyManageSheet(memberId) {
   const rows = tasks.length ? tasks.map(t =>
     '<div class="dmg-row" data-task="' + esc(t.id) + '">' +
     '<div class="dmg-tx"><div class="dmg-t">' + esc(t.title || '') + '</div>' +
-    '<div class="dmg-s">목표 ' + Number(t.target || 1) + esc(t.unit || '회') +
+    '<div class="dmg-s">' + dailyCatDefC(dailyCatOfTask(t, m)).emoji + ' ' + esc(dailyCatDefC(dailyCatOfTask(t, m)).label) +
+    ' · 목표 ' + Number(t.target || 1) + esc(t.unit || '회') +
     ' · ' + (t.source === 'auto' ? '자동' : ((String(t.source || '').indexOf('order:') === 0 || String(t.source || '').indexOf('directive:') === 0) ? '지시 자동' : '직접 추가')) +
     (t.done ? ' · 오늘 완료' : (t.count ? ' · 오늘 ' + t.count + '/' + t.target : '')) + '</div></div>' +
     '<button class="dmini" data-act="daily-task-edit" data-id="' + esc(t.id) + '" title="수정">✏️</button>' +
@@ -7565,8 +7645,155 @@ function openDailyManageSheet(memberId) {
   });
 }
 
+/* ============================================================================
+ * v1.4.12 — 카테고리별 보기 + 공문서형 보고(참모장 종합 보고 · 부대원 완료 보고) 컬러 렌더링
+ * ==========================================================================*/
+const DAILY_CATS_C = [
+  { id: 'tistory', emoji: '📝', label: '티스토리' },
+  { id: 'naver', emoji: '📗', label: '네이버 블로그' },
+  { id: 'youtube', emoji: '🎬', label: '유튜브 쇼츠' },
+  { id: 'insta', emoji: '📱', label: '인스타 릴스' },
+  { id: 'etc', emoji: '⚙️', label: '기타 · 지시' }
+];
+function dailyCatDefC(id) { return DAILY_CATS_C.find(c => c.id === id) || DAILY_CATS_C[4]; }
+function dailyCatOfTitle(t, m) {
+  const src = String((t && t.source) || '');
+  if (src.indexOf('order:') === 0 || src.indexOf('directive:') === 0) return 'etc';
+  if (m && m.id === '__all__') return 'etc';
+  const s = String((t && t.title) || '');
+  if (/디자인허브|일일\s*점검|점검|출석|즉답|감시|브리핑|상품\s*등록|크리에이터샵/.test(s)) return 'etc';
+  if (/티스토리|소통의\s*공간|만남의\s*광장|함께하는\s*공간/.test(s)) return 'tistory';
+  if (/네이버|소통의\s*살림|알뜰한\s*살림|자격증\s*합격노트/.test(s)) return 'naver';
+  if (/릴스|인스타|reels?|feelyour202[67]/i.test(s)) return 'insta';
+  if (/쇼츠|유튜브|youtube|영상|심쿵짤|feelyour88|미쁠|세라|certpassnote/i.test(s)) return 'youtube';
+  return 'etc';
+}
+function dailyCatOfTask(t, m) {
+  const c = String((t && t.category) || '');
+  if (DAILY_CATS_C.some(x => x.id === c)) return c;
+  return dailyCatOfTitle(t, m);
+}
+function dailyTaskTimes(t) {
+  if (t && Array.isArray(t.completedTimes) && t.completedTimes.length) return t.completedTimes;
+  if (t && t.checkedAt) return [fmtTime(t.checkedAt)];
+  return [];
+}
+function dailyOwnerLabel(m) {
+  if (!m) return '부대원';
+  if (m.id === '__all__' || m.shared) return '공통 전체';
+  return (((m.role || '') + ' ' + (m.name || '')).trim()) || '부대원';
+}
+function dailyViewMode() { return (ui.dailyView === 'member') ? 'member' : 'category'; }
+function dailyCatOpen(id) {
+  if (!ui.dailyCatOpen || typeof ui.dailyCatOpen !== 'object') ui.dailyCatOpen = {};
+  if (ui.dailyCatOpen[id] == null) ui.dailyCatOpen[id] = (id !== 'etc');   /* 기본: 앞 4개 펼침 · 기타·지시는 접힘 */
+  return !!ui.dailyCatOpen[id];
+}
+function dailyViewToggleHtml() {
+  const v = dailyViewMode();
+  return '<div class="dvt" id="dailyViewToggle">' +
+    '<button class="dvtb' + (v === 'category' ? ' on' : '') + '" data-act="daily-view" data-view="category">📂 카테고리별</button>' +
+    '<button class="dvtb' + (v === 'member' ? ' on' : '') + '" data-act="daily-view" data-view="member">👥 부대원별</button></div>';
+}
+function dailyCatTaskHtml(m, t) {
+  const target = Math.max(1, Number(t.target || 1));
+  const count = Math.max(0, Math.min(target, Number(t.count || 0)));
+  const done = !!t.done || count >= target;
+  const times = dailyTaskTimes(t);
+  const timeHtml = times.length ? '<span class="ctime">🕒 ' + esc(times.join(', ')) + '</span>' : '';
+  return '<div class="citem' + (done ? ' done' : '') + '" data-task="' + esc(t.id) + '">' +
+    '<button class="cchk' + (done ? ' on' : '') + '" data-act="daily-toggle" data-id="' + esc(t.id) + '" title="' + (done ? '체크 해제' : (target > 1 ? '한 번 체크(+1)' : '체크')) + '" aria-label="' + (done ? '체크 해제' : '체크') + '">' +
+    (done ? '✓' : (target > 1 ? '<span class="plus">+</span>' : '')) + '</button>' +
+    '<div class="ctx"><div class="ctn">' + esc(t.title || '') + '</div>' +
+    '<div class="cmeta"><span class="cowner">👤 ' + esc(dailyOwnerLabel(m)) + '</span>' +
+    '<span class="cprog' + (done ? ' on' : '') + '">' + (done ? '완료 ' : '') + count + '/' + target + '</span>' + timeHtml + '</div></div>' +
+    (!done && target > 1 ? '<button class="cmini go" data-act="daily-done" data-id="' + esc(t.id) + '" title="전체 완료">완료</button>' : '') +
+    (count > 0 && !done ? '<button class="cmini" data-act="daily-dec" data-id="' + esc(t.id) + '" title="한 번 빼기">−</button>' : '') +
+    '</div>';
+}
+function dailyCategoryViewHtml() {
+  const d = dailyData();
+  const ms = d.members || [];
+  const flat = [];
+  ms.forEach(m => (m.tasks || []).forEach(t => flat.push({ m: m, t: t, cat: dailyCatOfTask(t, m) })));
+  let out = '';
+  DAILY_CATS_C.forEach(c => {
+    const list = flat.filter(x => x.cat === c.id);
+    const total = list.length;
+    const done = list.filter(x => x.t.done || Number(x.t.count || 0) >= Number(x.t.target || 1)).length;
+    const open = dailyCatOpen(c.id);
+    out += '<div class="dcat' + (total > 0 && done === total ? ' all' : '') + '" data-cat="' + c.id + '">' +
+      '<button class="dcat-h" data-act="daily-cat" data-cat="' + c.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="dcat-e">' + c.emoji + '</span><span class="dcat-n">' + esc(c.label) + '</span>' +
+      '<span class="dcat-b' + (total > 0 && done === total ? ' done' : '') + '">' + done + '/' + total + '</span>' +
+      '<span class="dcat-p">' + (total ? Math.round(done / total * 100) + '%' : '—') + '</span>' +
+      '<span class="dcat-a">' + (open ? '▴' : '▾') + '</span></button>';
+    if (open) {
+      out += '<div class="dcat-list">' + (list.length ? list.map(x => dailyCatTaskHtml(x.m, x.t)).join('') : '<div class="dcat-empty">오늘 이 카테고리에 배정된 임무가 없습니다.</div>') + '</div>';
+    }
+    out += '</div>';
+  });
+  return out;
+}
+function isChiefMsg(m) {
+  if (!m) return false;
+  return m.kind === 'chief' || /참모장/.test(String(m.role || '')) || /참모장/.test(String(m.author || ''));
+}
+function looksStructuredReport(text) {
+  const t = String(text || '');
+  if (t.length < 24) return false;
+  const hasH = /(^|\n)\s*(\[[^\]\n]{1,14}\]\s*)?■/.test(t);
+  const hasNum = /(^|\n)\s*\d+\.\s/.test(t);
+  const hasKr = /(^|\n)\s*[가-하]\.\s/.test(t);
+  const hasBadge = /\[(완료|진행중|미발행|누락|미완료)\]/.test(t);
+  if (hasH) return true;
+  return (hasNum || hasKr) && hasBadge;
+}
+function useReportRenderer(m, text) { return isChiefMsg(m) || looksStructuredReport(text); }
+function reportInline(raw) {
+  const s = String(raw == null ? '' : raw);
+  let out = '', last = 0, m;
+  const piece = (txt) => {
+    let x = esc(txt);
+    x = x.replace(/\[(완료|진행중|미발행|누락|미완료|남음)\]/g, (mm, w) => {
+      const cls = (w === '완료') ? 'ok' : ((w === '진행중' || w === '남음') ? 'warn' : 'bad');
+      return '<span class="cr-badge ' + cls + '">[' + w + ']</span>';
+    });
+    x = x.replace(/★/g, '<span class="cr-star">★</span>');
+    x = x.replace(/!!([^!\n]{1,40})!!/g, '<span class="cr-key">$1</span>');
+    x = x.replace(/(^|[^\d:])([01]?\d|2[0-3]):([0-5]\d)(?!\d)/g, '$1<span class="cr-time">$2:$3</span>');
+    return x;
+  };
+  URL_RE.lastIndex = 0;
+  while ((m = URL_RE.exec(s))) {
+    out += piece(s.slice(last, m.index));
+    out += urlAnchorHtml(splitUrlTrail(m[0])) || esc(m[0]);
+    last = m.index + m[0].length;
+  }
+  out += piece(s.slice(last));
+  return out;
+}
+function reportBodyHtml(text) {
+  const lines = String(text == null ? '' : text).split(/\r?\n/);
+  let out = '<div class="cr">';
+  lines.forEach(raw => {
+    const line = String(raw || '').trim();
+    if (!line) { out += '<div class="cr-gap"></div>'; return; }
+    if (/^(\[[^\]\n]{1,14}\]\s*)?■/.test(line)) {
+      let h = reportInline(line);
+      h = h.replace(/^\[([^\[\]<>]{1,14})\]\s*/, '<span class="cr-role">[$1]</span> ');
+      out += '<div class="cr-h1">' + h + '</div>'; return;
+    }
+    if (/^\d+\.\s/.test(line)) { out += '<div class="cr-h2">' + reportInline(line) + '</div>'; return; }
+    if (/^[가-하]\.\s/.test(line)) { out += '<div class="cr-h3">' + reportInline(line) + '</div>'; return; }
+    if (/^[–—\-·•]\s?/.test(line)) { out += '<div class="cr-li">' + reportInline(line) + '</div>'; return; }
+    out += '<div class="cr-p">' + reportInline(line) + '</div>';
+  });
+  return out + '</div>';
+}
+
 /* ---------- 클릭 처리 (v1.4.1) ---------- */
-const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'daily-dec', 'daily-task-new', 'daily-manage', 'daily-sync', 'daily-refresh', 'daily-task-edit', 'daily-task-del'];
+const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'daily-dec', 'daily-task-new', 'daily-manage', 'daily-sync', 'daily-refresh', 'daily-task-edit', 'daily-task-del', 'daily-view', 'daily-cat'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -7582,6 +7809,20 @@ function v141OnAct(e) {
       try { Sheet.close(); } catch (err) { }
       render();
       if (ui.boardView === 'daily' && !(dailyData().members || []).length) { try { dailyRefresh(true); } catch (err) { } }
+      break;
+    }
+    case 'daily-view': {
+      /* v1.4.12 — 카테고리별(기본) | 부대원별(기존) 전환 */
+      const v = el.getAttribute('data-view') || 'category';
+      ui.dailyView = (v === 'member') ? 'member' : 'category';
+      render();
+      break;
+    }
+    case 'daily-cat': {
+      const cid = el.getAttribute('data-cat') || 'etc';
+      if (!ui.dailyCatOpen || typeof ui.dailyCatOpen !== 'object') ui.dailyCatOpen = {};
+      ui.dailyCatOpen[cid] = !dailyCatOpen(cid);
+      render();
       break;
     }
     case 'dir-folder': {
