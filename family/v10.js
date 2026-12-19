@@ -450,9 +450,16 @@
       var el = $(id);
       if (el) el.classList.add('v10-gone');
     });
+    var wrap = $('p8VidCard');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'p8VidCard';
+      wrap.className = 'p8-vid-wrap';
+    }
+    if (wrap.parentNode !== target) target.appendChild(wrap);
     ['p8vid', 'p8albHome'].forEach(function (id) {
       var el = $(id);
-      if (el && el.parentNode !== target) target.appendChild(el);
+      if (el && el.parentNode !== wrap) wrap.appendChild(el);
     });
   }
   function buildFeedback() {
