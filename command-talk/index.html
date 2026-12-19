@@ -1421,6 +1421,32 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .rvitems>.rvitem+.rvitem{border-top:1px dashed rgba(255,255,255,.06)}
 .rvitem .rvtt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal;min-width:0}
 .rvitem .rvtm,.rvitem .rvct{flex:0 0 auto}
+/* ---------- v1.4.15 · 📈 오늘 수익 · ⚡ 작업속도 통합 요약 (상황판·실적표 상단) ---------- */
+.rvm{margin:8px 12px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,#171A21,#12141A);border:1px solid rgba(255,255,255,.08)}
+.rvm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rvm-t{font-size:13px;font-weight:900;color:#FFE98A;letter-spacing:-.2px}
+.rvm-u{font-size:10.5px;font-weight:700;color:#9BE7A8;white-space:nowrap}
+.rvm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rvm-c{padding:7px 8px;border-radius:11px;background:#0F1117;border:1px solid rgba(255,255,255,.07);min-width:0}
+.rvm-c.a{border-color:rgba(254,229,0,.28)}
+.rvm-c.p{border-color:rgba(94,234,132,.26)}
+.rvm-c.d{border-color:rgba(120,170,255,.28)}
+.rvm-k{font-size:10px;color:#9AA0AA;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvm-v{font-size:15px;font-weight:900;color:#F6F7FA;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.rvm-s{font-size:9.5px;color:#8B919B;font-weight:600;margin-top:2px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rvm-d{margin-top:6px;font-size:10.5px;color:#B8BEC8;font-weight:700;line-height:1.45;word-break:keep-all}
+.rvm-dk{display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:#C9CED6;font-size:9.5px}
+.rvm-m{margin-top:3px;font-size:9.5px;color:#7E848E;font-weight:600}
+.rvm-w{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.09)}
+.rvm-wt{font-size:12px;font-weight:900;color:#BFE3FF;margin-bottom:5px}
+.rvm-wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.rvm-wc{padding:6px 4px;border-radius:10px;background:#0F1117;border:1px solid rgba(255,255,255,.07);text-align:center}
+.rvm-wc b{display:block;font-size:16px;font-weight:900;color:#F6F7FA;letter-spacing:-.3px}
+.rvm-wc span{display:block;font-size:9.5px;color:#9AA0AA;font-weight:700;margin-top:1px}
+.rvm-wc.done b{color:#8CF0A3}
+.rvm-wc.prog b{color:#FFD76A}
+.rvm-wc.pct b{color:#FFE98A}
+.rvm-ws{margin-top:5px;font-size:9.5px;color:#7E848E;font-weight:600}
 </style>
 </head>
 <body>
@@ -1940,7 +1966,7 @@ function defaultState() {
     situation: { directives: [], teamBoard: [], at: 0 },
     /* v1.4.1 — 오늘 일일 체크 캐시(부대원별 매일 실시 임무 + 체크) */
     daily: { date: '', today: '', summary: {}, members: [], at: 0 },
-    settings: { autoRefresh: true, autoLockSec: 180, screenGuard: false, lastUnlockAt: 0, createdAt: t, refreshSec: 20 }
+    settings: { autoRefresh: true, autoLockSec: 180, screenGuard: false, lastUnlockAt: 0, createdAt: t, refreshSec: 3 /* v1.4.15 — ⚡3초 새로고침이 기본 */ }
   };
 }
 function makeToken() {
@@ -2321,13 +2347,17 @@ function migrate() {
   const d = defaultState();
   state.commander = Object.assign({}, d.commander, state.commander || {});
   const s = state.settings || {};
+  /* v1.4.15 — 화면 새로고침 기본 20초 → ⚡3초(지휘관 지시 "바로바로 보게").
+     예전 기본값(20초)을 한 번만 옮기고, 지휘관이 다시 20초·1분·수동을 고르면 그 값을 존중한다. */
+  const legacyRefresh20 = (s.refreshSec === 20 && !s.fastPollDone);
   state.settings = {
     autoRefresh: s.autoRefresh !== false,
     autoLockSec: (typeof s.autoLockSec === 'number') ? s.autoLockSec : 180,
     screenGuard: !!s.screenGuard,
     lastUnlockAt: s.lastUnlockAt || 0,
     createdAt: s.createdAt || nowMs(),
-    refreshSec: (typeof s.refreshSec === 'number' && s.refreshSec >= 0) ? s.refreshSec : 20,
+    refreshSec: legacyRefresh20 ? 3 : ((typeof s.refreshSec === 'number' && s.refreshSec >= 0) ? s.refreshSec : 3),
+    fastPollDone: true,
     /* v1.2.1 — 아침 임무 최신화 기록은 잠금 해제 때도 살려 둔다 */
     dutyCheckDate: s.dutyCheckDate || '',
     dutyCheckedAt: s.dutyCheckedAt || 0
@@ -2347,13 +2377,22 @@ function migrate() {
     state.messages = { rm_main: oldMsgs };
   }
   const oldRelay = state.relay || {};
+  /* v1.4.15 — 앱을 켤 때마다 since·판 번호를 0 으로 지워 /info + 전체 120건(약 380KB·1.3초)을 다시 받던 원인을 고친다.
+     기기에 받아 둔 대화가 있으면 마지막 id·판 번호를 이어 가 증분(수 KB)만 받는다. */
+  const cachedMsgs = Array.isArray(state.relayMsgs) ? state.relayMsgs : [];
+  const maxCachedId = cachedMsgs.reduce((mx, m) => Math.max(mx, Number(m && m.id) || 0), 0);
   state.relay = Object.assign({}, d.relay, {
     url: oldRelay.url || d.relay.url,
     roomId: oldRelay.roomId || 'main',
     localRoomId: 'rm_main',
     master: oldRelay.master || '',
     auto: true,
-    since: 0,
+    since: cachedMsgs.length ? (Number(oldRelay.since || oldRelay.lastId || 0) || maxCachedId) : 0,
+    lastId: Number(oldRelay.lastId || 0) || maxCachedId,
+    rrev: oldRelay.rrev || '', brev: oldRelay.brev || '', drev: oldRelay.drev || '',
+    dcrev: oldRelay.dcrev || '', rbrev: oldRelay.rbrev || '', rmev: oldRelay.rmev || '',
+    chg: (typeof oldRelay.chg === 'number') ? oldRelay.chg : 0,
+    fullAt: Number(oldRelay.fullAt || 0) || 0,
     ok: false,
     err: ''
   });
@@ -2402,6 +2441,8 @@ function lockNow(reason) {
   state = null;
   ui.pwMem = '';
   CryptoBox.forget();
+  /* v1.4.15 — 잠그면 첫 프레임 캐시(평문 미리보기)도 지운다 */
+  try { if (reason !== '자동 잠금') FastCache.clear(); } catch (e) { }
   ui.locked = true; ui.gate = 'unlock';
   $('#main').innerHTML = ''; try { $('#main')._leadHtml = ''; } catch (e) { }
   $('#topbar').innerHTML = ''; try { $('#topbar')._h = ''; } catch (e) { }
@@ -2523,6 +2564,8 @@ function render() {
   try { notifySyncForeground(); } catch (e) { }
   /* v1.3.7 — 위로 올려 읽는 중이면 '최신으로(↓)' 버튼을 띄운다 */
   try { updateDownBtn(); } catch (e) { }
+  /* v1.4.15 — 다음에 앱을 켤 때 첫 프레임에 바로 그릴 수 있게 마지막 화면을 가볍게 캐시 */
+  try { if (typeof scheduleFastCache === 'function') scheduleFastCache(); } catch (e) { }
 }
 function renderTop() {
   const room = currentRoom();
@@ -2791,8 +2834,24 @@ function mdTableHtml(rows, cellFn) {
   h += '</tbody></table></div>';
   return h;
 }
+/* v1.4.15 — 긴 본문(표·정규식·줄 분할) 변환 결과를 메모한다(탭 전환·재렌더 때 같은 글을 다시 파싱하지 않는다) */
+const richMemo = new Map();
+function richMemoPut(k, v) {
+  if (richMemo.size > 400) { let i = 0; for (const key of richMemo.keys()) { richMemo.delete(key); if (++i > 150) break; } }
+  richMemo.set(k, v);
+  return v;
+}
 function richText(text, mine) {
   const raw = String(text == null ? '' : text);
+  if (raw.length > 120) {
+    const mk = (mine ? '1|' : '0|') + raw;
+    const hit = richMemo.get(mk);
+    if (hit != null) return hit;
+    return richMemoPut(mk, richTextRaw(raw, mine));
+  }
+  return richTextRaw(raw, mine);
+}
+function richTextRaw(raw, mine) {
   if (raw.indexOf('|') < 0) return richTextInline(raw, mine);
   const lines = raw.split(/\r?\n/);
   const out = [];
@@ -2966,7 +3025,8 @@ function chatEntries() {
     items.push({
       ts: m.ts, who: 'me', key: 'l:' + String(m.id),
       render: () => meBubbleHtml(m.text, m.ts, m.unreadCount, m.temp, m),
-      sig: () => JSON.stringify(['l', m.id, m.text, m.ts, m.unreadCount || 0, !!m.temp, m.editedAt || 0, m.replyTo || null, m.file || null])
+      /* v1.4.15 — 본문 전체 대신 해시로 지문을 만든다(긴 보고 400건 stringify 비용 제거) */
+      sig: () => JSON.stringify(['l', m.id, chatHashText(m), m.ts, m.unreadCount || 0, !!m.temp, m.editedAt || 0, m.replyTo || null, m.file || null])
     });
   });
   rmsgs.forEach(rm => {
@@ -2977,7 +3037,7 @@ function chatEntries() {
       key: 'r:' + String(rm.id),
       who: isMine(rm) ? 'me' : ('r:' + String(rm.memberId == null ? '' : rm.memberId)),
       render: first => relayMsgHtml(rm, first),
-      sig: first => JSON.stringify(['r', rm.id, rm.text, rm.at, rm.editedAt || 0, rm.unreadCount || 0, rm.reactions || null,
+      sig: first => JSON.stringify(['r', rm.id, chatHashText(rm), rm.at, rm.editedAt || 0, rm.unreadCount || 0, rm.reactions || null,
         rm.replyTo ? [rm.replyTo.id, rm.replyTo.author, rm.replyTo.preview] : null, rm.file || null,
         rm.role || '', rm.author || '', rm.kind || '', rm.memberId || '', isMine(rm) ? 1 : 0,
         st ? st.kind : '', first ? 1 : 0])
@@ -3003,7 +3063,14 @@ function chatEntries() {
     }
     /* v1.3.1 — 카톡식 묶음: 같은 AI 가 1분 안에 이어 말하면(사이에 다른 말 없음) 첫 줄만 프로필·이름 */
     const first = newDay || !prev || prev.who !== it.who || (it.ts || 0) - (prev.ts || 0) > 60000;
-    out.push({ key: it.key, sig: it.sig(first), html: it.html || it.render(first) });
+    /* v1.4.15 — 지문이 그대로인 말풍선은 HTML 을 다시 만들지 않는다(새 글 1건 올 때 120~400건 재렌더 → 1건) */
+    const sg = it.sig(first);
+    let hh = it.html;
+    if (hh == null) {
+      hh = chatMemoGet(it.key, sg);
+      if (hh == null) { hh = it.render(first); chatMemoPut(it.key, sg, hh); }
+    }
+    out.push({ key: it.key, sig: sg, html: hh });
     prev = it;
   });
   return { lead: lead, empty: empty, emptyHtml: emptyHtml, items: out };
@@ -3135,6 +3202,8 @@ function patchChat(opt) {
     try { renderTop(); } catch (e) { }
   }
   try { updateDownBtn(); } catch (e) { }
+  /* v1.4.15 — 새 말풍선이 붙으면 다음 첫 프레임 캐시도 갱신 */
+  try { if (dialed || (opt.fresh && opt.fresh.length)) scheduleFastCache(); } catch (e) { }
   return true;
 }
 /* ================= 입력줄 (키보드에 가려지지 않게) ================= */
@@ -3258,8 +3327,10 @@ function syncMentionBar() {
 }
 function renderComposer(clear) {
   const host = $('#composerHost');
-  if (clear || ui.tab !== 'chat') { host.innerHTML = ''; return; }
+  if (clear || ui.tab !== 'chat') { host.innerHTML = ''; host._fast = false; return; }
   let c = host.querySelector('.composer');
+  /* v1.4.15 — 첫 프레임 미리보기 입력줄은 이벤트가 안 붙어 있으므로 정식 입력줄로 다시 만든다 */
+  if (c && host._fast) { host._fast = false; host.innerHTML = ''; c = null; }
   if (!c) {
     host.innerHTML = composerHtml();
     c = host.querySelector('.composer');
@@ -3999,6 +4070,118 @@ function scheduleChatScrollTick() {
   if (chatScrollRaf) return;
   chatScrollRaf = requestAnimationFrame(() => { chatScrollRaf = 0; try { chatScrollTick(); } catch (e) { } });
 }
+
+/* ============================================================================
+ * v1.4.15 — ⚡ 첫 프레임 즉시 표시 캐시 + 말풍선 HTML 메모이제이션
+ *  지휘관 지시 #2562: "앱 키면 메시지가 바로바로 안 올라오고 약 1초 2초 딜레이 후에 메시지가 올라온다 …
+ *  속도 초고속으로 모두 빠르게 바로바로 보게 하자"
+ *  · 앱을 켜면 암호 해제(PBKDF2)·서버 응답을 기다리지 않고, 마지막으로 그려 둔 화면(최근 말풍선 14개
+ *    + 입력줄 + 요약 숫자)을 첫 프레임에 바로 그린다. 자동 로그인이 켜진 기기에서만 쓴다.
+ *  · 정식 데이터는 암호문 저장소(state)가 정본 — 잠금 해제 직후 enterApp→render 가 그대로 덮는다.
+ *  · 🔒 지금 잠금·자동 로그인 해제·초기화 때 지운다.
+ * ==========================================================================*/
+const FastCache = {
+  KEY: 'ct.fast.v1',
+  read() { try { const s = localStorage.getItem(this.KEY) || ''; if (!s) return null; const o = JSON.parse(s); return (o && o.v === 1) ? o : null; } catch (e) { return null; } },
+  write(o) { try { o.v = 1; o.at = Date.now(); localStorage.setItem(this.KEY, JSON.stringify(o)); return true; } catch (e) { return false; } },
+  clear() { try { localStorage.removeItem(this.KEY); } catch (e) { } },
+  allowed() { try { return !!(AutoLogin.available() && AutoLogin.enabled()); } catch (e) { return false; } }
+};
+/* v1.4.15 — 말풍선 HTML 메모: key + 지문(sig) 이 같으면 지난 HTML 을 그대로 쓴다 */
+const chatHtmlMemo = new Map();
+function chatMemoPut(key, sig, html) {
+  if (chatHtmlMemo.size > 800) { let n2 = 0; for (const k of chatHtmlMemo.keys()) { chatHtmlMemo.delete(k); if (++n2 > 300) break; } }
+  chatHtmlMemo.set(key, { sig: sig, html: html });
+  return html;
+}
+function chatMemoGet(key, sig) { const h = chatHtmlMemo.get(key); return (h && h.sig === sig) ? h.html : null; }
+/* 본문 해시 — 긴 글 전체를 매 폴링 JSON.stringify 하던 비용을 없앤다. 글 개체에 붙여 한 번만 계산 */
+const chatTextHash = new WeakMap();
+function hashStr36(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return h.toString(36) + '.' + s.length.toString(36);
+}
+function chatHashText(m) {
+  if (!m) return '';
+  let h = chatTextHash.get(m);
+  if (h == null) { h = hashStr36(String(m.text || '')); chatTextHash.set(m, h); }
+  return h;
+}
+let fastCacheTimer = null;
+function fastSnapshotFromState() {
+  if (!state || ui.locked) return null;
+  try {
+    const c = (chatBuilt && chatBuilt.items) ? chatBuilt : null;
+    if (!c || !c.items.length) return null;
+    const items = c.items;
+    const tail = [];
+    let n = 0;
+    for (let i = items.length - 1; i >= 0 && n < 14; i--) {
+      const it = items[i];
+      if (!it || it.key === 'mark') continue;
+      tail.unshift(String(it.html || ''));
+      n++;
+      if (String(it.key || '').indexOf('day:') === 0) break;
+    }
+    if (!tail.length) return null;
+    const room = currentRoom();
+    const r = relay();
+    const ds = (typeof dailySummary === 'function') ? (dailySummary() || {}) : {};
+    const rv = (typeof revenueData === 'function') ? (revenueData().summary || {}) : {};
+    const rvm = (state.revMetrics && typeof state.revMetrics === 'object') ? state.revMetrics : null;
+    return {
+      room: room ? room.name : '지휘본부',
+      staffCount: (state.staff || []).length,
+      lastId: Number(r.lastId || r.since || 0) || 0,
+      tailHtml: tail.join(''),
+      daily: { date: ds.date || '', done: Number(ds.done || 0), tasks: Number(ds.tasks || 0), percent: Number(ds.percent || 0) },
+      rev: { date: (typeof revenueData === 'function' ? (revenueData().date || '') : ''), items: Number(rv.items || 0), done: Number(rv.done || 0), tasks: Number(rv.tasks || 0), percent: Number(rv.percent || 0) },
+      metrics: rvm ? { updatedLabel: rvm.updatedLabel || '', text: rvm.text || '' } : null,
+      comp: (function () { try { return (typeof composerHtml === 'function') ? composerHtml() : ''; } catch (e) { return ''; } })()
+    };
+  } catch (e) { return null; }
+}
+function scheduleFastCache() {
+  if (fastCacheTimer) clearTimeout(fastCacheTimer);
+  fastCacheTimer = setTimeout(() => {
+    fastCacheTimer = null;
+    try {
+      if (!state || ui.locked) return;
+      if (!FastCache.allowed()) { FastCache.clear(); return; }
+      if (ui.tab !== 'chat') return;
+      const snap = fastSnapshotFromState();
+      if (snap) FastCache.write(snap);
+    } catch (e) { }
+  }, 320);
+}
+/* 앱 켜기 첫 프레임 — 암호 해제·서버 확인을 기다리지 않고 마지막 화면을 바로 그린다 */
+function fastPaint() {
+  try {
+    if (ui.locked === false || state) return false;    /* 이미 열려 있으면 할 일 없다 */
+    if (!FastCache.allowed()) return false;
+    const f = FastCache.read();
+    if (!f || !f.tailHtml) return false;
+    const tb = $('#topbar'), nav = $('#tabbar'), main = $('#main'), ch = $('#composerHost');
+    if (!tb || !nav || !main) return false;
+    tb.classList.add('one-line');
+    tb._h = ''; nav._tab = '';
+    tb.innerHTML = '<div class="tb-main"><div class="tb-title"><span class="rm">' + esc(f.room || '지휘본부') + '</span>' +
+      '<span class="cnt">' + Number(f.staffCount || 0) + '</span>' +
+      '<span class="tb-meta">· 심톡 · 바로 표시</span></div></div>';
+    nav.innerHTML = TABS.map(t =>
+      '<button class="tab' + (t.id === 'chat' ? ' on' : '') + '" data-act="tab" data-tab="' + t.id + '">' +
+      '<svg viewBox="0 0 24 24">' + t.icon + '</svg><span>' + t.label + '</span></button>').join('');
+    main.style.display = '';
+    main.innerHTML = '<div class="msgs" id="msgs">' + String(f.tailHtml || '') + '</div>' + downBtnHtml();
+    main._leadHtml = '';
+    main.scrollTop = main.scrollHeight;
+    if (ch && f.comp) { ch.innerHTML = String(f.comp); ch._fast = true; }
+    try { const body = $('#app'); body.querySelectorAll('.gate-wrap').forEach(el => el.remove()); } catch (e) { }
+    try { window.__ctFastPaintAt = Math.round(performance.now()); } catch (e) { }
+    return true;
+  } catch (e) { return false; }
+}
 /* ================= 조직도 · 다단계 위계 트리 (v1.2.0) =================
  * 지휘관 → 1군단장 → 사단장 → 여단장 … 임의 깊이.
  * 세로 줄기(│)와 가지(├─, └─)를 선으로 그려 계층이 한눈에 보이게 한다.
@@ -4478,7 +4661,8 @@ function delMember(s) {
 }
 /* ================= settings (사용량·보안 포함) ================= */
 const POLL_OPTS = [{ m: 0, label: '수동' }, { m: 5, label: '5분' }, { m: 15, label: '15분' }, { m: 30, label: '30분' }, { m: 60, label: '1시간' }];
-const REFRESH_OPTS = [{ s: 20, label: '20초' }, { s: 60, label: '1분' }, { s: 0, label: '수동' }];
+/* v1.4.15 — ⚡3초 추가(기본). 기존 20초·1분·수동 그대로 유지 */
+const REFRESH_OPTS = [{ s: 3, label: '⚡ 3초' }, { s: 20, label: '20초' }, { s: 60, label: '1분' }, { s: 0, label: '수동' }];
 
 /* ================= v1.2.2 · 새 메시지 알림 (카카오톡식) =================
  * 실제 확인·알림은 APK 의 네이티브 감시 서비스가 한다. 화면은 켜기/끄기·시험·상태 표시만 한다. */
@@ -4556,7 +4740,7 @@ function settingsHtml() {
   const stTxt = relayReady() ? (r.ok ? '연결됨' : '확인 필요') : '미연결';
   const stChip = relayReady() ? (r.ok ? 'ok' : 'warn') : 'gray';
   const host = String(r.url || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
-  const rsec = (state.settings.refreshSec == null) ? 20 : state.settings.refreshSec;
+  const rsec = (state.settings.refreshSec == null) ? 3 : state.settings.refreshSec;
   return '' +
     '<div class="card" style="margin:16px 16px 0">' +
     '<button class="setrow" style="width:100%;text-align:left" data-act="pw-change"><div class="avatar gold" style="width:34px;height:34px;font-size:14px">🔑</div>' +
@@ -4611,7 +4795,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.2 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.15 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -5106,8 +5290,12 @@ async function boot() {
   ui.gate = 'unlock';
   const rec = AutoLogin.load();
   ui.autoLogin = rec.at ? rec.on : true;
+  /* v1.4.15 — ⚡ 첫 프레임 즉시 표시: 암호 해제(PBKDF2)·서버 응답 전에 마지막 화면을 localStorage 캐시로 먼저 그린다.
+     자동 로그인이 켜진 기기에서만. 해제에 실패하면 아래에서 캐시를 지우고 잠금 화면을 띄운다. */
+  try { if (ui.autoLogin && rec.on && rec.pw && typeof fastPaint === 'function') fastPaint(); } catch (e) { }
   /* v1.1.3 — 자동 로그인: 저장된 비밀번호가 맞으면 잠금 화면 없이 바로 채팅창으로 */
   if (CryptoBox.available()) { try { if (await tryAutoLogin()) return; } catch (e) { } }
+  try { FastCache.clear(); } catch (e) { }
   renderGate('');
   if (!CryptoBox.available()) gateErr('이 환경에서는 암호화 저장을 지원하지 않습니다 — APK로 열어 주세요');
 }
@@ -5133,6 +5321,8 @@ function relay() {
   if (r.drev == null) r.drev = '';
   if (r.dcrev == null) r.dcrev = '';      /* v1.4.1 — 일일 체크 판 번호 */
   if (r.rbrev == null) r.rbrev = '';      /* v1.4.13 — 📊 실적표 판 번호 */
+  if (r.rmev == null) r.rmev = '';        /* v1.4.15 — 📈 수익·작업속도 요약 판 번호 */
+  if (r.more == null) r.more = false;     /* v1.4.15 — 증분 응답이 꽉 차 아직 받을 글이 더 남았음 */
   if (r.fullAt == null) r.fullAt = 0;
   if (typeof r.chg !== 'number') r.chg = 0;      /* v1.8.0 — 수정·삭제 알림 위치 */
   if (r.msgDirty == null) r.msgDirty = false;
@@ -5265,7 +5455,8 @@ async function relayPull(force, full) {
        응답 6만자 상한에 걸려 파싱까지 실패했다. 이제 평상시 응답은 수백 바이트다. */
     const haveLocal = !!(state.relayMsgs && state.relayMsgs.length);
     const doFull = !!full || !haveLocal;
-    const q = relayPollPath(doFull ? 120 : 60, doFull);
+    const limN = doFull ? 120 : 60;
+    const q = relayPollPath(limN, doFull);
     const d = await relayJson('GET', q, null, masterHeaders());
     if (!alive()) return null;            /* 더 새 요청이 이미 출발했다 — 이 응답은 버린다 */
     if (!d || !d.ok) throw new Error((d && d.error) || 'pull 실패');
@@ -5281,7 +5472,7 @@ async function relayPull(force, full) {
       if (old) {
         if (old.unreadCount !== (m.unreadCount || 0) || old.text !== m.text || (m.file && old.file !== m.file) ||
             (m.editedAt && old.editedAt !== m.editedAt) || JSON.stringify(old.reactions || null) !== JSON.stringify(m.reactions || null)) dirtyAny = true;
-        old.unreadCount = m.unreadCount || 0; old.text = m.text; if (m.file) old.file = m.file; if (m.editedAt) old.editedAt = m.editedAt; old.reactions = m.reactions || null;
+        old.unreadCount = m.unreadCount || 0; old.text = m.text; try { chatTextHash.delete(old); } catch (e) { } if (m.file) old.file = m.file; if (m.editedAt) old.editedAt = m.editedAt; old.reactions = m.reactions || null;
       }
       else { state.relayMsgs.push(m); fresh.push(m); dirtyAny = true; }
     });
@@ -5298,7 +5489,7 @@ async function relayPull(force, full) {
       d.updated.forEach(u => {
         const old = state.relayMsgs.find(x => x.id === u.id);
         if (old) {
-          old.text = u.text;
+          old.text = u.text; try { chatTextHash.delete(old); } catch (e) { }
           old.editedAt = u.editedAt || old.editedAt || 0;
           if (u.replyTo !== undefined) old.replyTo = u.replyTo;
           /* v1.3.6 — 이모지 반응도 폴링으로 바로 맞춘다(없어졌으면 지운다) */
@@ -5312,12 +5503,22 @@ async function relayPull(force, full) {
     }
     state.relayMsgs.sort((a, b) => (a.id || 0) - (b.id || 0));
     if (state.relayMsgs.length > 400) state.relayMsgs = state.relayMsgs.slice(-400);
-    if (d.lastId) { r.since = d.lastId; r.lastId = d.lastId; }
+    /* v1.4.15 — 증분 응답이 한도(limN)만큼 꽉 찼으면 아직 밀린 글이 더 있다.
+       since 를 받은 글의 최대 id 로만 옮겨 다음 폴링에서 이어 받는다(끝 id 로 건너뛰면 중간 글이 사라진다). */
+    let moreNow = false;
+    if (!doFull && incoming.length && incoming.length >= limN) {
+      const maxIn = incoming.reduce((mx, m) => Math.max(mx, Number(m.id) || 0), 0);
+      if (maxIn && (!d.lastId || maxIn < d.lastId)) { r.since = maxIn; moreNow = true; }
+    }
+    if (!moreNow && d.lastId) r.since = d.lastId;
+    if (d.lastId) r.lastId = d.lastId;
+    r.more = moreNow;
     /* 조직도·상황판·지시는 서버가 알려 준 판(rev)이 바뀌었을 때만 왔다 */
     if (d.rrev) r.rrev = d.rrev;
     if (d.brev) r.brev = d.brev;
     if (d.drev) r.drev = d.drev;
     if (d.rbrev) r.rbrev = d.rbrev;   /* v1.4.13 — 📊 실적표 판 번호 */
+    if (d.rmev != null) r.rmev = d.rmev || '';   /* v1.4.15 — 📈 수익·작업속도 요약 판 번호 */
     if (d.members) { relayApplyRoster(d.members); dirtyAny = true; }
     if (d.directives) { state.situation = Object.assign({}, state.situation || {}, { directives: d.directives, summary: d.situation || (state.situation || {}).summary, at: nowMs() }); dirtyAny = true; }
     if (d.teamBoard) { state.situation = Object.assign({}, state.situation || {}, { teamBoard: d.teamBoard, at: nowMs() }); dirtyAny = true; }
@@ -5339,6 +5540,8 @@ async function relayPull(force, full) {
     try { if (typeof v141ApplyPoll === 'function' && v141ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     /* v1.4.13 — 📊 부대별 담당·수익 실적표 */
     try { if (typeof v1413ApplyPoll === 'function' && v1413ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
+    /* v1.4.15 — 📈 오늘 수익·작업속도 통합 요약 */
+    try { if (typeof v1415ApplyPoll === 'function' && v1415ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     if (doFull) r.fullAt = nowMs();
     r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     if (dirtyAny) save();
@@ -5362,6 +5565,8 @@ function relayPollPath(limit, full) {
     if (r.dcrev) q += '&dcrev=' + encodeURIComponent(r.dcrev);
     /* v1.4.13 — 📊 실적표 판이 바뀔 때만 실적표를 받는다 */
     if (r.rbrev) q += '&rbrev=' + encodeURIComponent(r.rbrev);
+    /* v1.4.15 — 📈 수익·작업속도 요약 판이 바뀔 때만 받는다 */
+    if (r.rmev) q += '&rmev=' + encodeURIComponent(r.rmev);
     /* v1.8.0 — 받아 둔 글의 수정·삭제 위치(다음에 물을 때부터 이 위치 이후 변화만 받는다) */
     if (r.chg) q += '&chg=' + encodeURIComponent(r.chg);
   }
@@ -5370,9 +5575,9 @@ function relayPollPath(limit, full) {
 let relayTimer = null;
 /* v1.2.0 — 새로고침 주기를 지휘관이 정한다(20초 / 1분 / 수동). 바꾸면 즉시 적용 */
 function relayRefreshSec() {
-  if (!state || !state.settings) return 20;
+  if (!state || !state.settings) return 3;
   const s = state.settings.refreshSec;
-  return (typeof s === 'number' && s >= 0) ? s : 20;
+  return (typeof s === 'number' && s >= 0) ? s : 3;
 }
 function relayStartPoll() {
   if (relayTimer) { clearTimeout(relayTimer); relayTimer = null; }
@@ -5387,8 +5592,9 @@ function relayStartPoll() {
       if (!ui.locked && state && relayReady() && relay().auto && !document.hidden) {
         const atBottom = nearBottom();
         const typing = isTaFocused();
-        /* v1.3.3 — 오래 쉬었거나(10분) 처음 받은 뒤에는 한 번 통째로 받아 밀린 대화를 맞춘다 */
-        const stale = !(relay().fullAt) || (nowMs() - (relay().fullAt || 0)) > 600000;
+        /* v1.4.15 — 10분 지났다고 전체 120건(약 380KB·1.3초)을 다시 받지 않는다.
+           기기에 대화가 없거나 마지막 id 가 없을 때만 전체 — 그 밖에는 since 이후 증분만 받는다. */
+        const stale = !(state.relayMsgs && state.relayMsgs.length) || !(relay().since || relay().lastId);
         got = await relayPull(false, stale);
         if ((got && got.length) || relay().boardChanged || relay().msgDirty) {
           const boardCh = !!relay().boardChanged;
@@ -5427,6 +5633,8 @@ function relayStartPoll() {
       let next = relayRefreshSec() ? relayRefreshSec() * 1000 : 20000;
       const fail = relay().fail || 0;
       if (fail > 0) next = Math.min(60000, Math.max(next, 10000) * Math.min(4, fail + 1) / 2);
+      /* v1.4.15 — 아직 받을 글이 남았으면 곧바로 이어 받는다(밀린 대화 빨리 맞추기) */
+      if (!fail && relay().more) next = 30;
       relayTimer = setTimeout(loop, next);
     }
   };
@@ -5445,10 +5653,22 @@ async function relayKick(reason, arm) {
   let got = null;
   /* v1.4.9 — 예전에는 복귀·포커스마다 전체(since=0&limit=120)를 다시 받아, 그 사이 화면에 있던
      120개 글과 이모지 반응이 통째로 새로 깔렸다(진행 중 폴링과 경합해 늦게 온 옛 응답이 덮어쓰기도 했다).
-     이제 로컬 대화가 있고 10분 안쪽이면 증분으로만 받는다 — 새 글·바뀐 반응만 와서 화면이 흔들리지 않는다. */
-  const haveLocal = !!(state.relayMsgs && state.relayMsgs.length);
-  const stale = !haveLocal || !(r.fullAt) || (nowMs() - (r.fullAt || 0)) > 600000;
-  try { got = await relayPull(true, stale); } catch (e) { got = null; }
+     v1.4.15 — '10분 지나면 전체(약 380KB·1.3초)' 기준을 없앴다. 기기에 대화가 있으면 since 이후 증분만 받고,
+     밀린 글이 많으면(more) 30ms 간격으로 이어 받는다. 전체 수신은 기기에 대화가 없을 때뿐이다. */
+  const haveLocal = !!(state.relayMsgs && state.relayMsgs.length) && !!(r.since || r.lastId);
+  let allGot = null;
+  try {
+    got = await relayPull(true, !haveLocal);
+    allGot = got;
+    let rounds = 0;
+    while (relay().more && rounds < 6) {
+      rounds++;
+      got = await relayPull(true, false);
+      if (got && got.length) allGot = (allGot || []).concat(got);
+      if (!got) break;
+    }
+  } catch (e) { got = null; }
+  got = allGot;
   try {
     if (!ui.locked) {
       if (arm) { try { armReadMark(); } catch (e) { } }
@@ -5479,6 +5699,32 @@ async function relayKick(reason, arm) {
   try { relayStartPoll(); } catch (e) { }        /* 폴링이 죽어 있었으면 다시 살린다 */
   return got;
 }
+/* v1.4.15 — 시작 폴링 직후: 달라진 말풍선만 최소 패치(같으면 DOM 변경 0회). 구분선이 필요하면 전체 render */
+async function fastApplySync(got) {
+  try {
+    if (ui.locked) return;
+    const freshMark = !!ui.markFresh;
+    const boardCh = !!relay().boardChanged;
+    const msgCh = !!relay().msgDirty;
+    const atBottom = nearBottom();
+    let patched = false;
+    if (!freshMark && ui.tab === 'chat' && typeof patchChat === 'function') {
+      try { patched = patchChat({ fresh: got || [], board: boardCh, msgDirty: msgCh }); } catch (e) { patched = false; }
+    }
+    relay().boardChanged = false;
+    relay().msgDirty = false;
+    if (patched) {
+      try { pruneTemps(ui.roomId || 'rm_main'); } catch (e) { }
+      try { renderTop(); } catch (e) { }
+      if (ui.tab === 'chat' && atBottom) scrollBottom();
+    } else {
+      ui.keepScroll = true;
+      render();
+      if (ui.tab === 'chat' && atBottom && !freshMark) scrollBottom();
+      ui.keepScroll = false;
+    }
+  } catch (e) { }
+}
 let relayAutoBusy = false;
 async function relayAutoConnect() {
   if (relayAutoBusy) return null;
@@ -5487,9 +5733,29 @@ async function relayAutoConnect() {
   if (!relayReady()) { try { armReadMark(); } catch (e) { } return null; }
   relayAutoBusy = true;
   try {
+    /* v1.4.15 — ⚡ 초고속 시작: 예전에는 /info(약 0.4초) → /poll(약 0.9~1.3초)을 차례로 기다려 새 보고가
+       1~2초 늦게 떴다. 이제 연결 확인과 새 보고 받기를 /poll 한 번으로 합치고,
+       기기에 받아 둔 대화가 있으면 since=마지막 id 증분만 받는다(전체 120건 재수신 금지). */
+    const haveLocal = !!(state.relayMsgs && state.relayMsgs.length) && !!(r.since || r.lastId);
+    if (haveLocal) {
+      let got = await relayPull(true, false);
+      if (relay().ok) {
+        let rounds = 0;
+        while (relay().more && rounds < 6) {
+          rounds++;
+          const g2 = await relayPull(true, false);
+          if (g2 && g2.length) got = (got || []).concat(g2);
+          if (!g2) break;
+        }
+        try { armReadMark(); } catch (e) { }
+        relayStartPoll();
+        await fastApplySync(got);
+        return { ok: true, fast: true, lastId: r.lastId };
+      }
+    }
     const d = await relayTest();
     relayApplyRoster(d.members || []);
-    await relayPull(true).catch(() => { });
+    await relayPull(true, !haveLocal).catch(() => { });
     /* v1.3.7 — 새로 켰을 때: 직전에 읽은 지점 이후에 새 글이 있으면 그 앞에 구분선 */
     try { armReadMark(); } catch (e) { }
     relayStartPoll();
@@ -5535,7 +5801,7 @@ async function relayEditMsg(mid, text) {
   if (!d || !d.ok) throw new Error((d && d.error) || '수정 실패');
   const list = (state.relayMsgs || []);
   const row = list.find(x => String(x.id) === key);
-  if (row) { row.text = d.text; row.editedAt = d.editedAt || nowMs(); }
+  if (row) { row.text = d.text; try { chatTextHash.delete(row); } catch (e) { } row.editedAt = d.editedAt || nowMs(); }
   relay().boardChanged = true;
   save();
   return d;
@@ -6276,6 +6542,8 @@ function boardHtml() {
   let out = (typeof boardSubTabsHtml === 'function' ? boardSubTabsHtml() : '');
   /* v1.4.14 — 맨 위 숫자 요약 배너(완료·진행중·미발행 + 채널별 건수 칩) */
   out += (typeof boardNumberSummaryHtml === 'function' ? boardNumberSummaryHtml() : '');
+  /* v1.4.15 — 📈 오늘 수익·⚡ 작업속도 통합 요약 패널 */
+  out += (typeof revenueMetricsHtml === 'function' ? revenueMetricsHtml() : '');
   /* v1.4.13 — 📊 한눈에 보는 부대별 담당·수익 실적표 배너 */
   out += (typeof revenueBannerHtml === 'function' ? revenueBannerHtml() : '');
   out += '<div class="bstat">' +
@@ -7978,7 +8246,21 @@ function reportInline(raw) {
   out += piece(s.slice(last));
   return out;
 }
+/* v1.4.15 — 참모장 공문서(표·정규식) HTML 메모: 같은 글이면 다시 파싱하지 않는다 */
+const reportHtmlMemo = new Map();
 function reportBodyHtml(text) {
+  const srcT = String(text == null ? '' : text);
+  if (srcT.length > 80) {
+    const hit = reportHtmlMemo.get(srcT);
+    if (hit != null) return hit;
+    const made = reportBodyRaw(srcT);
+    if (reportHtmlMemo.size > 120) { let i = 0; for (const k of reportHtmlMemo.keys()) { reportHtmlMemo.delete(k); if (++i > 40) break; } }
+    reportHtmlMemo.set(srcT, made);
+    return made;
+  }
+  return reportBodyRaw(srcT);
+}
+function reportBodyRaw(text) {
   const lines = String(text == null ? '' : text).split(/\r?\n/);
   let out = '<div class="cr">';
   for (let li = 0; li < lines.length; li++) {
@@ -8212,7 +8494,10 @@ function revenueApplyPayload(rb) {
     at: Date.now(), sig: sig
   };
   if (rb.rbrev || src.rbrev) { try { relay().rbrev = rb.rbrev || src.rbrev; } catch (e) { } }
-  return changed;
+  /* v1.4.15 — 실적표 응답에 함께 온 📈 수익·작업속도 요약 반영 */
+  let mCh = false;
+  try { if (rb.revenueMetrics && typeof revenueMetricsApply === 'function') mCh = revenueMetricsApply(rb.revenueMetrics); } catch (e) { }
+  return changed || mCh;
 }
 function v1413ApplyPoll(d) {
   if (!d || !state) return false;
@@ -8289,6 +8574,8 @@ function revenueHtml() {
   let out = boardSubTabsHtml();
   /* v1.4.14 — 맨 위 숫자 요약 배너(완료·진행중·미발행 + 채널별 건수 칩) */
   out += (typeof boardNumberSummaryHtml === 'function' ? boardNumberSummaryHtml() : '');
+  /* v1.4.15 — 📈 오늘 수익·⚡ 작업속도 통합 요약 */
+  out += (typeof revenueMetricsHtml === 'function' ? revenueMetricsHtml() : '');
   out += '<div class="dtools"><button class="btn sm primary" data-act="revenue-refresh" title="오늘 실적표 · RSS 새로고침">↻ 실적표 새로고침</button>' +
     '<span class="tiny muted" style="align-self:center">RSS 실시간 · 일일 체크 · 방 보고 종합</span></div>';
   out += '<div class="rvtop" id="revenueTop"><div class="rvt1"><span class="rvd">' + esc(d.date || '오늘') + ' 부대별 담당 · 수익 실적표</span>' +
@@ -8384,6 +8671,104 @@ function boardNumberSummaryHtml() {
   out += '<div class="nb-sub">전체 <b>' + all + '</b>건 · 완료율 <b>' + (all ? Math.round(done / all * 100) : 0) + '%</b> · 한눈에 보는 오늘 숫자</div>';
   out += '</div>';
   return out;
+}
+
+/* ============================================================================
+ * 심톡 v1.4.15 — 📈 오늘 수익 · ⚡ 작업속도 통합 요약 패널 (상황판·실적표 상단, #numBanner 아래)
+ *  지휘관 지시 #2563: "오늘 수익이 생긴 것에 대해 아침저녁으로 파악하고 최신화해서 상황판에 게시하자
+ *  작업속도와 수익금액을 한 번에 파악하자"
+ *  서버 v1.14.4: GET/POST /room/:rid/revenue-metrics · /poll rmev·revenueMetrics · revenue-board.revenueMetrics
+ *  기존 #numBanner·실적표 1줄 1건·카테고리 필터·RSS 동기화는 그대로 둔다.
+ * ==========================================================================*/
+function revMetricsData() {
+  if (!state) return null;
+  if (!state.revMetrics || typeof state.revMetrics !== 'object') return null;
+  return state.revMetrics;
+}
+/* 폴링·실적표 응답의 revenueMetrics 반영. 실제로 바뀌면 true */
+function revenueMetricsApply(m) {
+  if (!m || typeof m !== 'object' || !state) return false;
+  const sig = JSON.stringify([m.updatedAt || 0, m.revenue || null, m.delta || null,
+    m.work ? [m.work.done, m.work.inProgress, m.work.todo, m.work.total] : null]);
+  if (m.rmev) { try { relay().rmev = m.rmev; } catch (e) { } }
+  const cur = state.revMetrics;
+  if (cur && cur.sig === sig) return false;
+  state.revMetrics = Object.assign({}, m, { sig: sig, at: Date.now() });
+  return true;
+}
+function v1415ApplyPoll(d) {
+  if (!d || !state) return false;
+  let ch = false;
+  if (d.rmev != null) { try { relay().rmev = d.rmev || ''; } catch (e) { } }
+  if (d.revenueMetrics) ch = revenueMetricsApply(d.revenueMetrics) || ch;
+  return ch;
+}
+function fmtKrwN(n) { const v = Number(n); if (n == null || !isFinite(v)) return '—'; return Math.round(v).toLocaleString('ko-KR') + '원'; }
+function fmtUsdN(n) { const v = Number(n); if (n == null || !isFinite(v)) return '—'; return '$' + (Math.round(v * 100) / 100).toFixed(2); }
+function fmtDeltaN(n, unit) {
+  if (n == null || !isFinite(Number(n))) return '';
+  const v = Number(n);
+  const sign = (v > 0 ? '+' : (v < 0 ? '−' : '±'));
+  if (v === 0) return '±0' + (unit || '');
+  const a = Math.abs(v);
+  /* v1.4.15 — 달러는 기호를 앞에(+$0.50), 원·건수는 뒤에(+500원) */
+  if (unit === '$') return sign + '$' + a.toFixed(2);
+  return sign + ((a % 1 === 0) ? a : (Math.round(a * 100) / 100)) + (unit || '');
+}
+function revenueMetricsHtml() {
+  const m = revMetricsData();
+  const bm = (typeof boardNumberModel === 'function') ? boardNumberModel() : null;
+  const wt = (bm && bm.total) ? bm.total : {};
+  const wd = Number(wt.done || 0), wp = Number(wt.inProgress || 0), wq = Number(wt.todo || 0);
+  const wall = wd + wp + wq;
+  const wrate = wall ? Math.round(wd / wall * 100) : 0;
+  const rv = (m && m.revenue) ? m.revenue : null;
+  const a = (rv && rv.adsense) ? rv.adsense : {}, ap = (rv && rv.adpost) ? rv.adpost : {}, dh = (rv && rv.designhub) ? rv.designhub : {};
+  const d = (m && m.delta && m.delta.has) ? m.delta : null;
+  const upLabel = (m && m.updatedLabel) ? String(m.updatedLabel) : '';
+  let cards = '';
+  if (rv) {
+    cards = '<div class="rvm-grid">' +
+      '<div class="rvm-c a" id="rvmAdsense" data-v="' + esc(String(a.balanceUsd == null ? '' : a.balanceUsd)) + '">' +
+        '<div class="rvm-k">애드센스 잔고</div><div class="rvm-v">' + esc(fmtUsdN(a.balanceUsd)) + '</div>' +
+        '<div class="rvm-s" title="' + esc(String(a.monthLabel || '12월') + ' 누적 ' + fmtUsdN(a.monthUsd) + ' · 오늘 ' + fmtUsdN(a.todayUsd)) + '">' + esc(String(a.monthLabel || '12월')) + ' ' + esc(fmtUsdN(a.monthUsd)) + ' · 오늘 ' + esc(fmtUsdN(a.todayUsd)) + '</div></div>' +
+      '<div class="rvm-c p" id="rvmAdpost"><div class="rvm-k">애드포스트</div><div class="rvm-v">' + esc(fmtKrwN(ap.totalKrw)) + '</div>' +
+        '<div class="rvm-s">전환가능 ' + esc(fmtKrwN(ap.convertibleKrw)) + '</div></div>' +
+      '<div class="rvm-c d" id="rvmDh"><div class="rvm-k">디자인허브</div><div class="rvm-v">' + esc(Number(dh.approvedCount == null ? 0 : dh.approvedCount)) + ' 공개</div>' +
+        '<div class="rvm-s">심사대기 ' + esc(Number(dh.waitingCount == null ? 0 : dh.waitingCount)) + '</div></div>' +
+      '</div>';
+    if (d) {
+      const parts = [];
+      if (d.adsense) {
+        if (d.adsense.balanceUsd != null) parts.push('잔고 ' + fmtDeltaN(d.adsense.balanceUsd, '$'));
+        if (d.adsense.monthUsd != null) parts.push(String(a.monthLabel || '12월') + ' 누적 ' + fmtDeltaN(d.adsense.monthUsd, '$'));
+      }
+      if (d.adpost && d.adpost.totalKrw != null) parts.push('애드포스트 ' + fmtDeltaN(d.adpost.totalKrw, '원'));
+      if (d.designhub) {
+        if (d.designhub.approvedCount != null) parts.push('공개 ' + fmtDeltaN(d.designhub.approvedCount));
+        if (d.designhub.waitingCount != null) parts.push('대기 ' + fmtDeltaN(d.designhub.waitingCount));
+      }
+      cards += '<div class="rvm-d" id="rvmDelta"><span class="rvm-dk">직전 대비</span>' + esc(parts.join(' · ') || '변동 없음') + '</div>';
+    } else {
+      cards += '<div class="rvm-d" id="rvmDelta"><span class="rvm-dk">직전 대비</span>첫 최신화 — 다음 최신화 때 변동이 표시됩니다</div>';
+    }
+  } else {
+    cards = '<div class="rvm-d" id="rvmDelta">아직 수익 최신화 전 — 아침·저녁 자동 최신화를 기다리는 중입니다</div>';
+  }
+  const measured = (m && m.measuredAt) ? String(m.measuredAt) : '';
+  return '<div class="rvm" id="revMetrics">' +
+    '<div class="rvm-h"><span class="rvm-t">📈 오늘 수익</span><span class="rvm-u" id="rvmUpdated">' + esc(upLabel || '최신화 전') + '</span></div>' +
+    cards +
+    (measured ? '<div class="rvm-m" id="rvmMeasured">측정 기준 ' + esc(measured) + '</div>' : '') +
+    '<div class="rvm-w" id="rvmWork"><div class="rvm-wt">⚡ 오늘 작업속도</div>' +
+      '<div class="rvm-wg">' +
+        '<div class="rvm-wc done"><b id="rvmWDone">' + wd + '</b><span>✅ 완료</span></div>' +
+        '<div class="rvm-wc prog"><b id="rvmWProg">' + wp + '</b><span>🔄 진행중</span></div>' +
+        '<div class="rvm-wc todo"><b id="rvmWTodo">' + wq + '</b><span>⬜ 미발행</span></div>' +
+        '<div class="rvm-wc pct"><b id="rvmWPct">' + wrate + '%</b><span>완료율</span></div>' +
+      '</div>' +
+      '<div class="rvm-ws">' + esc('완료 ' + wd + ' / 전체 ' + wall + '건 · 수익 최신화 ' + (upLabel || '전')) + '</div>' +
+    '</div></div>';
 }
 
 </script>
