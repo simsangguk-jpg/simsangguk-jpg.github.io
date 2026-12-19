@@ -578,3 +578,31 @@ body::before {
 .v25-acc-b {
   background: #0a1224 !important;
 }
+
+/* 8. 위치 탭 흰색 토글 줄(.sw-row) · 갈색 안내 상자(.notice) · 잔여 2종 보정 (2026-12-20 V26k) */
+.sw-row {
+  background: #0c162b !important;
+  border: 1px solid rgba(103, 232, 249, 0.22) !important;
+  color: #f1f5f9 !important;
+}
+.sw-row .t1 {
+  color: #f1f5f9 !important;
+}
+.sw-row .t2 {
+  color: #94a3b8 !important;
+}
+.notice,
+#locNotice {
+  background: #0c162b !important;
+  border: 1px solid rgba(103, 232, 249, 0.22) !important;
+  color: #cbd5e1 !important;
+}
+.tile,
+.chimg {
+  background: #0d1629 !important;
+}
+/* Google 포토 배너도 상단 버튼(날짜별 기록·백업)과 동일한 톤으로 통일 */
+.p8-album {
+  background: #0c162b !important;
+  border: 1px solid rgba(103, 232, 249, 0.22) !important;
+}
