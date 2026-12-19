@@ -1,0 +1,198 @@
+/* 우리가족포털 V27 · 듀오링고 3D 카드·버튼 테마 (2026-12-20)
+   - 기존 우주 다크 톤과 모든 기능·데이터·동기화(15초)·권한은 100% 유지
+   - 큼직한 입체 카드, 통통 튕기는 3D 버튼, 넓은 터치 영역(44px+), 전 일자·게시글 가독성 강화
+*/
+
+:root {
+  --duo-bg: #0f172a;
+  --duo-card: #162238;
+  --duo-card-2: #1c2c48;
+  --duo-line: #2c4368;
+  --duo-lip: #0b1220;
+  --duo-green: #58cc02;
+  --duo-green-lip: #46a302;
+  --duo-blue: #1cb0f6;
+  --duo-blue-lip: #1899d6;
+  --duo-amber: #ffc800;
+  --duo-amber-lip: #d9a800;
+  --duo-coral: #ff4b4b;
+  --duo-coral-lip: #d63535;
+  --duo-text: #f1f5f9;
+  --duo-muted: #b6c4da;
+}
+
+/* 기본 타이포·넘침 방지 (모든 날짜·긴 글에서도 자연스럽게) */
+html, body {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body p,
+body .desc,
+body .msg,
+body .memo,
+body .post-body,
+body .card-body {
+  line-height: 1.62;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 큼직한 듀오링고 3D 카드 */
+.card,
+.panel,
+.box,
+.v25-card,
+.v25-row,
+.v25-banner,
+.v23-sb-banner,
+.v22-around-banner,
+.modal-card,
+.sheet-card,
+.dialog-card {
+  border-radius: 18px !important;
+  border: 2px solid var(--duo-line) !important;
+  box-shadow: 0 4px 0 rgba(4, 10, 22, 0.72) !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
+}
+
+.v25-row {
+  min-height: 56px;
+  padding: 12px 14px !important;
+  margin-bottom: 10px !important;
+  background: var(--duo-card) !important;
+}
+
+.v25-row:active,
+.v25-card:active,
+.v25-banner:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(4, 10, 22, 0.72) !important;
+}
+
+/* 통통 튕기는 3D 버튼 · 넓은 터치 영역 */
+button,
+.btn,
+.v25-btn,
+.v25-chip,
+.chip,
+.tab-btn,
+a.btn {
+  min-height: 44px;
+  border-radius: 14px !important;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+
+.btn-primary,
+.v25-btn-primary,
+button.primary,
+button[type="submit"] {
+  background: var(--duo-green) !important;
+  color: #0b1c00 !important;
+  border: 2px solid var(--duo-green) !important;
+  box-shadow: 0 4px 0 var(--duo-green-lip) !important;
+}
+
+.btn-primary:active,
+.v25-btn-primary:active,
+button.primary:active,
+button[type="submit"]:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 var(--duo-green-lip) !important;
+}
+
+.btn:active,
+.v25-btn:active,
+.v25-chip:active,
+.chip:active {
+  transform: translateY(2px) !important;
+}
+
+/* 입력칸 · 글쓰기 영역: 폰에서 자동 확대 방지 + 고대비 */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="password"],
+textarea,
+select {
+  min-height: 44px;
+  font-size: 16px !important;
+  line-height: 1.5;
+  border-radius: 14px !important;
+  border: 2px solid var(--duo-line) !important;
+  background-color: #0e182b !important;
+  color: var(--duo-text) !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: var(--duo-blue) !important;
+  box-shadow: 0 0 0 3px rgba(28, 176, 246, 0.24) !important;
+}
+
+/* 하단 탭바 · 터치 판 확대 */
+.bnav,
+.bottom-nav,
+nav.tabs,
+#bottomNav {
+  border-top: 2px solid var(--duo-line) !important;
+  background: rgba(15, 23, 42, 0.96) !important;
+  backdrop-filter: blur(12px);
+}
+
+.bnav button,
+.bottom-nav button,
+#bottomNav button {
+  min-height: 52px;
+  border-radius: 14px !important;
+  font-weight: 800;
+}
+
+/* 날짜·캘린더·모달 내부 스크롤 자연스럽게 */
+.modal,
+.sheet,
+.overlay {
+  overscroll-behavior: contain;
+}
+
+.modal-body,
+.sheet-body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  line-height: 1.6;
+}
+
+/* 작은 보조 배지·상태칩 가독성 */
+.badge,
+.pill,
+.tag {
+  border-radius: 999px !important;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+/* 390px 모바일 안전 여백 */
+@media (max-width: 480px) {
+  .v25-grid,
+  .duo-grid {
+    gap: 10px !important;
+  }
+  .card,
+  .panel,
+  .v25-card {
+    padding: 14px !important;
+  }
+}
