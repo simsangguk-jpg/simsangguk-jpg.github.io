@@ -601,8 +601,22 @@ body::before {
 .chimg {
   background: #0d1629 !important;
 }
-/* Google 포토 배너도 상단 버튼(날짜별 기록·백업)과 동일한 톤으로 통일 */
+/* Google 포토 배너도 오늘의 대표사진 버튼(.p8-b)과 동일한 스카이·네이비 톤으로 통일 (V26l) */
 .p8-album {
-  background: #0c162b !important;
-  border: 1px solid rgba(103, 232, 249, 0.22) !important;
+  background: rgba(14, 165, 233, 0.22) !important;
+  border: 1px solid rgba(125, 211, 252, 0.4) !important;
+  color: #f1f5f9 !important;
+}
+.p8-album b,
+.p8-album .t {
+  color: #f8fafc !important;
+}
+.p8-album small,
+.p8-album .s,
+.p8-album .sub {
+  color: #bae6fd !important;
+}
+.p8-album .go,
+.p8-album .arw {
+  color: #7dd3fc !important;
 }
