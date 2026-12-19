@@ -1,0 +1,113 @@
+/* 우리가족포털 V26c · 흰 배경+흰 글씨 대비 수정 & WebView 고속화 패치 (2026-12-20)
+   - 전역 button/input/html 오버라이드 없음 (기존 레이아웃·스크롤 100% 보존)
+   - v23_space.css에서 누락된 레거시 흰색/밝은 배경 컴포넌트 22종을 우주 다크 고대비로 보정
+   - 무거운 중첩 backdrop-filter 블러를 정리해 안드로이드 WebView 스크롤·탭 전환 속도 향상
+*/
+
+/* 1. 레거시 밝은 배경 컴포넌트 → 우주 다크 표면 + 선명한 밝은 글씨 */
+.v10-hbtn,
+.post,
+.m5-quiz,
+.m5-btn,
+.m5-cm1,
+#v4Menu,
+.v4-wish,
+.v4-adv,
+.p7-card,
+#f9chat,
+.wk9-col {
+  background: #101b32 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(125, 211, 252, 0.22) !important;
+}
+
+.post *,
+.m5-quiz *,
+.m5-cm1 *,
+#v4Menu *,
+.v4-wish *,
+.v4-adv *,
+.p7-card *,
+#f9chat *,
+.wk9-col * {
+  color: inherit;
+}
+
+.v10-hbtn {
+  color: #e2e8f0 !important;
+}
+
+.m5-bar,
+.m5-prog {
+  background: rgba(148, 163, 184, 0.22) !important;
+}
+
+.v4-chk {
+  background: #0b1426 !important;
+  border-color: rgba(125, 211, 252, 0.42) !important;
+  color: #38bdf8 !important;
+}
+
+.v4-x,
+.v4-thumb,
+.p7-ph,
+.p8-hero-box,
+.pod9-cell,
+.v17-photo,
+.v21-map {
+  background: #0d1629 !important;
+  color: #cbd5e1 !important;
+}
+
+.fo9-badge {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #e9d5ff !important;
+  border: 1px solid rgba(196, 181, 253, 0.35) !important;
+}
+
+/* 2. 인라인 흰색 배경이 실제로 그려진 경우: 글자색을 진한 남색으로 보장 (미쁠 아바타 제외) */
+[style*="background:#fff"]:not(.f9-av):not(.f9chat-av),
+[style*="background: #fff"]:not(.f9-av):not(.f9chat-av),
+[style*="background:#FFF"]:not(.f9-av):not(.f9chat-av),
+[style*="background: #FFF"]:not(.f9-av):not(.f9chat-av),
+[style*="background:#ffffff"]:not(.f9-av):not(.f9chat-av),
+[style*="background: #ffffff"]:not(.f9-av):not(.f9chat-av),
+[style*="background-color:#fff"]:not(.f9-av):not(.f9chat-av),
+[style*="background-color: #fff"]:not(.f9-av):not(.f9chat-av),
+[style*="background:white"]:not(.f9-av):not(.f9chat-av),
+[style*="background-color:white"]:not(.f9-av):not(.f9chat-av) {
+  color: #0f172a !important;
+}
+
+/* 3. WebView 스크롤·렌더링 고속화: 카드·시트의 무거운 중첩 블러 제거 */
+.v25-row,
+.v25-card,
+.v25-sec,
+.v25-acc,
+.v25-dash,
+.card,
+.box,
+.panel,
+.sheet,
+.modal-card,
+.bnav,
+.bottom-nav,
+.toast,
+.v4-adv,
+.v4-wish,
+.p7-card,
+#v4Menu,
+#f9chat {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 가벼운 터치 반응 (지연 제거) */
+button,
+a,
+.v25-row,
+.v25-chip,
+.chip,
+.tab-btn {
+  touch-action: manipulation;
+}

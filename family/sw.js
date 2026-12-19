@@ -6,7 +6,7 @@
    - 화면(HTML)은 네트워크 우선: 새로 배포한 내용이 앱에서도 바로 뜨도록
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시
 */
-const SW_VERSION = 'family-portal-v26b-restore-2026-12-20';
+const SW_VERSION = 'family-portal-v26c-fast-2026-12-20';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 const PRECACHE = [
   './',
@@ -31,6 +31,7 @@ const PRECACHE = [
   './v22_pro.css',
   './v23_space.css',
   './v25_home.css',
+  './v26c_fix.css',
   './space-bg.jpg',
   './family_feed.json',
   './manifest.webmanifest',
@@ -86,15 +87,33 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 정적 파일(JS·CSS·이미지): 캐시 즉시 응답 후 백그라운드 최신화 (Stale-While-Revalidate)
+  // — 매 실행마다 1.8MB를 no-store로 다시 받아 느리던 문제 해결
+  const isFeed = url.pathname.endsWith('/family_feed.json');
+  if (isFeed) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(SW_VERSION).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(req, { cache: 'no-store' })
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(SW_VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
+    caches.open(SW_VERSION).then((cache) =>
+      cache.match(req).then((cached) => {
+        const net = fetch(req).then((res) => {
+          if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+          return res;
+        }).catch(() => cached);
+        return cached || net;
       })
-      .catch(() => caches.match(req))
+    )
   );
 });
