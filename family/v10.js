@@ -37,10 +37,7 @@
     } catch (e) { return '우리 가족'; }
   }
   function keepCssLast() {
-    var link = q('link[href*="v10.css"]');
-    if (link && link.parentNode === DOC_.head && DOC_.head.lastElementChild !== link) {
-      DOC_.head.appendChild(link);
-    }
+    /* V26j: v23_space.css · v26c_fix.css가 맨 뒤에 와야 하므로 v10.css를 뒤로 옮기지 않음 (깜빡임·색상 충돌 주범 제거) */
   }
 
   /* ---------------------------------------------------------------- 1. 탭 정의 */
@@ -633,16 +630,18 @@
       var me = $('btnMe');
       if (me) me.setAttribute('aria-label', '설정');
       mark('home', 'today');
-      setInterval(keepCssLast, 1500);
     }
     arrange();
     return true;
   }
 
   var tries = 0;
-  setInterval(function () {
+  var setupTimer = setInterval(function () {
     tries++;
-    try { setup(); } catch (e) { if (window.console && tries < 6) console.warn('v12 nav', e); }
+    try {
+      if (setup() && tries >= 2) clearInterval(setupTimer);
+    } catch (e) { if (window.console && tries < 6) console.warn('v12 nav', e); }
+    if (tries > 20) clearInterval(setupTimer);
   }, 700);
   keepCssLast();
   if (DOC_.readyState === 'loading') DOC_.addEventListener('DOMContentLoaded', keepCssLast);
