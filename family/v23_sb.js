@@ -1118,7 +1118,7 @@
     if (!ON) return;
     if (DOC_.hidden) return;
     try { render(); } catch (e) {}
-  }, 5000);
+  }, 20000);
 
   global.FAMSB = {
     mount: mount,

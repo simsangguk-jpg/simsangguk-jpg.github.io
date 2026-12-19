@@ -671,25 +671,26 @@
     return true;
   }
 
-  /* 피드(가족 퀴즈·띠) 는 로그인 뒤 한 번만 */
-  setInterval(function () {
+  /* 피드(가족 퀴즈·띠) 는 로그인 뒤 한 번만 — 로드 후 타이머 종료 */
+  var _v25FeedT = setInterval(function () {
     if (!ON) return;
-    if (feedCache) return;
+    if (feedCache) { clearInterval(_v25FeedT); return; }
     loadFeed(function () { try { paint(); paintMind(); } catch (e) { } });
-  }, 1500);
+  }, 2000);
 
-  setInterval(function () {
+  var _v25SetupT = setInterval(function () {
     try {
+      if (ON) { clearInterval(_v25SetupT); return; }
       if (!global.FAM || !global.FAM.doc || !global.FAM.doc() || !global.FAM.me || !global.FAM.me()) return;
       setup();
     } catch (e) { }
   }, 1200);
 
-  /* 5초마다 요약 숫자·자리만 맞춘다(내용이 같으면 아무 일도 안 함) */
+  /* 20초마다 요약 숫자·자리만 맞춘다(렌더·동기화 시에도 즉시 갱신됨) */
   setInterval(function () {
     if (!ON || DOC_.hidden) return;
     try { arrange(); } catch (e) { }
-  }, 5000);
+  }, 20000);
 
   /* 자정이 지나면 '오늘' 표기가 새 날짜로 */
   setInterval(function () {
