@@ -1447,6 +1447,153 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .rvm-wc.prog b{color:#FFD76A}
 .rvm-wc.pct b{color:#FFE98A}
 .rvm-ws{margin-top:5px;font-size:9.5px;color:#7E848E;font-weight:600}
+
+/* ============================================================================
+ * v1.4.16 — 듀오링고 컨셉 3D 타일 · 참모장 요약 카드(접기/펼치기) · 조직도 서열 카드
+ *   지휘관 지시 #2653(상황판·조직도 듀오링고 컨셉) · #2657(참모장 보고 요약+세부 펼치기, 참모총장 맨 위)
+ *   기존 클래스·레이아웃 위에 덧입힌다(삭제 없음). 다크 톤 유지 + border-bottom 입체 보더.
+ * ==========================================================================*/
+/* ---------- ① 상황판 상단 숫자 타일 (#numBanner) ---------- */
+.numban{background:linear-gradient(180deg,#161B24,#12151C);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:12px 11px 11px}
+.numban .nb-row{gap:8px}
+.numban .nb-cell{border-radius:16px;padding:10px 4px 9px;border:1px solid rgba(255,255,255,.10);border-bottom-width:5px;border-bottom-style:solid;background:#1A2130}
+.numban .nb-cell.done{background:linear-gradient(180deg,rgba(88,204,2,.24),rgba(88,204,2,.10));border-color:rgba(88,204,2,.45);border-bottom-color:#3F9700}
+.numban .nb-cell.prog{background:linear-gradient(180deg,rgba(255,200,0,.22),rgba(255,200,0,.08));border-color:rgba(255,200,0,.42);border-bottom-color:#D9A000}
+.numban .nb-cell.todo{background:linear-gradient(180deg,rgba(255,75,75,.20),rgba(255,75,75,.07));border-color:rgba(255,75,75,.40);border-bottom-color:#C93434}
+.numban .nb-cell:active{transform:translateY(2px);border-bottom-width:3px}
+.numban .nb-n{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.numban .nb-cell.done .nb-n{color:#8CF062}
+.numban .nb-cell.prog .nb-n{color:#FFD84A}
+.numban .nb-cell.todo .nb-n{color:#FF8F8F}
+.numban .nb-k{font-size:11px;font-weight:900;margin-top:4px;color:#C6CCD8}
+.numban .nb-chip{border-radius:999px;border:1px solid rgba(255,255,255,.10);border-bottom:3px solid rgba(255,255,255,.14);padding:4px 9px;font-size:11px;background:#1A2130}
+.numban .nb-chip b{font-size:13px}
+@media (min-width:480px){.numban .nb-n{font-size:40px}}
+/* ---------- ② 📈 오늘 수익 · ⚡ 작업속도 타일 (#revMetrics) ---------- */
+.rvm{border-radius:20px;border:1px solid rgba(255,255,255,.10);border-bottom:4px solid #232B3A;background:linear-gradient(180deg,#171C26,#12151C);padding:11px 11px 11px}
+.rvm-t{font-size:14px;font-weight:900}
+.rvm-grid{gap:7px}
+.rvm-c{border-radius:14px;padding:8px 8px 7px;border:1px solid rgba(255,255,255,.10);border-bottom:4px solid rgba(255,255,255,.14);background:#1A2130}
+.rvm-c.a{border-bottom-color:#D9A000}
+.rvm-c.p{border-bottom-color:#3F9700}
+.rvm-c.d{border-bottom-color:#1287C4}
+.rvm-v{font-size:17px}
+.rvm-wg{gap:6px}
+.rvm-wc{border-radius:13px;padding:7px 3px 6px;border:1px solid rgba(255,255,255,.10);border-bottom:4px solid rgba(255,255,255,.14);background:#1A2130}
+.rvm-wc.done{border-bottom-color:#3F9700}
+.rvm-wc.prog{border-bottom-color:#D9A000}
+.rvm-wc.todo{border-bottom-color:#C93434}
+.rvm-wc.pct{border-bottom-color:#9C4FD0}
+.rvm-wc b{font-size:19px}
+/* v1.4.16 — 오늘 수익 + 어제 대비 · 직전 대비 (지휘관 지시 #2659) */
+.rvm-now{display:flex;align-items:stretch;gap:7px;margin:2px 0 8px}
+.rvm-now .now-main{flex:1.15;min-width:0;border-radius:15px;padding:8px 10px;
+  background:linear-gradient(180deg,rgba(88,204,2,.22),rgba(88,204,2,.08));border:1px solid rgba(88,204,2,.42);border-bottom:5px solid #3F9700}
+.rvm-now .now-k{font-size:10.5px;font-weight:900;color:#A6E77C;letter-spacing:.02em}
+.rvm-now .now-v{font-size:24px;font-weight:900;color:#C6FF9A;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.rvm-now .now-s{font-size:9.5px;font-weight:700;color:#8FA89A;margin-top:1px}
+.rvm-now .now-cmps{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.rvm-cmp{flex:1;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 9px;border-radius:12px;background:#1A2130;border:1px solid rgba(255,255,255,.08);border-bottom:3px solid rgba(255,255,255,.14)}
+.rvm-cmp .ck{font-size:10px;font-weight:800;color:#AEB6C4;white-space:nowrap}
+.rvm-cmp .cv{font-size:13px;font-weight:900;white-space:nowrap}
+.rvm-cmp.up{border-bottom-color:#3F9700}
+.rvm-cmp.down{border-bottom-color:#C93434}
+.rvm-cmp.up .cv{color:#8CF062}
+.rvm-cmp.down .cv{color:#FF8F8F}
+.rvm-cmp.zero .cv{color:#C6CCD8}
+/* ---------- ③ 📊 실적표 배너 · 📌 지시 3타일 · ＋ 지시 내리기 · 🎯 임무 분장 ---------- */
+.rvban{border-radius:18px;border:1px solid rgba(28,176,246,.42);border-bottom:5px solid #1287C4;background:linear-gradient(180deg,rgba(28,176,246,.20),rgba(28,176,246,.08));min-height:56px}
+.rvban:active{transform:translateY(2px);border-bottom-width:3px}
+.bstat .b{border-radius:18px;padding:12px 6px 10px;border:1px solid rgba(255,255,255,.10);border-bottom:5px solid rgba(255,255,255,.18);background:#1A2130}
+.bstat .b .v{font-size:30px;letter-spacing:-.02em}
+.bstat .b .k{font-size:11.5px;font-weight:900;margin-top:2px}
+.bstat .b.p{border-bottom-color:#D9A000;background:linear-gradient(180deg,rgba(255,200,0,.16),rgba(255,200,0,.05))}
+.bstat .b.i{border-bottom-color:#1287C4;background:linear-gradient(180deg,rgba(28,176,246,.18),rgba(28,176,246,.05))}
+.bstat .b.d{border-bottom-color:#3F9700;background:linear-gradient(180deg,rgba(88,204,2,.18),rgba(88,204,2,.05))}
+.bstat .b.p .v{color:#FFD84A}
+.bstat .b.i .v{color:#7FD8FF}
+.bstat .b.d .v{color:#8CF062}
+.bstat .b:active{transform:translateY(2px);border-bottom-width:3px}
+#bviewtabs .bvt{border-radius:14px;border:1px solid rgba(255,255,255,.10);border-bottom:4px solid #2A3444;background:#1A2130;min-height:44px;font-weight:900}
+#bviewtabs .bvt.on{background:rgba(255,200,0,.16);border-color:rgba(255,200,0,.5);border-bottom-color:#D9A000;color:#FFE066}
+#bviewtabs .bvt:active{transform:translateY(2px);border-bottom-width:2px}
+.b3d-acts{display:flex;flex-direction:column;gap:9px}
+.pad .b3d-cta.btn.primary,.b3d-cta{display:block;width:100%;min-height:54px;padding:13px 12px;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#7BE81F,#58CC02);color:#0B2400;font-size:15.5px;font-weight:900;letter-spacing:.4px;
+  box-shadow:0 5px 0 #3F9700;cursor:pointer;touch-action:manipulation;font-family:inherit;text-align:center}
+.pad .b3d-cta.btn.primary:active,.b3d-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #3F9700}
+.pad .b3d-cta.b3d-go2.btn.primary,.b3d-go2{background:linear-gradient(180deg,#42C6FF,#1CB0F6);color:#04202E;box-shadow:0 5px 0 #1287C4}
+.pad .b3d-cta.b3d-go2.btn.primary:active,.b3d-go2:active{transform:translateY(3px);box-shadow:0 2px 0 #1287C4}
+/* ---------- ④ 조직도 — 👑 참모총장 왕관 카드 · 3D 카드/연결선 · 🎯 임무 분장 ---------- */
+.orgstrip{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 16px 0}
+.orgstrip .os{font-size:10.5px;font-weight:900;padding:4px 8px;border-radius:999px;border-bottom:3px solid rgba(255,255,255,.15);background:#1A2130;color:#D6DAE2;white-space:nowrap}
+.orgstrip .os.c-crown{background:rgba(255,200,0,.20);border-color:#D9A000;color:#FFE066}
+.orgstrip .os.c-chief{background:rgba(206,130,255,.18);border-color:#9C4FD0;color:#E4BFFF}
+.orgstrip .os.c-corps{background:rgba(28,176,246,.16);border-color:#1287C4;color:#8FDDFF}
+.orgstrip .os.c-div{background:rgba(88,204,2,.16);border-color:#3F9700;color:#A6EE7A}
+.orgstrip .os.c-support{background:rgba(255,255,255,.06);border-color:#3A4658;color:#BFC6D2}
+.orgstrip i{font-style:normal;color:#5C6675;font-size:11px;font-weight:900}
+.orgacts{padding:10px 16px 0;margin:0}
+.orgacts .orgcta{display:block;width:100%;min-height:50px;padding:12px;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#42C6FF,#1CB0F6);color:#04202E;font-size:14.5px;font-weight:900;letter-spacing:.3px;
+  box-shadow:0 5px 0 #1287C4;cursor:pointer;touch-action:manipulation;font-family:inherit}
+.orgacts .orgcta:active{transform:translateY(3px);box-shadow:0 2px 0 #1287C4}
+.orghero{margin:12px 16px 0}
+#orgCrown .nrow,#orgChief .nrow{flex-wrap:wrap;gap:6px}
+#orgCrown .ncard,#orgChief .ncard{flex:1 1 100%;width:100%}
+#orgCrown .nord,#orgChief .nord{flex-direction:row;margin-left:auto}
+#orgCrown .nord button,#orgChief .nord button{width:44px;height:34px}
+.orgchief{margin:8px 16px 0}
+.orgsubhead{margin:14px 16px 0;font-size:11.5px;font-weight:900;color:#9BE1FF;letter-spacing:.02em}
+.tree.orgsub{margin:8px 16px 0}
+.ncard{border-radius:18px;border:1px solid rgba(255,255,255,.10);border-bottom:5px solid #2E3A4C;background:#1A2130;min-height:58px;padding:11px 12px}
+.ncard:active{transform:translateY(2px);border-bottom-width:3px}
+.ncard.rk-corps{border-bottom-color:#1287C4;background:linear-gradient(180deg,rgba(28,176,246,.14),#1A2130 70%)}
+.ncard.rk-div{border-bottom-color:#3F9700;background:linear-gradient(180deg,rgba(88,204,2,.12),#1A2130 70%)}
+.ncard.rk-support,.ncard.rk-etc{border-bottom-color:#41506A}
+.ncard.nchief{border-bottom-color:#9C4FD0;background:linear-gradient(180deg,rgba(206,130,255,.16),#1A2130 72%)}
+.ncard.ncrown{border-width:2px;border-color:rgba(255,200,0,.65);border-bottom:6px solid #D9A000;background:linear-gradient(160deg,rgba(255,200,0,.24),#1A2130 70%);border-radius:22px;padding:14px;min-height:74px}
+.ncard.ncrown:active{transform:translateY(2px);border-bottom-width:4px}
+.ncard.ncrown .nm{font-size:17px}
+.ncard.ncrown .nm em{font-size:13.5px}
+.ncard .ncr-ic{flex:0 0 auto;font-size:26px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.ncard .ncr-tag{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.03em;padding:2px 7px;border-radius:999px;background:#FFC800;color:#3A2A00;margin-right:6px;vertical-align:2px}
+.nord button{width:34px;height:30px;border-radius:11px;border:1px solid rgba(255,255,255,.10);border-bottom:3px solid #323D50;background:#1A2130;font-size:12px}
+.nord button:active{transform:translateY(2px);border-bottom-width:1px}
+.ninv,.ninv2{width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.10);border-bottom:4px solid #323D50;background:#1A2130;font-size:16px}
+.ninv{background:rgba(255,200,0,.16);border-color:rgba(255,200,0,.42);border-bottom-color:#D9A000;color:#FFE066}
+.ninv:active,.ninv2:active{transform:translateY(2px);border-bottom-width:2px}
+.tree .kid > .ln{border-left:2px solid #2E3A4C}
+.tree .kid > .br{border-top:2px solid #2E3A4C}
+/* ---------- ⑤ 참모장 종합 보고: 듀오링고 요약 카드 + [▼ 세부내용 전체 보기] ---------- */
+.bubble.crb-sum{background:linear-gradient(170deg,rgba(255,214,107,.10),var(--ai-bg) 42%);border:1px solid rgba(255,214,107,.38);padding:10px 11px}
+.chiefsum{display:block}
+.chiefsum .cs-title{font-size:12.5px;font-weight:900;color:#FFD86B;line-height:1.4;word-break:keep-all;margin-bottom:7px}
+.chiefsum .cs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.chiefsum .cs-tile{border-radius:15px;padding:8px 3px 6px;text-align:center;border:1px solid rgba(255,255,255,.10);border-bottom-width:5px;border-bottom-style:solid;background:#1A2130}
+.chiefsum .cs-tile b{display:block;font-size:28px;font-weight:900;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.chiefsum .cs-tile span{display:block;font-size:10.5px;font-weight:900;margin-top:2px;color:#C6CCD8}
+.chiefsum .cs-tile.done{background:linear-gradient(180deg,rgba(88,204,2,.24),rgba(88,204,2,.08));border-color:rgba(88,204,2,.45);border-bottom-color:#3F9700}
+.chiefsum .cs-tile.prog{background:linear-gradient(180deg,rgba(255,200,0,.22),rgba(255,200,0,.07));border-color:rgba(255,200,0,.42);border-bottom-color:#D9A000}
+.chiefsum .cs-tile.todo{background:linear-gradient(180deg,rgba(255,75,75,.20),rgba(255,75,75,.06));border-color:rgba(255,75,75,.40);border-bottom-color:#C93434}
+.chiefsum .cs-tile.done b{color:#8CF062}
+.chiefsum .cs-tile.prog b{color:#FFD84A}
+.chiefsum .cs-tile.todo b{color:#FF8F8F}
+.chiefsum .cs-chips{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:8px}
+.chiefsum .cs-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#1A2130;border:1px solid rgba(255,255,255,.10);border-bottom:3px solid rgba(255,255,255,.14);color:#D6DAE2;white-space:nowrap}
+.chiefsum .cs-chip b{color:#FFE066;font-weight:900;font-size:11.5px}
+.chiefsum .cs-chip small{color:#8A8F9B;font-size:9px;font-weight:700}
+.chiefsum .cs-focus{margin-top:8px;padding:7px 8px 6px;border-radius:13px;background:rgba(255,200,0,.08);border:1px solid rgba(255,200,0,.25)}
+.chiefsum .csf-h{font-size:10.5px;font-weight:900;color:#FFD86B;margin-bottom:3px;letter-spacing:.02em}
+.chiefsum .csf-row{font-size:11px;line-height:1.5;color:#EAE2C8;padding:1px 0;word-break:keep-all;overflow-wrap:anywhere}
+.chiefsum .cs-note{margin-top:6px;font-size:9.5px;color:#8A8F9B;font-weight:600}
+.chiefsum .cs-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:9px;padding:10px;border:0;border-radius:14px;
+  background:linear-gradient(180deg,#7BE81F,#58CC02);color:#0B2400;font-size:13.5px;font-weight:900;letter-spacing:.2px;box-shadow:0 4px 0 #3F9700;cursor:pointer;touch-action:manipulation;font-family:inherit}
+.chiefsum .cs-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3F9700}
+.chiefsum.open .cs-btn{background:linear-gradient(180deg,#3B4658,#2B3444);color:#E6E9EF;box-shadow:0 4px 0 #1A2130}
+.chiefsum .cs-btn-a{font-size:11px}
+.chiefsum .chief-detail{display:none}
+.chiefsum.open .chief-detail{display:block;margin-top:9px;padding-top:7px;border-top:1px dashed rgba(255,214,107,.3)}
 </style>
 </head>
 <body>
@@ -1939,6 +2086,7 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
      v1.3.7 — 카톡식 읽음 구분선: 이번 세션의 기준점(markAfter) · 스크롤 예약(markFresh)
        markReady = 이번 세션의 읽음 지점을 아직 잡기 전에는 읽음으로 옮기지 않는다 */
   sbOpen: false, reply: null, dirDelArm: null, mbOpen: false,
+  /* v1.4.16 — 참모장 종합 보고 요약 카드의 세부내용 펼침 상태(메시지 id별) */ chiefOpen: {},
   /* v1.4.1 — 상황판(지시) 폴더 접기/펴기 · 상황판 하위 보기(board|daily) · 일일 체크 삭제 확인 */
   boardView: 'board', dirFolders: { open: true, done: false }, dailyDelArm: null,
   /* v1.4.12 — 일일 체크 보기(기본 카테고리별 · 기존 부대원별) + 카테고리 펼침 상태 */
@@ -2976,6 +3124,8 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
   const cont = first === false;
   /* v1.4.12 — 참모장 종합 보고 · 공문서형 완료 보고는 컬러 강조 렌더러로 그린다 */
   const crb = (typeof useReportRenderer === 'function') && useReportRenderer(m, text);
+  /* v1.4.16 — [[세부내용]] 이 있는 참모장 종합 보고는 듀오링고 요약 카드 + 접기/펼치기로 그린다 */
+  const chiefSum = crb && (typeof chiefSummaryHtml === 'function') && (typeof isChiefSummaryText === 'function') && isChiefSummaryText(text);
   const rbtn = '<button class="rbtn" data-act="reply" data-mid="' + esc(String(m.id == null ? '' : m.id)) + '" title="답장">↩</button>';
   const roleTxt = String(role || '').trim() || String(name || '').trim();
   return '<div class="msg' + (cont ? ' cont' : '') + '"' + msgAttr(m) + ' data-grp="' + (cont ? '0' : '1') + '">' +
@@ -2985,7 +3135,7 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     (cont
       ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
-    '<div class="linerow"><div class="bubble' + (crb ? ' crb' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + (crb ? reportBodyHtml(text) : richText(text, false)) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
+    '<div class="linerow"><div class="bubble' + (crb ? ' crb' : '') + (chiefSum ? ' crb-sum' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + (chiefSum ? chiefSummaryHtml(text, m.id) : (crb ? reportBodyHtml(text) : richText(text, false))) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
     '</div></div>';
 }
@@ -3040,7 +3190,9 @@ function chatEntries() {
       sig: first => JSON.stringify(['r', rm.id, chatHashText(rm), rm.at, rm.editedAt || 0, rm.unreadCount || 0, rm.reactions || null,
         rm.replyTo ? [rm.replyTo.id, rm.replyTo.author, rm.replyTo.preview] : null, rm.file || null,
         rm.role || '', rm.author || '', rm.kind || '', rm.memberId || '', isMine(rm) ? 1 : 0,
-        st ? st.kind : '', first ? 1 : 0])
+        st ? st.kind : '', first ? 1 : 0,
+        /* v1.4.16 — 참모장 요약 카드의 세부 펼침 상태(chief-toggle) */
+        (ui.chiefOpen && ui.chiefOpen[String(rm.id)]) ? 1 : 0])
     });
   });
   items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
@@ -4307,24 +4459,48 @@ function dutyLines(s) {
   const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 5);
   return '<div class="duty">' + lines.map(l => '<span>' + esc(l) + '</span>').join('') + '</div>';
 }
-function orgNodeHtml(s, map, idx, total) {
+/* v1.4.16 — 직책 → 서열 칸 (지휘관 지시 #2657: 참모총장이 맨 위) */
+function orgRankKey(title) {
+  const raw = String(title || '').replace(/\s+/g, '');
+  if (raw.indexOf('참모총장') >= 0) return 'crown';
+  if (raw.indexOf('참모장') >= 0) return 'chief';
+  if (/^\d+군단장/.test(raw)) return 'corps';
+  if (/^\d+사단장/.test(raw)) return 'div';
+  if (raw.indexOf('지원') === 0) return 'support';
+  return 'etc';
+}
+function orgRankStripHtml() {
+  return '<div class="orgstrip" id="orgRankStrip">' +
+    '<span class="os c-crown">👑 참모총장</span><i>›</i>' +
+    '<span class="os c-chief">🎖 참모장</span><i>›</i>' +
+    '<span class="os c-corps">⚔️ 군단장</span><i>›</i>' +
+    '<span class="os c-div">🛡 사단장</span><i>›</i>' +
+    '<span class="os c-support">🤝 지원</span></div>';
+}
+function orgNodeHtml(s, map, idx, total, opts) {
+  opts = opts || {};
   const k = kindInfo(s.kind);
+  const rk = orgRankKey(s.title);
+  const crown = !!opts.crown || rk === 'crown';
+  const chief = !crown && (!!opts.chief || rk === 'chief');
   const badge = s.called
     ? '<span class="chip warn" style="padding:1px 6px;font-size:9px">🔔 호명</span>'
     : (s.relayId ? '' : '<span class="chip gray" style="padding:1px 6px;font-size:9px">미연결</span>');
   const upDis = idx <= 0 ? ' disabled' : '';
   const dnDis = idx >= total - 1 ? ' disabled' : '';
-  return '<div class="nrow">' +
-    '<button class="ncard" data-act="node-open" data-id="' + s.id + '">' +
+  const rkCls = crown ? 'crown' : (chief ? 'chief' : rk);
+  return '<div class="nrow' + (crown ? ' nrow-crown' : (chief ? ' nrow-chief' : '')) + '">' +
+    '<button class="ncard rk-' + rkCls + (crown ? ' ncrown' : '') + (chief ? ' nchief' : '') + '" data-act="node-open" data-id="' + s.id + '">' +
+    (crown ? '<span class="ncr-ic" aria-hidden="true">👑</span>' : '') +
     pbgHtml(s.title || s.name, s.kind, 'sm') +
     '<div style="flex:1;min-width:0">' +
-    '<div class="nm">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em></div>' +
+    '<div class="nm">' + (crown ? '<span class="ncr-tag">최상위 서열</span>' : '') + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em></div>' +
     '<div class="ti">' + esc(k.label) + (s.called ? ' · 호명 대기' : '') +
     (s.account ? ' · <b class="acc">' + esc(s.account) + '</b>' : '') +
     /* v1.9.1 — 이 부대원만의 🚀 연결이 따로 있으면 카드에서도 보인다(같은 AI라도 섞이지 않음) */
     (String(s.appUrl || '').trim() ? ' · <b class="acc">🚀 주소</b>' : (staffPkg(s) ? ' · <b class="acc">🚀 앱</b>' : '')) + '</div>' +
     /* v1.3.10 — 담당 임무 1개씩 + ✅·🔄·📅 한 줄 요약(자세한 건 프로필·상황판에서) */
-    taskBlockHtml(s, { maxDuty: 6, compact: true }) +
+    taskBlockHtml(s, { maxDuty: crown ? 4 : 6, compact: true }) +
     /* v1.4.2 — 진행중/완료 지시 수 + 마지막 상태 갱신(방금 전·N분 전) */
     statusTrackHtml(s) +
     /* v1.3.9 — 이 부대원에게 걸린 임무·계정 중복을 카드에서 바로 알린다 */
@@ -4362,6 +4538,18 @@ function orgHtml() {
   const staff = state.staff || [];
   const roots = kidsOf(map, '');
   const depthMax = staff.reduce((m, s) => Math.max(m, depthOf(s)), 0);
+  /* v1.4.16 — 서열: 참모총장(왕관) → 참모장 → 군단장 → 사단장 → 지원 (지휘관 지시 #2653·#2657) */
+  let crown = null, chief = null;
+  staff.forEach(s => {
+    const rk = orgRankKey(s.title);
+    if (rk === 'crown' && !crown) crown = s;
+    if (rk === 'chief' && !chief) chief = s;
+  });
+  if (chief === crown) chief = null;
+  const used = {}; if (crown) used[crown.id] = 1; if (chief) used[chief.id] = 1;
+  const restMap = Object.assign({}, map, { '': roots.filter(s => !used[s.id]) });
+  const crownKidsMap = crown ? Object.assign({}, map, { [crown.relayId]: kidsOf(map, crown.relayId).filter(s => !used[s.id]) }) : map;
+
   let out = '<div class="troot"><div class="rootcard">' +
     '<div class="row" style="gap:10px">' + simBadgeHtml() +
     '<div style="flex:1;min-width:0"><div style="font-size:14.5px;font-weight:900">' + esc(state.commander.name) + '</div>' +
@@ -4371,13 +4559,38 @@ function orgHtml() {
     '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><span class="chip gold">직속 ' + roots.length + '명</span>' +
     '<span class="chip gray">' + (depthMax + 1) + '단계</span>' + relayStatusChip() +
     (dupCount() ? '<span class="chip bad">⚠️ 임무·계정 중복 ' + dupCount() + '</span>' : '') + '</div></div></div>';
-  out += '<div class="tree" style="margin:14px 16px 0">';
+
   if (!staff.length) {
-    out += '<div class="empty"><b>아직 부대원이 없습니다</b><span>＋ AI 추가에서 AI 앱과 직책만 고르면<br>초대 문구가 복사됩니다.</span></div>';
+    out += orgRankStripHtml();
+    out += '<div class="pad orgacts"><button class="orgcta" data-act="delegate-new">🎯 임무 분장</button></div>';
+    out += '<div class="tree" style="margin:14px 16px 0"><div class="empty"><b>아직 부대원이 없습니다</b><span>＋ AI 추가에서 AI 앱과 직책만 고르면<br>초대 문구가 복사됩니다.</span></div></div>';
   } else {
-    out += kidsHtml(map, '', 1, ' top');
+    out += orgRankStripHtml();
+    /* v1.4.16 — 🎯 임무 분장(참모총장·지휘관이 예하 지휘관에게 바로 맡김 · 지시 #2660) */
+    out += '<div class="pad orgacts"><button class="orgcta" data-act="delegate-new" title="예하 지휘관에게 임무를 분장·부여합니다">🎯 임무 분장</button></div>';
+    if (crown || chief) {
+      if (crown) {
+        out += '<div class="orghero" id="orgCrown">' + orgNodeHtml(crown, map, roots.indexOf(crown), roots.length, { crown: true }) + '</div>';
+      }
+      if (chief) {
+        out += '<div class="orgsubhead">🎖 2순위 · 참모장</div><div class="orgchief" id="orgChief">' + orgNodeHtml(chief, map, roots.indexOf(chief), roots.length, { chief: true }) + '</div>';
+        const chk = kidsHtml(map, chief.relayId, 1);
+        if (chk) out += '<div class="tree orgsub" id="orgChiefKids">' + chk + '</div>';
+      }
+      if (crown) {
+        const ck = kidsHtml(crownKidsMap, crown.relayId, 1);
+        out += '<div class="orgsubhead">⚔️ 산하 계통 · 군단장 → 사단장</div>' +
+          (ck ? '<div class="tree orgsub" id="orgCorps">' + ck + '</div>'
+              : '<div class="tree orgsub"><div class="empty" style="padding:12px 4px"><b>산하에 배속된 부대원이 없습니다</b><span>✏️ 편집에서 직속 상관을 참모총장으로 지정하면 여기 붙습니다.</span></div></div>');
+      }
+      const rest = restMap[''] || [];
+      if (rest.length) {
+        out += '<div class="orgsubhead">🤝 지휘관 직속 · 지원</div><div class="tree orgsub" id="orgRest">' + kidsHtml(restMap, '', 1) + '</div>';
+      }
+    } else {
+      out += '<div class="tree" style="margin:14px 16px 0">' + kidsHtml(map, '', 1, ' top') + '</div>';
+    }
   }
-  out += '</div>';
   out += '<div class="pad" style="margin-top:18px"><button class="btn primary block" data-act="add-open">＋ AI 추가</button></div>';
   out += '<div class="pad" style="margin-top:12px"><div class="tiny muted" style="text-align:center;line-height:1.75">' +
     '카드나 <b>✏️</b>를 누르면 <b>직책·직속 상관·서열</b>을 그 자리에서 바꿉니다.<br>' +
@@ -4795,7 +5008,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.15 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.16 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -6515,6 +6728,8 @@ function teamRowHtml(s) {
     '</div>' +
     '<div class="acts">' +
     '<button class="btn sm primary" data-act="dir-new" data-id="' + esc(s.relayId || '') + '" title="이 부대원에게 지시">＋ 지시</button>' +
+    /* v1.4.16 — 이 부대원에게 바로 🎯 임무 분장(참모총장·지휘관) */
+    '<button class="btn sm" data-act="delegate-new" data-id="' + esc(s.relayId || '') + '" title="이 부대원에게 임무 분장">🎯 분장</button>' +
     '<button class="btn sm" data-act="call-open" data-id="' + esc(s.relayId || '') + '" title="바로 호출">📣 호출</button>' +
     '<button class="btn sm ghost" data-act="quota-open" data-id="' + esc(s.relayId || '') + '" title="상태·쿼터 수정">✏️</button></div></div>';
 }
@@ -6551,7 +6766,10 @@ function boardHtml() {
     '<div class="b i"><div class="v">' + i + '</div><div class="k">진행중</div></div>' +
     '<div class="b d"><div class="v">' + dn + '</div><div class="k">완료</div></div></div>';
   out += dupBoxHtml();
-  out += '<div class="pad" style="margin-top:14px"><button class="btn primary block" data-act="dir-new">＋ 지시 내리기</button></div>';
+  /* v1.4.16 — 듀오링고 3D CTA 두 개: ＋ 지시 내리기(지휘관 전용) · 🎯 임무 분장(참모총장·지휘관 → 예하) */
+  out += '<div class="pad b3d-acts" style="margin-top:14px">' +
+    '<button class="btn primary block b3d-cta" data-act="dir-new">＋ 지시 내리기</button>' +
+    '<button class="btn primary block b3d-cta b3d-go2" data-act="delegate-new" title="참모총장·지휘관이 예하 지휘관에게 임무를 맡깁니다">🎯 임무 분장</button></div>';
   out += '<div class="sec"><h3>📌 지휘관 지시</h3><span class="hint">실시 ' + (p + i) + '건 · 완료 ' + dn + '건</span></div>';
   /* v1.4.1 — 지시 목록을 📁 실시(대기·진행중) / 📁 완료 폴더로 나눠 접기·펴기 */
   out += '<div class="pad">' + (ds.length ? dirFoldersHtml(ds)
@@ -8297,8 +8515,166 @@ function reportBodyRaw(text) {
   return out + '</div>';
 }
 
+/* ============================================================================
+ * 심톡 v1.4.16 — 참모장 종합 보고: 듀오링고 요약 카드 + [▼ 세부내용 전체 보기]
+ *  서버 v1.14.6: 본문 상단(핵심 요약) + [[세부내용]] 구분선 + 전체 세부(데이터 손실 0%)
+ *  구분선이 없는 예전 보고는 기존 reportBodyHtml 그대로 그린다.
+ * ==========================================================================*/
+const CHIEF_DETAIL_MARK = '[[세부내용]]';
+function isChiefSummaryText(text) { return String(text || '').indexOf(CHIEF_DETAIL_MARK) >= 0; }
+function chiefSplitReport(text) {
+  const t = String(text == null ? '' : text);
+  const i = t.indexOf(CHIEF_DETAIL_MARK);
+  if (i < 0) return null;
+  return { head: t.slice(0, i), detail: t.slice(i + CHIEF_DETAIL_MARK.length).replace(/^\s*\n/, '') };
+}
+function chiefSummaryModel(headText) {
+  const lines = String(headText || '').split(/\r?\n/);
+  const m = { title: '', done: null, prog: null, todo: null, total: null, noise: null, cats: [], focus: [] };
+  let inFocus = false;
+  lines.forEach(raw => {
+    const line = String(raw || '').trim();
+    if (!line) return;
+    if (!m.title && /■/.test(line)) { m.title = line; return; }
+    const nm = line.match(/완료\s*(\d+)\s*건\s*·\s*진행중\s*(\d+)\s*건\s*·\s*미발행\s*(\d+)\s*건/);
+    if (nm) {
+      m.done = Number(nm[1]); m.prog = Number(nm[2]); m.todo = Number(nm[3]);
+      const tm = line.match(/전체\s*(\d+)\s*건/); if (tm) m.total = Number(tm[1]);
+      const nz = line.match(/변경\s*알림\s*(\d+)\s*건/); if (nz) m.noise = Number(nz[1]);
+      return;
+    }
+    if (/^\|/.test(line)) {
+      const parts = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+      if (parts.length >= 4 && /^\d+$/.test(parts[1]) && /^\d+$/.test(parts[2]) && /^\d+$/.test(parts[3])) {
+        const label = parts[0];
+        const d = Number(parts[1]), p = Number(parts[2]), t2 = Number(parts[3]);
+        if (/합계/.test(label)) { if (m.total == null) m.total = d + p + t2; return; }
+        const key = /티스토리/.test(label) ? 'tistory' : (/네이버/.test(label) ? 'naver' : (/유튜브/.test(label) ? 'youtube' : (/인스타/.test(label) ? 'insta' : (/기타/.test(label) ? 'etc' : ''))));
+        if (key && !m.cats.some(c => c.key === key)) {
+          const em = (label.match(/^\S+/u) || [''])[0];
+          const name = label.replace(/^\S+\s*/, '') || label;
+          m.cats.push({ key: key, emoji: /티스토리|네이버|유튜브|인스타|기타|합계/.test(em) ? '' : em, label: name, done: d, prog: p, todo: t2, total: d + p + t2 });
+        }
+        return;
+      }
+      return;
+    }
+    if (/^★\s*꼭\s*확인/.test(line)) { inFocus = true; return; }
+    if (/^[–\-]/.test(line)) {
+      if (inFocus && m.focus.length < 4) m.focus.push(line.replace(/^[–\-]\s*/, '').trim());
+      return;
+    }
+    if (inFocus) m.focus.push(line);
+  });
+  return m;
+}
+function chiefSummaryHtml(text, mid) {
+  const sp = chiefSplitReport(text);
+  if (!sp) return reportBodyHtml(text);
+  const sm = chiefSummaryModel(sp.head);
+  if (sm.done == null) return reportBodyHtml(text);   /* 숫자 요약을 못 읽으면 기존 공문서 렌더 그대로 */
+  const midS = String(mid == null ? '' : mid);
+  const open = !!(ui.chiefOpen && ui.chiefOpen[midS]);
+  const all = (sm.done || 0) + (sm.prog || 0) + (sm.todo || 0);
+  const pct = all ? Math.round((sm.done || 0) / all * 100) : 0;
+  let out = '<div class="chiefsum' + (open ? ' open' : '') + '" data-mid="' + esc(midS) + '">';
+  out += '<div class="cs-title">' + reportInline(sm.title || '[참모장] 종합 보고') + '</div>';
+  out += '<div class="cs-tiles">' +
+    '<div class="cs-tile done" data-k="done"><b>' + sm.done + '</b><span>✅ 완료</span></div>' +
+    '<div class="cs-tile prog" data-k="prog"><b>' + sm.prog + '</b><span>🔄 진행중</span></div>' +
+    '<div class="cs-tile todo" data-k="todo"><b>' + sm.todo + '</b><span>⬜ 미발행</span></div>' +
+    '</div>';
+  if (sm.cats.length) {
+    out += '<div class="cs-chips">' + sm.cats.map(c =>
+      '<span class="cs-chip c-' + esc(c.key) + '" title="' + esc(c.label + ' · 완료 ' + c.done + ' · 진행중 ' + c.prog + ' · 미발행 ' + c.todo) + '">' +
+      esc((c.emoji ? c.emoji + ' ' : '') + c.label) + ' <b>' + c.done + '</b><small>/' + c.total + '</small></span>').join('') + '</div>';
+  }
+  if (sm.focus.length) {
+    out += '<div class="cs-focus"><div class="csf-h">★ 꼭 확인</div>' +
+      sm.focus.map(x => '<div class="csf-row">' + reportInline(x) + '</div>').join('') + '</div>';
+  }
+  out += '<div class="cs-note">전체 ' + (sm.total != null ? sm.total : all) + '건 · 완료율 ' + pct + '%' +
+    (sm.noise ? ' · 변경 알림 ' + sm.noise + '건 참고' : '') + '</div>';
+  out += '<button class="cs-btn" data-act="chief-toggle" data-mid="' + esc(midS) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+    '<span class="cs-btn-a">' + (open ? '▲' : '▼') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체 보기') + '</span></button>';
+  out += '<div class="chief-detail">' + reportBodyHtml(sp.detail) + '</div>';
+  out += '</div>';
+  return out;
+}
+/* ============================================================================
+ * 심톡 v1.4.16 — 🎯 임무 분장 (참모총장·지휘관 → 예하 지휘관)
+ *  지휘관 지시 #2660 — 서버 v1.14.6: POST /room/:rid/delegate {title, detail, to}
+ * ==========================================================================*/
+function delegateTargetsOrdered() {
+  const ms = (state.staff || []).slice();
+  try { ms.sort(roleRankCmp); } catch (e) { }
+  return ms;
+}
+function openDelegateSheet(preRelayId) {
+  if (!relayReady()) { toast('서버에 연결되면 임무를 분장할 수 있습니다'); return; }
+  const staff = delegateTargetsOrdered();
+  if (!staff.length) { toast('부대원이 없습니다 — 조직도에서 AI를 먼저 추가해 주세요'); return; }
+  let sel = (preRelayId && staff.some(s => s.relayId === preRelayId)) ? preRelayId : '';
+  const rows = staff.map(s => {
+    const duty = splitTasks(s && s.duty);
+    return '<button type="button" class="drow' + (sel === s.relayId ? ' on' : '') + '" data-pick="' + esc(s.relayId || '') + '">' +
+      pbgHtml(s.title || s.name, s.kind, 'sm') +
+      '<div class="dbox"><div class="d1">' + esc(s.title || '직책 없음') + '<em>' + esc(s.name || '') + '</em></div>' +
+      '<div class="d3">' + (duty.length ? '📋 ' + esc(duty[0]) + (duty.length > 1 ? ' 외 ' + (duty.length - 1) : '') : '임무 미지정') + '</div>' +
+      (s.currentTask ? '<div class="d2">🔄 ' + esc(String(s.currentTask).slice(0, 40)) + '</div>' : '') +
+      '</div><div class="dchk">' + (sel === s.relayId ? '✓' : '') + '</div></button>';
+  }).join('');
+  const body = '<div class="tiny muted" style="padding:2px 0 8px;line-height:1.6">🎯 지휘관·참모총장이 예하 지휘관(1~4군단장·1~5사단장·지원1~3)에게 맡길 일을 정합니다. 받은 부대원의 실시 예정 임무에 바로 붙습니다.</div>' +
+    '<div class="field"><label>맡길 일 (제목)</label><input id="dgTitle" placeholder="예: 티스토리 함께하는 공간 19호 원고 작성"></div>' +
+    '<div class="field"><label>세부 내용 (선택)</label><textarea id="dgDetail" rows="3" placeholder="범위 · 기한 · 결과물"></textarea></div>' +
+    '<div class="field"><label>받을 부대원 — 누구에게 맡기는지</label>' +
+    '<div class="dpick" id="dgPick">' + rows + '</div>' +
+    '<div class="fl">서열순(참모총장 → 참모장 → 군단장 → 사단장 → 지원)으로 보입니다.</div></div>';
+  Sheet.open({
+    title: '🎯 임무 분장',
+    body: body,
+    footer: '<button class="btn ghost" style="flex:1" data-sc>취소</button><button class="btn primary" style="flex:1.4" id="dgGo">🎯 분장 보내기</button>',
+    onMount(root) {
+      const box = $('#dgPick', root);
+      if (box) box.addEventListener('click', e => {
+        const b = e.target.closest('.drow');
+        if (!b || !box.contains(b)) return;
+        sel = b.getAttribute('data-pick') || '';
+        box.querySelectorAll('.drow').forEach(x => {
+          const on = x === b;
+          x.classList.toggle('on', on);
+          const c = x.querySelector('.dchk'); if (c) c.textContent = on ? '✓' : '';
+        });
+      });
+      const go = $('#dgGo', root);
+      go.onclick = async () => {
+        const title = ($('#dgTitle', root).value || '').trim();
+        const detail = ($('#dgDetail', root).value || '').trim();
+        if (!sel) { toast('받을 부대원을 골라 주세요'); return; }
+        if (!title) { toast('맡길 일을 적어 주세요'); return; }
+        go.disabled = true; go.textContent = '분장 보내는 중…';
+        try {
+          const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/delegate',
+            { title: title, detail: detail, to: sel }, masterHeaders());
+          if (!d || !d.ok) throw new Error((d && (d.hint || d.error)) || '분장 실패');
+          try { if (typeof v14State === 'function' && Array.isArray(d.delegations)) v14State().delegations = d.delegations; } catch (e) { }
+          Sheet.close();
+          toast('🎯 임무 분장 — ' + title);
+          render(); save();
+          try { relayKick('분장'); } catch (e) { }
+        } catch (e) {
+          go.disabled = false; go.textContent = '🎯 분장 보내기';
+          toast('분장 실패: ' + (e.message || ''));
+        }
+      };
+    }
+  });
+}
+
 /* ---------- 클릭 처리 (v1.4.1) ---------- */
-const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'daily-dec', 'daily-task-new', 'daily-manage', 'daily-sync', 'daily-refresh', 'daily-task-edit', 'daily-task-del', 'daily-view', 'daily-cat'];
+const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'daily-dec', 'daily-task-new', 'daily-manage', 'daily-sync', 'daily-refresh', 'daily-task-edit', 'daily-task-del', 'daily-view', 'daily-cat',
+  /* v1.4.16 — 참모장 요약 카드 세부 펼치기 · 🎯 임무 분장 */
+  'chief-toggle', 'delegate-new'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -8307,6 +8683,24 @@ function v141OnAct(e) {
   const id = el.getAttribute('data-id') || '';
   ui.lastAct = Date.now();
   switch (act) {
+    case 'chief-toggle': {
+      /* v1.4.16 — 참모장 종합 보고: [▼ 세부내용 전체 보기] ↔ [▲ 세부내용 접기] (그 말풍선만 부드럽게 전환) */
+      const box = el.closest('.chiefsum');
+      const mid = el.getAttribute('data-mid') || (box && box.getAttribute('data-mid')) || '';
+      if (!ui.chiefOpen || typeof ui.chiefOpen !== 'object') ui.chiefOpen = {};
+      const open = !ui.chiefOpen[mid];
+      ui.chiefOpen[mid] = open;
+      if (box) box.classList.toggle('open', open);
+      el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const a1 = el.querySelector('.cs-btn-a'); if (a1) a1.textContent = open ? '▲' : '▼';
+      const t1 = el.querySelector('.cs-btn-t'); if (t1) t1.textContent = open ? '세부내용 접기' : '세부내용 전체 보기';
+      break;
+    }
+    case 'delegate-new': {
+      /* v1.4.16 — 🎯 임무 분장 시트(상황판·조직도 버튼 · data-id 가 있으면 그 부대원 미리 선택) */
+      openDelegateSheet(el.getAttribute('data-id') || '');
+      break;
+    }
     case 'board-view': {
       const v = el.getAttribute('data-view') || 'board';
       ui.boardView = (v === 'daily') ? 'daily' : (v === 'revenue' ? 'revenue' : 'board');
@@ -8441,7 +8835,9 @@ else v141Init();
 function roleRankOf(role) {
   const raw = String(role || '').replace(/\s+/g, '');
   if (!raw) return [5, 0];
-  if (raw.indexOf('참모장') >= 0) return [0, 0];
+  /* v1.4.16 — 지휘관 지시 #2657: 참모총장이 서열 맨 위(참모장보다 위) */
+  if (raw.indexOf('참모총장') >= 0) return [0, 0];
+  if (raw.indexOf('참모장') >= 0) return [0, 1];
   let m = raw.match(/^(\d+)군단장/);
   if (m) return [1, parseInt(m[1], 10) || 99];
   m = raw.match(/^(\d+)사단장/);
@@ -8584,7 +8980,7 @@ function revenueHtml() {
     '<span>완료 실적 <b>' + Number(sm.items || 0) + '</b>건</span>' +
     '<span>임무 완료 <b>' + Number(sm.done || 0) + '</b>/' + Number(sm.tasks || 0) + '</span>' +
     '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span></div>' +
-    '<div class="rvtiny">직책 서열순 — 참모장 → 군단장 → 사단장 → 지원. 각 줄: 담당 채널 · 오늘 완료한 수익 작업(제목 · 시각).</div></div>';
+    '<div class="rvtiny">직책 서열순 — 참모총장 → 참모장 → 군단장 → 사단장 → 지원. 각 줄: 담당 채널 · 오늘 완료한 수익 작업(제목 · 시각).</div></div>';
   if (!ms.length) {
     out += '<div class="empty" style="padding:22px 16px"><b>실적표를 불러오지 못했습니다</b><span>↻ 실적표 새로고침을 누르거나 서버 연결을 확인해 주세요.</span></div>';
     return out;
@@ -8689,6 +9085,7 @@ function revMetricsData() {
 function revenueMetricsApply(m) {
   if (!m || typeof m !== 'object' || !state) return false;
   const sig = JSON.stringify([m.updatedAt || 0, m.revenue || null, m.delta || null,
+    m.todayRev || null, m.yesterdayDelta || null,   /* v1.4.16 — 오늘 수익·어제 대비 */
     m.work ? [m.work.done, m.work.inProgress, m.work.todo, m.work.total] : null]);
   if (m.rmev) { try { relay().rmev = m.rmev; } catch (e) { } }
   const cur = state.revMetrics;
@@ -8756,8 +9153,26 @@ function revenueMetricsHtml() {
     cards = '<div class="rvm-d" id="rvmDelta">아직 수익 최신화 전 — 아침·저녁 자동 최신화를 기다리는 중입니다</div>';
   }
   const measured = (m && m.measuredAt) ? String(m.measuredAt) : '';
+  /* v1.4.16 — 지휘관 지시 #2659: 오늘 수익 · 어제 대비 · 직전 대비 증감을 맨 위에 선명하게 */
+  const tr = (m && m.todayRev) ? m.todayRev : null;
+  const yd = (m && m.yesterdayDelta) ? m.yesterdayDelta : null;
+  const tUsd = (tr && tr.adsenseUsd != null) ? Number(tr.adsenseUsd) : (a.todayUsd != null ? Number(a.todayUsd) : null);
+  const yUsd = (yd && yd.adsenseUsd != null) ? Number(yd.adsenseUsd) : null;
+  const pUsd = (d && d.adsense && d.adsense.todayUsd != null) ? Number(d.adsense.todayUsd) : null;
+  const clsD = v => (v == null) ? 'zero' : (v > 0 ? 'up' : (v < 0 ? 'down' : 'zero'));
+  let todayStrip = '';
+  if (rv) {
+    todayStrip = '<div class="rvm-now" id="rvmToday">' +
+      '<div class="now-main"><div class="now-k">💵 오늘 수익</div><div class="now-v" id="rvmTodayUsd">' + esc(tUsd != null ? fmtUsdN(tUsd) : '—') + '</div>' +
+      '<div class="now-s" id="rvmTodayDate">' + esc(tr && tr.date ? (String(tr.date).slice(5) + ' 기준') : '측정 기준일') + '</div></div>' +
+      '<div class="now-cmps">' +
+      '<div class="rvm-cmp ' + clsD(yUsd) + '" id="rvmVsYday"><span class="ck">어제 대비</span><span class="cv">' + esc(yUsd != null ? fmtDeltaN(yUsd, '$') : '—') + '</span></div>' +
+      '<div class="rvm-cmp ' + clsD(pUsd) + '" id="rvmVsPrev"><span class="ck">직전 대비</span><span class="cv">' + esc(pUsd != null ? fmtDeltaN(pUsd, '$') : '—') + '</span></div>' +
+      '</div></div>';
+  }
   return '<div class="rvm" id="revMetrics">' +
     '<div class="rvm-h"><span class="rvm-t">📈 오늘 수익</span><span class="rvm-u" id="rvmUpdated">' + esc(upLabel || '최신화 전') + '</span></div>' +
+    todayStrip +
     cards +
     (measured ? '<div class="rvm-m" id="rvmMeasured">측정 기준 ' + esc(measured) + '</div>' : '') +
     '<div class="rvm-w" id="rvmWork"><div class="rvm-wt">⚡ 오늘 작업속도</div>' +
