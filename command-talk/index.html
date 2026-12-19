@@ -1645,6 +1645,71 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .rvm-h .rvm-hr{gap:5px}
 .rvm-h .img3d{min-height:30px;padding:0 7px;font-size:10.5px;border-bottom-width:3px;border-radius:10px}
 .rvm-h .sh3d{padding:0 7px}
+/* ============================================================================
+ * v1.4.19 — 📄 공문서형 표·도메인 라벨 링크 · **굵게** 금색 강조 (지휘관 지시 #2754)
+ *   기존 클래스·레이아웃은 그대로 두고 위에 덧입힌다(삭제 없음).
+ * ==========================================================================*/
+.bubble .msg-link.mdt-url{display:inline-block;max-width:100%;padding:1px 7px;border:1px solid rgba(125,211,252,.45);border-radius:8px;
+  font-weight:800;text-decoration:none;white-space:nowrap;background:rgba(125,211,252,.10);line-height:1.5}
+.bubble .msg-link.mdt-url:active{opacity:.6}
+.msg.me .bubble .msg-link.mdt-url{color:#0B4EA2;border-color:rgba(11,78,162,.45);background:rgba(11,78,162,.08)}
+.cr .msg-link.mdt-url{display:inline-block;padding:1px 7px;border:1px solid rgba(125,211,252,.45);border-radius:8px;
+  font-weight:800;text-decoration:none;white-space:nowrap;background:rgba(125,211,252,.10);color:#9BDCFF;line-height:1.5}
+.cr .mdb,.chiefsum .mdb{color:#FFD666;font-weight:900}
+.bubble .mdb{color:#FFD666;font-weight:900}
+.msg.me .bubble .mdb{color:#7A4A00}
+/* 채팅 표 — 첫 열(모델명·상품명)도 단어 중간에서 끊기지 않게 하고, 넓은 표는 가로 스크롤(.mdt-wrap)로 본다 */
+table.mdt{width:max-content;min-width:100%}
+table.mdt th:first-child,table.mdt td:first-child{white-space:nowrap}
+/* ============================================================================
+ * v1.4.19 — 참모장 종합 보고 카드 기본 접힘 (지휘관 지시 #2775 · #2788)
+ *   접으면 제목 1줄 · 3D 타일 3개(완료/진행중/미발행 — 누르면 항목 목록) · 채널 미니칩 · [▼ 세부내용 전체 보기].
+ *   펼치면 ★꼭 확인·전체 건수·세부내용. 카드 안 별도 저장·공유 버튼 없음(롱프레스 메뉴로 공유).
+ * ==========================================================================*/
+.chiefsum:not(.open) .cs-title{font-size:11.5px;line-height:1.35;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chiefsum:not(.open) .cs-tiles{gap:5px}
+.chiefsum:not(.open) .cs-tile{padding:5px 3px 4px;border-radius:12px;border-bottom-width:4px}
+.chiefsum:not(.open) .cs-tile b{font-size:21px}
+.chiefsum:not(.open) .cs-tile span{font-size:9.5px;margin-top:1px}
+.chiefsum:not(.open) .cs-chips{flex-wrap:nowrap;overflow-x:auto;gap:3px 4px;margin-top:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chiefsum:not(.open) .cs-chips::-webkit-scrollbar{display:none}
+.chiefsum:not(.open) .cs-chip{font-size:9.5px;padding:2px 6px;border-bottom-width:2px;flex:0 0 auto}
+.chiefsum:not(.open) .cs-chip b{font-size:10.5px}
+.chiefsum:not(.open) .cs-chip small{font-size:8.5px}
+.chiefsum:not(.open) .cs-focus,.chiefsum:not(.open) .cs-note{display:none}
+.chiefsum:not(.open) .cs-acts{margin-top:5px;display:block}
+.chiefsum:not(.open) .cs-acts .cs-btn{min-height:34px;margin-top:0;border-radius:11px;font-size:11.5px;box-shadow:0 3px 0 #3F9700}
+/* 타일은 버튼 — 누를 수 있게 보이게 3D 눌림 효과 */
+.chiefsum .cs-tile{display:block;width:100%;font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.chiefsum .cs-tile:active{transform:translateY(2px);border-bottom-width:3px}
+.numban .nb-cell{display:block;width:100%;font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+/* ✅🔄⬜ 상태 항목 바텀시트 — 듀오링고 3D 카드 (지시 #2788) */
+.sheet.stsheet{padding-bottom:calc(18px + var(--safe-b))}
+.sheet.stsheet .sbd{padding-bottom:22px}
+.stsheet .sts-head{display:flex;align-items:center;gap:10px;margin:0 0 11px}
+.stsheet .sts-head .sts-emoji{font-size:34px;line-height:1}
+.stsheet .sts-head .sts-ht b{display:block;font-size:19px;font-weight:900;line-height:1.2}
+.stsheet .sts-head .sts-ht small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#8A8F9B}
+.stsheet .sts-head.done .sts-ht b{color:#8CF062}
+.stsheet .sts-head.prog .sts-ht b{color:#FFD84A}
+.stsheet .sts-head.todo .sts-ht b{color:#FF9A9A}
+.stsheet .sts-list{display:flex;flex-direction:column;gap:9px}
+.stsheet .stcard{border-radius:16px;padding:12px 13px 11px;background:#1A2130;border:1.5px solid rgba(255,255,255,.12);border-bottom-width:5px}
+.stsheet .stcard.done{border-color:rgba(88,204,2,.55);border-bottom-color:#3F9700;background:linear-gradient(180deg,rgba(88,204,2,.16),rgba(88,204,2,.05))}
+.stsheet .stcard.prog{border-color:rgba(255,200,0,.55);border-bottom-color:#D9A000;background:linear-gradient(180deg,rgba(255,200,0,.16),rgba(255,200,0,.05))}
+.stsheet .stcard.todo{border-color:rgba(255,75,75,.55);border-bottom-color:#A52A2A;background:linear-gradient(180deg,rgba(255,75,75,.16),rgba(255,75,75,.05))}
+.stsheet .stc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.stsheet .stc-ch{font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#D6DAE2;white-space:nowrap}
+.stsheet .stc-ch.tistory{background:rgba(255,140,60,.2);color:#FFB37A}
+.stsheet .stc-ch.naver{background:rgba(88,204,2,.2);color:#8CF062}
+.stsheet .stc-ch.youtube{background:rgba(255,75,75,.2);color:#FF9A9A}
+.stsheet .stc-ch.instagram{background:rgba(214,120,255,.2);color:#E0B3FF}
+.stsheet .stc-ch.etc{background:rgba(160,170,185,.2);color:#C9D2DE}
+.stsheet .stc-prog{font-size:13.5px;font-weight:900;color:#FFE98A;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stsheet .stc-title{font-size:15px;font-weight:900;line-height:1.38;color:#F1F5FA;word-break:keep-all;overflow-wrap:anywhere}
+.stsheet .stc-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:11.5px;font-weight:700;color:#AAB6C6}
+.stsheet .stc-note{margin-top:5px;font-size:11.5px;font-weight:700;color:#FFD84A;line-height:1.4}
+.stsheet .sts-empty{text-align:center;padding:30px 8px;font-size:14px;font-weight:800;color:#9FB3C8}
 </style>
 </head>
 <body>
@@ -2983,7 +3048,83 @@ function linkifyEsc(raw) {
   out += esc(raw.slice(last));
   return out;
 }
+/* ================= v1.4.19 · **굵게** · 표 셀 도메인 라벨 링크 =================
+   지휘관 지시(#2754): "별표가 그대로 찍힌다 · 표 안의 긴 URL 이 흉하게 줄바꿈…
+   사이트는 내가 바로 들어갈 수 있게" → 채팅 표에서도 **텍스트** 는 금색 굵게,
+   URL 셀은 '네이버쇼핑 ↗' 같은 라벨 링크(누르면 바로 그 주소로). href 는 원문 그대로. */
+const URL_SITE_LABELS = [
+  ['search.shopping.naver.com', '네이버쇼핑'], ['shopping.naver.com', '네이버쇼핑'],
+  ['store.ohou.se', '오늘의집'], ['ohou.se', '오늘의집'],
+  ['dealnotes.kr', '딜노트'], ['enuri.com', '에누리'], ['nosearch.com', '노써치'], ['danawa.com', '다나와'],
+  ['coupang.com', '쿠팡'], ['samsung.com', '삼성전자'], ['lge.com', 'LG전자'], ['lg.com', 'LG전자'],
+  ['gmarket.co.kr', 'G마켓'], ['11st.co.kr', '11번가'], ['auction.co.kr', '옥션'], ['29cm.co.kr', '29CM'],
+  ['blog.naver.com', '네이버블로그'], ['tistory.com', '티스토리'], ['youtube.com', '유튜브'], ['youtu.be', '유튜브'],
+  ['instagram.com', '인스타그램'], ['github.com', 'GitHub'], ['github.io', 'GitHub Pages'],
+  ['docs.google.com', '구글 문서'], ['drive.google.com', '구글 드라이브'], ['notion.so', '노션'],
+  ['simsangguk.workers.dev', '심톡 서버']
+];
+function urlSiteLabel(u) {
+  try {
+    const host = new URL(String(u)).hostname.replace(/^www\./i, '').toLowerCase();
+    for (let i = 0; i < URL_SITE_LABELS.length; i++) {
+      const h = URL_SITE_LABELS[i][0];
+      if (host === h || host.endsWith('.' + h)) return URL_SITE_LABELS[i][1];
+    }
+    const p = host.split('.').filter(Boolean);
+    return p[0] || host || '링크';
+  } catch (e) { return '링크'; }
+}
+/* "**굵게**" 마크다운 → 조각 [{b: 1|0, t: '...'}] (기호 ** 는 남기지 않는다) */
+function mdBoldRuns(raw) {
+  const s = String(raw == null ? '' : raw);
+  if (s.indexOf('**') < 0) return [{ b: 0, t: s }];
+  const out = [];
+  let buf = '', b = 0, i = 0, seen = 0;
+  const total = (s.match(/\*\*/g) || []).length;
+  while (i < s.length) {
+    if (s.charAt(i) === '*' && s.charAt(i + 1) === '*') {
+      seen++;
+      if (total % 2 === 1 && seen === total) { i += 2; continue; }   /* 짝 없는 마지막 ** 는 기호만 지운다 */
+      out.push({ b: b, t: buf }); buf = ''; b = b ? 0 : 1; i += 2; continue;
+    }
+    buf += s.charAt(i); i++;
+  }
+  out.push({ b: b, t: buf });
+  return out.filter(function (x) { return x.t !== ''; });
+}
+function mdBoldInlineHtml(raw, inlineFn) {
+  return mdBoldRuns(raw).map(function (r) {
+    const h = inlineFn(r.t);
+    return r.b ? '<strong class="mdb">' + h + '</strong>' : h;
+  }).join('');
+}
+/* 표 셀 전용 — URL 은 도메인 라벨 링크(누르면 새 탭·외부 브라우저로 열림), 나머지는 cellFn.
+   cellFn 이 안에서 URL_RE 를 다시 쓰므로 여기서는 별도 정규식으로 위치를 먼저 모은다(무한 증식 방지). */
+function mdTableUrlCellHtml(raw, cellFn) {
+  const s = String(raw == null ? '' : raw);
+  const hits = [];
+  const re = /https?:\/\/[^\s<>"'`]+/gi;
+  let mm;
+  while ((mm = re.exec(s))) hits.push({ i: mm.index, t: mm[0] });
+  if (!hits.length) return cellFn(s);
+  let out = '', last = 0;
+  hits.forEach(h => {
+    out += cellFn(s.slice(last, h.i));
+    const cut = splitUrlTrail(h.t);
+    if (cut.url && cut.url.length > 7 && cut.trail.indexOf('…') < 0) {
+      out += '<a class="msg-link mdt-url" href="' + esc(cut.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cut.url) + '">' + esc(urlSiteLabel(cut.url)) + ' ↗</a>' + esc(cut.trail);
+    } else out += esc(h.t);
+    last = h.i + h.t.length;
+  });
+  out += cellFn(s.slice(last));
+  return out;
+}
 function richTextInline(text, mine) {
+  const raw = String(text == null ? '' : text);
+  if (raw.indexOf('**') >= 0) return mdBoldInlineHtml(raw, function (t) { return richTextInlineCore(t, mine); });
+  return richTextInlineCore(raw, mine);
+}
+function richTextInlineCore(text, mine) {
   const raw = String(text == null ? '' : text);
   let out = '', last = 0, m;
   URL_RE.lastIndex = 0;
@@ -3065,7 +3206,7 @@ function richTextRaw(raw, mine) {
         if (!rc) break;
         rows.push(rc); j++;
       }
-      out.push(mdTableHtml(rows, function (t) { return richTextInline(t, mine); }));
+      out.push(mdTableHtml(rows, function (t) { return mdTableUrlCellHtml(t, function (x) { return richTextInline(x, mine); }); }));
       i = j - 1;
       continue;
     }
@@ -5080,7 +5221,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.18 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.19 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -8538,6 +8679,14 @@ function looksStructuredReport(text) {
 function useReportRenderer(m, text) { return isChiefMsg(m) || looksStructuredReport(text); }
 function reportInline(raw) {
   const s = String(raw == null ? '' : raw);
+  /* v1.4.19 — **굵게** 는 별표 기호 없이 금색 굵은 글씨로 */
+  if (s.indexOf('**') >= 0 && typeof mdBoldInlineHtml === 'function') {
+    return mdBoldInlineHtml(s, function (t) { return reportInlineCore(t); });
+  }
+  return reportInlineCore(s);
+}
+function reportInlineCore(raw) {
+  const s = String(raw == null ? '' : raw);
   let out = '', last = 0, m;
   const piece = (txt) => {
     let x = esc(txt);
@@ -8592,7 +8741,8 @@ function reportBodyRaw(text) {
           if (!rc) break;
           rows.push(rc); j++;
         }
-        out += '<div class="cr-tbl">' + mdTableHtml(rows, reportInline) + '</div>';
+        /* v1.4.19 — 표 셀 속 URL 은 '네이버쇼핑 ↗' 도메인 라벨 링크로(href 는 원문) */
+        out += '<div class="cr-tbl">' + mdTableHtml(rows, function (t) { return mdTableUrlCellHtml(t, reportInline); }) + '</div>';
         li = j - 1;
         continue;
       }
@@ -8674,10 +8824,13 @@ function chiefSummaryHtml(text, mid) {
   const pct = all ? Math.round((sm.done || 0) / all * 100) : 0;
   let out = '<div class="chiefsum' + (open ? ' open' : '') + '" data-mid="' + esc(midS) + '">';
   out += '<div class="cs-title">' + reportInline(sm.title || '[참모장] 종합 보고') + '</div>';
+  /* v1.4.19 — 지휘관 지시 #2775: 접힌 기본 상태는 필수 요약만 작게 — 숫자 1줄 + 미니 막대 + 필수 1줄 */
+  /* v1.4.19 — 지휘관 지시 #2775·#2788: 접힌 기본은 제목 + 3D 타일 3개(누를 수 있음) + 채널 미니칩 + [▼ 세부내용 전체 보기].
+     타일을 누르면 그 상태의 실제 항목만 큼직한 시트(openChiefStatusSheet)로 바로 펼쳐 보인다. */
   out += '<div class="cs-tiles">' +
-    '<div class="cs-tile done" data-k="done"><b>' + sm.done + '</b><span>✅ 완료</span></div>' +
-    '<div class="cs-tile prog" data-k="prog"><b>' + sm.prog + '</b><span>🔄 진행중</span></div>' +
-    '<div class="cs-tile todo" data-k="todo"><b>' + sm.todo + '</b><span>⬜ 미발행</span></div>' +
+    '<button type="button" class="cs-tile done" data-k="done" data-act="chief-status" data-status="done" data-mid="' + esc(midS) + '" title="완료 항목 보기"><b>' + sm.done + '</b><span>✅ 완료</span></button>' +
+    '<button type="button" class="cs-tile prog" data-k="prog" data-act="chief-status" data-status="prog" data-mid="' + esc(midS) + '" title="진행중 항목 보기"><b>' + sm.prog + '</b><span>🔄 진행중</span></button>' +
+    '<button type="button" class="cs-tile todo" data-k="todo" data-act="chief-status" data-status="todo" data-mid="' + esc(midS) + '" title="미발행 항목 보기"><b>' + sm.todo + '</b><span>⬜ 미발행</span></button>' +
     '</div>';
   if (sm.cats.length) {
     out += '<div class="cs-chips">' + sm.cats.map(c =>
@@ -8690,16 +8843,162 @@ function chiefSummaryHtml(text, mid) {
   }
   out += '<div class="cs-note">전체 ' + (sm.total != null ? sm.total : all) + '건 · 완료율 ' + pct + '%' +
     (sm.noise ? ' · 변경 알림 ' + sm.noise + '건 참고' : '') + '</div>';
-  /* v1.4.17 — 하단 액션 줄: [▼ 세부내용 전체 보기] 옆에 [📤 공유] (요약표·꼭 확인·세부 전체를 한 번에 카톡·문자로) */
+  /* v1.4.17 — 하단 액션 줄: [▼ 세부내용 펼쳐 보기]
+     v1.4.19 — 지휘관 지시 #2775: 참모장 카드 안의 별도 [🖼️ 이미지 저장]·[📤 공유] 버튼은 없앤다.
+     필요할 때는 말풍선을 길게 눌러(롱프레스) 뜨는 메뉴의 공유(share)로 지금처럼 이미지+텍스트를 보낸다.
+     (일반 표 말풍선과 상황판 패널의 저장·공유 버튼은 그대로 둔다.) */
   out += '<div class="cs-acts">' +
     '<button class="cs-btn" data-act="chief-toggle" data-mid="' + esc(midS) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-    '<span class="cs-btn-a">' + (open ? '▲' : '▼') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체 보기') + '</span></button>' +
-    /* v1.4.18 — 🖼️ 요약표를 깔끔한 PNG 이미지로 저장(지휘관 지시 2026-12-19) */
-    '<button class="img3d cs-img" data-act="save-chief" data-mid="' + esc(midS) + '" title="이 참모장 종합 보고의 요약표를 PNG 이미지로 저장">🖼️ 이미지 저장</button>' +
-    '<button class="sh3d cs-share" data-act="share-chief" data-mid="' + esc(midS) + '" title="이 참모장 종합 보고를 카카오톡·문자로 공유">📤 공유</button></div>';
+    '<span class="cs-btn-a">' + (open ? '▲' : '▼') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체 보기') + '</span></button></div>';
   out += '<div class="chief-detail">' + reportBodyHtml(sp.detail) + '</div>';
   out += '</div>';
   return out;
+}
+/* ============================================================================
+ * 심톡 v1.4.19 — ✅🔄⬜ 3D 타일 누르면 그 상태 항목만 큼직하게 (지휘관 지시 #2788)
+ *   "각 완료 진행중 미발행 누르면 어떤건지 볼수 있게 하자.
+ *    그거 눌러보이는것도 저 화면처럼 큼직하게 바로 눈에 들어오게 해"
+ *   · 데이터: 참모장 보고 [[세부내용]] 파싱(chiefDetailStatusItems) + 필요 시 dailyTasks 실데이터 폴백
+ *   · 모양: 듀오링고 3D 카드(상태 색 테두리 — 완료 초록 · 진행중 노랑 · 미발행 빨강) 바텀시트
+ * ==========================================================================*/
+const CHIEF_STATUS_META = {
+  done: { key: 'done', label: '완료', emoji: '✅', cls: 'done' },
+  prog: { key: 'prog', label: '진행중', emoji: '🔄', cls: 'prog' },
+  todo: { key: 'todo', label: '미발행', emoji: '⬜', cls: 'todo' }
+};
+function chiefStatusKeyOf(w) {
+  const t = String(w || '');
+  if (/완료/.test(t)) return 'done';
+  if (/진행중|남음/.test(t)) return 'prog';
+  if (/미발행|미완료|누락/.test(t)) return 'todo';
+  return '';
+}
+function chiefStatusChannelOf(text) {
+  const t = String(text || '');
+  if (/티스토리|tistory/i.test(t)) return { key: 'tistory', label: '티스토리', emoji: '📝' };
+  if (/네이버|naver/i.test(t)) return { key: 'naver', label: '네이버', emoji: '📗' };
+  if (/유튜브|쇼츠|릴스|youtube/i.test(t)) return { key: 'youtube', label: '유튜브', emoji: '🎬' };
+  if (/인스타|instagram/i.test(t)) return { key: 'instagram', label: '인스타', emoji: '📱' };
+  return { key: 'etc', label: '기타', emoji: '⚙️' };
+}
+/* 참모장 보고 [[세부내용]] 의 – 불릿에서 [완료]·[진행중]·[미발행] 항목을 뽑는다 */
+function chiefDetailStatusItems(text) {
+  const sp = (typeof chiefSplitReport === 'function') ? chiefSplitReport(text) : null;
+  if (!sp) return [];
+  const lines = String(sp.detail || '').split(/\r?\n/);
+  const out = [];
+  const seen = {};
+  let section = '';
+  lines.forEach(raw0 => {
+    const line = String(raw0 || '').trim();
+    if (!line) return;
+    if (/^(\d+\.|[가-하]\.|■)/.test(line)) { section = line; return; }
+    if (!/^[–—\-·•]/.test(line)) return;
+    const body = line.replace(/^[–—\-·•]\s*/, '').replace(/^★\s*/, '');
+    const sm = body.match(/\[(완료|진행중|미발행|누락|미완료|남음)\]/);
+    if (!sm) return;
+    const st = chiefStatusKeyOf(sm[1]);
+    if (!st) return;
+    let rest = body.replace(sm[0], ' ').replace(/^\s*★\s*/, '').trim();
+    const pm = rest.match(/(\d+)\s*\/\s*(\d+)/);
+    const progress = pm ? (pm[1] + '/' + pm[2]) : '';
+    const times = (rest.match(/\b\d{1,2}:\d{2}\b/g) || []).slice(0, 4);
+    /* 담당자 — 괄호 안 (예: (참모총장 피클1)) */
+    let assignee = '';
+    rest = rest.replace(/\s*\(([^()]{1,24})\)\s*/g, function (m0, g1) {
+      if (/[가-힣A-Za-z]/.test(g1)) assignee = g1.trim();
+      return ' ';
+    });
+    /* 제목 — 구분자 ' · ' · ' : ' · ' — ' 앞 ('·' 양옆 공백 없는 단어 내부는 자르지 않는다) */
+    const sep = rest.search(/\s+[·:—]\s+|\s+—\s+/);
+    let title = (sep >= 0 ? rest.slice(0, sep) : rest).trim();
+    let after = sep >= 0 ? rest.slice(sep).replace(/^[\s·:—]+/, '').trim() : '';
+    let note = after.replace(/\d+\s*\/\s*\d+/g, '').replace(/\b\d{1,2}:\d{2}\b/g, '').replace(/^[\s·:—★]+|[\s·:—]+$/g, '').trim();
+    if (!title) title = body;
+    if (!note || note.length < 2 || /^[\d\s·:—]+$/.test(note)) note = '';
+    const ch = chiefStatusChannelOf(section + ' ' + body);
+    const key = st + '|' + title.replace(/\s+/g, '') + '|' + assignee.replace(/\s+/g, '');
+    const item = { status: st, title: title, assignee: assignee, progress: progress, times: times, note: note, channel: ch, source: 'report' };
+    if (seen[key]) {
+      const ex = seen[key];
+      if (!ex.progress && item.progress) ex.progress = item.progress;
+      if (!ex.times.length && item.times.length) ex.times = item.times;
+      if (!ex.assignee && item.assignee) ex.assignee = item.assignee;
+      if (!ex.note && item.note) ex.note = item.note;
+      return;
+    }
+    seen[key] = item;
+    out.push(item);
+  });
+  return out;
+}
+/* dailyTasks 실데이터 — 참모장 보고 세부에 없는 항목을 채우거나, 보고에 세부가 없을 때 폴백 */
+function chiefDailyStatusItems(status) {
+  const out = [];
+  try {
+    const d = (typeof dailyData === 'function') ? dailyData() : null;
+    (d && d.members || []).forEach(m => {
+      (m.tasks || []).forEach(t => {
+        if (t.noise) return;
+        const st = t.done ? 'done' : (Number(t.count || 0) > 0 ? 'prog' : 'todo');
+        if (st !== status) return;
+        const who = ((m.role || '') + ' ' + (m.name || '')).trim();
+        out.push({ status: st, title: String(t.title || ''), assignee: who,
+          progress: Number(t.count || 0) + '/' + Number(t.target || 1),
+          times: (t.completedTimes || []).slice(0, 4), note: t.note || '',
+          channel: chiefStatusChannelOf(String(t.category || '') + ' ' + String(t.title || '')), source: 'daily' });
+      });
+    });
+  } catch (e) { }
+  return out;
+}
+function chiefStatusItems(msg, status) {
+  const parsed = (msg && typeof chiefDetailStatusItems === 'function') ? chiefDetailStatusItems(msg.text).filter(x => x.status === status) : [];
+  const daily = chiefDailyStatusItems(status);
+  if (!parsed.length) return daily;
+  if (!daily.length) return parsed;
+  const norm = s => String(s || '').replace(/\s+/g, '').replace(/[\[\]★]/g, '');
+  const keys = {};
+  parsed.forEach(x => { keys[norm(x.title).slice(0, 12)] = 1; });
+  const out = parsed.slice();
+  daily.forEach(x => { const k = norm(x.title).slice(0, 12); if (k && !keys[k]) { keys[k] = 1; out.push(x); } });
+  return out;
+}
+function openChiefStatusSheet(status, mid) {
+  const meta = CHIEF_STATUS_META[String(status || '')];
+  if (!meta) return;
+  let msg = null;
+  try { msg = (mid != null && String(mid) !== '' && typeof findMsgById === 'function') ? findMsgById(String(mid)) : null; } catch (e) { }
+  const fromReport = !!(msg && typeof chiefSplitReport === 'function' && chiefSplitReport(msg.text));
+  const items = msg ? chiefStatusItems(msg, meta.key) : chiefDailyStatusItems(meta.key);
+  const srcTxt = fromReport ? '참모장 종합 보고 세부내용' : (msg ? '보고 세부 없음 · 오늘 일일 체크 기준' : '상황판 · 오늘 일일 체크 기준');
+  let body = '<div class="sts-head ' + meta.cls + '">' +
+    '<span class="sts-emoji">' + meta.emoji + '</span>' +
+    '<div class="sts-ht"><b>' + meta.label + ' ' + items.length + '건</b><small>' + esc(srcTxt) + '</small></div></div>';
+  if (!items.length) {
+    body += '<div class="sts-empty">' + meta.emoji + ' ' + meta.label + ' 항목이 없습니다</div>';
+  } else {
+    body += '<div class="sts-list ' + meta.cls + '">';
+    items.forEach(it => {
+      const ch = it.channel || { key: 'etc', label: '기타', emoji: '⚙️' };
+      body += '<div class="stcard ' + meta.cls + '">' +
+        '<div class="stc-top"><span class="stc-ch ' + esc(ch.key) + '">' + esc(ch.emoji + ' ' + ch.label) + '</span>' +
+        (it.progress ? '<span class="stc-prog">' + esc(it.progress) + '</span>' : '') + '</div>' +
+        '<div class="stc-title">' + esc(it.title) + '</div>' +
+        ((it.assignee || (it.times && it.times.length)) ? '<div class="stc-meta">' +
+          (it.assignee ? '<span class="stc-who">👤 ' + esc(it.assignee) + '</span>' : '') +
+          (it.times && it.times.length ? '<span class="stc-time">🕒 ' + esc(it.times.join(' · ')) + '</span>' : '') + '</div>' : '') +
+        (it.note ? '<div class="stc-note">' + esc(it.note) + '</div>' : '') +
+        '</div>';
+    });
+    body += '</div>';
+  }
+  try {
+    Sheet.open({ title: meta.emoji + ' ' + meta.label + ' 항목', cls: 'stsheet', body: body });
+  } catch (e) { }
+}
+function openBoardStatusSheet(status) {
+  openChiefStatusSheet(status, null);
 }
 /* ============================================================================
  * 심톡 v1.4.16 — 🎯 임무 분장 (참모총장·지휘관 → 예하 지휘관)
@@ -8778,7 +9077,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.17 — 📤 카톡·문자 바로 공유 */
   'share-chief', 'share-board', 'share-daily', 'share-delegation',
   /* v1.4.18 — 🖼️ 표 PNG 이미지 저장 */
-  'save-chief', 'save-board'];
+  'save-chief', 'save-board',
+  /* v1.4.19 — ✅🔄⬜ 3D 타일 누르면 그 상태 항목 목록(지시 #2788) */
+  'chief-status', 'board-status'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -8787,6 +9088,15 @@ function v141OnAct(e) {
   const id = el.getAttribute('data-id') || '';
   ui.lastAct = Date.now();
   switch (act) {
+    /* v1.4.19 — 완료·진행중·미발행 타일 → 그 상태 항목만 큼직한 바텀시트 */
+    case 'chief-status': {
+      openChiefStatusSheet(el.getAttribute('data-status') || '', el.getAttribute('data-mid') || '');
+      break;
+    }
+    case 'board-status': {
+      openBoardStatusSheet(el.getAttribute('data-status') || '');
+      break;
+    }
     case 'share-chief': {
       /* v1.4.17 — 참모장 종합 보고 요약 카드의 📤 공유: 요약표·★ 꼭 확인·세부 전체를 한 글로
          v1.4.18 — 요약표 PNG 이미지 + 클릭 링크 텍스트를 한 번에 공유 */
@@ -9189,10 +9499,11 @@ function boardNumberSummaryHtml() {
   const cats = [['tistory', '📝', '티스토리'], ['naver', '📗', '네이버'], ['youtube', '🎬', '유튜브'],
     ['instagram', '📱', '인스타'], ['etc', '⚙️', '기타']];
   let out = '<div class="numban" id="numBanner">';
+  /* v1.4.19 — 지휘관 지시 #2788: 상황판 상단 완료·진행중·미발행 타일도 눌러서 항목 목록을 본다 */
   out += '<div class="nb-row">' +
-    '<div class="nb-cell done"><div class="nb-n" id="nbDone">' + done + '</div><div class="nb-k">✅ 완료</div></div>' +
-    '<div class="nb-cell prog"><div class="nb-n" id="nbProg">' + prog + '</div><div class="nb-k">🔄 진행중</div></div>' +
-    '<div class="nb-cell todo"><div class="nb-n" id="nbTodo">' + todo + '</div><div class="nb-k">⬜ 미발행</div></div>' +
+    '<button type="button" class="nb-cell done" data-act="board-status" data-status="done" title="완료 항목 보기"><div class="nb-n" id="nbDone">' + done + '</div><div class="nb-k">✅ 완료</div></button>' +
+    '<button type="button" class="nb-cell prog" data-act="board-status" data-status="prog" title="진행중 항목 보기"><div class="nb-n" id="nbProg">' + prog + '</div><div class="nb-k">🔄 진행중</div></button>' +
+    '<button type="button" class="nb-cell todo" data-act="board-status" data-status="todo" title="미발행 항목 보기"><div class="nb-n" id="nbTodo">' + todo + '</div><div class="nb-k">⬜ 미발행</div></button>' +
     '</div>';
   out += '<div class="nb-chips">' + cats.map(c => {
     const v = bc[c[0]] || {};
@@ -9448,7 +9759,8 @@ function sharePrettyBody(text) {
     }
     out.push(line);
   });
-  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  /* v1.4.19 — 카톡·문자 공유 글에서 **굵게** 별표 기호는 지운다(글자만 남김) */
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\*\*/g, '').trim();
 }
 function shareMsgTitle(m) {
   const role = String((m && m.role) || '').trim();
@@ -9615,9 +9927,11 @@ function shareDelegationText() {
 
 
 /* ============================================================================
- * 심톡 v1.4.18 — 🖼️ 표 PNG 이미지 저장 · 이미지+텍스트 한 번에 공유
+ * 심톡 v1.4.18 → v1.4.19 — 🖼️ 표 PNG 이미지 저장 · 이미지+텍스트 한 번에 공유
  *   지휘관 지시(2026-12-19 13:23 KST): "표로 만들고 이미지로도 저장을 해서 그걸 다운로드 받을 수 있게…
  *   사이트 주소는 누르면 바로 사이트 접속… 공유 버튼만 누르면 그 표와 이미지를 한순간에 바로 보낼 수 있게"
+ *   v1.4.19 (지시 #2754): "이미지가 밑에 막 잘리는데… 공문서처럼 딱 깔끔히… 사이트는 내가 바로 들어갈 수 있게"
+ *     → 공문서형 머리글·섹션·표·불릿 전체 렌더(잘림 0) · **굵게** · 도메인 라벨 링크 · 참고 경로 목록
  *   ① hasMdTable(text) — 마크다운 파이프 표가 들어 있는 글인지
  *   ② renderShareCardPng(title, subtitle, text) — 다크 카드 + 정렬된 표를 canvas 로 그려 PNG(Base64)
  *   ③ saveCardImage / saveMsgImage — APK CommandTalkClip.saveImage → Pictures/SimTalk · 웹 <a download>
@@ -9642,38 +9956,163 @@ function shareCardFilename(d) {
 }
 const SHARE_CARD_FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif';
 function shareCardFont(px, weight) { return (weight || 500) + ' ' + px + 'px ' + SHARE_CARD_FONT; }
-/* 줄바꿈 — 한글은 글자 단위, 영문·URL 은 토큰 단위로 접되 폭을 넘으면 글자로 쪼갠다 */
-function shareCardWrap(ctx, text, maxW) {
-  const s = String(text == null ? '' : text);
+/* ============================================================================
+ * 심톡 v1.4.19 — 📄 공문서형 PNG 요약 카드 (지휘관 지시 #2754 · 2026-12-19 14:2x KST)
+ *   "이미지 잘리는데 밑에 내용 막 잘리는데… 공문서 처럼 딱 깔끔히 나오게 하자
+ *    그리고 사이트는 내가 바로 들어갈 수 있게… 가격도 정확하게 비교… 간략히 어떤 제품인지 설명도"
+ *   · 섹션 아래 불릿·문단까지 내용 전체를 동적 높이로 계산 — 단 한 줄도 잘리지 않는다.
+ *   · 핵심 요약은 말줄임(…) 없이 여러 줄로 전문 표시.
+ *   · **굵게** 는 별표 기호 없이 금색 굵은 글씨로 그린다.
+ *   · 표 안 URL 은 '네이버쇼핑 ↗' 같은 도메인 라벨, 전체 주소는 하단 '참고 · 바로가기 경로'에 정돈.
+ *   · 표 열 너비는 영문/숫자 단어(KU75UD7000FXKR)가 중간에 끊기지 않게 자동 배분.
+ * ==========================================================================*/
+/* '**굵게**' 표시를 뺀 글자 배열과 글자별 굵기 플래그 */
+function shareCardStyled(raw) {
+  const src = Array.from(String(raw == null ? '' : raw));
+  const chars = [], bold = [];
+  let b = 0;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch === '*' && src[i + 1] === '*') { b = b ? 0 : 1; i++; continue; }
+    chars.push(ch); bold.push(b);
+  }
+  return { chars: chars, text: chars.join(''), bold: bold, emph: null, w: null, pref: null, __mk: '' };
+}
+/* 금액·할인 키워드 강조 — 최저가·실결제가·원·쿠폰·할인·% 와 $·원 금액 */
+const SHARE_EMPH_RE = /([+-]?\$\s?\d[\d,.]*|\d[\d,.]*\s?(?:원|%|달러)|최저가|실결제가|쿠폰|할인|%)/g;
+function shareCardEmphMask(st) {
+  if (st.emph) return st.emph;
+  const mask = new Array(st.chars.length).fill(0);
+  const map = [];
+  let si = 0;
+  for (let ci = 0; ci < st.chars.length; ci++) { map[si] = ci; si += st.chars[ci].length; }
+  map[si] = st.chars.length;
+  SHARE_EMPH_RE.lastIndex = 0;
+  let m;
+  while ((m = SHARE_EMPH_RE.exec(st.text))) {
+    const a = map[m.index], b = map[m.index + m[0].length];
+    if (a == null || b == null) continue;
+    for (let k = a; k < b; k++) mask[k] = 1;
+  }
+  st.emph = mask;
+  return mask;
+}
+/* 글자 폭 실측 — 굵은 글씨(800)와 보통 글씨를 각각의 글꼴로 잰다(굵게가 더 넓어 줄바꿈이 어긋나지 않게) */
+function shareCardMeasureChars(ctx, st, px, weight) {
+  const wt = weight || 500;
+  const mk = px + '/' + wt;
+  if (st.__mk === mk && st.w) return st;
+  const N = st.chars.length;
+  const w = new Array(N);
+  let i = 0;
+  while (i < N) {
+    const b = st.bold[i];
+    ctx.font = shareCardFont(px, b ? 800 : wt);
+    let j = i;
+    while (j < N && st.bold[j] === b) { w[j] = ctx.measureText(st.chars[j]).width; j++; }
+    i = j;
+  }
+  st.w = w; st.pref = null; st.__mk = mk;
+  return st;
+}
+function shareCardPref(st) {
+  if (st.pref) return st.pref;
+  const p = new Array(st.w.length + 1); p[0] = 0;
+  for (let i = 0; i < st.w.length; i++) p[i + 1] = p[i] + st.w[i];
+  st.pref = p;
+  return p;
+}
+function shareCardStyledWidth(st) { const p = shareCardPref(st); return p[p.length - 1] || 0; }
+/* 줄바꿈 — 공백(단어) 단위로 접고, 한 단어가 폭을 넘을 때만 글자로 쪼갠다 */
+function shareCardWrapStyled(ctx, st, maxW, px, weight) {
+  shareCardMeasureChars(ctx, st, px, weight);
+  const p = shareCardPref(st);
+  const chs = st.chars, N = chs.length;
   const out = [];
-  s.split(/\r?\n/).forEach(par => {
-    if (!par) { out.push(''); return; }
-    const tokens = par.match(/[A-Za-z0-9_\-./:%?&=#@+~]+|\s+|./gu) || [par];
-    let line = '';
-    tokens.forEach(tk => {
-      if (ctx.measureText(line + tk).width <= maxW) { line += tk; return; }
-      if (line.trim()) { out.push(line.replace(/\s+$/, '')); line = ''; }
-      if (/^\s+$/.test(tk)) return;
-      let cur = '';
-      Array.from(tk).forEach(ch => {
-        if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ''; }
-        cur += ch;
-      });
-      line = cur;
-    });
-    if (line.trim() || !out.length) out.push(line.replace(/\s+$/, ''));
-  });
+  let i = 0;
+  let curS = -1, curE = -1, curW = 0;
+  const flush = () => { if (curS >= 0) { out.push({ s: curS, e: curE }); curS = -1; curE = -1; curW = 0; } };
+  const isSp = (ch) => ch === ' ' || ch === '\t';
+  while (i < N) {
+    while (i < N && isSp(chs[i])) i++;
+    if (i >= N) break;
+    const ws = i;
+    while (i < N && !isSp(chs[i])) i++;
+    const we = i;
+    const ww = p[we] - p[ws];
+    if (ww <= maxW) {
+      if (curS < 0) { curS = ws; curE = we; curW = ww; }
+      else {
+        const add = (p[ws] - p[curE]) + ww;
+        if (curW + add > maxW) { flush(); curS = ws; curE = we; curW = ww; }
+        else { curE = we; curW += add; }
+      }
+      continue;
+    }
+    flush();
+    let ts = ws, tw = 0;
+    for (let k = ws; k < we; k++) {
+      const cw = p[k + 1] - p[k];
+      if (ts < k && tw + cw > maxW) { out.push({ s: ts, e: k }); ts = k; tw = 0; }
+      tw += cw;
+    }
+    if (ts < we) out.push({ s: ts, e: we });
+  }
+  flush();
+  if (!out.length) out.push({ s: 0, e: 0 });
   return out;
 }
-/* 카드에 실을 내용만 고른다(지휘관 추가 지시 2026-12-19 13:29) —
-   제목 · 부제 · 핵심 요약 1줄 · 정렬된 표 · 출처(링크) 한두 줄. 그 밖의 긴 설명·꼭 확인 목록은
-   이미지에서 덜어 내고 함께 전송되는 텍스트에만 담는다(단순·깔끔한 카드). */
+function shareCardLineText(st, ln) { return st.chars.slice(ln.s, ln.e).join(''); }
+/* 한 줄 그리기 — 굵게(금색) · 금액/할인 키워드(금색+밑줄)를 글자 단위로 나눠 그린다 */
+function shareCardDrawStyled(ctx, st, s, e, x, y, px, weight, baseColor, emphColor, underline, boldColor, noEmph) {
+  shareCardMeasureChars(ctx, st, px, weight);
+  const emph = noEmph ? null : shareCardEmphMask(st);
+  const p = shareCardPref(st);
+  let i = s;
+  while (i < e) {
+    const b = st.bold[i] ? 1 : 0, em = (emph && emph[i]) ? 1 : 0;
+    let j = i + 1;
+    while (j < e && (st.bold[j] ? 1 : 0) === b && ((emph && emph[j]) ? 1 : 0) === em) j++;
+    const seg = st.chars.slice(i, j).join('');
+    ctx.font = shareCardFont(px, b ? 800 : (weight || 500));
+    ctx.fillStyle = b ? (boldColor || '#FFD666') : (em ? emphColor : baseColor);
+    ctx.fillText(seg, x, y);
+    const w = p[j] - p[i];
+    if (em && underline) { ctx.fillStyle = 'rgba(255,214,102,.60)'; ctx.fillRect(x, y + Math.round(px * 1.2), w, 2); }
+    x += w;
+    i = j;
+  }
+}
+/* 호환 — 예전 plain 글자 강조 헬퍼(굵게·금액 강조 포함) */
+function shareCardDrawRuns(ctx, line, x, y, baseColor, emphColor, underline, px, weight) {
+  const st = shareCardStyled(line);
+  shareCardMeasureChars(ctx, st, px || 24, weight || 500);
+  shareCardDrawStyled(ctx, st, 0, st.chars.length, x, y, px || 24, weight || 500, baseColor, emphColor, underline);
+  return shareCardStyledWidth(st);
+}
+function shareCardUrlLabel(u) { return (typeof urlSiteLabel === 'function') ? urlSiteLabel(u) : '링크'; }
+const SHARE_URL_RE = /https?:\/\/[^\s<>"'`]+/gi;
+/* 카드에 실을 내용 전부를 문서 블록으로 정리(잘림 없음) —
+   제목 · 부제 · 핵심 요약 · ■ 섹션 제목 · 정렬된 표 · 불릿 · 문단 · 참고·바로가기 경로.
+   표 셀·본문 속 URL 은 '네이버쇼핑 ↗' 같은 도메인 라벨로 바꾸고 전체 주소는 하단 목록에 모은다. */
 function shareCardModel(title, subtitle, text) {
   const blocks = [];
-  const lines = String(text == null ? '' : text).split(/\r?\n/);
-  let summary = '';
-  let summaryTaken = false;
   const sources = [];
+  const seenUrl = {};
+  const addSource = (u) => {
+    const s = String(u || '').trim();
+    if (!s || seenUrl[s]) return;
+    seenUrl[s] = 1;
+    sources.push({ label: shareCardUrlLabel(s), url: s });
+  };
+  const linkify = (s) => String(s == null ? '' : s).replace(SHARE_URL_RE, function (m0) {
+    const cut = (typeof splitUrlTrail === 'function') ? splitUrlTrail(m0) : { url: m0, trail: '' };
+    if (!cut.url || cut.url.length <= 7) return m0;
+    addSource(cut.url);
+    return shareCardUrlLabel(cut.url) + '\u00A0↗' + (cut.trail || '');
+  });
+  const lines = String(text == null ? '' : text).split(/\r?\n/);
+  let summary = '', summaryTaken = false;
   for (let i = 0; i < lines.length; i++) {
     const rawLine = String(lines[i] || '');
     const line = rawLine.trim();
@@ -9682,7 +10121,7 @@ function shareCardModel(title, subtitle, text) {
     const hc = pipeCells(lines[i]);
     const sc = (i + 1 < lines.length) ? pipeCells(lines[i + 1]) : null;
     if (hc && sc && isPipeSep(sc)) {
-      const rows = [hc];
+      const rows = [hc.map(linkify)];
       let j = i + 2;
       while (j < lines.length) {
         const rc = pipeCells(lines[j]);
@@ -9690,56 +10129,35 @@ function shareCardModel(title, subtitle, text) {
         /* 다음 줄이 구분줄이면 새 표의 머리 — 여기서 끊어 표 두 벌을 이어 붙이지 않는다 */
         const nxt = (j + 1 < lines.length) ? pipeCells(lines[j + 1]) : null;
         if (nxt && isPipeSep(nxt)) break;
-        rows.push(rc); j++;
+        rows.push(rc.map(linkify)); j++;
       }
       blocks.push({ type: 'table', rows: rows });
       i = j - 1;
       continue;
     }
     const bare = line.replace(/^\[[^\]\n]{1,14}\]\s*/, '');   /* "[참모장] " 접두 제거 */
-    /* 표 아래 섹션 제목(■ 보고 제목 · 📈·⚡·🤝 구역) 만 남긴다 */
+    /* 섹션 제목(■ 1. · ■ 2. · 📈·⚡·🤝 구역) */
     if (/^■/.test(bare) || /^(📈|⚡|🤝)/.test(bare) || /^\d+\.\s/.test(bare)) {
-      blocks.push({ type: 'heading', text: line });
+      blocks.push({ type: 'heading', text: bare });
       continue;
     }
-    /* 출처·링크 줄은 작게 한두 줄만 */
-    if (/https?:\/\//i.test(line)) {
-      if (sources.length < 2) sources.push(line.replace(/^[※*·\-–]\s*/, ''));
+    /* 버튼 사용 안내 문장은 보고 내용이 아니라 앱 안내이므로 공문서 본문에서 뺀다 */
+    if (/이미지 저장/.test(bare) && /버튼/.test(bare)) continue;
+    /* 핵심 요약 — 📊 로 시작하거나, 표 앞의 첫 번째 일반 문장 */
+    if (!summaryTaken && !/^(※|[•·\-–]|[가-하]\.|\*|★)/.test(bare) && bare.length >= 4) {
+      if (/^📊/.test(bare) || blocks.every(b => b.type === 'heading')) {
+        summary = linkify(bare); summaryTaken = true; continue;
+      }
+    }
+    /* 불릿(– · •) — 섹션 아래 완료 보고 목록까지 전부 싣는다 */
+    if (/^[–—\-·•]\s?/.test(bare)) {
+      blocks.push({ type: 'bullet', text: linkify(bare.replace(/^[–—\-·•]\s?/, '')) });
       continue;
     }
-    /* 핵심 요약 1줄 — 📊 로 시작하거나, 표 앞의 첫 번째 일반 문장 */
-    if (!summaryTaken) {
-      if (/^📊/.test(bare)) { summary = bare; summaryTaken = true; continue; }
-      if (/^(※|[•·\-–]|[가-하]\.|\*|★)/.test(bare)) continue;
-      if (bare.length >= 4) { summary = bare; summaryTaken = true; continue; }
-    }
+    blocks.push({ type: 'para', text: linkify(bare) });
   }
-  if (sources.length) blocks.push({ type: 'source', lines: sources });
+  if (sources.length) blocks.push({ type: 'links', items: sources });
   return { title: String(title == null ? '' : title), subtitle: String(subtitle == null ? '' : subtitle), summary: summary, blocks: blocks };
-}
-/* 금액·할인 키워드 강조 — 최저가·실결제가·원·쿠폰·할인·% 와 $·원 금액을 금색으로 */
-const SHARE_EMPH_RE = /([+-]?\$\s?\d[\d,.]*|\d[\d,.]*\s?(?:원|%|달러)|최저가|실결제가|쿠폰|할인|%)/g;
-function shareCardDrawRuns(ctx, line, x, y, baseColor, emphColor, underline) {
-  const s = String(line == null ? '' : line);
-  SHARE_EMPH_RE.lastIndex = 0;
-  let last = 0, m;
-  while ((m = SHARE_EMPH_RE.exec(s))) {
-    const pre = s.slice(last, m.index);
-    if (pre) { ctx.fillStyle = baseColor; ctx.fillText(pre, x, y); x += ctx.measureText(pre).width; }
-    const hit = m[0];
-    ctx.fillStyle = emphColor; ctx.fillText(hit, x, y);
-    const w = ctx.measureText(hit).width;
-    if (underline) { ctx.fillStyle = 'rgba(255,214,102,.60)'; ctx.fillRect(x, y + 29, w, 2); }
-    x += w;
-    last = m.index + hit.length;
-  }
-  if (last < s.length) { ctx.fillStyle = baseColor; ctx.fillText(s.slice(last), x, y); }
-}
-function shareCardEllipsis(ctx, text, maxW) {
-  let s = String(text == null ? '' : text);
-  if (ctx.measureText(s).width <= maxW) return s;
-  while (s.length > 1 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
-  return s.replace(/\s+$/, '') + '…';
 }
 function shareCardRoundRect(ctx, x, y, w, h, r) {
   if (typeof ctx.roundRect === 'function') { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
@@ -9751,65 +10169,74 @@ function shareCardRoundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-/* 카드 표 한 벌 — 열 폭은 내용을 재서 비율로 맞추고, 셀은 여러 줄로 접는다.
-   금액(원·$·%)과 최저가·실결제가·쿠폰·할인 키워드는 금색 + 밑줄로 강조한다. */
+/* 카드 표 한 벌 — 열 너비는 '가장 긴 단어 폭'을 최소로 지켜 영문/숫자 단어가 중간에 끊기지 않게 배분한다.
+   금액·할인 키워드와 **굵게** 는 금색으로 강조. */
 function shareCardDrawTable(ctx, rows, x0, y0, innerW, dry) {
   const cols = rows.reduce((a, r) => Math.max(a, r.length || 0), 0);
   if (cols < 2) return 0;
   const norm = r => { const o = (r || []).slice(0, cols); while (o.length < cols) o.push(''); return o.map(c => String(c == null ? '' : c)); };
   const R = rows.map(norm);
   const head = R[0], body = R.slice(1);
-  const padX = 14, padY = 14, lineH = 34;
-  const headFont = shareCardFont(25, 800), cellFont = shareCardFont(24, 500);
-  const nat = new Array(cols).fill(0);
-  const capN = innerW * (cols <= 2 ? 0.62 : (cols === 3 ? 0.44 : 0.30));
-  const measureRow = (r, f, cap) => {
-    ctx.font = f;
-    r.forEach((c, i) => {
-      let w = 0;
-      shareCardWrap(ctx, c, innerW).forEach(l => { w = Math.max(w, ctx.measureText(l).width); });
-      nat[i] = Math.max(nat[i], Math.min(w, cap));
+  const padX = 14, padY = 13, lineH = 34;
+  const headPx = 24, cellPx = 24, headWt = 800, cellWt = 500;
+
+  const minW = new Array(cols).fill(0), natW = new Array(cols).fill(0);
+  const scan = (cells, px, wt) => {
+    cells.forEach((c, i) => {
+      const st = shareCardStyled(c);
+      shareCardMeasureChars(ctx, st, px, wt);
+      const p = shareCardPref(st), N = st.chars.length;
+      natW[i] = Math.max(natW[i], p[N] || 0);
+      let k = 0;
+      const isSp = (ch) => ch === ' ' || ch === '\t';
+      while (k < N) {
+        while (k < N && isSp(st.chars[k])) k++;
+        if (k >= N) break;
+        const ws = k;
+        while (k < N && !isSp(st.chars[k])) k++;
+        minW[i] = Math.max(minW[i], p[k] - p[ws]);
+      }
     });
   };
-  /* 머리줄 단어가 한 줄에 들어가게 폭을 지켜 준다 */
-  measureRow(head, headFont, innerW);
-  const hdrNat = nat.slice();
-  nat.fill(0);
-  body.forEach(r => measureRow(r, cellFont, capN));
-  for (let i = 0; i < cols; i++) nat[i] = Math.max(Math.min(nat[i], capN), Math.min(hdrNat[i], capN));
-  const want = nat.map(w => Math.max(96, Math.ceil(w) + padX * 2 + 6));
-  const sumW = want.reduce((a, b) => a + b, 0) || 1;
-  let widths = want.slice();
-  if (sumW < innerW) {
-    widths = want.map(w => Math.floor(w * innerW / sumW));
-  } else if (sumW > innerW) {
-    /* 금액·순위 같은 짧은 열은 그대로 두고, 긴 글 열만 줄여 맞춘다 */
-    const fixed = want.map(w => w <= innerW * 0.22);
-    let fixedSum = 0, flexSum = 0;
-    want.forEach((w, i) => { if (fixed[i]) fixedSum += w; else flexSum += w; });
-    const remain = innerW - fixedSum;
-    if (remain <= 0 || flexSum <= 0) {
-      widths = want.map(w => Math.max(48, Math.floor(w * innerW / sumW)));
+  scan(head, headPx, headWt);
+  body.forEach(r => scan(r, cellPx, cellWt));
+
+  const capNat = Math.max(220, Math.floor(innerW * 0.46));
+  const wantMin = minW.map(w => Math.max(64, Math.ceil(w) + padX * 2 + 6));
+  const wantNat = natW.map((w, i) => Math.max(wantMin[i], Math.min(Math.ceil(w) + padX * 2 + 6, capNat)));
+  const sumW = a => a.reduce((x, y) => x + y, 0);
+  let widths = wantMin.slice();
+  if (sumW(widths) > innerW) {
+    const s0 = sumW(widths);
+    widths = wantMin.map(w => Math.max(46, Math.floor(w * innerW / s0)));
+  } else {
+    const extra = innerW - sumW(widths);
+    const slack = wantNat.map((w, i) => Math.max(0, w - wantMin[i]));
+    const sl = sumW(slack);
+    if (sl <= extra) {
+      widths = wantNat.slice();
+      const left = innerW - sumW(widths);
+      const tot = sumW(widths) || 1;
+      widths = widths.map((w, i) => w + (i === cols - 1 ? 0 : Math.floor(left * w / tot)));
     } else {
-      widths = want.map((w, i) => fixed[i] ? w : Math.max(140, Math.floor(w * remain / flexSum)));
-      let mi = -1;
-      for (let i = 0; i < cols; i++) if (!fixed[i] && (mi < 0 || widths[i] > widths[mi])) mi = i;
-      if (mi < 0) mi = cols - 1;
-      widths[mi] += innerW - widths.reduce((a, b) => a + b, 0);
+      widths = wantMin.map((w, i) => w + Math.floor(extra * slack[i] / sl));
     }
   }
-  const used = widths.reduce((a, b) => a + b, 0);
-  if (used !== innerW) widths[cols - 1] += innerW - used;
-  if (widths.some(w => w <= 24)) {
-    widths = want.map(w => Math.max(48, Math.floor(w * innerW / sumW)));
-    widths[cols - 1] += innerW - widths.reduce((a, b) => a + b, 0);
+  let mi = 0; for (let i = 1; i < cols; i++) if (widths[i] > widths[mi]) mi = i;
+  widths[mi] += innerW - sumW(widths);
+  if (widths[mi] < 60) {
+    const s1 = sumW(widths) || 1;
+    widths = widths.map(w => Math.max(46, Math.floor(w * innerW / s1)));
+    let mj = 0; for (let i = 1; i < cols; i++) if (widths[i] > widths[mj]) mj = i;
+    widths[mj] += innerW - sumW(widths);
   }
-  const xs = [];
-  let xx = x0; widths.forEach(w => { xs.push(xx); xx += w; });
+
+  const xs = []; let xx = x0; widths.forEach(w => { xs.push(xx); xx += w; });
   let y = y0;
   const drawRow = (r, isHead, isSum, idx) => {
-    ctx.font = isHead ? headFont : cellFont;
-    const wrapped = r.map((c, i) => shareCardWrap(ctx, c, Math.max(24, widths[i] - padX * 2)));
+    const styles = r.map(c => shareCardStyled(c));
+    const px = isHead ? headPx : cellPx, wt = isHead ? headWt : cellWt;
+    const wrapped = styles.map((st, i) => shareCardWrapStyled(ctx, st, Math.max(24, widths[i] - padX * 2), px, wt));
     const maxLines = wrapped.reduce((a, ls) => Math.max(a, ls.length), 1);
     const rh = maxLines * lineH + padY * 2;
     if (!dry) {
@@ -9818,15 +10245,12 @@ function shareCardDrawTable(ctx, rows, x0, y0, innerW, dry) {
       ctx.strokeStyle = '#2E3F5A'; ctx.lineWidth = 1.5;
       for (let i = 1; i < cols; i++) { ctx.beginPath(); ctx.moveTo(xs[i], y); ctx.lineTo(xs[i], y + rh); ctx.stroke(); }
       ctx.strokeRect(x0 + 1, y + 1, innerW - 2, rh - 2);
-      ctx.textBaseline = 'top';
       r.forEach((c, i) => {
-        wrapped[i].forEach((wl, li) => {
+        wrapped[i].forEach((ln, li) => {
           const ty = y + padY + li * lineH;
-          if (isHead) {
-            ctx.fillStyle = '#BFEAFF'; ctx.fillText(wl, xs[i] + padX, ty);
-          } else {
-            shareCardDrawRuns(ctx, wl, xs[i] + padX, ty, isSum ? '#FFEE8A' : '#E8EEF6', isSum ? '#FFF6C2' : '#FFD666', !isSum);
-          }
+          if (isHead) shareCardDrawStyled(ctx, styles[i], ln.s, ln.e, xs[i] + padX, ty, px, wt, '#BFEAFF', '#FFE98A', false);
+          else shareCardDrawStyled(ctx, styles[i], ln.s, ln.e, xs[i] + padX, ty, px, wt,
+            isSum ? '#FFEE8A' : '#E8EEF6', isSum ? '#FFF6C2' : '#FFD666', !isSum);
         });
       });
     }
@@ -9837,75 +10261,170 @@ function shareCardDrawTable(ctx, rows, x0, y0, innerW, dry) {
   return y - y0;
 }
 /* 카드 전체 그리기 — dry=true 면 높이만 잰다(배경은 진짜 그릴 때 칠한다).
-   구성: 제목 → 부제 → 핵심 요약 1줄(강조 박스) → 섹션 제목·정렬된 표 → 출처(링크) → 푸터 */
+   구성: 공문서 머리글(문서 제목 · 작성자/일시) → 핵심 요약 박스 → 섹션 제목 · 표 · 불릿 · 문단
+        → 참고·바로가기 경로 → 푸터 */
 function shareCardDraw(ctx, model, dry, H) {
   const W = 1080, PAD = 56, innerW = W - PAD * 2;
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
-  let y = PAD;
+  let y = 0;
+
+  /* ── 머리글: 기관 표기 · 문서 제목 · 작성자/일시 ── */
+  const headTop = 40;
+  const titleSt = shareCardStyled(model.title);
+  shareCardMeasureChars(ctx, titleSt, 44, 800);
+  const titleLines = shareCardWrapStyled(ctx, titleSt, innerW, 44, 800);
+  const subSt = model.subtitle ? shareCardStyled(model.subtitle) : null;
+  let subLines = [];
+  if (subSt) { shareCardMeasureChars(ctx, subSt, 24, 600); subLines = shareCardWrapStyled(ctx, subSt, innerW, 24, 600); }
+  const headH = headTop + 40 + titleLines.length * 56 + (subLines.length ? 8 + subLines.length * 34 : 0) + 26;
   if (!dry) {
     ctx.fillStyle = '#0E1420'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#141D2E'; ctx.fillRect(0, 0, W, 190);
-    ctx.fillStyle = '#243B5A'; ctx.fillRect(0, 188, W, 2);
+    ctx.fillStyle = '#141D2E'; ctx.fillRect(0, 0, W, headH);
+    ctx.fillStyle = '#FFD666'; ctx.fillRect(0, 0, W, 5);
+    ctx.fillStyle = '#243B5A'; ctx.fillRect(0, headH - 2, W, 2);
   }
-  /* 제목 */
-  ctx.font = shareCardFont(44, 800);
-  shareCardWrap(ctx, model.title, innerW).forEach(l => {
-    if (!dry) { ctx.fillStyle = '#FFE98A'; ctx.fillText(l, PAD, y); }
-    y += 56;
+  let hy = headTop;
+  if (!dry) {
+    ctx.font = shareCardFont(22, 800);
+    ctx.fillStyle = '#8FDDFF';
+    ctx.fillText('심톡 지휘본부 · 공문서 요약', PAD, hy);
+  }
+  hy += 40;
+  titleLines.forEach(ln => {
+    if (!dry) {
+      ctx.font = shareCardFont(44, 800);
+      ctx.fillStyle = '#FFE98A';
+      ctx.fillText(shareCardLineText(titleSt, ln), PAD, hy);
+    }
+    hy += 56;
   });
-  /* 부제(방·작성자·시각) */
-  if (model.subtitle) {
-    ctx.font = shareCardFont(24, 600);
-    shareCardWrap(ctx, model.subtitle, innerW).forEach(l => {
-      if (!dry) { ctx.fillStyle = '#9FB3C8'; ctx.fillText(l, PAD, y); }
-      y += 34;
+  if (subSt) {
+    hy += 8;
+    subLines.forEach(ln => {
+      if (!dry) {
+        ctx.font = shareCardFont(24, 600);
+        ctx.fillStyle = '#9FB3C8';
+        ctx.fillText(shareCardLineText(subSt, ln), PAD, hy);
+      }
+      hy += 34;
     });
   }
-  y += 18;
-  /* 핵심 요약 1줄 — 강조 박스(금액·할인 키워드 금색) */
+  y = headH + 26;
+
+  /* ── 핵심 요약 박스 — 말줄임 없이 전문을 여러 줄로 ── */
   if (model.summary) {
-    ctx.font = shareCardFont(28, 800);
-    const one = shareCardEllipsis(ctx, model.summary, innerW - 64);
-    const bh = 66;
+    const smSt = shareCardStyled(model.summary);
+    const smPx = 28, smWt = 700;
+    shareCardMeasureChars(ctx, smSt, smPx, smWt);
+    const smLines = shareCardWrapStyled(ctx, smSt, innerW - 68, smPx, smWt);
+    const boxPadT = 16, labelH = 30, boxLineH = 42, boxPadB = 18;
+    const bh = boxPadT + labelH + smLines.length * boxLineH + boxPadB;
     if (!dry) {
-      ctx.fillStyle = '#1C2C44'; shareCardRoundRect(ctx, PAD, y, innerW, bh, 14); ctx.fill();
-      ctx.fillStyle = '#FFD666'; ctx.fillRect(PAD, y + 12, 6, bh - 24);
-      shareCardDrawRuns(ctx, one, PAD + 24, y + 17, '#CFEFFF', '#FFD666', false);
+      ctx.fillStyle = '#1C2C44';
+      shareCardRoundRect(ctx, PAD, y, innerW, bh, 14); ctx.fill();
+      ctx.fillStyle = '#FFD666'; ctx.fillRect(PAD, y + 14, 6, bh - 28);
+      ctx.font = shareCardFont(20, 800);
+      ctx.fillStyle = '#FFD666';
+      ctx.fillText('핵심 요약', PAD + 26, y + boxPadT);
+      smLines.forEach((ln, li) => {
+        shareCardDrawStyled(ctx, smSt, ln.s, ln.e, PAD + 28, y + boxPadT + labelH + li * boxLineH, smPx, smWt, '#CFEFFF', '#FFD666', false);
+      });
     }
-    y += bh + 18;
+    y += bh + 22;
   }
-  /* 본문 블록(섹션 제목 · 표 · 출처) */
+
+  const drawHeading = (txt, color) => {
+    const hs = shareCardStyled(txt);
+    shareCardMeasureChars(ctx, hs, 30, 800);
+    const hl = shareCardWrapStyled(ctx, hs, innerW, 30, 800);
+    if (!dry) {
+      ctx.font = shareCardFont(30, 800);
+      ctx.fillStyle = color || '#8FDDFF';
+      hl.forEach((ln, i) => ctx.fillText(shareCardLineText(hs, ln), PAD, y + i * 42));
+    }
+    y += hl.length * 42;
+    if (!dry) { ctx.fillStyle = '#25364E'; ctx.fillRect(PAD, y + 6, innerW, 1.5); }
+    y += 16;
+  };
+
+  /* ── 본문 블록(섹션 제목 · 표 · 불릿 · 문단 · 참고 경로) ── */
   model.blocks.forEach(b => {
     if (b.type === 'heading') {
-      ctx.font = shareCardFont(30, 800);
-      shareCardWrap(ctx, b.text, innerW).forEach(wl => {
-        if (!dry) { ctx.fillStyle = '#8FDDFF'; ctx.fillText(wl, PAD, y); }
-        y += 42;
-      });
-      y += 4;
+      y += 10;
+      drawHeading(b.text, '#8FDDFF');
     } else if (b.type === 'table') {
-      y += shareCardDrawTable(ctx, b.rows, PAD, y, innerW, dry) + 20;
-    } else if (b.type === 'source') {
-      ctx.font = shareCardFont(20, 500);
-      b.lines.forEach(sl => {
-        const one = shareCardEllipsis(ctx, sl, innerW);
-        if (!dry) { ctx.fillStyle = '#8CA3BC'; ctx.fillText(one, PAD, y); }
-        y += 28;
+      y += shareCardDrawTable(ctx, b.rows, PAD, y, innerW, dry) + 22;
+    } else if (b.type === 'bullet') {
+      const st = shareCardStyled(b.text);
+      shareCardMeasureChars(ctx, st, 24, 500);
+      const lines = shareCardWrapStyled(ctx, st, innerW - 32, 24, 500);
+      if (!dry) {
+        ctx.font = shareCardFont(24, 800);
+        ctx.fillStyle = '#FFD666';
+        ctx.fillText('•', PAD + 4, y);
+      }
+      lines.forEach((ln, li) => {
+        if (!dry) shareCardDrawStyled(ctx, st, ln.s, ln.e, PAD + 32, y + li * 36, 24, 500, '#E3E9F1', '#FFD666', true);
       });
-      y += 6;
+      y += lines.length * 36 + 6;
+    } else if (b.type === 'para') {
+      const st = shareCardStyled(b.text);
+      shareCardMeasureChars(ctx, st, 24, 500);
+      const lines = shareCardWrapStyled(ctx, st, innerW, 24, 500);
+      lines.forEach((ln, li) => {
+        if (!dry) shareCardDrawStyled(ctx, st, ln.s, ln.e, PAD, y + li * 36, 24, 500, '#C9D4E2', '#FFD666', true);
+      });
+      y += lines.length * 36 + 8;
+    } else if (b.type === 'links') {
+      y += 10;
+      drawHeading('■ 참고 · 바로가기 경로', '#8FDDFF');
+      b.items.forEach((it, idx) => {
+        const labSt = shareCardStyled(it.label);
+        shareCardMeasureChars(ctx, labSt, 22, 800);
+        const labW = shareCardStyledWidth(labSt);
+        const urlSt = shareCardStyled(it.url);
+        const avail = innerW - 44;
+        let upx = 21, uw = 0;
+        while (upx >= 12) {
+          shareCardMeasureChars(ctx, urlSt, upx, 500);
+          uw = shareCardStyledWidth(urlSt);
+          if (labW + 16 + uw <= avail) break;
+          upx--;
+        }
+        const fit = (labW + 16 + uw <= avail);
+        if (!dry) {
+          ctx.font = shareCardFont(22, 800);
+          ctx.fillStyle = '#FFD666';
+          ctx.fillText((idx + 1) + '.', PAD, y);
+          shareCardDrawStyled(ctx, labSt, 0, labSt.chars.length, PAD + 44, y, 22, 800, '#8FDDFF', '#8FDDFF', false, null, true);
+        }
+        if (fit) {
+          if (!dry) shareCardDrawStyled(ctx, urlSt, 0, urlSt.chars.length, PAD + 44 + labW + 16, y + 1, upx, 500, '#9FB3C8', '#9FB3C8', false, null, true);
+          y += 34;
+        } else {
+          y += 30;
+          if (!dry) shareCardDrawStyled(ctx, urlSt, 0, urlSt.chars.length, PAD + 44, y, upx, 500, '#9FB3C8', '#9FB3C8', false, null, true);
+          y += 30;
+        }
+      });
+      y += 8;
     }
   });
-  /* 푸터 — 출처/클릭 링크 안내 */
-  y += 12;
-  if (!dry) { ctx.fillStyle = '#2C3E56'; ctx.fillRect(PAD, y, innerW, 2); }
+
+  /* ── 푸터 ── */
   y += 20;
-  ctx.font = shareCardFont(22, 600);
-  if (!dry) { ctx.fillStyle = '#7C90A8'; ctx.fillText('심톡 · 클릭 링크는 함께 전송된 텍스트 참조', PAD, y); }
-  y += 32 + PAD;
+  if (!dry) { ctx.fillStyle = '#2C3E56'; ctx.fillRect(PAD, y, innerW, 2); }
+  y += 18;
+  if (!dry) {
+    ctx.font = shareCardFont(22, 600);
+    ctx.fillStyle = '#7C90A8';
+    ctx.fillText('심톡 지휘본부 공문서 요약 · 클릭 링크는 함께 전송된 텍스트 참조', PAD, y);
+  }
+  y += 34 + PAD;
   return Math.ceil(y);
 }
-/* 표/카드 PNG 생성 — width 1080px(논리) · devicePixelRatio 반영 · 내용 길이에 맞춰 높이 자동 */
+/* 표/카드 PNG 생성 — width 1080px(논리) · devicePixelRatio 반영 · 내용 길이에 맞춰 높이 자동(잘림 0) */
 function renderShareCardPng(title, subtitle, text) {
   const W = 1080;
   const model = shareCardModel(title, subtitle, text);
@@ -9913,7 +10432,10 @@ function renderShareCardPng(title, subtitle, text) {
   if (!mctx) return null;
   const H = shareCardDraw(mctx, model, true, 0);
   const dpr = window.devicePixelRatio || 1;
-  const scale = Math.max(1, Math.min(2, dpr >= 1.5 ? 2 : 1));
+  let scale = Math.max(1, Math.min(2, dpr >= 1.5 ? 2 : 1));
+  /* 브라우저 canvas 높이 한계(32767px) 안쪽 — 긴 보고서는 높이를 자르지 않고 해상도 스케일만 낮춘다 */
+  const MAX_H_PX = 16000;
+  if (H * scale > MAX_H_PX) scale = MAX_H_PX / H;
   const cv = document.createElement('canvas');
   cv.width = Math.round(W * scale);
   cv.height = Math.round(H * scale);
@@ -9923,7 +10445,7 @@ function renderShareCardPng(title, subtitle, text) {
   shareCardDraw(ctx, model, false, H);
   const dataUrl = cv.toDataURL('image/png');
   const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
-  return { ok: true, dataUrl: dataUrl, base64: base64, filename: shareCardFilename(), width: cv.width, height: cv.height, mime: 'image/png' };
+  return { ok: true, dataUrl: dataUrl, base64: base64, filename: shareCardFilename(), width: cv.width, height: cv.height, logicHeight: H, scale: scale, mime: 'image/png' };
 }
 function makeSharePng(title, subtitle, text) {
   try {
