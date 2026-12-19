@@ -499,3 +499,80 @@ body::after {
   border: 1px solid #eab308 !important;
   font-weight: 900 !important;
 }
+
+/* 7. 초고속 스크롤·버벅임 완전 제거 & 겹침 정리 (2026-12-20 V26h) */
+/* 전역 backdrop-filter 블러 100% 제거 — Android WebView 18px 하단바·상단바 블러가 버벅임 1순위 원인 */
+*,
+*::before,
+*::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 하단 탭바·상단바는 불투명 다크 네이비로 깔끔하고 빠르게 */
+.tabbar,
+.bnav,
+.bottom-nav,
+header,
+.top,
+.v25-top {
+  background: rgba(7, 13, 28, 0.96) !important;
+}
+
+/* 우주 별빛 8겹 타일 레이어 제거 + 배경 GPU 레이어 고정 (스크롤 시 재그리기 0) */
+body::after {
+  display: none !important;
+}
+body::before {
+  background: #050a18 url("./space-bg.jpg") center top / cover no-repeat !important;
+  transform: translate3d(0, 0, 0) !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+#v20BgWrap {
+  background: none !important;
+}
+
+/* 카드·버튼의 과도한 다중 그림자·색 겹침 단순화 (60fps 스크롤 + 차분한 통일감) */
+.card,
+.v25-row,
+.v25-card,
+.v25-acc,
+.v25-dash,
+#briefCard,
+#v9ShiftCard,
+#v9SchoolCard,
+#v9NewsCard,
+#v9WkCard,
+#v9SbCard,
+#v9LogCard,
+#famCalBanner,
+.c7,
+.c7-cal,
+.c7-it {
+  box-shadow: none !important;
+  border-color: rgba(103, 232, 249, 0.2) !important;
+}
+
+/* 출근·등교 날씨·옷차림 좌측 '12월 20일 (일)' 잘림 방지 */
+#briefCard,
+.v25-acc-b,
+.w8-hd {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  box-sizing: border-box !important;
+}
+.w8-hd {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 홈 귀가현황·내 귀가 알리기 겹침 톤 차분하게 통일 */
+.v25-acc-h,
+.v25-row {
+  background: #0c162b !important;
+}
+.v25-acc-h.on,
+.v25-acc-b {
+  background: #0a1224 !important;
+}
