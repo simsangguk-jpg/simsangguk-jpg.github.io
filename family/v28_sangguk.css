@@ -1,0 +1,372 @@
+/* ============================================================
+   우리가족포털 V28 · 상국포털 디자인 시스템 (단일 토큰 · 초경량)
+   - 배경: #0A0B0E (딥 옵시디언 · 배경이미지·블러·애니메이션 0 → 60fps)
+   - 카드: #13161C (매트 슬레이트) / 서브 박스: #171B22
+   - 포인트: #D4AF37 (상국포털 시그니처 샴페인 골드)
+   - 텍스트: #F3F4F6 / #D1D5DB / #9CA3AF (전 구간 고대비 보장)
+   - 테두리: rgba(255,255,255,0.08) (깔끔한 1px 헤어라인)
+   - 기능·데이터·동기화·권한: 기존과 100% 동일
+   ============================================================ */
+
+:root {
+  --sg-bg: #0a0b0e;
+  --sg-bg-2: #1b1f27;
+  --sg-card: #13161c;
+  --sg-card-2: #171b22;
+  --sg-card-3: #1e232c;
+  --sg-line: rgba(255, 255, 255, 0.08);
+  --sg-line-strong: rgba(255, 255, 255, 0.14);
+  --sg-gold: #d4af37;
+  --sg-gold-dark: #b08f2a;
+  --sg-gold-soft: rgba(212, 175, 55, 0.14);
+  --sg-gold-line: rgba(212, 175, 55, 0.36);
+  --sg-ink: #f3f4f6;
+  --sg-sub: #d1d5db;
+  --sg-muted: #9ca3af;
+  --sg-ok: #34d399;
+  --sg-bad: #f87171;
+  --sg-info: #60a5fa;
+  --sg-r: 14px;
+  /* 기존 변수도 상국포털 토큰으로 단일 매핑 */
+  --bg: #0a0b0e !important;
+  --card: #13161c !important;
+  --ink: #f3f4f6 !important;
+  --muted: #9ca3af !important;
+  --line: rgba(255, 255, 255, 0.08) !important;
+  --mint: #d4af37 !important;
+  --mint-d: #b08f2a !important;
+}
+
+/* ── 전역 배경: 347KB 우주 사진·별빛·구름·블러 전부 제거 ── */
+html,
+body {
+  background: var(--sg-bg) !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
+  color: var(--sg-ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif !important;
+}
+body::before,
+body::after,
+#v20BgWrap,
+.sky,
+.sky .cl {
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+/* ── 상단 바 · 하단 탭바: 매트 블랙 + 헤어라인 ── */
+.v10-top,
+.topbar,
+header.top,
+.v25-top {
+  background: #0d0f14 !important;
+  border-bottom: 1px solid var(--sg-line) !important;
+  box-shadow: none !important;
+}
+.tabbar {
+  background: #0d0f14 !important;
+  border-top: 1px solid var(--sg-line) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.tabbar button,
+.tabbar .tb {
+  color: var(--sg-muted) !important;
+}
+.tabbar button.on,
+.tabbar button.active,
+.tabbar .tb.on {
+  color: var(--sg-gold) !important;
+  background: var(--sg-gold-soft) !important;
+  border: 1px solid var(--sg-gold-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* ── 하위 칩 / 서브 탭 ── */
+.v10-subnav button,
+.v10-hbtn,
+.v10-chip,
+.subtabs button,
+.sub-nav button {
+  background: var(--sg-card) !important;
+  border: 1px solid var(--sg-line) !important;
+  color: var(--sg-sub) !important;
+  box-shadow: none !important;
+}
+.v10-subnav button.on,
+.v10-subnav button.active,
+.v10-hbtn.on,
+.subtabs button.on {
+  background: var(--sg-gold-soft) !important;
+  border-color: var(--sg-gold-line) !important;
+  color: var(--sg-gold) !important;
+  box-shadow: none !important;
+}
+
+/* ── 모든 메인 카드 / 섹션 박스: 통일된 #13161C 매트 슬레이트 ── */
+.card,
+.p7-card,
+.p8-vid-wrap,
+.v25-card,
+.v25-acc,
+.v25-hero,
+.w8-card,
+.c7-card,
+.sb9-card,
+#famCalBanner,
+#briefCard,
+#v22AroundBanner,
+.live-item,
+.plan-item,
+.post,
+.notice,
+#locNotice,
+.sw-row,
+.v4-adv,
+.m5-quiz,
+.p8-hero-box {
+  background: var(--sg-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--sg-line) !important;
+  border-radius: var(--sg-r) !important;
+  color: var(--sg-ink) !important;
+  box-shadow: none !important;
+}
+
+/* 카드 안쪽 중첩 박스 / 아코디언 / 리스트 행 */
+.v25-acc-h,
+.v25-row,
+.v25-acc-b,
+.v25-acc-h.on,
+.p7-rk-row,
+.p8-vcard,
+.p8-vcap,
+.live-list > div,
+.sb9-row,
+.sb9-pend-row,
+.c7-hist,
+.c7-sts,
+.v21-pop,
+.v21-empty,
+.wk9-col,
+.pod9-cell,
+.tile,
+.chimg {
+  background: var(--sg-card-2) !important;
+  border-color: var(--sg-line) !important;
+  color: var(--sg-ink) !important;
+  box-shadow: none !important;
+}
+
+/* ── 제목 · 본문 · 보조 텍스트 계층 ── */
+.card h2,
+.card-head h2,
+.p8-head b,
+.p8-vcap b,
+.sw-row .t1,
+.v10-hbtn b,
+.v25-card h3 {
+  color: var(--sg-ink) !important;
+}
+.card-head .sub,
+.p8-head span,
+.p8-vcap small,
+.sw-row .t2,
+.hint,
+.notice,
+#locNotice {
+  color: var(--sg-muted) !important;
+}
+
+/* ── 메인 액션 버튼: 상국포털 골드 (#D4AF37 + 딥 블랙 글씨) ── */
+.btn,
+button.btn:not(.ghost):not(.soft):not(.danger) {
+  background: var(--sg-gold) !important;
+  background-image: none !important;
+  border: 1px solid var(--sg-gold) !important;
+  color: #111318 !important;
+  font-weight: 800 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.btn:active {
+  transform: scale(0.985) !important;
+  background: var(--sg-gold-dark) !important;
+}
+
+/* 보조 / 고스트 / 소프트 버튼: 매트 다크 + 헤어라인 */
+.btn.ghost,
+.btn.soft,
+.v21-ctr button,
+.v4-links a,
+.p8-b,
+.p8-b.p8-al,
+.p8-b.p8-gp {
+  background: var(--sg-card-3) !important;
+  background-image: none !important;
+  border: 1px solid var(--sg-line-strong) !important;
+  color: var(--sg-ink) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.btn.soft {
+  border-color: var(--sg-gold-line) !important;
+  color: var(--sg-gold) !important;
+  background: var(--sg-gold-soft) !important;
+}
+
+/* ── Google 포토 공유 앨범 배너: 사진·영상 카드 내부 동일 톤 ── */
+.p8-album {
+  background: var(--sg-card-3) !important;
+  background-image: none !important;
+  border: 1px solid var(--sg-gold-line) !important;
+  border-radius: 12px !important;
+  color: var(--sg-ink) !important;
+  box-shadow: none !important;
+}
+.p8-album b,
+.p8-album .t {
+  color: var(--sg-ink) !important;
+}
+.p8-album small,
+.p8-album .s,
+.p8-album .sub {
+  color: var(--sg-muted) !important;
+}
+.p8-album .go,
+.p8-album .arw {
+  color: var(--sg-gold) !important;
+  font-weight: 800 !important;
+}
+
+/* ── 입력칸: 16px 폰트(자동확대 방지) + 선명한 대비 ── */
+input,
+textarea,
+select,
+.field {
+  background: #0d0f14 !important;
+  border: 1px solid var(--sg-line-strong) !important;
+  color: var(--sg-ink) !important;
+  font-size: 15px !important;
+  border-radius: 11px !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280 !important;
+}
+input:focus,
+textarea:focus,
+select:focus,
+.field:focus {
+  outline: none !important;
+  border-color: var(--sg-gold) !important;
+}
+
+/* ── 스위치 토글: 골드 ON / 다크 슬레이트 OFF ── */
+.sw {
+  background: #262b35 !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+.sw.on {
+  background: var(--sg-gold) !important;
+  border-color: var(--sg-gold) !important;
+}
+.sw::after {
+  background: #ffffff !important;
+}
+
+/* ── 배지 · 칩 · 달력 달성 칸: 어떤 조합에서도 고대비 보장 ── */
+#famCalBanner .c7-owner {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-sub) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+#famCalBanner .c7-ms .m.on {
+  background: var(--sg-gold) !important;
+  color: #111318 !important;
+  border-color: var(--sg-gold) !important;
+  font-weight: 900 !important;
+}
+#famCalBanner .c7-ms .m:not(.on) {
+  background: var(--sg-card-2) !important;
+  color: var(--sg-muted) !important;
+  border-color: var(--sg-line) !important;
+}
+.w8-links a.k {
+  background: #fee500 !important;
+  color: #191600 !important;
+  border-color: #fee500 !important;
+}
+.w8-links a.b,
+.v4-links a.nv,
+.v4-links a.cp,
+.v4-links a.dn {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-sub) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+
+/* ── 모달 / 시트 / 채팅 팝업 ── */
+.sheet-inner,
+#v4Menu,
+#f9chat,
+.f9-msg.ai {
+  background: var(--sg-card) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+  color: var(--sg-ink) !important;
+  box-shadow: none !important;
+}
+
+/* ── 로그인 화면도 상국포털 옵시디언+골드 톤 ── */
+.auth,
+.auth-card,
+.boot {
+  background: var(--sg-bg) !important;
+  color: var(--sg-ink) !important;
+}
+.auth-card {
+  background: var(--sg-card) !important;
+  border: 1px solid var(--sg-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+.auth-card h1,
+.auth-card h2 {
+  color: var(--sg-ink) !important;
+}
+.auth-card .sub,
+.auth-card p {
+  color: var(--sg-muted) !important;
+}
+
+/* ── 우리 가족 영상 + Google 포토 버튼 한 카드 테두리 보장 ── */
+.p8-vid-wrap:empty {
+  display: none !important;
+}
+.p8-vid-wrap {
+  padding: 13px 13px 12px !important;
+  margin: 12px 0 !important;
+}
+#p8vid:not(:empty) {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#p8albHome {
+  margin-top: 10px !important;
+}
+#p8albHome .p8-album {
+  margin: 0 !important;
+}
+#p8vid .p8-head {
+  margin: 0 2px 9px !important;
+}
+#p8vid .p8-vcard {
+  border-radius: 12px !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
