@@ -620,3 +620,20 @@ body::before {
 .p8-album .arw {
   color: #7dd3fc !important;
 }
+/* 9. 우리 가족 영상(#p8vid) 구역도 대표사진·가족사진과 동일한 바깥 카드 테두리로 통일 (V26m) */
+#p8vid:not(:empty) {
+  background: rgba(11, 20, 38, 0.88) !important;
+  border: 1px solid rgba(103, 232, 249, 0.22) !important;
+  border-radius: 18px !important;
+  padding: 13px 13px 12px !important;
+  margin: 12px 0 !important;
+}
+#p8vid .p8-head {
+  margin: 0 2px 9px !important;
+  font-size: 13.5px !important;
+  color: #f1f5f9 !important;
+}
+#p8vid .p8-vcard {
+  border-radius: 14px !important;
+  border: 1px solid rgba(125, 211, 252, 0.26) !important;
+}
