@@ -243,3 +243,134 @@ a,
   background: rgba(244, 63, 94, 0.22) !important;
   color: #fda4af !important;
 }
+
+/* 5. 사진 제보 추가 전수 수정 (2026-12-20 V26f) */
+/* 화면 깜빡임·버벅임 주범: 우주 별 반짝임 무한 애니메이션·로봇 둥실 애니메이션 정지 */
+body::after {
+  animation: none !important;
+  opacity: 0.38 !important;
+  will-change: auto !important;
+}
+#f9robot {
+  animation: none !important;
+}
+
+/* 고민 나누기 카드 · 입력창 · '남기기' 버튼 */
+#v4Worry .v4-adv,
+.v4-adv {
+  background: #101b32 !important;
+  border: 1px solid rgba(125, 211, 252, 0.26) !important;
+  color: #f1f5f9 !important;
+}
+#v4Worry .v4-adv .who,
+#v4Worry .v4-adv b,
+#v4Worry .v4-adv p,
+#v4Worry .v4-adv .tx {
+  color: #f1f5f9 !important;
+}
+#v4Worry .v4-adv small,
+#v4Worry .v4-adv .tm,
+#v4Worry .v4-adv .empty {
+  color: #94a3b8 !important;
+}
+#v4Worry .v4-adv input.field {
+  background: #0b1426 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(125, 211, 252, 0.32) !important;
+}
+#v4Worry .v4-adv button.btn.soft,
+#v4Worry .v4-adv [data-adv-send] {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border: 1px solid #38bdf8 !important;
+}
+
+/* 미쁠 AI 비서 챗봇 팝업 (#f9chat) — 흰 말풍선에 흰 글씨 수정 */
+#f9chat {
+  background: #0c1528 !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.42) !important;
+}
+.f9chat-body {
+  background: #0c1528 !important;
+}
+.f9-msg.ai {
+  background: #172540 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(125, 211, 252, 0.22) !important;
+}
+.f9-msg.me {
+  background: #0e9f6e !important;
+  color: #ffffff !important;
+}
+.f9-msg.err {
+  background: rgba(127, 29, 29, 0.5) !important;
+  border: 1px solid rgba(251, 113, 133, 0.45) !important;
+  color: #fecdd3 !important;
+}
+.f9chat-foot {
+  background: #0a1222 !important;
+  border-top: 1px solid rgba(125, 211, 252, 0.18) !important;
+}
+.f9chat-foot input {
+  background: #14223b !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(125, 211, 252, 0.28) !important;
+}
+.f9chat-foot input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* 갖고 싶은 물건: 다나와·네이버쇼핑·쿠팡 링크 칩 */
+.v4-links a {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+}
+.v4-links a.dn {
+  background: rgba(139, 92, 246, 0.24) !important;
+  color: #ddd6fe !important;
+  border: 1px solid rgba(196, 181, 253, 0.4) !important;
+}
+.v4-links a.nv {
+  background: rgba(14, 165, 233, 0.22) !important;
+  color: #bae6fd !important;
+  border: 1px solid rgba(125, 211, 252, 0.4) !important;
+}
+.v4-links a.cp {
+  background: rgba(234, 88, 12, 0.24) !important;
+  color: #fed7aa !important;
+  border: 1px solid rgba(251, 146, 60, 0.42) !important;
+}
+
+/* 사진첩: Google 포토 공유 앨범 배너 + 우리 가족 영상 카드 */
+.p8-album {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(30, 41, 59, 0.92)) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.48) !important;
+}
+.p8-album b,
+.p8-album .go {
+  color: #fde68a !important;
+}
+.p8-album small {
+  color: #e2e8f0 !important;
+}
+.p8-vcard {
+  background: #0e172a !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.24) !important;
+}
+.p8-vcap {
+  background: #0e172a !important;
+}
+.p8-vcap b {
+  color: #f1f5f9 !important;
+}
+.p8-vcap small {
+  color: #94a3b8 !important;
+}
+
+/* 아이들 위치·동선 지도 +, -, 맞춤 버튼 */
+.v21-ctr button {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(125, 211, 252, 0.42) !important;
+}
