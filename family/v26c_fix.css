@@ -114,6 +114,7 @@ a,
 
 /* 4. v23_space.css가 밝은 파스텔 배경 위에 밝은 글씨(#FDE68A 등)를 덧씌워 안 보이던 칩·배지 전수 보정 */
 /* 우리가족 함께 경험치 50·100 달성 칸 (사진 제보: 연노랑 배경 + 노랑/흰 글씨) */
+#famCalBanner .c7-ms .m.on,
 .c7-ms .m.on {
   background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%) !important;
   color: #1f1300 !important;
@@ -121,15 +122,34 @@ a,
   opacity: 1 !important;
   font-weight: 900 !important;
 }
+#famCalBanner .c7-ms .m.on b,
+#famCalBanner .c7-ms .m.on span,
 .c7-ms .m.on b,
 .c7-ms .m.on span {
   color: #1f1300 !important;
 }
+#famCalBanner .c7-ms .m:not(.on),
 .c7-ms .m:not(.on) {
   background: rgba(6, 38, 28, 0.55) !important;
   color: #e2fdf2 !important;
   border: 1px solid rgba(167, 243, 208, 0.25) !important;
   opacity: 1 !important;
+}
+
+/* 담당자(상국 담당 등) · 자동 중요도 · 일정 배지: #famCalBanner ID 우선순위 완벽 대응 */
+#famCalBanner .c7-owner,
+.c7-owner {
+  background: rgba(30, 41, 59, 0.92) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+}
+#famCalBanner .c7-why,
+#famCalBanner .c7-add.soft,
+.c7-why,
+.c7-add.soft {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #a7f3d0 !important;
+  border: 1px solid rgba(52, 211, 153, 0.32) !important;
 }
 
 /* 같은 패턴의 골드/크림/민트/핑크 배지·칩: 어두운 배경 + 선명한 글씨 */
@@ -142,20 +162,23 @@ a,
   color: #fde68a !important;
   border: 1px solid rgba(251, 191, 36, 0.45) !important;
 }
+#famCalBanner .c7-imp.mid,
 .c7-imp.mid {
-  background: rgba(245, 158, 11, 0.22) !important;
+  background: rgba(245, 158, 11, 0.24) !important;
   color: #fde68a !important;
-  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  border: 1px solid rgba(251, 191, 36, 0.4) !important;
 }
+#famCalBanner .c7-imp.high,
 .c7-imp.high {
-  background: rgba(244, 63, 94, 0.22) !important;
+  background: rgba(244, 63, 94, 0.24) !important;
   color: #fecdd3 !important;
-  border: 1px solid rgba(251, 113, 133, 0.35) !important;
+  border: 1px solid rgba(251, 113, 133, 0.4) !important;
 }
+#famCalBanner .c7-imp.low,
 .c7-imp.low {
-  background: rgba(16, 185, 129, 0.22) !important;
+  background: rgba(16, 185, 129, 0.24) !important;
   color: #a7f3d0 !important;
-  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+  border: 1px solid rgba(52, 211, 153, 0.4) !important;
 }
 .c7-it.post {
   background: rgba(120, 53, 15, 0.24) !important;
