@@ -111,3 +111,112 @@ a,
 .tab-btn {
   touch-action: manipulation;
 }
+
+/* 4. v23_space.css가 밝은 파스텔 배경 위에 밝은 글씨(#FDE68A 등)를 덧씌워 안 보이던 칩·배지 전수 보정 */
+/* 우리가족 함께 경험치 50·100 달성 칸 (사진 제보: 연노랑 배경 + 노랑/흰 글씨) */
+.c7-ms .m.on {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%) !important;
+  color: #1f1300 !important;
+  border: 1.5px solid #fde68a !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+}
+.c7-ms .m.on b,
+.c7-ms .m.on span {
+  color: #1f1300 !important;
+}
+.c7-ms .m:not(.on) {
+  background: rgba(6, 38, 28, 0.55) !important;
+  color: #e2fdf2 !important;
+  border: 1px solid rgba(167, 243, 208, 0.25) !important;
+  opacity: 1 !important;
+}
+
+/* 같은 패턴의 골드/크림/민트/핑크 배지·칩: 어두운 배경 + 선명한 글씨 */
+.c7-cel {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(30, 41, 59, 0.9)) !important;
+  border-color: rgba(251, 191, 36, 0.55) !important;
+}
+.c7-cel .x {
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+}
+.c7-imp.mid {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+}
+.c7-imp.high {
+  background: rgba(244, 63, 94, 0.22) !important;
+  color: #fecdd3 !important;
+  border: 1px solid rgba(251, 113, 133, 0.35) !important;
+}
+.c7-imp.low {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #a7f3d0 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+}
+.c7-it.post {
+  background: rgba(120, 53, 15, 0.24) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+.c7-it.done {
+  background: rgba(6, 78, 59, 0.28) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+.c7-it.cancel {
+  background: rgba(30, 41, 59, 0.55) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+.c7-tm {
+  background: rgba(56, 189, 248, 0.2) !important;
+  color: #bae6fd !important;
+}
+.c7-why,
+.c7-add.soft {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+.c7-owner {
+  background: rgba(30, 41, 59, 0.85) !important;
+  color: #e2e8f0 !important;
+}
+.c7-grid .cd.today {
+  background: rgba(16, 185, 129, 0.2) !important;
+  border-color: #34d399 !important;
+  color: #a7f3d0 !important;
+}
+.dow.on {
+  background: rgba(245, 158, 11, 0.24) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+.v17-badge.wait {
+  background: rgba(245, 158, 11, 0.24) !important;
+  color: #fde68a !important;
+}
+.v17-badge.ok {
+  background: rgba(16, 185, 129, 0.24) !important;
+  color: #6ee7b7 !important;
+}
+.fo9-pill.z {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+}
+.fo9-pill.e {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #6ee7b7 !important;
+}
+.fo9-pill.s {
+  background: rgba(56, 189, 248, 0.22) !important;
+  color: #bae6fd !important;
+}
+.v4-cal .cd.today {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+.v4-tag.warn {
+  background: rgba(244, 63, 94, 0.22) !important;
+  color: #fda4af !important;
+}
