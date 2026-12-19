@@ -1618,6 +1618,33 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .dcard .dshare{display:flex;justify-content:flex-end;margin-top:9px}
 .dw-lab{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dw-lab .sh3d{min-height:30px;padding:0 9px;font-size:10.5px;border-bottom-width:3px;border-radius:10px;letter-spacing:0}
+
+/* ============================================================================
+ * v1.4.18 — 🖼️ 표 PNG 이미지 저장 · 표 말풍선 액션 줄 (지휘관 지시 2026-12-19 13:23)
+ *   기존 .sh3d(공유) 와 같은 3D 보더 계열의 보라색 [🖼️ 이미지 저장] 버튼.
+ *   기존 클래스·레이아웃은 그대로 두고 위에 덧입힌다(삭제 없음).
+ * ==========================================================================*/
+.img3d{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 11px;border-radius:12px;
+  background:linear-gradient(180deg,#3B3354,#241F38);border:1px solid rgba(190,160,255,.40);border-bottom:4px solid #6B4FBF;
+  color:#E4D8FF;font-size:11.5px;font-weight:900;letter-spacing:.1px;white-space:nowrap;cursor:pointer;touch-action:manipulation;font-family:inherit;flex:0 0 auto}
+.img3d:active{transform:translateY(2px);border-bottom-width:2px}
+.pop-row.img .lb{color:#D8C4FF;font-weight:800}
+.pop-row.img .ic{color:#C9B2FF}
+/* ① 표가 있는 말풍선 아래 액션 줄 — [🖼️ 이미지 저장] · [📤 공유] */
+.tbl-acts{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap;padding-left:2px}
+.tbl-acts .img3d,.tbl-acts .sh3d{min-height:34px;padding:0 10px;font-size:11px;border-bottom-width:3px;border-radius:11px}
+.msg.me .tbl-acts{justify-content:flex-end;padding-right:2px}
+/* ② 참모장 종합 보고 요약 카드 하단 — [▼ 세부내용 전체 보기] 아래 [🖼️ 이미지 저장] · [📤 공유] 2열 */
+.chiefsum .cs-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex-wrap:nowrap}
+.chiefsum .cs-acts .cs-btn{grid-column:1 / -1;width:100%;min-height:44px}
+.chiefsum .cs-acts .img3d,.chiefsum .cs-acts .sh3d{min-height:44px;padding:0 8px;border-radius:14px;font-size:12px;width:100%}
+.chiefsum .cs-acts .img3d{box-shadow:0 4px 0 #6B4FBF}
+.chiefsum .cs-acts .sh3d{box-shadow:0 4px 0 #0E6FA6}
+/* ③ 상황판 📈 오늘 수익 · ⚡ 작업속도 패널 헤더 */
+.rvm-h .rvm-t{white-space:nowrap;flex:0 0 auto}
+.rvm-h .rvm-hr{gap:5px}
+.rvm-h .img3d{min-height:30px;padding:0 7px;font-size:10.5px;border-bottom-width:3px;border-radius:10px}
+.rvm-h .sh3d{padding:0 7px}
 </style>
 </head>
 <body>
@@ -3046,6 +3073,19 @@ function richTextRaw(raw, mine) {
   }
   return out.join('\n');
 }
+/* ================= v1.4.18 · 표 말풍선 액션 줄 =================
+   마크다운 파이프 표가 들어 있는 말풍선 아래에 [🖼️ 이미지 저장] · [📤 공유] 를 단다.
+   · 이미지 저장 → 표·본문을 다크 카드 PNG 로 만들어 갤러리(APK) 또는 다운로드(웹)로
+   · 공유 → 표 PNG + 클릭 가능한 사이트 링크 텍스트를 한 번에 카톡·문자로 (shareMsgData)
+   버튼이 없는 말풍선은 예전과 똑같은 모습 그대로다. */
+function tblActsHtml(text, m) {
+  if (typeof hasMdTable !== 'function' || !hasMdTable(text)) return '';
+  const sid = String((m && m.id) == null ? '' : m.id);
+  return '<div class="tbl-acts">' +
+    '<button class="img3d" data-act="msg-saveimg" data-mid="' + esc(sid) + '" title="이 표를 깔끔한 PNG 이미지로 저장">🖼️ 이미지 저장</button>' +
+    '<button class="sh3d" data-act="msg-share" data-mid="' + esc(sid) + '" title="표 이미지와 클릭 링크를 카카오톡·문자로 바로 공유">📤 공유</button>' +
+    '</div>';
+}
 /* ---------- v1.3.2 · 카톡 소형 프로필 (#62825) ----------
    도형(스퀴클) 34px 안에 AI 종류별 그림 + AI 이름(피클1 · 뮤즈1 · 제미나이1)을 넣고,
    도형 아래 직책 캡션은 없앴다(직책은 도형 오른쪽 이름줄로 올라간다). 같은 AI 종류는 언제나 같은 색·같은 그림이다. */
@@ -3139,6 +3179,8 @@ function meBubbleHtml(text, ts, un, pending, m) {
     '<div class="body">' +
     '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
+    /* v1.4.18 — 표가 든 내 말풍선에도 [🖼️ 이미지 저장] · [📤 공유] */
+    tblActsHtml(text, m) +
     '</div></div>';
 }
 /* v1.3.2 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 도형·직책을 단다.
@@ -3161,6 +3203,8 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
     '<div class="linerow"><div class="bubble' + (crb ? ' crb' : '') + (chiefSum ? ' crb-sum' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + (chiefSum ? chiefSummaryHtml(text, m.id) : (crb ? reportBodyHtml(text) : richText(text, false))) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
+    /* v1.4.18 — 표가 든 말풍선 아래 [🖼️ 이미지 저장] · [📤 공유] (참모장 요약 카드는 .cs-acts 안에 따로) */
+    (chiefSum ? '' : tblActsHtml(text, m)) +
     '</div></div>';
 }
 /* v1.4.8 — 채팅 상단 요약(상황 1줄 + 결재·분장 띠). 이 부분이 바뀌었을 때만 이 부분만 다시 그린다 */
@@ -3818,6 +3862,8 @@ const MsgPop = {
       popRow('reply', mid, '↩', '답장') +
       /* v1.4.17 — 📤 이 말풍선을 카톡·문자로 바로 공유(지휘관 지시 #2703) */
       popRow('msg-share', mid, '📤', '공유', 'share') +
+      /* v1.4.18 — 🖼️ 표가 든 글은 PNG 이미지로도 저장(지휘관 지시 2026-12-19) */
+      (hasMdTable(m.text) ? popRow('msg-saveimg', mid, '🖼️', '이미지 저장', 'img') : '') +
       popRow('v14-save', mid, '⭐', '저장') +
       popRow('msg-copy', mid, '📋', '복사') + '</div>';
     root.innerHTML = '<div class="popbk"></div>' +
@@ -5034,7 +5080,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.17 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.18 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -5143,13 +5189,23 @@ function onAct(e) {
       copyText(String(mm.text || '')).then(ok => { try { Sheet.close(); } catch (e) { } toast(ok ? '📋 글자를 복사했습니다' : '복사에 실패했습니다'); });
       break;
     }
-    /* v1.4.17 — 📤 말풍선 공유: 작성자·시각·본문(참모장 보고는 [[세부내용]]·표를 읽기 좋게)을 카톡·문자·메모로 */
+    /* v1.4.17 — 📤 말풍선 공유: 작성자·시각·본문(참모장 보고는 [[세부내용]]·표를 읽기 좋게)을 카톡·문자·메모로
+       v1.4.18 — 표가 든 글이면 표 PNG 이미지 + 클릭 링크 텍스트를 한 번에 공유(shareMsgData) */
     case 'msg-share': {
       MsgPop.close();
       const ms = findMsgById(el.getAttribute('data-mid'));
       if (!ms) { toast('원문을 찾지 못했습니다'); break; }
       try { Sheet.close(); } catch (e) { }
-      shareTextData(shareMsgTitle(ms), shareMsgText(ms));
+      shareMsgData(ms);
+      break;
+    }
+    /* v1.4.18 — 🖼️ 말풍선·표를 PNG 이미지로 저장(APK 갤러리 Pictures/SimTalk · 웹 다운로드) */
+    case 'msg-saveimg': {
+      MsgPop.close();
+      const mi = findMsgById(el.getAttribute('data-mid'));
+      if (!mi) { toast('원문을 찾지 못했습니다'); break; }
+      try { Sheet.close(); } catch (e) { }
+      saveMsgImage(mi);
       break;
     }
     /* v1.3.3 — 📎 사진·파일 첨부 */
@@ -8638,6 +8694,8 @@ function chiefSummaryHtml(text, mid) {
   out += '<div class="cs-acts">' +
     '<button class="cs-btn" data-act="chief-toggle" data-mid="' + esc(midS) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
     '<span class="cs-btn-a">' + (open ? '▲' : '▼') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체 보기') + '</span></button>' +
+    /* v1.4.18 — 🖼️ 요약표를 깔끔한 PNG 이미지로 저장(지휘관 지시 2026-12-19) */
+    '<button class="img3d cs-img" data-act="save-chief" data-mid="' + esc(midS) + '" title="이 참모장 종합 보고의 요약표를 PNG 이미지로 저장">🖼️ 이미지 저장</button>' +
     '<button class="sh3d cs-share" data-act="share-chief" data-mid="' + esc(midS) + '" title="이 참모장 종합 보고를 카카오톡·문자로 공유">📤 공유</button></div>';
   out += '<div class="chief-detail">' + reportBodyHtml(sp.detail) + '</div>';
   out += '</div>';
@@ -8718,7 +8776,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.16 — 참모장 요약 카드 세부 펼치기 · 🎯 임무 분장 */
   'chief-toggle', 'delegate-new',
   /* v1.4.17 — 📤 카톡·문자 바로 공유 */
-  'share-chief', 'share-board', 'share-daily', 'share-delegation'];
+  'share-chief', 'share-board', 'share-daily', 'share-delegation',
+  /* v1.4.18 — 🖼️ 표 PNG 이미지 저장 */
+  'save-chief', 'save-board'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -8728,15 +8788,29 @@ function v141OnAct(e) {
   ui.lastAct = Date.now();
   switch (act) {
     case 'share-chief': {
-      /* v1.4.17 — 참모장 종합 보고 요약 카드의 📤 공유: 요약표·★ 꼭 확인·세부 전체를 한 글로 */
+      /* v1.4.17 — 참모장 종합 보고 요약 카드의 📤 공유: 요약표·★ 꼭 확인·세부 전체를 한 글로
+         v1.4.18 — 요약표 PNG 이미지 + 클릭 링크 텍스트를 한 번에 공유 */
       const sm2 = findMsgById(el.getAttribute('data-mid') || '');
       if (!sm2) { toast('원문을 찾지 못했습니다'); break; }
-      shareTextData(shareMsgTitle(sm2), shareMsgText(sm2));
+      shareMsgData(sm2);
       break;
     }
     case 'share-board': {
-      /* v1.4.17 — 📈 오늘 수익 · ⚡ 작업속도 · 채널별 건수 · 임무 분장 요약을 한 번에 공유 */
-      shareTextData('📊 심톡 오늘 현황', shareBoardText());
+      /* v1.4.17 — 📈 오늘 수익 · ⚡ 작업속도 · 채널별 건수 · 임무 분장 요약을 한 번에 공유
+         v1.4.18 — 수익·작업속도 표 PNG 이미지 + 상세 텍스트를 한 번에 공유 */
+      shareBoardData();
+      break;
+    }
+    case 'save-chief': {
+      /* v1.4.18 — 🖼️ 참모장 종합 보고 요약표를 PNG 이미지로 저장 */
+      const smi = findMsgById(el.getAttribute('data-mid') || '');
+      if (!smi) { toast('원문을 찾지 못했습니다'); break; }
+      saveMsgImage(smi);
+      break;
+    }
+    case 'save-board': {
+      /* v1.4.18 — 🖼️ 오늘 수익 · 작업속도 표를 PNG 이미지로 저장 */
+      saveCardImage('📊 심톡 오늘 현황', shareBoardSubtitle(), shareBoardCardText());
       break;
     }
     case 'share-daily': {
@@ -9237,6 +9311,8 @@ function revenueMetricsHtml() {
   return '<div class="rvm" id="revMetrics">' +
     '<div class="rvm-h"><span class="rvm-t">📈 오늘 수익</span>' +
     '<span class="rvm-hr"><span class="rvm-u" id="rvmUpdated">' + esc(upLabel || '최신화 전') + '</span>' +
+    /* v1.4.18 — 🖼️ 오늘 수익·작업속도 표를 PNG 이미지로 저장(지휘관 지시 2026-12-19) */
+    '<button class="img3d" data-act="save-board" title="오늘 수익·작업속도 표를 PNG 이미지로 저장">🖼️ 이미지 저장</button>' +
     /* v1.4.17 — 📤 오늘 수익·어제/직전 대비·작업속도·채널 건수·임무 분장을 카톡·문자로 바로 공유 */
     '<button class="sh3d" data-act="share-board" title="오늘 수익·어제·직전 대비·작업속도를 카카오톡·문자로 공유">📤 공유</button></span></div>' +
     todayStrip +
@@ -9295,20 +9371,40 @@ function shareCopyFallback(text) {
     return ok;
   });
 }
-/* 공용 공유 헬퍼 — 한 번의 탭으로 OS 공유 시트(카톡·문자·메모…)를 띄운다 */
-function shareTextData(title, text) {
+/* 공용 공유 헬퍼 — 한 번의 탭으로 OS 공유 시트(카톡·문자·메모…)를 띄운다
+   v1.4.18 — 3번째 인자 image = { subtitle, text } 를 주면 표/카드를 PNG 로 그려
+   "표 이미지 + 텍스트(클릭 링크)" 를 한 번에 보낸다(지휘관 지시 2026-12-19 13:23).
+   image 가 없으면 예전과 똑같이 텍스트만 공유한다. */
+function shareTextData(title, text, image) {
   const st = shareSanitize(title || '심톡');
   const sx = shareSanitize(text == null ? '' : text).trim();
   if (!sx) { toast('공유할 내용이 없습니다'); return Promise.resolve(false); }
+  /* ⓪ 표/카드 PNG — 비밀값을 가린 글(title·subtitle·body)로만 그린다 */
+  let png = null;
+  if (image) {
+    const body = shareSanitize(image.text != null ? image.text : (text == null ? '' : text)).trim();
+    const sub = shareSanitize(image.subtitle || '');
+    if (body) png = makeSharePng(st, sub, body);
+  }
   /* ① APK — 안드로이드 네이티브 공유 시트(Intent.ACTION_SEND + createChooser) */
   const nb = shareNativeBridge();
   if (nb) {
     try {
+      if (png) {
+        const nib = shareNativeImageBridge();
+        if (nib) {
+          nib.shareImageAndText(st, sx, png.filename, png.base64);
+          try { toast('📤 표 이미지·링크 공유 — 카톡·문자 선택'); } catch (e) { }
+          return Promise.resolve(true);
+        }
+      }
       nb.shareText(st, sx);
       try { toast('📤 공유할 앱을 선택하세요 · 카톡·문자·메모'); } catch (e) { }
       return Promise.resolve(true);
     } catch (e) { }
   }
+  /* v1.4.18 — 웹/PWA: 표 PNG + 텍스트(클릭 링크)를 한 번에 공유 */
+  if (png) return shareWebImageAndText(st, sx, png);
   /* ② 모바일 웹·PWA — 브라우저 표준 공유 */
   try {
     if (navigator.share) {
@@ -9515,6 +9611,532 @@ function shareDelegationText() {
     });
   }
   return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+
+/* ============================================================================
+ * 심톡 v1.4.18 — 🖼️ 표 PNG 이미지 저장 · 이미지+텍스트 한 번에 공유
+ *   지휘관 지시(2026-12-19 13:23 KST): "표로 만들고 이미지로도 저장을 해서 그걸 다운로드 받을 수 있게…
+ *   사이트 주소는 누르면 바로 사이트 접속… 공유 버튼만 누르면 그 표와 이미지를 한순간에 바로 보낼 수 있게"
+ *   ① hasMdTable(text) — 마크다운 파이프 표가 들어 있는 글인지
+ *   ② renderShareCardPng(title, subtitle, text) — 다크 카드 + 정렬된 표를 canvas 로 그려 PNG(Base64)
+ *   ③ saveCardImage / saveMsgImage — APK CommandTalkClip.saveImage → Pictures/SimTalk · 웹 <a download>
+ *   ④ shareWebImageAndText — navigator.share({files}) 지원 시 이미지+텍스트 동시 공유,
+ *      미지원이면 이미지 다운로드 + 텍스트 공유/클립보드 폴백
+ *   ⑤ shareMsgData / shareBoardData — 표가 든 보고·참모장 카드·수익 패널 전용 공유 진입점
+ * ==========================================================================*/
+function hasMdTable(text) {
+  const lines = String(text == null ? '' : text).split(/\r?\n/);
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const hc = pipeCells(lines[i]);
+    const sc = pipeCells(lines[i + 1]);
+    if (hc && sc && isPipeSep(sc)) return true;
+  }
+  return false;
+}
+function sharePad2(n) { return String(n < 10 ? '0' + n : n); }
+function shareCardFilename(d) {
+  d = d || new Date();
+  return 'simtalk-report-' + d.getFullYear() + sharePad2(d.getMonth() + 1) + sharePad2(d.getDate()) +
+    '-' + sharePad2(d.getHours()) + sharePad2(d.getMinutes()) + '.png';
+}
+const SHARE_CARD_FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif';
+function shareCardFont(px, weight) { return (weight || 500) + ' ' + px + 'px ' + SHARE_CARD_FONT; }
+/* 줄바꿈 — 한글은 글자 단위, 영문·URL 은 토큰 단위로 접되 폭을 넘으면 글자로 쪼갠다 */
+function shareCardWrap(ctx, text, maxW) {
+  const s = String(text == null ? '' : text);
+  const out = [];
+  s.split(/\r?\n/).forEach(par => {
+    if (!par) { out.push(''); return; }
+    const tokens = par.match(/[A-Za-z0-9_\-./:%?&=#@+~]+|\s+|./gu) || [par];
+    let line = '';
+    tokens.forEach(tk => {
+      if (ctx.measureText(line + tk).width <= maxW) { line += tk; return; }
+      if (line.trim()) { out.push(line.replace(/\s+$/, '')); line = ''; }
+      if (/^\s+$/.test(tk)) return;
+      let cur = '';
+      Array.from(tk).forEach(ch => {
+        if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ''; }
+        cur += ch;
+      });
+      line = cur;
+    });
+    if (line.trim() || !out.length) out.push(line.replace(/\s+$/, ''));
+  });
+  return out;
+}
+/* 카드에 실을 내용만 고른다(지휘관 추가 지시 2026-12-19 13:29) —
+   제목 · 부제 · 핵심 요약 1줄 · 정렬된 표 · 출처(링크) 한두 줄. 그 밖의 긴 설명·꼭 확인 목록은
+   이미지에서 덜어 내고 함께 전송되는 텍스트에만 담는다(단순·깔끔한 카드). */
+function shareCardModel(title, subtitle, text) {
+  const blocks = [];
+  const lines = String(text == null ? '' : text).split(/\r?\n/);
+  let summary = '';
+  let summaryTaken = false;
+  const sources = [];
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = String(lines[i] || '');
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (line === '[[세부내용]]') continue;
+    const hc = pipeCells(lines[i]);
+    const sc = (i + 1 < lines.length) ? pipeCells(lines[i + 1]) : null;
+    if (hc && sc && isPipeSep(sc)) {
+      const rows = [hc];
+      let j = i + 2;
+      while (j < lines.length) {
+        const rc = pipeCells(lines[j]);
+        if (!rc) break;
+        /* 다음 줄이 구분줄이면 새 표의 머리 — 여기서 끊어 표 두 벌을 이어 붙이지 않는다 */
+        const nxt = (j + 1 < lines.length) ? pipeCells(lines[j + 1]) : null;
+        if (nxt && isPipeSep(nxt)) break;
+        rows.push(rc); j++;
+      }
+      blocks.push({ type: 'table', rows: rows });
+      i = j - 1;
+      continue;
+    }
+    const bare = line.replace(/^\[[^\]\n]{1,14}\]\s*/, '');   /* "[참모장] " 접두 제거 */
+    /* 표 아래 섹션 제목(■ 보고 제목 · 📈·⚡·🤝 구역) 만 남긴다 */
+    if (/^■/.test(bare) || /^(📈|⚡|🤝)/.test(bare) || /^\d+\.\s/.test(bare)) {
+      blocks.push({ type: 'heading', text: line });
+      continue;
+    }
+    /* 출처·링크 줄은 작게 한두 줄만 */
+    if (/https?:\/\//i.test(line)) {
+      if (sources.length < 2) sources.push(line.replace(/^[※*·\-–]\s*/, ''));
+      continue;
+    }
+    /* 핵심 요약 1줄 — 📊 로 시작하거나, 표 앞의 첫 번째 일반 문장 */
+    if (!summaryTaken) {
+      if (/^📊/.test(bare)) { summary = bare; summaryTaken = true; continue; }
+      if (/^(※|[•·\-–]|[가-하]\.|\*|★)/.test(bare)) continue;
+      if (bare.length >= 4) { summary = bare; summaryTaken = true; continue; }
+    }
+  }
+  if (sources.length) blocks.push({ type: 'source', lines: sources });
+  return { title: String(title == null ? '' : title), subtitle: String(subtitle == null ? '' : subtitle), summary: summary, blocks: blocks };
+}
+/* 금액·할인 키워드 강조 — 최저가·실결제가·원·쿠폰·할인·% 와 $·원 금액을 금색으로 */
+const SHARE_EMPH_RE = /([+-]?\$\s?\d[\d,.]*|\d[\d,.]*\s?(?:원|%|달러)|최저가|실결제가|쿠폰|할인|%)/g;
+function shareCardDrawRuns(ctx, line, x, y, baseColor, emphColor, underline) {
+  const s = String(line == null ? '' : line);
+  SHARE_EMPH_RE.lastIndex = 0;
+  let last = 0, m;
+  while ((m = SHARE_EMPH_RE.exec(s))) {
+    const pre = s.slice(last, m.index);
+    if (pre) { ctx.fillStyle = baseColor; ctx.fillText(pre, x, y); x += ctx.measureText(pre).width; }
+    const hit = m[0];
+    ctx.fillStyle = emphColor; ctx.fillText(hit, x, y);
+    const w = ctx.measureText(hit).width;
+    if (underline) { ctx.fillStyle = 'rgba(255,214,102,.60)'; ctx.fillRect(x, y + 29, w, 2); }
+    x += w;
+    last = m.index + hit.length;
+  }
+  if (last < s.length) { ctx.fillStyle = baseColor; ctx.fillText(s.slice(last), x, y); }
+}
+function shareCardEllipsis(ctx, text, maxW) {
+  let s = String(text == null ? '' : text);
+  if (ctx.measureText(s).width <= maxW) return s;
+  while (s.length > 1 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+  return s.replace(/\s+$/, '') + '…';
+}
+function shareCardRoundRect(ctx, x, y, w, h, r) {
+  if (typeof ctx.roundRect === 'function') { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+/* 카드 표 한 벌 — 열 폭은 내용을 재서 비율로 맞추고, 셀은 여러 줄로 접는다.
+   금액(원·$·%)과 최저가·실결제가·쿠폰·할인 키워드는 금색 + 밑줄로 강조한다. */
+function shareCardDrawTable(ctx, rows, x0, y0, innerW, dry) {
+  const cols = rows.reduce((a, r) => Math.max(a, r.length || 0), 0);
+  if (cols < 2) return 0;
+  const norm = r => { const o = (r || []).slice(0, cols); while (o.length < cols) o.push(''); return o.map(c => String(c == null ? '' : c)); };
+  const R = rows.map(norm);
+  const head = R[0], body = R.slice(1);
+  const padX = 14, padY = 14, lineH = 34;
+  const headFont = shareCardFont(25, 800), cellFont = shareCardFont(24, 500);
+  const nat = new Array(cols).fill(0);
+  const capN = innerW * (cols <= 2 ? 0.62 : (cols === 3 ? 0.44 : 0.30));
+  const measureRow = (r, f, cap) => {
+    ctx.font = f;
+    r.forEach((c, i) => {
+      let w = 0;
+      shareCardWrap(ctx, c, innerW).forEach(l => { w = Math.max(w, ctx.measureText(l).width); });
+      nat[i] = Math.max(nat[i], Math.min(w, cap));
+    });
+  };
+  /* 머리줄 단어가 한 줄에 들어가게 폭을 지켜 준다 */
+  measureRow(head, headFont, innerW);
+  const hdrNat = nat.slice();
+  nat.fill(0);
+  body.forEach(r => measureRow(r, cellFont, capN));
+  for (let i = 0; i < cols; i++) nat[i] = Math.max(Math.min(nat[i], capN), Math.min(hdrNat[i], capN));
+  const want = nat.map(w => Math.max(96, Math.ceil(w) + padX * 2 + 6));
+  const sumW = want.reduce((a, b) => a + b, 0) || 1;
+  let widths = want.slice();
+  if (sumW < innerW) {
+    widths = want.map(w => Math.floor(w * innerW / sumW));
+  } else if (sumW > innerW) {
+    /* 금액·순위 같은 짧은 열은 그대로 두고, 긴 글 열만 줄여 맞춘다 */
+    const fixed = want.map(w => w <= innerW * 0.22);
+    let fixedSum = 0, flexSum = 0;
+    want.forEach((w, i) => { if (fixed[i]) fixedSum += w; else flexSum += w; });
+    const remain = innerW - fixedSum;
+    if (remain <= 0 || flexSum <= 0) {
+      widths = want.map(w => Math.max(48, Math.floor(w * innerW / sumW)));
+    } else {
+      widths = want.map((w, i) => fixed[i] ? w : Math.max(140, Math.floor(w * remain / flexSum)));
+      let mi = -1;
+      for (let i = 0; i < cols; i++) if (!fixed[i] && (mi < 0 || widths[i] > widths[mi])) mi = i;
+      if (mi < 0) mi = cols - 1;
+      widths[mi] += innerW - widths.reduce((a, b) => a + b, 0);
+    }
+  }
+  const used = widths.reduce((a, b) => a + b, 0);
+  if (used !== innerW) widths[cols - 1] += innerW - used;
+  if (widths.some(w => w <= 24)) {
+    widths = want.map(w => Math.max(48, Math.floor(w * innerW / sumW)));
+    widths[cols - 1] += innerW - widths.reduce((a, b) => a + b, 0);
+  }
+  const xs = [];
+  let xx = x0; widths.forEach(w => { xs.push(xx); xx += w; });
+  let y = y0;
+  const drawRow = (r, isHead, isSum, idx) => {
+    ctx.font = isHead ? headFont : cellFont;
+    const wrapped = r.map((c, i) => shareCardWrap(ctx, c, Math.max(24, widths[i] - padX * 2)));
+    const maxLines = wrapped.reduce((a, ls) => Math.max(a, ls.length), 1);
+    const rh = maxLines * lineH + padY * 2;
+    if (!dry) {
+      ctx.fillStyle = isHead ? '#22395A' : (isSum ? '#3B3320' : (idx % 2 ? '#141C2B' : '#182233'));
+      ctx.fillRect(x0, y, innerW, rh);
+      ctx.strokeStyle = '#2E3F5A'; ctx.lineWidth = 1.5;
+      for (let i = 1; i < cols; i++) { ctx.beginPath(); ctx.moveTo(xs[i], y); ctx.lineTo(xs[i], y + rh); ctx.stroke(); }
+      ctx.strokeRect(x0 + 1, y + 1, innerW - 2, rh - 2);
+      ctx.textBaseline = 'top';
+      r.forEach((c, i) => {
+        wrapped[i].forEach((wl, li) => {
+          const ty = y + padY + li * lineH;
+          if (isHead) {
+            ctx.fillStyle = '#BFEAFF'; ctx.fillText(wl, xs[i] + padX, ty);
+          } else {
+            shareCardDrawRuns(ctx, wl, xs[i] + padX, ty, isSum ? '#FFEE8A' : '#E8EEF6', isSum ? '#FFF6C2' : '#FFD666', !isSum);
+          }
+        });
+      });
+    }
+    y += rh;
+  };
+  drawRow(head, true, false, 0);
+  body.forEach((r, i) => drawRow(r, false, /합계|총계/.test(String(r[0] || '')), i));
+  return y - y0;
+}
+/* 카드 전체 그리기 — dry=true 면 높이만 잰다(배경은 진짜 그릴 때 칠한다).
+   구성: 제목 → 부제 → 핵심 요약 1줄(강조 박스) → 섹션 제목·정렬된 표 → 출처(링크) → 푸터 */
+function shareCardDraw(ctx, model, dry, H) {
+  const W = 1080, PAD = 56, innerW = W - PAD * 2;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  let y = PAD;
+  if (!dry) {
+    ctx.fillStyle = '#0E1420'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#141D2E'; ctx.fillRect(0, 0, W, 190);
+    ctx.fillStyle = '#243B5A'; ctx.fillRect(0, 188, W, 2);
+  }
+  /* 제목 */
+  ctx.font = shareCardFont(44, 800);
+  shareCardWrap(ctx, model.title, innerW).forEach(l => {
+    if (!dry) { ctx.fillStyle = '#FFE98A'; ctx.fillText(l, PAD, y); }
+    y += 56;
+  });
+  /* 부제(방·작성자·시각) */
+  if (model.subtitle) {
+    ctx.font = shareCardFont(24, 600);
+    shareCardWrap(ctx, model.subtitle, innerW).forEach(l => {
+      if (!dry) { ctx.fillStyle = '#9FB3C8'; ctx.fillText(l, PAD, y); }
+      y += 34;
+    });
+  }
+  y += 18;
+  /* 핵심 요약 1줄 — 강조 박스(금액·할인 키워드 금색) */
+  if (model.summary) {
+    ctx.font = shareCardFont(28, 800);
+    const one = shareCardEllipsis(ctx, model.summary, innerW - 64);
+    const bh = 66;
+    if (!dry) {
+      ctx.fillStyle = '#1C2C44'; shareCardRoundRect(ctx, PAD, y, innerW, bh, 14); ctx.fill();
+      ctx.fillStyle = '#FFD666'; ctx.fillRect(PAD, y + 12, 6, bh - 24);
+      shareCardDrawRuns(ctx, one, PAD + 24, y + 17, '#CFEFFF', '#FFD666', false);
+    }
+    y += bh + 18;
+  }
+  /* 본문 블록(섹션 제목 · 표 · 출처) */
+  model.blocks.forEach(b => {
+    if (b.type === 'heading') {
+      ctx.font = shareCardFont(30, 800);
+      shareCardWrap(ctx, b.text, innerW).forEach(wl => {
+        if (!dry) { ctx.fillStyle = '#8FDDFF'; ctx.fillText(wl, PAD, y); }
+        y += 42;
+      });
+      y += 4;
+    } else if (b.type === 'table') {
+      y += shareCardDrawTable(ctx, b.rows, PAD, y, innerW, dry) + 20;
+    } else if (b.type === 'source') {
+      ctx.font = shareCardFont(20, 500);
+      b.lines.forEach(sl => {
+        const one = shareCardEllipsis(ctx, sl, innerW);
+        if (!dry) { ctx.fillStyle = '#8CA3BC'; ctx.fillText(one, PAD, y); }
+        y += 28;
+      });
+      y += 6;
+    }
+  });
+  /* 푸터 — 출처/클릭 링크 안내 */
+  y += 12;
+  if (!dry) { ctx.fillStyle = '#2C3E56'; ctx.fillRect(PAD, y, innerW, 2); }
+  y += 20;
+  ctx.font = shareCardFont(22, 600);
+  if (!dry) { ctx.fillStyle = '#7C90A8'; ctx.fillText('심톡 · 클릭 링크는 함께 전송된 텍스트 참조', PAD, y); }
+  y += 32 + PAD;
+  return Math.ceil(y);
+}
+/* 표/카드 PNG 생성 — width 1080px(논리) · devicePixelRatio 반영 · 내용 길이에 맞춰 높이 자동 */
+function renderShareCardPng(title, subtitle, text) {
+  const W = 1080;
+  const model = shareCardModel(title, subtitle, text);
+  const mctx = document.createElement('canvas').getContext('2d');
+  if (!mctx) return null;
+  const H = shareCardDraw(mctx, model, true, 0);
+  const dpr = window.devicePixelRatio || 1;
+  const scale = Math.max(1, Math.min(2, dpr >= 1.5 ? 2 : 1));
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(W * scale);
+  cv.height = Math.round(H * scale);
+  const ctx = cv.getContext('2d');
+  if (!ctx) return null;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  shareCardDraw(ctx, model, false, H);
+  const dataUrl = cv.toDataURL('image/png');
+  const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+  return { ok: true, dataUrl: dataUrl, base64: base64, filename: shareCardFilename(), width: cv.width, height: cv.height, mime: 'image/png' };
+}
+function makeSharePng(title, subtitle, text) {
+  try {
+    if (typeof renderShareCardPng !== 'function') return null;
+    const r = renderShareCardPng(shareSanitize(title || '심톡'), shareSanitize(subtitle || ''), shareSanitize(text == null ? '' : text));
+    return (r && r.base64 && r.dataUrl) ? r : null;
+  } catch (e) { return null; }
+}
+/* PNG DataURL → 파일(웹 공유용) / 다운로드 트리거 */
+function shareCardFileFromDataUrl(dataUrl, filename) {
+  const i = String(dataUrl).indexOf(',');
+  const b64 = i >= 0 ? String(dataUrl).slice(i + 1) : String(dataUrl);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+  return new File([bytes], filename || shareCardFilename(), { type: 'image/png' });
+}
+function shareCardDownload(dataUrl, filename) {
+  try {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = filename || shareCardFilename();
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    (document.body || document.documentElement).appendChild(a);
+    try { a.click(); } catch (e) { }
+    setTimeout(function () { try { a.remove(); } catch (e) { } }, 1200);
+    return true;
+  } catch (e) { return false; }
+}
+function shareNativeImageBridge() {
+  try {
+    if (window.CommandTalkClip && typeof window.CommandTalkClip.shareImageAndText === 'function') return window.CommandTalkClip;
+    if (window.SimTalkNative && typeof window.SimTalkNative.shareImageAndText === 'function') return window.SimTalkNative;
+  } catch (e) { }
+  return null;
+}
+function shareNativeSaveBridge() {
+  try {
+    if (window.CommandTalkClip && typeof window.CommandTalkClip.saveImage === 'function') return window.CommandTalkClip;
+    if (window.SimTalkNative && typeof window.SimTalkNative.saveImage === 'function') return window.SimTalkNative;
+  } catch (e) { }
+  return null;
+}
+/* 🖼️ 이미지 저장 — APK: 갤러리(Pictures/SimTalk) · 웹: <a download> */
+function saveCardImage(title, subtitle, text) {
+  const png = makeSharePng(title || '심톡', subtitle || '', text == null ? '' : text);
+  if (!png) { toast('이미지를 만들지 못했습니다'); return false; }
+  const sb = shareNativeSaveBridge();
+  if (sb) {
+    try {
+      const r = sb.saveImage(png.filename, png.base64);
+      if (r !== false) { toast('🖼️ 갤러리(Pictures/SimTalk)에 저장했어요'); return true; }
+      toast('이미지 저장에 실패했어요');
+      return false;
+    } catch (e) { }
+  }
+  shareCardDownload(png.dataUrl, png.filename);
+  toast('🖼️ 이미지를 저장했어요 · ' + png.filename);
+  return true;
+}
+/* 웹: 표 PNG 파일 + 텍스트(클릭 링크)를 한 번에 공유 — 미지원이면 이미지 다운로드 + 텍스트 공유/복사 */
+function shareWebImageAndText(st, sx, png) {
+  let file = null;
+  try { file = shareCardFileFromDataUrl(png.dataUrl, png.filename); } catch (e) { file = null; }
+  try {
+    if (file && navigator.share && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+      return navigator.share({ title: st, text: sx, files: [file] }).then(() => true).catch(err => {
+        if (err && err.name === 'AbortError') return false;
+        return shareWebImageFallback(st, sx, png);
+      });
+    }
+  } catch (e) { }
+  return shareWebImageFallback(st, sx, png);
+}
+function shareWebImageFallback(st, sx, png) {
+  shareCardDownload(png.dataUrl, png.filename);
+  toast('🖼️ 표 이미지를 저장했어요 · ' + png.filename + ' · 텍스트를 공유합니다');
+  try {
+    if (navigator.share) {
+      return navigator.share({ title: st, text: sx }).then(() => true).catch(err => {
+        if (err && err.name === 'AbortError') return false;
+        return shareCopyFallback(sx);
+      });
+    }
+  } catch (e) { }
+  return shareCopyFallback(sx);
+}
+/* 말풍선 이미지 본문 — 참모장 종합 보고는 요약 머리(표 포함)만 이미지로, 세부는 텍스트로 */
+function shareMsgImageBody(m) {
+  if (!m) return '';
+  let body = String(m.text || '');
+  if (typeof chiefSplitReport === 'function') {
+    try {
+      const sp = chiefSplitReport(body);
+      if (sp) body = String(sp.head || '');
+    } catch (e) { }
+  }
+  return body;
+}
+function shareMsgSubtitle(m) {
+  const role = String((m && m.role) || '').trim();
+  const author = String((m && m.author) || '').trim();
+  const who = (role ? '[' + role + '] ' : '') + (author || (typeof isMine === 'function' && isMine(m) ? '지휘관' : '부대원'));
+  const when = m && m.at ? fmtDT(m.at) : fmtDT(Date.now());
+  return '💬 ' + shareRoomName() + ' · ' + who + ' · ' + when;
+}
+function msgNeedsImageShare(m) {
+  if (!m) return false;
+  const body = shareMsgImageBody(m);
+  if (hasMdTable(body)) return true;
+  if (typeof isChiefSummaryText === 'function' && isChiefSummaryText(m.text)) return true;
+  return false;
+}
+/* 📤 말풍선·참모장 카드 공유 — 표가 있는 글만 PNG 이미지 + 텍스트를 함께 보낸다 */
+function shareMsgData(m) {
+  if (!m) { toast('원문을 찾지 못했습니다'); return Promise.resolve(false); }
+  const title = shareMsgTitle(m);
+  const text = shareMsgText(m);
+  if (!msgNeedsImageShare(m)) return shareTextData(title, text);
+  return shareTextData(title, text, { subtitle: shareMsgSubtitle(m), text: shareMsgImageBody(m) });
+}
+/* 🖼️ 말풍선·참모장 카드 이미지 저장 */
+function saveMsgImage(m) {
+  if (!m) { toast('원문을 찾지 못했습니다'); return false; }
+  return saveCardImage(shareMsgTitle(m), shareMsgSubtitle(m), shareMsgImageBody(m));
+}
+function shareBoardSubtitle() {
+  return '📊 ' + shareRoomName() + ' · ' + fmtDT(Date.now());
+}
+/* 📊 상황판 수익 패널 — 이미지 저장·공유용 표 글 (핵심 요약 1줄 + 수익·작업속도·임무 분장 표) */
+function shareBoardCardText() {
+  const L = [];
+  const m = (typeof revMetricsData === 'function') ? revMetricsData() : null;
+  const bm = (typeof boardNumberModel === 'function') ? boardNumberModel() : null;
+  const sumParts = [];
+  if (m && m.revenue) {
+    const rv = m.revenue || {};
+    const a = rv.adsense || {}, ap = rv.adpost || {}, dh = rv.designhub || {};
+    const d = (m.delta && m.delta.has) ? m.delta : null;
+    const tr = m.todayRev || null, yd = m.yesterdayDelta || null;
+    const tUsd = (tr && tr.adsenseUsd != null) ? Number(tr.adsenseUsd) : (a.todayUsd != null ? Number(a.todayUsd) : null);
+    const yUsd = (yd && yd.adsenseUsd != null) ? Number(yd.adsenseUsd) : null;
+    const pUsd = (d && d.adsense && d.adsense.todayUsd != null) ? Number(d.adsense.todayUsd) : null;
+    sumParts.push('오늘 수익 ' + (tUsd != null ? fmtUsdN(tUsd) : '—') +
+      (yUsd != null ? ' (어제 ' + fmtDeltaN(yUsd, '$') : '') + (pUsd != null ? ' · 직전 ' + fmtDeltaN(pUsd, '$') + ')' : (yUsd != null ? ')' : '')));
+    L.push('📈 오늘 수익');
+    L.push('| 항목 | 금액 · 내용 |');
+    L.push('|---|---|');
+    L.push('| 💵 오늘 수익' + (tr && tr.date ? ' (' + String(tr.date).slice(5) + ' 기준)' : '') + ' | ' + (tUsd != null ? fmtUsdN(tUsd) : '—') + ' |');
+    if (yUsd != null) L.push('| 어제 대비 | ' + fmtDeltaN(yUsd, '$') + ' |');
+    if (pUsd != null) L.push('| 직전 대비 | ' + fmtDeltaN(pUsd, '$') + ' |');
+    L.push('| 애드센스 잔고 | ' + fmtUsdN(a.balanceUsd) + ' (' + String(a.monthLabel || '12월') + ' 누적 ' + fmtUsdN(a.monthUsd) + ' · 오늘 ' + fmtUsdN(a.todayUsd) + ') |');
+    L.push('| 애드포스트 | ' + fmtKrwN(ap.totalKrw) + ' (전환가능 ' + fmtKrwN(ap.convertibleKrw) + ') |');
+    L.push('| 디자인허브 | ' + Number(dh.approvedCount == null ? 0 : dh.approvedCount) + ' 공개 · 심사대기 ' + Number(dh.waitingCount == null ? 0 : dh.waitingCount) + ' |');
+    if (d) {
+      const parts = [];
+      if (d.adsense) {
+        if (d.adsense.balanceUsd != null) parts.push('잔고 ' + fmtDeltaN(d.adsense.balanceUsd, '$'));
+        if (d.adsense.monthUsd != null) parts.push(String(a.monthLabel || '12월') + ' 누적 ' + fmtDeltaN(d.adsense.monthUsd, '$'));
+      }
+      if (d.adpost && d.adpost.totalKrw != null) parts.push('애드포스트 ' + fmtDeltaN(d.adpost.totalKrw, '원'));
+      if (d.designhub) {
+        if (d.designhub.approvedCount != null) parts.push('공개 ' + fmtDeltaN(d.designhub.approvedCount));
+        if (d.designhub.waitingCount != null) parts.push('대기 ' + fmtDeltaN(d.designhub.waitingCount));
+      }
+      L.push('| 직전 대비 | ' + (parts.join(' · ') || '변동 없음') + ' |');
+    }
+    if (m.updatedLabel) L.push('| 최신화 | ' + m.updatedLabel + (m.measuredAt ? ' · 측정 ' + m.measuredAt : '') + ' |');
+  }
+  if (bm && bm.total) {
+    const t = bm.total, done = Number(t.done || 0), prog = Number(t.inProgress || 0), todo = Number(t.todo || 0);
+    const all = done + prog + todo;
+    sumParts.push('완료 ' + done + '/' + all + ' (' + (all ? Math.round(done / all * 100) : 0) + '%)');
+    L.push('');
+    L.push('⚡ 오늘 작업속도');
+    L.push('| 완료 | 진행중 | 미발행 | 전체 · 완료율 |');
+    L.push('|---|---|---|---|');
+    L.push('| ' + done + ' | ' + prog + ' | ' + todo + ' | ' + all + '건 · ' + (all ? Math.round(done / all * 100) : 0) + '% |');
+    const bc = bm.byCategory || {};
+    const cats = [['tistory', '📝 티스토리'], ['naver', '📗 네이버'], ['youtube', '🎬 유튜브'], ['instagram', '📱 인스타'], ['etc', '⚙️ 기타']];
+    const rows = cats.map(c => {
+      const v = bc[c[0]];
+      if (!v) return '';
+      const d0 = Number(v.done || 0);
+      const tot = (v.total != null) ? Number(v.total) : (d0 + Number(v.inProgress || 0) + Number(v.todo || 0));
+      return '| ' + c[1] + ' | ' + d0 + ' / ' + tot + ' |';
+    }).filter(Boolean);
+    if (rows.length) {
+      L.push('');
+      L.push('| 채널 | 완료 / 전체 |');
+      L.push('|---|---|');
+      rows.forEach(r => L.push(r));
+    }
+  }
+  const v14 = (typeof v14State === 'function') ? v14State() : null;
+  const dgs = ((v14 && v14.delegations) || []).slice();
+  if (dgs.length) {
+    L.push('');
+    L.push('🤝 임무 분장');
+    L.push('| 담당 | 임무 | 상태 |');
+    L.push('|---|---|---|');
+    dgs.slice(0, 6).forEach(d => {
+      L.push('| ' + String(d.toLabel || '') + ' | ' + String(d.title || '').replace(/\|/g, '/') + ' | ' + shareDelegationStatusText(d.status) + ' |');
+    });
+    if (dgs.length > 6) L.push('| 외 ' + (dgs.length - 6) + '건 | | |');
+  }
+  /* 핵심 요약 1줄은 맨 위에(shareCardModel 이 첫 일반 문장을 요약으로 읽는다) */
+  return (sumParts.length ? sumParts.join(' · ') + '\n' : '') + L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+/* 📤 상황판 수익 패널 공유 — 표 PNG + 상세 텍스트를 한 번에 */
+function shareBoardData() {
+  return shareTextData('📊 심톡 오늘 현황', shareBoardText(), { subtitle: shareBoardSubtitle(), text: shareBoardCardText() });
 }
 
 </script>
