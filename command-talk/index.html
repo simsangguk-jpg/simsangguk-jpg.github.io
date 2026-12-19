@@ -1594,6 +1594,30 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .chiefsum .cs-btn-a{font-size:11px}
 .chiefsum .chief-detail{display:none}
 .chiefsum.open .chief-detail{display:block;margin-top:9px;padding-top:7px;border-top:1px dashed rgba(255,214,107,.3)}
+
+/* ============================================================================
+ * v1.4.17 — 📤 카톡·문자 바로 공유 버튼 (지휘관 지시 #2703)
+ *   다크·듀오링고 3D 보더에 맞춘 공유 버튼 · 터치 높이 ≥ 36px(카드 안 44px)
+ *   기존 클래스·레이아웃은 그대로 두고 위에 덧입힌다(삭제 없음).
+ * ==========================================================================*/
+.pop-row.share .lb{color:#8FDDFF;font-weight:800}
+.pop-row.share .ic{color:#7FD8FF}
+.sh3d{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 11px;border-radius:12px;
+  background:linear-gradient(180deg,#2C3E56,#1E2C40);border:1px solid rgba(127,216,255,.36);border-bottom:4px solid #0E6FA6;
+  color:#BFE9FF;font-size:11.5px;font-weight:900;letter-spacing:.1px;white-space:nowrap;cursor:pointer;touch-action:manipulation;font-family:inherit;flex:0 0 auto}
+.sh3d:active{transform:translateY(2px);border-bottom-width:2px}
+/* ① 참모장 종합 보고 요약 카드 — [▼ 세부내용 전체 보기] 옆 [📤 공유] */
+.chiefsum .cs-acts{display:flex;align-items:stretch;gap:7px;margin-top:9px}
+.chiefsum .cs-acts .cs-btn{flex:1;width:auto;min-width:0;margin-top:0}
+.chiefsum .cs-acts .sh3d{min-height:44px;padding:0 12px;border-radius:14px;font-size:12.5px;box-shadow:0 4px 0 #0E6FA6}
+/* ② 📈 오늘 수익 · ⚡ 작업속도 패널 헤더 */
+.rvm-h .rvm-hr{display:inline-flex;align-items:center;gap:6px;min-width:0;margin-left:auto}
+.rvm-h .rvm-u{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rvm-h .sh3d{min-height:30px;padding:0 9px;font-size:10.5px;border-bottom-width:3px;border-radius:10px}
+/* ③ ✅ 일일 체크 상단 카드 · 🤝 임무 분장(작업 현황) */
+.dcard .dshare{display:flex;justify-content:flex-end;margin-top:9px}
+.dw-lab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dw-lab .sh3d{min-height:30px;padding:0 9px;font-size:10.5px;border-bottom-width:3px;border-radius:10px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -3792,6 +3816,8 @@ const MsgPop = {
       (mine ? popRow('msg-edit', mid, '✏️', '수정', 'strong') +
         popRow('msg-del', mid, '🗑️', '삭제', 'danger') : '') +
       popRow('reply', mid, '↩', '답장') +
+      /* v1.4.17 — 📤 이 말풍선을 카톡·문자로 바로 공유(지휘관 지시 #2703) */
+      popRow('msg-share', mid, '📤', '공유', 'share') +
       popRow('v14-save', mid, '⭐', '저장') +
       popRow('msg-copy', mid, '📋', '복사') + '</div>';
     root.innerHTML = '<div class="popbk"></div>' +
@@ -5008,7 +5034,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.16 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.17 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -5115,6 +5141,15 @@ function onAct(e) {
       const mm = findMsgById(el.getAttribute('data-mid'));
       if (!mm) { toast('원문을 찾지 못했습니다'); break; }
       copyText(String(mm.text || '')).then(ok => { try { Sheet.close(); } catch (e) { } toast(ok ? '📋 글자를 복사했습니다' : '복사에 실패했습니다'); });
+      break;
+    }
+    /* v1.4.17 — 📤 말풍선 공유: 작성자·시각·본문(참모장 보고는 [[세부내용]]·표를 읽기 좋게)을 카톡·문자·메모로 */
+    case 'msg-share': {
+      MsgPop.close();
+      const ms = findMsgById(el.getAttribute('data-mid'));
+      if (!ms) { toast('원문을 찾지 못했습니다'); break; }
+      try { Sheet.close(); } catch (e) { }
+      shareTextData(shareMsgTitle(ms), shareMsgText(ms));
       break;
     }
     /* v1.3.3 — 📎 사진·파일 첨부 */
@@ -7897,7 +7932,9 @@ function openWorkBoard() {
     '</div></div>').join('') + '</div>';
   Sheet.open({
     title: '작업 현황',
-    body: '<div class="dw-lab">임무 분장 (' + dgs.filter(d => d.status !== 'done' && d.status !== 'declined').length + ' 진행)</div>' + dgHtml +
+    /* v1.4.17 — 🤝 임무 분장 카드에 📤 공유(지휘관 지시 #2703) */
+    body: '<div class="dw-lab"><span>임무 분장 (' + dgs.filter(d => d.status !== 'done' && d.status !== 'declined').length + ' 진행)</span>' +
+      '<button class="sh3d" data-act="share-delegation" title="임무 분장·부대원 상황을 카카오톡·문자로 공유">📤 공유</button></div>' + dgHtml +
       '<div class="dw-lab">부대원 상황 (' + members.length + '명)</div>' + memHtml
   });
 }
@@ -8231,7 +8268,9 @@ function dailyHtml() {
     '<span>명령 완료 <b>' + Number(sm.membersDone || 0) + '</b>/' + Number(sm.membersWithTasks || 0) + '명</span>' +
     '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span></div>' +
     '<div class="dtiny">' + (sm.lastCheckAt ? '마지막 체크 ' + esc(fmtTime(sm.lastCheckAt)) : '아직 체크 없음') +
-    ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다</div></div>';
+    ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다</div>' +
+    /* v1.4.17 — ✅ 오늘 일일 체크 현황을 카톡·문자로 바로 공유 */
+    '<div class="dshare"><button class="sh3d" data-act="share-daily" title="오늘 일일 체크 현황을 카카오톡·문자로 공유">📤 공유</button></div></div>';
   if (!ms.length) {
     out += '<div class="empty" style="padding:22px 16px"><b>불러온 일일 임무가 없습니다</b><span>↻ 새로고침을 누르거나 서버 연결을 확인해 주세요.</span></div>';
     return out;
@@ -8595,8 +8634,11 @@ function chiefSummaryHtml(text, mid) {
   }
   out += '<div class="cs-note">전체 ' + (sm.total != null ? sm.total : all) + '건 · 완료율 ' + pct + '%' +
     (sm.noise ? ' · 변경 알림 ' + sm.noise + '건 참고' : '') + '</div>';
-  out += '<button class="cs-btn" data-act="chief-toggle" data-mid="' + esc(midS) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-    '<span class="cs-btn-a">' + (open ? '▲' : '▼') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체 보기') + '</span></button>';
+  /* v1.4.17 — 하단 액션 줄: [▼ 세부내용 전체 보기] 옆에 [📤 공유] (요약표·꼭 확인·세부 전체를 한 번에 카톡·문자로) */
+  out += '<div class="cs-acts">' +
+    '<button class="cs-btn" data-act="chief-toggle" data-mid="' + esc(midS) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+    '<span class="cs-btn-a">' + (open ? '▲' : '▼') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체 보기') + '</span></button>' +
+    '<button class="sh3d cs-share" data-act="share-chief" data-mid="' + esc(midS) + '" title="이 참모장 종합 보고를 카카오톡·문자로 공유">📤 공유</button></div>';
   out += '<div class="chief-detail">' + reportBodyHtml(sp.detail) + '</div>';
   out += '</div>';
   return out;
@@ -8674,7 +8716,9 @@ function openDelegateSheet(preRelayId) {
 /* ---------- 클릭 처리 (v1.4.1) ---------- */
 const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'daily-dec', 'daily-task-new', 'daily-manage', 'daily-sync', 'daily-refresh', 'daily-task-edit', 'daily-task-del', 'daily-view', 'daily-cat',
   /* v1.4.16 — 참모장 요약 카드 세부 펼치기 · 🎯 임무 분장 */
-  'chief-toggle', 'delegate-new'];
+  'chief-toggle', 'delegate-new',
+  /* v1.4.17 — 📤 카톡·문자 바로 공유 */
+  'share-chief', 'share-board', 'share-daily', 'share-delegation'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -8683,6 +8727,26 @@ function v141OnAct(e) {
   const id = el.getAttribute('data-id') || '';
   ui.lastAct = Date.now();
   switch (act) {
+    case 'share-chief': {
+      /* v1.4.17 — 참모장 종합 보고 요약 카드의 📤 공유: 요약표·★ 꼭 확인·세부 전체를 한 글로 */
+      const sm2 = findMsgById(el.getAttribute('data-mid') || '');
+      if (!sm2) { toast('원문을 찾지 못했습니다'); break; }
+      shareTextData(shareMsgTitle(sm2), shareMsgText(sm2));
+      break;
+    }
+    case 'share-board': {
+      /* v1.4.17 — 📈 오늘 수익 · ⚡ 작업속도 · 채널별 건수 · 임무 분장 요약을 한 번에 공유 */
+      shareTextData('📊 심톡 오늘 현황', shareBoardText());
+      break;
+    }
+    case 'share-daily': {
+      shareTextData('✅ 심톡 오늘 일일 체크', shareDailyText());
+      break;
+    }
+    case 'share-delegation': {
+      shareTextData('🎯 심톡 임무 분장', shareDelegationText());
+      break;
+    }
     case 'chief-toggle': {
       /* v1.4.16 — 참모장 종합 보고: [▼ 세부내용 전체 보기] ↔ [▲ 세부내용 접기] (그 말풍선만 부드럽게 전환) */
       const box = el.closest('.chiefsum');
@@ -9171,7 +9235,10 @@ function revenueMetricsHtml() {
       '</div></div>';
   }
   return '<div class="rvm" id="revMetrics">' +
-    '<div class="rvm-h"><span class="rvm-t">📈 오늘 수익</span><span class="rvm-u" id="rvmUpdated">' + esc(upLabel || '최신화 전') + '</span></div>' +
+    '<div class="rvm-h"><span class="rvm-t">📈 오늘 수익</span>' +
+    '<span class="rvm-hr"><span class="rvm-u" id="rvmUpdated">' + esc(upLabel || '최신화 전') + '</span>' +
+    /* v1.4.17 — 📤 오늘 수익·어제/직전 대비·작업속도·채널 건수·임무 분장을 카톡·문자로 바로 공유 */
+    '<button class="sh3d" data-act="share-board" title="오늘 수익·어제·직전 대비·작업속도를 카카오톡·문자로 공유">📤 공유</button></span></div>' +
     todayStrip +
     cards +
     (measured ? '<div class="rvm-m" id="rvmMeasured">측정 기준 ' + esc(measured) + '</div>' : '') +
@@ -9184,6 +9251,270 @@ function revenueMetricsHtml() {
       '</div>' +
       '<div class="rvm-ws">' + esc('완료 ' + wd + ' / 전체 ' + wall + '건 · 수익 최신화 ' + (upLabel || '전')) + '</div>' +
     '</div></div>';
+}
+
+/* ============================================================================
+ * 심톡 v1.4.17 — 📤 카톡·문자·메모로 바로 공유 (지휘관 지시 #2703)
+ *   "지금 확인되는 데이터들을 카톡이나 메시지 등으로 바로 공유할 수 있게"
+ *   ① shareSanitize — API 키·토큰·x-ct-master·/r/CT-... 내부 주소는 절대 새지 않게 가린다
+ *   ② shareTextData(title, text)
+ *        1순위 APK 네이티브 공유 시트(CommandTalkClip.shareText · SimTalkNative.shareText)
+ *        2순위 브라우저 표준 navigator.share
+ *        3순위 클립보드 복사 + "📋 클립보드에 복사했어요 · 카톡/문자에 붙여넣으세요"
+ *   ③ shareMsgText · shareBoardText · shareDailyText · shareDelegationText — 화면 데이터 → 공유 글
+ * ==========================================================================*/
+function shareRoomName() {
+  try { const r = currentRoom(); if (r && r.name) return String(r.name); } catch (e) { }
+  return '지휘본부';
+}
+/* 비밀값 필터 — 공유 글에 API 키·토큰·x-ct-master·/r/CT-... 내부 주소가 새지 않게 */
+function shareSanitize(text) {
+  let t = String(text == null ? '' : text);
+  t = t.replace(/https?:\/\/[^\s]*\/r\/CT-[A-Za-z0-9-]+/gi, 'https://(내부 주소 숨김)');
+  t = t.replace(/\/r\/CT-[A-Za-z0-9-]{4,}/gi, '/r/(내부 주소 숨김)');
+  t = t.replace(/\bCT-[A-Za-z0-9]{4}(?:-[A-Za-z0-9]{4}){2,}\b/g, 'CT-••••(토큰 숨김)');
+  t = t.replace(/\bmb_[A-Za-z0-9]{6,}\b/g, '••••(토큰 숨김)');
+  t = t.replace(/(x-ct-master)(\s*[:=]\s*)[^\s,;]+/gi, '$1$2••••');
+  t = t.replace(/(\bBearer)(\s+)[A-Za-z0-9._\-]+/gi, '$1$2••••');
+  t = t.replace(/\bsk-[A-Za-z0-9_\-]{8,}\b/g, '••••(키 숨김)');
+  t = t.replace(/\bAIza[0-9A-Za-z_\-]{10,}\b/g, '••••(키 숨김)');
+  t = t.replace(/([A-Za-z0-9_\-]*(?:master|api)[_\- ]?key)(\s*[:=]\s*)[^\s,;]+/gi, '$1$2••••');
+  return t;
+}
+function shareNativeBridge() {
+  try {
+    if (window.SimTalkNative && typeof window.SimTalkNative.shareText === 'function') return window.SimTalkNative;
+    if (window.CommandTalkShare && typeof window.CommandTalkShare.shareText === 'function') return window.CommandTalkShare;
+    if (window.CommandTalkClip && typeof window.CommandTalkClip.shareText === 'function') return window.CommandTalkClip;
+  } catch (e) { }
+  return null;
+}
+function shareCopyFallback(text) {
+  return copyText(text).then(ok => {
+    toast(ok ? '📋 클립보드에 복사했어요 · 카톡/문자에 붙여넣으세요' : '공유에 실패했습니다');
+    return ok;
+  });
+}
+/* 공용 공유 헬퍼 — 한 번의 탭으로 OS 공유 시트(카톡·문자·메모…)를 띄운다 */
+function shareTextData(title, text) {
+  const st = shareSanitize(title || '심톡');
+  const sx = shareSanitize(text == null ? '' : text).trim();
+  if (!sx) { toast('공유할 내용이 없습니다'); return Promise.resolve(false); }
+  /* ① APK — 안드로이드 네이티브 공유 시트(Intent.ACTION_SEND + createChooser) */
+  const nb = shareNativeBridge();
+  if (nb) {
+    try {
+      nb.shareText(st, sx);
+      try { toast('📤 공유할 앱을 선택하세요 · 카톡·문자·메모'); } catch (e) { }
+      return Promise.resolve(true);
+    } catch (e) { }
+  }
+  /* ② 모바일 웹·PWA — 브라우저 표준 공유 */
+  try {
+    if (navigator.share) {
+      return navigator.share({ title: st, text: sx }).then(() => true).catch(err => {
+        if (err && err.name === 'AbortError') return false;
+        return shareCopyFallback(sx);
+      });
+    }
+  } catch (e) { }
+  /* ③ 폴백 — 클립보드 복사 + 카톡/문자에 붙여넣기 안내 */
+  return shareCopyFallback(sx);
+}
+/* 마크다운 파이프 표·[[세부내용]] 구분선을 카톡/문자에서도 읽기 좋은 글로 */
+function sharePrettyBody(text) {
+  let body = String(text == null ? '' : text);
+  if (typeof chiefSplitReport === 'function') {
+    try {
+      const sp = chiefSplitReport(body);
+      if (sp) body = String(sp.head || '').trim() + '\n\n── 세부내용 ──\n' + String(sp.detail || '').trim();
+    } catch (e) { }
+  }
+  const lines = body.split(/\r?\n/);
+  const out = [];
+  let header = null;
+  lines.forEach(line => {
+    const t = String(line || '').trim();
+    if (/^\|.*\|$/.test(t)) {
+      const cells = t.replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim());
+      if (cells.every(c => /^:?-{2,}:?$/.test(c))) return;
+      if (!header) { header = cells; return; }
+      if (cells.length >= 2) {
+        const rest = cells.slice(1).map((v, i) => {
+          const h = header[i + 1] || '';
+          return (h ? h + ' ' : '') + v;
+        }).filter(Boolean).join(' · ');
+        out.push('• ' + cells[0] + (rest ? ' — ' + rest : ''));
+        return;
+      }
+    } else {
+      header = null;
+    }
+    out.push(line);
+  });
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function shareMsgTitle(m) {
+  const role = String((m && m.role) || '').trim();
+  const author = String((m && m.author) || '').trim();
+  return '💬 심톡 — ' + (role ? '[' + role + '] ' : '') + (author || '지휘관');
+}
+function shareMsgText(m) {
+  if (!m) return '';
+  const role = String(m.role || '').trim();
+  const author = String(m.author || '').trim();
+  const who = (role ? '[' + role + '] ' : '') + (author || (typeof isMine === 'function' && isMine(m) ? '지휘관' : '부대원'));
+  const when = m.at ? fmtDT(m.at) : fmtDT(Date.now());
+  const body = sharePrettyBody(m.text);
+  return '💬 심톡 · ' + shareRoomName() + '\n' + who + ' · ' + when + '\n────────────\n' + body;
+}
+function shareDelegationStatusText(st) {
+  const map = { pending: '대기', approved: '승인', rejected: '반려', assigned: '분장', doing: '진행중', done: '완료', declined: '양보' };
+  return map[String(st || '')] || '—';
+}
+function shareDelegationLines(max) {
+  const v = (typeof v14State === 'function') ? v14State() : {};
+  const dgs = (v.delegations || []).slice();
+  if (!dgs.length) return [];
+  const active = dgs.filter(d => d.status !== 'done' && d.status !== 'declined');
+  const L = [];
+  L.push('• 진행 ' + active.length + '건' + (dgs.length > active.length ? ' · 완료·양보 ' + (dgs.length - active.length) + '건' : ''));
+  const list = active.length ? active : dgs;
+  list.slice(0, max || 6).forEach(d => {
+    L.push('  – ' + String(d.title || '') + ' (' + String(d.fromLabel || '지휘관') + ' → ' + String(d.toLabel || '') + ' · ' + shareDelegationStatusText(d.status) + ')');
+  });
+  if (list.length > (max || 6)) L.push('  … 외 ' + (list.length - (max || 6)) + '건');
+  return L;
+}
+/* 📊 상황판 — 오늘 수익·어제/직전 대비·작업속도·완료/진행중/미발행·채널별 건수·임무 분장 요약 */
+function shareBoardText() {
+  const L = [];
+  L.push('📊 심톡 · ' + shareRoomName() + ' — 오늘 현황');
+  L.push(fmtDT(Date.now()));
+  const m = (typeof revMetricsData === 'function') ? revMetricsData() : null;
+  if (m && m.revenue) {
+    const rv = m.revenue || {};
+    const a = rv.adsense || {}, ap = rv.adpost || {}, dh = rv.designhub || {};
+    const d = (m.delta && m.delta.has) ? m.delta : null;
+    const tr = m.todayRev || null, yd = m.yesterdayDelta || null;
+    const tUsd = (tr && tr.adsenseUsd != null) ? Number(tr.adsenseUsd) : (a.todayUsd != null ? Number(a.todayUsd) : null);
+    const yUsd = (yd && yd.adsenseUsd != null) ? Number(yd.adsenseUsd) : null;
+    const pUsd = (d && d.adsense && d.adsense.todayUsd != null) ? Number(d.adsense.todayUsd) : null;
+    L.push('');
+    L.push('📈 오늘 수익');
+    L.push('• 💵 오늘 수익 ' + (tUsd != null ? fmtUsdN(tUsd) : '—') + (tr && tr.date ? ' (' + String(tr.date).slice(5) + ' 기준)' : '') +
+      (yUsd != null ? ' · 어제 대비 ' + fmtDeltaN(yUsd, '$') : '') + (pUsd != null ? ' · 직전 대비 ' + fmtDeltaN(pUsd, '$') : ''));
+    L.push('• 애드센스 잔고 ' + fmtUsdN(a.balanceUsd) + ' (' + String(a.monthLabel || '12월') + ' 누적 ' + fmtUsdN(a.monthUsd) + ' · 오늘 ' + fmtUsdN(a.todayUsd) + ')');
+    L.push('• 애드포스트 ' + fmtKrwN(ap.totalKrw) + ' (전환가능 ' + fmtKrwN(ap.convertibleKrw) + ')');
+    L.push('• 디자인허브 ' + Number(dh.approvedCount == null ? 0 : dh.approvedCount) + ' 공개 · 심사대기 ' + Number(dh.waitingCount == null ? 0 : dh.waitingCount));
+    if (d) {
+      const parts = [];
+      if (d.adsense) {
+        if (d.adsense.balanceUsd != null) parts.push('잔고 ' + fmtDeltaN(d.adsense.balanceUsd, '$'));
+        if (d.adsense.monthUsd != null) parts.push(String(a.monthLabel || '12월') + ' 누적 ' + fmtDeltaN(d.adsense.monthUsd, '$'));
+      }
+      if (d.adpost && d.adpost.totalKrw != null) parts.push('애드포스트 ' + fmtDeltaN(d.adpost.totalKrw, '원'));
+      if (d.designhub) {
+        if (d.designhub.approvedCount != null) parts.push('공개 ' + fmtDeltaN(d.designhub.approvedCount));
+        if (d.designhub.waitingCount != null) parts.push('대기 ' + fmtDeltaN(d.designhub.waitingCount));
+      }
+      L.push('• 직전 대비 ' + (parts.join(' · ') || '변동 없음'));
+    }
+    if (m.updatedLabel) L.push('• 최신화 ' + m.updatedLabel + (m.measuredAt ? ' · 측정 ' + m.measuredAt : ''));
+  }
+  const bm = (typeof boardNumberModel === 'function') ? boardNumberModel() : null;
+  if (bm && bm.total) {
+    const t = bm.total, done = Number(t.done || 0), prog = Number(t.inProgress || 0), todo = Number(t.todo || 0);
+    const all = done + prog + todo;
+    L.push('');
+    L.push('⚡ 오늘 작업속도');
+    L.push('• ✅ 완료 ' + done + ' · 🔄 진행중 ' + prog + ' · ⬜ 미발행 ' + todo + ' (전체 ' + all + '건 · 완료율 ' + (all ? Math.round(done / all * 100) : 0) + '%)');
+    const bc = bm.byCategory || {};
+    const catTxt = [['tistory', '📝 티스토리'], ['naver', '📗 네이버'], ['youtube', '🎬 유튜브'], ['instagram', '📱 인스타'], ['etc', '⚙️ 기타']].map(c => {
+      const v = bc[c[0]];
+      if (!v) return '';
+      const d0 = Number(v.done || 0);
+      const tot = (v.total != null) ? Number(v.total) : (d0 + Number(v.inProgress || 0) + Number(v.todo || 0));
+      return c[1] + ' ' + d0 + '/' + tot;
+    }).filter(Boolean).join(' · ');
+    if (catTxt) L.push('• ' + catTxt);
+  }
+  const dgL = shareDelegationLines(6);
+  if (dgL.length) { L.push(''); L.push('🤝 임무 분장'); dgL.forEach(x => L.push(x)); }
+  return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+/* ✅ 오늘 일일 체크 현황 */
+function shareDailyText() {
+  const d = dailyData(), sm = dailySummary();
+  const ms = d.members || [];
+  const total = Number(sm.tasks || 0), done = Number(sm.done || 0), pct = Number(sm.percent || 0);
+  const date = d.date || d.today || '';
+  const L = [];
+  L.push('✅ 심톡 · ' + shareRoomName() + ' — 오늘 일일 체크' + (date ? ' (' + date + ')' : ''));
+  L.push(fmtDT(Date.now()));
+  L.push('');
+  L.push('• ✅ 임무 ' + done + '/' + total + ' (' + pct + '%)');
+  L.push('• 명령 완료 ' + Number(sm.membersDone || 0) + '/' + Number(sm.membersWithTasks || 0) + '명 · 건수 ' + Number(sm.unitsDone || 0) + '/' + Number(sm.unitsTarget || 0));
+  const bm = (typeof boardNumberModel === 'function') ? boardNumberModel() : null;
+  if (bm && bm.byCategory) {
+    const bc = bm.byCategory;
+    const catTxt = [['tistory', '📝 티스토리'], ['naver', '📗 네이버'], ['youtube', '🎬 유튜브'], ['instagram', '📱 인스타'], ['etc', '⚙️ 기타']].map(c => {
+      const v = bc[c[0]];
+      if (!v) return '';
+      const d0 = Number(v.done || 0);
+      const tot = (v.total != null) ? Number(v.total) : (d0 + Number(v.inProgress || 0) + Number(v.todo || 0));
+      return c[1] + ' ' + d0 + '/' + tot;
+    }).filter(Boolean).join(' · ');
+    if (catTxt) L.push('• ' + catTxt);
+  }
+  if (ms.length) {
+    L.push('');
+    L.push('👥 부대원별');
+    ms.forEach(m => {
+      const ts = m.tasks || [];
+      if (!ts.length) return;
+      const dn = Number(m.doneCount != null ? m.doneCount : ts.filter(x => x.done).length);
+      const tt = Number(m.total != null ? m.total : ts.length);
+      L.push('• ' + (((m.role || '') + ' ' + (m.name || '')).trim() || '부대원') + ' ' + dn + '/' + tt);
+      ts.slice(0, 8).forEach(tk => {
+        const cnt = Number(tk.count || 0), tg = Math.max(1, Number(tk.target || 1));
+        L.push('   ' + (tk.done ? '✅' : (cnt > 0 ? '🔄' : '⬜')) + ' ' + String(tk.title || '') + (tg > 1 ? ' (' + cnt + '/' + tg + ')' : ''));
+      });
+      if (ts.length > 8) L.push('   … 외 ' + (ts.length - 8) + '건');
+    });
+  }
+  if (sm.lastCheckAt) { L.push(''); L.push('마지막 체크 ' + fmtDT(sm.lastCheckAt)); }
+  return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+/* 🎯 임무 분장 · 부대원 상황 */
+function shareDelegationText() {
+  const v = (typeof v14State === 'function') ? v14State() : {};
+  const dgs = (v.delegations || []).slice();
+  const L = [];
+  L.push('🎯 심톡 · ' + shareRoomName() + ' — 임무 분장');
+  L.push(fmtDT(Date.now()));
+  L.push('');
+  if (!dgs.length) {
+    L.push('아직 임무 분장이 없습니다.');
+  } else {
+    const active = dgs.filter(d => d.status !== 'done' && d.status !== 'declined').length;
+    L.push('• 진행 ' + active + '건 · 전체 ' + dgs.length + '건');
+    dgs.slice(0, 20).forEach(d => {
+      L.push('• ' + String(d.title || '') + ' — ' + String(d.fromLabel || '지휘관') + ' → ' + String(d.toLabel || '') + ' · ' + shareDelegationStatusText(d.status));
+      if (d.detail) L.push('   ↳ ' + String(d.detail).replace(/\r?\n/g, ' '));
+    });
+    if (dgs.length > 20) L.push('… 외 ' + (dgs.length - 20) + '건');
+  }
+  const staff = (state && state.staff) || [];
+  if (staff.length) {
+    L.push('');
+    L.push('👥 부대원 상황 (' + staff.length + '명)');
+    staff.slice(0, 20).forEach(s => {
+      const cur = String(s.currentTask || '').trim();
+      if (cur) L.push('• ' + ((s.title || '') + ' ' + (s.name || '')).trim() + ' — 🔄 ' + cur);
+    });
+  }
+  return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 </script>
