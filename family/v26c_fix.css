@@ -342,17 +342,19 @@ body::after {
   border: 1px solid rgba(251, 146, 60, 0.42) !important;
 }
 
-/* 사진첩: Google 포토 공유 앨범 배너 + 우리 가족 영상 카드 */
+/* 사진첩: Google 포토 공유 앨범 배너 + 우리 가족 영상 카드 (차분한 코스믹 네이비·사이언 통일) */
 .p8-album {
-  background: linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(30, 41, 59, 0.92)) !important;
-  border: 1.5px solid rgba(251, 191, 36, 0.48) !important;
+  background: linear-gradient(135deg, #10203a, #0b162a) !important;
+  border: 1px solid rgba(125, 211, 252, 0.34) !important;
 }
-.p8-album b,
+.p8-album b {
+  color: #f1f5f9 !important;
+}
 .p8-album .go {
-  color: #fde68a !important;
+  color: #7dd3fc !important;
 }
 .p8-album small {
-  color: #e2e8f0 !important;
+  color: #94a3b8 !important;
 }
 .p8-vcard {
   background: #0e172a !important;
