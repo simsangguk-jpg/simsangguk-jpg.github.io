@@ -374,3 +374,128 @@ body::after {
   color: #f1f5f9 !important;
   border: 1px solid rgba(125, 211, 252, 0.42) !important;
 }
+
+/* 6. 전수 자동 스캔 잔여 61종 밝은배경+밝은글씨 일괄 보정 (2026-12-20 V26g) */
+/* ── 기본 다크 중립 판 (슬레이트·회색 계열) ── */
+.c7-acts button,
+.c7-mh button,
+.c7-sts button,
+.dow,
+.fo9-chip,
+.p7-rk-row,
+.sb9-pend-row .ops .no,
+.sb9-pend-row .wait,
+.sc9-step,
+.sh9-cell .sc.off,
+.v17-cancel,
+.v21-empty,
+.v21-pop,
+.v21-who button,
+.v4-cal .cd,
+.v4-tag.gray,
+.v4-tile,
+.v9-editbar .btn,
+.w8-b-gate,
+.w8-mnote {
+  background: #101b32 !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(125, 211, 252, 0.24) !important;
+}
+
+/* ── 달력 내부 잔여 버튼/라벨 ── */
+#famCalBanner .c7-hd .lb,
+.c7-hd .lb,
+#famCalBanner .c7-hist button,
+.c7-hist button,
+#famCalBanner .c7-mh .today-b,
+.c7-mh .today-b,
+#famCalBanner .c7-acts button.edit,
+.c7-acts button.edit,
+#famCalBanner .c7-adv .n,
+.c7-adv .n {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #a7f3d0 !important;
+  border-color: rgba(52, 211, 153, 0.38) !important;
+}
+#famCalBanner .c7-acts button.del,
+.c7-acts button.del {
+  background: rgba(244, 63, 94, 0.22) !important;
+  color: #fecdd3 !important;
+  border-color: rgba(251, 113, 133, 0.38) !important;
+}
+#famCalBanner .c7-grid .cd,
+.c7-grid .cd {
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: #e2e8f0 !important;
+}
+
+/* ── 민트·초록 배지/셀 ── */
+.famadm-ok,
+.fd9-re,
+.gl9-mine,
+.p7-rk-row .ct,
+.p7-up,
+.p8-b,
+.sc9-step.on,
+.sh9-cell .sg.rest,
+.v20-trait.t-role,
+.v21-expand,
+.v21-range button.on,
+.v4-cal .cd.on,
+.w8-b-n em {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #a7f3d0 !important;
+  border-color: rgba(52, 211, 153, 0.38) !important;
+}
+
+/* ── 골드·옐로 배지/셀 ── */
+.famadm-warn,
+.nt-mini.pin,
+.p8-b.p8-al,
+.v17-r.on,
+.v20-trait.t-talent {
+  background: rgba(245, 158, 11, 0.24) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.42) !important;
+}
+
+/* ── 스카이·블루 배지/셀 ── */
+.p8-b.p8-gp,
+.sh9-cell .sc,
+.v20-trait.t-mbti,
+.v20-trait.t-mind,
+.w8-ld button,
+.w8-links a.b {
+  background: rgba(14, 165, 233, 0.22) !important;
+  color: #bae6fd !important;
+  border-color: rgba(125, 211, 252, 0.4) !important;
+}
+
+/* ── 보라 배지/셀 ── */
+.fo9-t b i,
+.mo9-foot .btn,
+.sh9-cell .sg.vac,
+.sl9-zzz {
+  background: rgba(139, 92, 246, 0.24) !important;
+  color: #ddd6fe !important;
+  border-color: rgba(196, 181, 253, 0.4) !important;
+}
+
+/* ── 핑크·코랄 배지/셀 ── */
+.famadm-bd.off,
+.sh9-cell .sg.work,
+.v17-prev .v17-del,
+.v20-trait.t-talk,
+.v20-trait.t-temp {
+  background: rgba(244, 63, 94, 0.24) !important;
+  color: #fecdd3 !important;
+  border-color: rgba(251, 113, 133, 0.42) !important;
+}
+
+/* ── 카카오 링크 버튼 (노란 배경 #FEE500 + 분홍 글씨 충돌 해결) ── */
+.w8-links a.k {
+  background: #fee500 !important;
+  color: #191600 !important;
+  border: 1px solid #eab308 !important;
+  font-weight: 900 !important;
+}
