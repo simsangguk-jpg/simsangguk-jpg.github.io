@@ -1,4 +1,4 @@
-/* sg_footer_15 v51 · 2026-12-18 소통의 공간 #244 반영 (구글·MYBOX·아이클라우드 요금제 비교) */
+/* sg_footer_15 v52 · 2026-12-19 소통의 공간 #244·#245 반영 (클라우드 3사 요금제 비교·갤럭시 S26 24개월 총액) */
 (function(){
   if (window.__sgFooterLoaded) return;
   window.__sgFooterLoaded = true;
