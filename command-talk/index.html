@@ -2176,7 +2176,8 @@ const AI_APP_TARGETS = {
   queue: { label: '큐(Cue)', pkgs: ['ai.manus.agents', 'com.cue.app', 'ai.cue.app', 'com.cueai.app'], url: '' },
   muse: { label: '뮤즈(Meta Muse)', pkgs: ['com.facebook.aura', 'com.muse.app', 'ai.muse.app'], url: '' },
   bui: { label: '부이(Vooy)', pkgs: ['com.vooy.app', 'ai.vooy.app'], url: '' },
-  keyring: { label: '키링', pkgs: ['com.keyring.app', 'ai.keyring.app'], url: '' },
+  /* v1.4.24 — 키링(Keyring, 레브잇/Levit Inc.) 실제 Google Play 패키지 com.ilevit.pmf.pepper 를 맨 먼저 */
+  keyring: { label: '키링', pkgs: ['com.ilevit.pmf.pepper', 'com.keyring.app', 'ai.keyring.app'], url: '' },
   gemini: { label: '제미나이', pkgs: ['com.google.android.apps.bard', 'com.google.android.googlequicksearchbox'], url: 'https://gemini.google.com/app' },
   chatgpt: { label: '챗GPT', pkgs: ['com.openai.chatgpt'], url: 'https://chatgpt.com/' },
   claude: { label: '클로드', pkgs: ['com.anthropic.claude'], url: 'https://claude.ai/new' },
@@ -5487,7 +5488,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.23 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.24 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -6129,6 +6130,11 @@ function relayApplyRoster(members) {
     /* v1.2.3 — 📱 로 골라 둔 앱 패키지는 부대원 객체가 새로 만들어져도 살아남게 따로 보관한다
        v1.9.1 — 🚀 연결은 kind 가 아니라 부대원(id)별로 독립: 서버 저장값이 먼저, 없으면 이 기기 저장값 */
     s.appPkg = m.appPkg || ((state.appPkgs && state.appPkgs[m.id]) || '') || s.appPkg || '';
+    /* v1.4.24 — 키링은 공식 패키지(com.ilevit.pmf.pepper)만 유효. 폰에 예전에 잘못 골라 저장된 패키지(29CM 등)는 버리고 지운다 */
+    if (s.appPkg && !pkgAllowed(s.kind, s.appPkg)) {
+      s.appPkg = '';
+      try { if (state.appPkgs) delete state.appPkgs[m.id]; } catch (e) { }
+    }
     s.appUrl = m.appUrl || s.appUrl || '';
     s.parentId = m.superior || '';          /* '' = 지휘관 직속 */
     s.order = m.sortOrder || 0;             /* 같은 상관 아래 서열 */
@@ -6858,11 +6864,25 @@ function installedApps() {
   } catch (e) { }
   return [];
 }
+/* v1.4.24 — 키링(Keyring) 공식 패키지. 이 종류는 기기·서버에 저장된 패키지가 공식 패키지와 다르면 버린다
+   (「📱 앱 고르기」로 29CM 등 엉뚱한 앱을 골라 저장해 🚀 가 29CM 를 열던 문제 복구) */
+function keyringOfficialPkg() {
+  try { return (AI_APP_TARGETS.keyring.pkgs || [])[0] || 'com.ilevit.pmf.pepper'; } catch (e) { return 'com.ilevit.pmf.pepper'; }
+}
+function pkgAllowed(kind, pkg) {
+  const p = String(pkg || '').trim();
+  if (!p) return false;
+  if (String(kind || '') === 'keyring') return p === keyringOfficialPkg();
+  return true;
+}
 function staffPkg(s) {
   if (!s) return '';
   const own = String(s.appPkg || '').trim();
-  if (own) return own;
-  try { return String(((state && state.appPkgs) || {})[s.relayId] || '').trim(); } catch (e) { return ''; }
+  if (own) return pkgAllowed(s.kind, own) ? own : '';
+  try {
+    const v = String(((state && state.appPkgs) || {})[s.relayId] || '').trim();
+    return v && pkgAllowed(s.kind, v) ? v : '';
+  } catch (e) { return ''; }
 }
 function setStaffPkg(s, pkg) {
   if (!s) return '';
