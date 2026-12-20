@@ -1731,6 +1731,58 @@ table.mdt th:first-child,table.mdt td:first-child{white-space:nowrap}
 /* 일일 체크 목록 행 — 36px 완료/되돌리기 버튼 + 체크한 사람 꼬리표 */
 .citem .cmini.revert,.dtask .dmini.revert{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17);color:#C9D2DE}
 .citem .cby{font-size:9.5px;font-weight:800;color:#8BE8B4;background:rgba(74,222,128,.12);border-radius:6px;padding:0 5px;white-space:nowrap}
+/* ============================================================================
+ * v1.4.22 — ✅ 일일 체크 상시/추가/참고 구분 (지휘관 지시 #3027)
+ *   · 상단 구분 칩 필터(전체 · ⚙️ 상시 · ➕ 추가 · 📎 참고, 건수 배지)
+ *   · 상시 · 추가 · 참고 구역 헤더 + 구분 꼬리표
+ * ==========================================================================*/
+.dgrps{display:flex;gap:5px;padding:9px var(--pad-x) 0}
+.dgrps .dgrp{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:40px;padding:5px 3px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);color:#AEB1B8;font-size:11.5px;font-weight:900;white-space:nowrap;line-height:1}
+.dgrps .dgrp .dg-e{flex:0 0 auto;font-size:11.5px;line-height:1}
+.dgrps .dgrp .dg-n{flex:0 0 auto;font-size:9.5px;font-weight:900;padding:1px 5px;border-radius:999px;background:rgba(255,255,255,.08);color:#D7D9DE}
+.dgrps .dgrp:active{opacity:.75}
+.dgrps .dgrp.on{background:rgba(127,219,255,.14);border-color:rgba(127,219,255,.46);color:#9BE1FF}
+.dgrps .dgrp.on .dg-n{background:rgba(127,219,255,.22);color:#CFEFFF}
+.dgrps .dgrp.routine.on{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.48);color:#8BE8B4}
+.dgrps .dgrp.routine.on .dg-n{background:rgba(74,222,128,.24);color:#C4F7D8}
+.dgrps .dgrp.adhoc.on{background:rgba(254,229,0,.15);border-color:rgba(254,229,0,.48);color:#FFEE8A}
+.dgrps .dgrp.adhoc.on .dg-n{background:rgba(254,229,0,.24);color:#FFF3B0}
+.dgrps .dgrp.notice.on{background:rgba(167,139,250,.17);border-color:rgba(167,139,250,.5);color:#C4B5FD}
+.dgrps .dgrp.notice.on .dg-n{background:rgba(167,139,250,.26);color:#DDD6FE}
+.dgsum{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:10.5px;color:#9EA0A8}
+.dgsum .dgs b{font-weight:900;color:#EDEEF1;margin-left:2px}
+.dgsum .dgs.routine b{color:#8BE8B4}
+.dgsum .dgs.adhoc b{color:#FFEE8A}
+.dgsum .dgs.notice b{color:#C4B5FD}
+.dgs-h{display:flex;align-items:center;gap:8px;width:calc(100% - 2 * var(--pad-x));margin:12px var(--pad-x) 0;min-height:46px;padding:8px 12px;text-align:left;
+  border-radius:15px;border:1px solid var(--line);background:var(--card)}
+button.dgs-h:active{background:rgba(255,255,255,.05)}
+.dgs-h.routine{background:linear-gradient(150deg,rgba(74,222,128,.13),var(--card) 62%);border-color:rgba(74,222,128,.34)}
+.dgs-h.adhoc{background:linear-gradient(150deg,rgba(254,229,0,.11),var(--card) 62%);border-color:rgba(254,229,0,.32)}
+.dgs-h.notice{background:linear-gradient(150deg,rgba(167,139,250,.12),var(--card) 62%);border-color:rgba(167,139,250,.3)}
+.dgs-e{flex:0 0 auto;font-size:15px;line-height:1}
+.dgs-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dgs-t b{font-size:12.5px;font-weight:900;color:#F2F2F4;letter-spacing:.01em}
+.dgs-h.routine .dgs-t b{color:#9BF0C1}
+.dgs-h.adhoc .dgs-t b{color:#FFEE8A}
+.dgs-h.notice .dgs-t b{color:#CDBFFE}
+.dgs-t small{font-size:9.5px;font-weight:700;color:#8A8B92;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.dgs-b{flex:0 0 auto;font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:#E6E7EA;white-space:nowrap}
+.dgs-h.routine .dgs-b{background:rgba(74,222,128,.18);color:#8BE8B4}
+.dgs-h.adhoc .dgs-b{background:rgba(254,229,0,.18);color:#FFEE8A}
+.dgs-h.notice .dgs-b{background:rgba(167,139,250,.2);color:#C4B5FD}
+.dgs-a{flex:0 0 auto;font-size:10px;color:#9A9CA4}
+.dgrpsec .dcat{margin-top:7px}
+.dgrp-empty{margin:8px var(--pad-x) 0;padding:12px;border-radius:13px;border:1px dashed var(--line-s);color:#7E8088;font-size:11px;text-align:center}
+/* 상태 항목 시트 카드 구분 꼬리표 + 진행률 오른쪽 정렬 유지 */
+.stsheet .stc-top{justify-content:flex-start}
+.stsheet .stc-prog{margin-left:auto}
+.stsheet .stc-grp{flex:0 0 auto;font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.stsheet .stc-grp.routine{background:rgba(74,222,128,.16);color:#8BE8B4;border-color:rgba(74,222,128,.36)}
+.stsheet .stc-grp.adhoc{background:rgba(254,229,0,.15);color:#FFEE8A;border-color:rgba(254,229,0,.36)}
+.stsheet .stc-grp.notice{background:rgba(167,139,250,.18);color:#C4B5FD;border-color:rgba(167,139,250,.4)}
+@media (max-width:359px){.dgrps .dgrp{font-size:10.5px;gap:2px;padding:4px 2px}.dgrps .dgrp .dg-n{font-size:9px;padding:1px 4px}}
 </style>
 </head>
 <body>
@@ -8332,14 +8384,15 @@ function dailyApplyPayload(d) {
   if (!d || !state) return false;
   let dc = null, rev = d.dcrev || '';
   if (d.dailyChecks && Array.isArray(d.dailyChecks.members)) dc = d.dailyChecks;
-  else if (d.date && Array.isArray(d.members) && d.summary) dc = { date: d.date, today: d.today || d.date, summary: d.summary, members: d.members };
+  else if (d.date && Array.isArray(d.members) && d.summary) dc = { date: d.date, today: d.today || d.date, summary: d.summary, members: d.members, summaryByGroup: d.summaryByGroup || null };
   if (!dc) return false;
   const cur = dailyData();
-  const sig = JSON.stringify((dc.members || []).map(m => [m.id, (m.tasks || []).map(t => [t.id, t.title, t.target, t.count, t.done ? 1 : 0, t.checkedAt, t.note, t.category || '', (t.completedTimes || []).join(',')])]));
+  const sig = JSON.stringify((dc.members || []).map(m => [m.id, (m.tasks || []).map(t => [t.id, t.title, t.target, t.count, t.done ? 1 : 0, t.checkedAt, t.note, t.category || '', (t.completedTimes || []).join(','), t.group || '']) ]));
   const changed = sig !== (cur.sig || '');
   state.daily = {
     date: dc.date || cur.date || '', today: dc.today || dc.date || cur.today || '',
-    summary: dc.summary || {}, members: dc.members || [], at: Date.now(), sig: sig
+    summary: dc.summary || {}, members: dc.members || [], at: Date.now(), sig: sig,
+    summaryByGroup: dc.summaryByGroup || cur.summaryByGroup || null
   };
   if (rev) { try { relay().dcrev = rev; } catch (e) { } }
   /* v1.4.13 — 일일 체크 응답에 함께 온 📊 실적표도 반영 */
@@ -8595,7 +8648,9 @@ function dailyTaskRowHtml(m, t) {
   }
   /* v1.4.21 — 완료된 항목은 [↩ 되돌리기] 로 미발행(0/목표)으로 되돌린다 */
   if (done) ctrl += '<button class="dmini revert" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="0" title="미발행으로 되돌리기" aria-label="미발행으로 되돌리기">↩ 되돌리기</button>';
-  const meta = [];
+  /* v1.4.22 — 구분 꼬리표(상시 · 추가 · 참고) — 부대원별 보기에서도 상시/추가가 구분되게 */
+  const gdef = dailyGroupDefC(dailyGroupOfTask(t));
+  const meta = [gdef.emoji + ' ' + gdef.label];
   const src = String(t.source || '');
   /* v1.4.3 — 지휘관 지시로 자동으로 들어온 항목(한 문장)은 📣 지시 로 표시한다 */
   if (src.indexOf('order:') === 0 || src.indexOf('directive:') === 0) meta.push('📣 지시');
@@ -8610,10 +8665,25 @@ function dailyTaskRowHtml(m, t) {
     '<div class="dts">' + esc(meta.join(' · ')) + '</div></div>' + ctrl + '</div>';
 }
 function dailyMemberCardHtml(m) {
-  const tasks = (m && m.tasks) || [];
-  const total = Number(m.total != null ? m.total : tasks.length);
-  const done = Number(m.doneCount != null ? m.doneCount : tasks.filter(t => t.done).length);
-  const percent = Number(m.percent != null ? m.percent : (total ? Math.round(done / total * 100) : 0));
+  /* v1.4.22 — 구분 필터(상시/추가/참고) 적용 · 상시 → 추가 → 참고 순 정렬 */
+  const gf = dailyGroupFilter();
+  const allT = (m && m.tasks) || [];
+  const gRank = g => (g === 'routine' ? 0 : (g === 'notice' ? 2 : 1));
+  const tasks = allT.filter(t => gf === 'all' || dailyGroupOfTask(t) === gf)
+    .slice().sort((x, y) => (gRank(dailyGroupOfTask(x)) - gRank(dailyGroupOfTask(y))) || (Number(x.sortOrder || 0) - Number(y.sortOrder || 0)));
+  if (gf !== 'all' && !tasks.length) return '';
+  let total, done, percent;
+  if (gf === 'all') {
+    total = Number(m.total != null ? m.total : tasks.length);
+    done = Number(m.doneCount != null ? m.doneCount : tasks.filter(t => t.done).length);
+    percent = Number(m.percent != null ? m.percent : (total ? Math.round(done / total * 100) : 0));
+  } else {
+    total = tasks.length;
+    done = tasks.filter(t => t.done || Number(t.count || 0) >= Number(t.target || 1)).length;
+    const ut = tasks.reduce((a, t) => a + Math.max(1, Number(t.target || 1)), 0);
+    const ud = tasks.reduce((a, t) => a + (t.done ? Math.max(1, Number(t.target || 1)) : Math.max(0, Number(t.count || 0))), 0);
+    percent = ut ? Math.round(ud / ut * 100) : 0;
+  }
   const allDone = total > 0 && done === total;
   return '<div class="dmem' + (allDone ? ' all' : '') + '" data-member="' + esc(m.id || '') + '">' +
     '<div class="dmh">' + pbgHtml(m.role || m.name || '', m.kind || '', 'sm') +
@@ -8641,6 +8711,8 @@ function dailyHtml() {
   let out = boardSubTabsHtml();
   /* v1.4.12 — 카테고리별 보기(기본) | 부대원별 보기(기존 그대로) 전환 */
   out += dailyViewToggleHtml();
+  /* v1.4.22 — 구분 칩 필터: 전체 / ⚙️ 상시 / ➕ 추가 / 📎 참고 (건수 배지) */
+  out += dailyGroupChipsHtml();
   out += '<div class="dtools">' +
     '<button class="btn sm primary" data-act="daily-task-new">＋ 임무 추가</button>' +
     '<button class="btn sm" data-act="daily-sync" title="담당 임무(duty)에서 매일 실시 임무를 다시 불러옵니다">🔄 담당 임무로 채우기</button>' +
@@ -8651,6 +8723,7 @@ function dailyHtml() {
     '<div class="dsum"><span>✅ 임무 <b>' + done + '</b>/' + total + '</span>' +
     '<span>명령 완료 <b>' + Number(sm.membersDone || 0) + '</b>/' + Number(sm.membersWithTasks || 0) + '명</span>' +
     '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span></div>' +
+    dailyGroupSumHtml() +
     '<div class="dtiny">' + (sm.lastCheckAt ? '마지막 체크 ' + esc(fmtTime(sm.lastCheckAt)) : '아직 체크 없음') +
     ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다</div>' +
     /* v1.4.17 — ✅ 오늘 일일 체크 현황을 카톡·문자로 바로 공유 */
@@ -8660,9 +8733,11 @@ function dailyHtml() {
     return out;
   }
   if (dailyViewMode() === 'member') {
-    /* v1.4.1 그대로 — 부대원별 카드 보기(기존 기능 절대 유지) */
-    const withT = ms.filter(m => (m.tasks || []).length > 0);
-    const noT = ms.filter(m => !(m.tasks || []).length);
+    /* v1.4.1 그대로 — 부대원별 카드 보기(기존 기능 절대 유지) · v1.4.22 구분 필터 적용 */
+    const gf = dailyGroupFilter();
+    const pick = m => (m.tasks || []).filter(t => gf === 'all' || dailyGroupOfTask(t) === gf);
+    const withT = ms.filter(m => pick(m).length > 0);
+    const noT = gf === 'all' ? ms.filter(m => pick(m).length === 0) : [];
     out += withT.map(dailyMemberCardHtml).join('');
     if (noT.length) {
       out += '<div class="sec"><h3>일일 임무 없는 부대원</h3><span class="hint">' + noT.length + '명 · ＋ 임무로 추가</span></div>';
@@ -8673,7 +8748,8 @@ function dailyHtml() {
     out += dailyCategoryViewHtml();
   }
   out += '<div class="dfoot tiny muted">임무 옆 체크박스를 누르면 바로 체크됩니다. 여러 번 하는 임무는 체크박스로 +1, − 로 빼고, 완료로 한 번에 끝낼 수 있습니다. ' +
-    '항목 추가·수정·삭제는 ✏️ 에서, 부대원은 자기 토큰으로 POST /room/main/daily-classify(또는 daily-check)로 스스로 완료 체크합니다. 완료한 항목은 [↩ 되돌리기]로 되돌릴 수 있습니다.</div>';
+    '항목 추가·수정·삭제는 ✏️ 에서, 부대원은 자기 토큰으로 POST /room/main/daily-classify(또는 daily-check)로 스스로 완료 체크합니다. 완료한 항목은 [↩ 되돌리기]로 되돌릴 수 있습니다. ' +
+    '위 칩(전체 · ⚙️ 상시 · ➕ 추가 · 📎 참고)으로 구분해 보고, ✏️ 수정에서 구분을 바꿀 수 있습니다.</div>';
   return out;
 }
 
@@ -8700,6 +8776,11 @@ function openDailyTaskSheet(memberId, taskId) {
     '<option value=""' + (!(editing && editing.categoryExplicit) ? ' selected' : '') + '>자동 분류 (제목·채널 기준)</option>' +
     DAILY_CATS_C.map(c => '<option value="' + c.id + '"' + ((editing && editing.categoryExplicit && editing.category === c.id) ? ' selected' : '') + '>' + c.emoji + ' ' + esc(c.label) + '</option>').join('') +
     '</select></div>' +
+    /* v1.4.22 — 구분(상시 · 추가 · 참고) 지정 */
+    '<div class="field"><label>구분 (상시 · 추가 · 참고)</label><select id="dtGroup">' +
+    '<option value=""' + (!(editing && editing.groupExplicit) ? ' selected' : '') + '>자동 분류 (직접 추가 = 상시 · 지시 = 추가 · 변경 알림 = 참고)</option>' +
+    DAILY_GROUPS_C.map(g => '<option value="' + g.id + '"' + ((editing && editing.groupExplicit && editing.group === g.id) ? ' selected' : '') + '>' + g.emoji + ' ' + g.label + ' — ' + esc(g.desc) + '</option>').join('') +
+    '</select></div>' +
     (editing ? '<div class="tiny muted" style="padding:2px 0 4px">항목을 바꾸면 오늘 체크 기록은 그대로 남고 목표에 맞춰 다시 계산됩니다.</div>'
       : '<div class="tiny muted" style="padding:2px 0 4px">추가한 임무는 오늘부터 바로 체크할 수 있습니다.</div>');
   Sheet.open({
@@ -8718,8 +8799,10 @@ function openDailyTaskSheet(memberId, taskId) {
         go.disabled = true; go.textContent = '저장 중…';
         try {
           const cat = ($('#dtCat', root) && $('#dtCat', root).value) || '';
-          const payload = editing ? { action: 'update', id: editing.id, title: title, target: target, unit: unit, category: cat }
-            : { action: 'create', memberId: mid, title: title, target: target, unit: unit, category: cat };
+          /* v1.4.22 — 구분(자동 '' 또는 routine | adhoc | notice) */
+          const group = ($('#dtGroup', root) && $('#dtGroup', root).value) || '';
+          const payload = editing ? { action: 'update', id: editing.id, title: title, target: target, unit: unit, category: cat, group: group }
+            : { action: 'create', memberId: mid, title: title, target: target, unit: unit, category: cat, group: group };
           const r = await dailyApi('/daily-task', 'POST', payload);
           if (!r || !r.ok) throw new Error((r && r.error) || '저장 실패');
           dailyApplyPayload(r);
@@ -8745,6 +8828,7 @@ function openDailyManageSheet(memberId) {
     '<div class="dmg-row" data-task="' + esc(t.id) + '">' +
     '<div class="dmg-tx"><div class="dmg-t">' + esc(t.title || '') + '</div>' +
     '<div class="dmg-s">' + dailyCatDefC(dailyCatOfTask(t, m)).emoji + ' ' + esc(dailyCatDefC(dailyCatOfTask(t, m)).label) +
+    ' · ' + dailyGroupDefC(dailyGroupOfTask(t)).emoji + ' ' + dailyGroupDefC(dailyGroupOfTask(t)).label +
     ' · 목표 ' + Number(t.target || 1) + esc(t.unit || '회') +
     ' · ' + (t.source === 'auto' ? '자동' : ((String(t.source || '').indexOf('order:') === 0 || String(t.source || '').indexOf('directive:') === 0) ? '지시 자동' : '직접 추가')) +
     (t.done ? ' · 오늘 완료' : (t.count ? ' · 오늘 ' + t.count + '/' + t.target : '')) + '</div></div>' +
@@ -8800,8 +8884,105 @@ function dailyOwnerLabel(m) {
 function dailyViewMode() { return (ui.dailyView === 'member') ? 'member' : 'category'; }
 function dailyCatOpen(id) {
   if (!ui.dailyCatOpen || typeof ui.dailyCatOpen !== 'object') ui.dailyCatOpen = {};
-  if (ui.dailyCatOpen[id] == null) ui.dailyCatOpen[id] = (id !== 'etc');   /* 기본: 앞 4개 펼침 · 기타·지시는 접힘 */
+  if (ui.dailyCatOpen[id] == null) {
+    /* v1.4.22 — 키는 '구분:카테고리'(routine:tistory). 기본: 앞 4개 펼침 · 기타·지시·참고는 접힘 */
+    const key = String(id || '');
+    const parts = key.split(':');
+    const gid = parts.length > 1 ? parts[0] : '';
+    const cid = parts[parts.length - 1];
+    /* 칩 필터로 한 구분만 고른 경우에는 그 구분의 카테고리를 모두 펼쳐 보여 준다 */
+    const inSingle = (gid !== '' && dailyGroupFilter() === gid);
+    ui.dailyCatOpen[id] = inSingle ? true : ((gid === 'notice') ? false : (cid !== 'etc'));
+  }
   return !!ui.dailyCatOpen[id];
+}
+/* ============================================================================
+ * 심톡 v1.4.22 — 할일 체크 상시/추가/참고 구분 (지휘관 지시 #3027 · 서버 v1.14.10)
+ *   ⚙️ 상시 routine = 매일 반복되는 고정임무 · 채널 정기 발행
+ *   ➕ 추가 adhoc   = 지휘관님이 갑자기 추가한 지시 · 단발 임무
+ *   📎 참고 notice  = 직책 · 계통 변경 알림 (집계 제외)
+ * ==========================================================================*/
+const DAILY_GROUPS_C = [
+  { id: 'routine', emoji: '⚙️', label: '상시', desc: '매일 반복되는 고정임무 · 채널 정기 발행' },
+  { id: 'adhoc', emoji: '➕', label: '추가', desc: '갑자기 추가된 지시 · 오늘의 단발 임무' },
+  { id: 'notice', emoji: '📎', label: '참고', desc: '직책 · 계통 변경 알림 (집계 제외)' }
+];
+function dailyGroupDefC(id) { return DAILY_GROUPS_C.find(g => g.id === id) || DAILY_GROUPS_C[1]; }
+/* 서버 v1.14.10 task.group 우선 · 예전 응답이면 source/noise 로 같은 규칙으로 분류 */
+function dailyGroupOfTask(t) {
+  const g = String((t && t.group) || '');
+  if (DAILY_GROUPS_C.some(x => x.id === g)) return g;
+  if (t && t.noise) return 'notice';
+  const src = String((t && t.source) || '');
+  if (src === 'auto' || src === 'manual' || src === '') return 'routine';
+  return 'adhoc';
+}
+function dailyGroupFilter() {
+  const v = String(ui.dailyGroup || 'all');
+  return DAILY_GROUPS_C.some(g => g.id === v) ? v : 'all';
+}
+function dailyGrpOpen(gid) {
+  if (!ui.dailyGrpOpen || typeof ui.dailyGrpOpen !== 'object') ui.dailyGrpOpen = {};
+  if (ui.dailyGrpOpen[gid] == null) ui.dailyGrpOpen[gid] = (gid !== 'notice');   /* 전체 보기 기본: 상시·추가는 펼침, 참고는 접힘 */
+  return !!ui.dailyGrpOpen[gid];
+}
+function dailyGroupCounts() {
+  const out = { all: { total: 0, done: 0 }, routine: { total: 0, done: 0 }, adhoc: { total: 0, done: 0 }, notice: { total: 0, done: 0 } };
+  (dailyData().members || []).forEach(m => (m.tasks || []).forEach(t => {
+    const g = dailyGroupOfTask(t);
+    const dn = !!t.done || Number(t.count || 0) >= Number(t.target || 1);
+    out.all.total++; if (dn) out.all.done++;
+    if (!out[g]) out[g] = { total: 0, done: 0 };
+    out[g].total++; if (dn) out[g].done++;
+  }));
+  return out;
+}
+function dailyGroupChipsHtml() {
+  const f = dailyGroupFilter();
+  const c = dailyGroupCounts();
+  const chip = (id, emoji, label) =>
+    '<button type="button" class="dgrp' + (id !== 'all' ? ' ' + id : '') + (f === id ? ' on' : '') + '" data-act="daily-group" data-group="' + id + '" aria-pressed="' + (f === id ? 'true' : 'false') + '" title="' + label + ' ' + c[id].done + '/' + c[id].total + ' 완료">' +
+    (emoji ? '<span class="dg-e">' + emoji + '</span>' : '') + '<span class="dg-l">' + label + '</span>' +
+    '<span class="dg-n">' + c[id].total + '</span></button>';
+  return '<div class="dgrps" id="dailyGroups" role="group" aria-label="할일 구분 필터">' +
+    chip('all', '', '전체') + chip('routine', '⚙️', '상시') + chip('adhoc', '➕', '추가') + chip('notice', '📎', '참고') + '</div>';
+}
+function dailyGroupSumHtml() {
+  const c = dailyGroupCounts();
+  return '<div class="dgsum">' + DAILY_GROUPS_C.map(g =>
+    '<span class="dgs ' + g.id + '">' + g.emoji + ' ' + g.label + '<b>' + c[g.id].done + '/' + c[g.id].total + '</b></span>').join('') + '</div>';
+}
+function dailyGroupHeadHtml(gid, cnt, open, collapsible) {
+  const def = dailyGroupDefC(gid);
+  const inner = '<span class="dgs-e">' + def.emoji + '</span>' +
+    '<span class="dgs-t"><b>' + esc(def.label) + '</b><small>' + esc(def.desc) + '</small></span>' +
+    '<span class="dgs-b">' + cnt.done + '/' + cnt.total + '</span>' +
+    (collapsible ? '<span class="dgs-a">' + (open ? '▴' : '▾') + '</span>' : '');
+  return collapsible
+    ? '<button type="button" class="dgs-h ' + gid + '" data-act="daily-group-open" data-group="' + gid + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + inner + '</button>'
+    : '<div class="dgs-h ' + gid + '">' + inner + '</div>';
+}
+function dailyCatCardsHtml(list, gid) {
+  let out = '';
+  DAILY_CATS_C.forEach(c => {
+    const sub = list.filter(x => x.cat === c.id);
+    if (!sub.length) return;
+    const total = sub.length;
+    const done = sub.filter(x => x.t.done || Number(x.t.count || 0) >= Number(x.t.target || 1)).length;
+    const key = gid + ':' + c.id;
+    const open = dailyCatOpen(key);
+    out += '<div class="dcat' + (done === total ? ' all' : '') + '" data-cat="' + c.id + '" data-group="' + gid + '">' +
+      '<button class="dcat-h" data-act="daily-cat" data-cat="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="dcat-e">' + c.emoji + '</span><span class="dcat-n">' + esc(c.label) + '</span>' +
+      '<span class="dcat-b' + (done === total ? ' done' : '') + '">' + done + '/' + total + '</span>' +
+      '<span class="dcat-p">' + (total ? Math.round(done / total * 100) + '%' : '—') + '</span>' +
+      '<span class="dcat-a">' + (open ? '▴' : '▾') + '</span></button>';
+    if (open) {
+      out += '<div class="dcat-list">' + sub.map(x => dailyCatTaskHtml(x.m, x.t)).join('') + '</div>';
+    }
+    out += '</div>';
+  });
+  return out;
 }
 function dailyViewToggleHtml() {
   const v = dailyViewMode();
@@ -8829,24 +9010,25 @@ function dailyCatTaskHtml(m, t) {
     '</div>';
 }
 function dailyCategoryViewHtml() {
+  /* v1.4.22 — 구분(상시·추가·참고) 섹션별로 정리해 보여 준다. 칩 필터를 고르면 그 구분만 보인다. */
   const d = dailyData();
   const ms = d.members || [];
   const flat = [];
-  ms.forEach(m => (m.tasks || []).forEach(t => flat.push({ m: m, t: t, cat: dailyCatOfTask(t, m) })));
+  ms.forEach(m => (m.tasks || []).forEach(t => flat.push({ m: m, t: t, cat: dailyCatOfTask(t, m), grp: dailyGroupOfTask(t) })));
+  const filter = dailyGroupFilter();
+  const gids = filter === 'all' ? DAILY_GROUPS_C.map(g => g.id) : [filter];
   let out = '';
-  DAILY_CATS_C.forEach(c => {
-    const list = flat.filter(x => x.cat === c.id);
-    const total = list.length;
-    const done = list.filter(x => x.t.done || Number(x.t.count || 0) >= Number(x.t.target || 1)).length;
-    const open = dailyCatOpen(c.id);
-    out += '<div class="dcat' + (total > 0 && done === total ? ' all' : '') + '" data-cat="' + c.id + '">' +
-      '<button class="dcat-h" data-act="daily-cat" data-cat="' + c.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-      '<span class="dcat-e">' + c.emoji + '</span><span class="dcat-n">' + esc(c.label) + '</span>' +
-      '<span class="dcat-b' + (total > 0 && done === total ? ' done' : '') + '">' + done + '/' + total + '</span>' +
-      '<span class="dcat-p">' + (total ? Math.round(done / total * 100) + '%' : '—') + '</span>' +
-      '<span class="dcat-a">' + (open ? '▴' : '▾') + '</span></button>';
+  gids.forEach(gid => {
+    const def = dailyGroupDefC(gid);
+    const listAll = flat.filter(x => x.grp === gid);
+    const done = listAll.filter(x => x.t.done || Number(x.t.count || 0) >= Number(x.t.target || 1)).length;
+    const collapsible = filter === 'all';
+    const open = collapsible ? dailyGrpOpen(gid) : true;
+    out += '<div class="dgrpsec ' + gid + '" data-group="' + gid + '">' +
+      dailyGroupHeadHtml(gid, { done: done, total: listAll.length }, open, collapsible);
     if (open) {
-      out += '<div class="dcat-list">' + (list.length ? list.map(x => dailyCatTaskHtml(x.m, x.t)).join('') : '<div class="dcat-empty">오늘 이 카테고리에 배정된 임무가 없습니다.</div>') + '</div>';
+      out += listAll.length ? dailyCatCardsHtml(listAll, gid)
+        : '<div class="dgrp-empty">' + def.emoji + ' ' + esc(def.label) + ' 항목이 없습니다</div>';
     }
     out += '</div>';
   });
@@ -9140,6 +9322,7 @@ function chiefDailyStatusItems(status) {
           times: (t.completedTimes || []).slice(0, 4), note: t.note || '',
           channel: chiefStatusChannelOf(String(t.category || '') + ' ' + String(t.title || '')),
           source: 'daily', taskId: t.id, memberId: m.id, done: done, target: tg, count: cnt,
+          group: (typeof dailyGroupOfTask === 'function') ? dailyGroupOfTask(t) : '',
           checkedByLabel: t.checkedByLabel || '', checkedAt: t.checkedAt || 0 });
       });
     });
@@ -9197,6 +9380,9 @@ function chiefStatusSheetInnerHtml(status, mid) {
     body += '<div class="sts-list ' + meta.cls + '">';
     items.forEach(it => {
       const ch = it.channel || { key: 'etc', label: '기타', emoji: '⚙️' };
+      /* v1.4.22 — 구분 꼬리표(상시 · 추가 · 참고) */
+      const gd = it.group ? dailyGroupDefC(it.group) : null;
+      const grpHtml = gd ? '<span class="stc-grp ' + it.group + '">' + gd.emoji + ' ' + gd.label + '</span>' : '';
       /* v1.4.21 — 지휘관·참모총장 직접 완료 분류 토글(40px) — 지시 #2965 */
       const actHtml = it.taskId
         ? (meta.cls === 'done'
@@ -9205,7 +9391,7 @@ function chiefStatusSheetInnerHtml(status, mid) {
           : '<div class="stc-acts"><button type="button" class="stc-act done" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button></div>')
         : '';
       body += '<div class="stcard ' + meta.cls + '" data-task="' + esc(it.taskId || '') + '">' +
-        '<div class="stc-top"><span class="stc-ch ' + esc(ch.key) + '">' + esc(ch.emoji + ' ' + ch.label) + '</span>' +
+        '<div class="stc-top"><span class="stc-ch ' + esc(ch.key) + '">' + esc(ch.emoji + ' ' + ch.label) + '</span>' + grpHtml +
         (it.progress ? '<span class="stc-prog">' + esc(it.progress) + '</span>' : '') + '</div>' +
         '<div class="stc-title">' + esc(it.title) + '</div>' +
         ((it.assignee || (it.times && it.times.length)) ? '<div class="stc-meta">' +
@@ -9312,7 +9498,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.19 — ✅🔄⬜ 3D 타일 누르면 그 상태 항목 목록(지시 #2788) */
   'chief-status', 'board-status',
   /* v1.4.21 — 지휘관·참모총장 직접 완료 분류(지시 #2965) */
-  'daily-classify'];
+  'daily-classify',
+  /* v1.4.22 — 할일 구분 칩 필터(상시·추가·참고) + 구역 접기·펴기 (지시 #3027) */
+  'daily-group', 'daily-group-open'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -9402,6 +9590,26 @@ function v141OnAct(e) {
       /* v1.4.12 — 카테고리별(기본) | 부대원별(기존) 전환 */
       const v = el.getAttribute('data-view') || 'category';
       ui.dailyView = (v === 'member') ? 'member' : 'category';
+      render();
+      break;
+    }
+    case 'daily-group': {
+      /* v1.4.22 — 구분 칩 필터: 전체 | routine 상시 | adhoc 추가 | notice 참고 */
+      const g = el.getAttribute('data-group') || 'all';
+      ui.dailyGroup = DAILY_GROUPS_C.some(x => x.id === g) ? g : 'all';
+      /* 필터를 바꾸면 그 구분의 접힘 상태를 기본값(한 구분만 고르면 펼침)으로 되돌린다 */
+      if (ui.dailyCatOpen && typeof ui.dailyCatOpen === 'object') {
+        Object.keys(ui.dailyCatOpen).forEach(k => { if (String(k).indexOf(ui.dailyGroup + ':') === 0) delete ui.dailyCatOpen[k]; });
+      }
+      ui.dailyGrpOpen = {};   /* 구역 접힘 상태 초기화 — 전체 보기 기본(상시·추가 펼침, 참고 접힘)으로 돌아간다 */
+      render();
+      break;
+    }
+    case 'daily-group-open': {
+      /* v1.4.22 — 전체 보기에서 구역(상시·추가·참고) 접기·펴기 */
+      const gid = el.getAttribute('data-group') || 'routine';
+      ui.dailyGrpOpen = ui.dailyGrpOpen || {};
+      ui.dailyGrpOpen[gid] = !dailyGrpOpen(gid);
       render();
       break;
     }
