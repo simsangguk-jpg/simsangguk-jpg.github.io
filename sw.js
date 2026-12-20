@@ -8,7 +8,7 @@
    - `?t=123…` 처럼 캐시를 피하려고 붙인 쿼리 요청은 **캐시에 저장하지 않는다**(매번 56KB 씩 쌓이던 문제).
    - activate 때 이전 버전 캐시는 전부 지운다(옛 디자인·옛 데이터 부활 방지).
 */
-const SW_VERSION = 'sangguk-portal-v80-2026-12-20';
+const SW_VERSION = 'sangguk-portal-v81-2026-12-20';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 
 /* 데이터 파일 판별 — 이 목록은 절대 캐시 우선으로 돌려주지 않는다 */

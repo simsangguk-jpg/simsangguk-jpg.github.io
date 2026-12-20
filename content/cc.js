@@ -251,7 +251,7 @@
   /* ── 렌더: 상단 뒤로가기 + 머리말 ──────────────────────────────────────── */
   function backHtml() {
     return '<div class="cc-topbar">' +
-      '<button type="button" class="cc-back" id="ccBack" aria-label="상국포털로 뒤로가기">← 상국포털</button>' +
+      '<button type="button" class="cc-back" id="ccBack" aria-label="뒤로가기">← 뒤로</button>' +
       '<span class="cc-cur">' + esc(cur.label) + ' 캘린더</span>' +
     '</div>';
   }
@@ -397,11 +397,7 @@
 
   /* ── 뒤로가기 ───────────────────────────────────────────────────────── */
   function goBack() {
-    var same = false;
-    try {
-      if (document.referrer) same = (new URL(document.referrer, location.href).origin === location.origin);
-    } catch (e) { same = false; }
-    if (same && window.history.length > 1) {
+    if (window.history.length > 1) {
       try { window.history.back(); return; } catch (e) {}
     }
     location.href = '../../';
