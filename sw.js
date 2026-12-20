@@ -1,4 +1,4 @@
-/* 상국포털 Service Worker · V121 (2026-12-19 · 일정 모달 스크롤 새로고침 차단 + 일정 추가 비동기 즉시 반영 · 캐시 v78)
+/* 상국포털 Service Worker · V122 (2026-12-20 · 3채널 콘텐츠 캘린더 배너·/content/ 공간 · 캐시 v79)
    - 화면(HTML) 요청은 네트워크 우선(최대 5초) + 실패·지연이면 캐시로 대체.
      → 새로 배포한 본문이 '다음에 열 때'가 아니라 '지금' 뜬다.
    - **데이터 파일(daily_data.enc · latest_revenue.json · widget_data.json · posters.json · *.enc/.json)은
@@ -8,7 +8,7 @@
    - `?t=123…` 처럼 캐시를 피하려고 붙인 쿼리 요청은 **캐시에 저장하지 않는다**(매번 56KB 씩 쌓이던 문제).
    - activate 때 이전 버전 캐시는 전부 지운다(옛 디자인·옛 데이터 부활 방지).
 */
-const SW_VERSION = 'sangguk-portal-v78-2026-12-19';
+const SW_VERSION = 'sangguk-portal-v79-2026-12-20';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 
 /* 데이터 파일 판별 — 이 목록은 절대 캐시 우선으로 돌려주지 않는다 */
@@ -66,6 +66,10 @@ self.addEventListener('fetch', (e) => {
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
+
+  /* 2026-12-20 · V122 — 콘텐츠 캘린더(/content/)는 자체 정적 페이지라 SW 캐시에서 제외한다
+     (내비게이션을 OFFLINE_HTML 자리에 덮어쓰는 사고를 막는다) */
+  if (url.pathname.indexOf('/content/') === 0) return;
 
   const isNavigation = req.mode === 'navigate' ||
     (req.headers.get('accept') || '').includes('text/html');
