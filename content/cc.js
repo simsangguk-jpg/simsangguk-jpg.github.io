@@ -1,12 +1,20 @@
 /* ============================================================================
-   상국포털 · 3채널 콘텐츠 캘린더 (유튜브 · 블로그 · 인스타)
-   - 각 공간은 그 채널의 달력만 보여 준다(채널 선택 탭 없음)
-   - 아래 로고 버튼 2개로 다른 채널 공간으로 이동
+   상국포털 · 3채널 콘텐츠 캘린더 (유튜브 · 블로그 · 인스타) — V123
+   - 상단 ← 상국포털 뒤로가기: 같은 출처(상국포털)에서 왔으면 history.back(),
+     아니면 ../../ (홈)으로 이동
+   - 채널별 카테고리 필터 칩(상단 + 날짜 상세 모달 양쪽):
+       블로그   : 전체 / 네이버 / 티스토리 + 세부 블로그(소통의 공간 등)
+       유튜브   : 전체 + 5개 채널(미쁠·미쁠세라·세라·자격증 합격노트·심쿵짤)
+       인스타   : 계정(@feelyour2026 등) + 유형(릴스·게시물)
+     필터를 바꾸면 달력 칸 건수·히트맵 강도·월 총건수·모달 목록이 즉시 재계산된다
    - 날짜 칸: 작은 날짜 숫자 + 작은 발행 건수 배지(겹치지 않음)
    - YouTube · Instagram: 그날 첫 업로드의 썸네일을 칸 안에 표시,
      오른쪽 위 [썸네일] 토글 → localStorage + window.PortalContentBridge.setThumbEnabled()
      (블로그는 썸네일 버튼 자체가 없음)
-   - 날짜 칸 탭 → 그날 항목 목록 모달(제목·채널표시·링크)
+   - 날짜 칸 탭 → 그날 항목 목록 모달
+     · 블로그: 플랫폼 배지(네이버 / 티스토리) + 블로그 이름 배지 + 시각
+     · 유튜브: 채널명 배지 + 유형 배지(쇼츠 / 영상) + 썸네일 + 제목 + 업로드 시각
+     · 인스타: 계정 배지 + 유형 배지(릴스 / 게시물) + 시각
    ========================================================================== */
 (function () {
   'use strict';
@@ -26,6 +34,10 @@
   var view = { y: 0, m: 0 };
   var thumbOn = true;
   var loading = false;
+  var modalDate = null;
+
+  /* 활성 필터 — 키: platform · source · account · kind (기본 'all') */
+  var F = { platform: 'all', source: 'all', account: 'all', kind: 'all' };
 
   /* ── 유틸 ───────────────────────────────────────────────────────────── */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -90,21 +102,136 @@
   function channelData() {
     return (DATA && DATA.channels && DATA.channels[CHANNEL]) || { items: [], sources: [], month_counts: {} };
   }
+  function allItems() { return channelData().items || []; }
 
+  /* ── 필터 ───────────────────────────────────────────────────────────── */
+  function platformOfSource(name) {
+    var srcs = channelData().sources || [];
+    for (var i = 0; i < srcs.length; i++) if (srcs[i] && srcs[i].name === name) return srcs[i].platform || '';
+    var its = allItems();
+    for (var j = 0; j < its.length; j++) if (its[j] && its[j].source === name && its[j].platform) return its[j].platform;
+    return '';
+  }
+  function matchFilters(it) {
+    if (!it) return false;
+    if (CHANNEL === 'blog') {
+      if (F.platform !== 'all' && (it.platform || '') !== F.platform) return false;
+      if (F.source !== 'all' && (it.source || '') !== F.source) return false;
+      return true;
+    }
+    if (CHANNEL === 'youtube') {
+      if (F.source !== 'all' && (it.source || '') !== F.source) return false;
+      return true;
+    }
+    if (F.account !== 'all' && (it.account || '') !== F.account) return false;
+    if (F.kind !== 'all' && (it.kind || '') !== F.kind) return false;
+    return true;
+  }
+  function filteredItems() { return allItems().filter(matchFilters); }
+
+  function monthArr(y, m) {
+    var pre = y + '-' + pad2(m) + '-';
+    return allItems().filter(function (it) { return it && it.date && it.date.indexOf(pre) === 0; });
+  }
   function itemsOfMonth(y, m) {
     var pre = y + '-' + pad2(m) + '-';
     var out = {};
-    (channelData().items || []).forEach(function (it) {
+    filteredItems().forEach(function (it) {
       if (!it || !it.date || it.date.indexOf(pre) !== 0) return;
       var d = parseInt(it.date.slice(8, 10), 10);
       (out[d] = out[d] || []).push(it);
     });
     return out;
   }
-
   function totalOfMonth(y, m) {
-    var mc = channelData().month_counts || {};
-    return mc[y + '-' + pad2(m)] || 0;
+    var pre = y + '-' + pad2(m) + '-';
+    return filteredItems().filter(function (it) { return it && it.date && it.date.indexOf(pre) === 0; }).length;
+  }
+
+  function ytShort(it) { return it && (it.kind === 'short' || /\/shorts\//i.test(it.url || '')); }
+  function igKindLabel(k) { return k === 'reel' ? '릴스' : k === 'post' ? '게시물' : (k || '게시물'); }
+
+  function filterGroups() {
+    var ma = monthArr(view.y, view.m);
+    var groups = [];
+    if (CHANNEL === 'youtube') {
+      var names = [];
+      (channelData().sources || []).forEach(function (s) { if (s && s.name && names.indexOf(s.name) < 0) names.push(s.name); });
+      ma.forEach(function (it) { if (it.source && names.indexOf(it.source) < 0) names.push(it.source); });
+      var yChips = [{ v: 'all', label: '전체', n: ma.length, on: F.source === 'all' }];
+      names.forEach(function (n) {
+        yChips.push({ v: n, label: n, n: ma.filter(function (it) { return it.source === n; }).length, on: F.source === n });
+      });
+      groups.push({ key: 'source', label: '채널', chips: yChips });
+      return groups;
+    }
+    if (CHANNEL === 'blog') {
+      var plats = [];
+      (channelData().sources || []).forEach(function (s) { if (s && s.platform && plats.indexOf(s.platform) < 0) plats.push(s.platform); });
+      ma.forEach(function (it) { if (it.platform && plats.indexOf(it.platform) < 0) plats.push(it.platform); });
+      /* 표시 순서: 네이버 → 티스토리 (그 밖의 값은 뒤에) */
+      var PREF = ['네이버', '티스토리'];
+      plats.sort(function (a, b) { var ia = PREF.indexOf(a), ib = PREF.indexOf(b); if (ia < 0) ia = 99; if (ib < 0) ib = 99; return ia - ib; });
+      var pChips = [{ v: 'all', label: '전체', n: ma.length, on: F.platform === 'all' }];
+      plats.forEach(function (p) {
+        pChips.push({ v: p, label: p, n: ma.filter(function (it) { return it.platform === p; }).length, on: F.platform === p });
+      });
+      groups.push({ key: 'platform', label: '플랫폼', chips: pChips });
+
+      var inPlat = ma.filter(function (it) { return F.platform === 'all' || it.platform === F.platform; });
+      var namesB = [];
+      (channelData().sources || []).forEach(function (s) {
+        if (!s || !s.name) return;
+        if (F.platform !== 'all' && s.platform !== F.platform) return;
+        if (namesB.indexOf(s.name) < 0) namesB.push(s.name);
+      });
+      ma.forEach(function (it) {
+        if (!it.source) return;
+        if (F.platform !== 'all' && it.platform !== F.platform) return;
+        if (namesB.indexOf(it.source) < 0) namesB.push(it.source);
+      });
+      var sChips = [{ v: 'all', label: '전체', n: inPlat.length, on: F.source === 'all' }];
+      namesB.forEach(function (n) {
+        sChips.push({ v: n, label: n, n: inPlat.filter(function (it) { return it.source === n; }).length, on: F.source === n });
+      });
+      groups.push({ key: 'source', label: '블로그', chips: sChips });
+      return groups;
+    }
+    /* instagram */
+    var accs = [];
+    ma.forEach(function (it) { if (it.account && accs.indexOf(it.account) < 0) accs.push(it.account); });
+    var aChips = [{ v: 'all', label: '전체', n: ma.length, on: F.account === 'all' }];
+    accs.forEach(function (a) {
+      aChips.push({ v: a, label: a, n: ma.filter(function (it) { return it.account === a; }).length, on: F.account === a });
+    });
+    groups.push({ key: 'account', label: '계정', chips: aChips });
+    var kinds = [];
+    ma.forEach(function (it) { if (it.kind && kinds.indexOf(it.kind) < 0) kinds.push(it.kind); });
+    if (!kinds.length) kinds.push('reel');
+    var kChips = [{ v: 'all', label: '전체', n: ma.length, on: F.kind === 'all' }];
+    kinds.forEach(function (k) {
+      kChips.push({ v: k, label: igKindLabel(k), n: ma.filter(function (it) { return it.kind === k; }).length, on: F.kind === k });
+    });
+    groups.push({ key: 'kind', label: '유형', chips: kChips });
+    return groups;
+  }
+
+  function setFilter(key, val) {
+    if (CHANNEL === 'blog' && key === 'platform') {
+      if (val === 'all' || F.platform === val) { F.platform = 'all'; F.source = 'all'; }
+      else {
+        F.platform = val;
+        if (F.source !== 'all' && platformOfSource(F.source) !== val) F.source = 'all';
+      }
+    } else if (CHANNEL === 'blog' && key === 'source') {
+      if (val === 'all' || F.source === val) F.source = 'all';
+      else { F.source = val; var pp = platformOfSource(val); if (pp) F.platform = pp; }
+    } else {
+      if (val === 'all' || F[key] === val) F[key] = 'all';
+      else F[key] = val;
+    }
+    draw();
+    if (modal && modalDate && modal.classList.contains('open')) renderModal();
   }
 
   function firstOfDay(arr) {
@@ -121,7 +248,14 @@
     return ymd(k.getFullYear(), k.getMonth() + 1, k.getDate());
   }
 
-  /* ── 렌더: 머리말 ─────────────────────────────────────────────────────── */
+  /* ── 렌더: 상단 뒤로가기 + 머리말 ──────────────────────────────────────── */
+  function backHtml() {
+    return '<div class="cc-topbar">' +
+      '<button type="button" class="cc-back" id="ccBack" aria-label="상국포털로 뒤로가기">← 상국포털</button>' +
+      '<span class="cc-cur">' + esc(cur.label) + ' 캘린더</span>' +
+    '</div>';
+  }
+
   function headerHtml() {
     var thumbBtn = '';
     if (cur.hasThumb) {
@@ -142,6 +276,35 @@
         thumbBtn +
       '</div>' +
     '</header>';
+  }
+
+  /* ── 렌더: 카테고리 필터 칩 ──────────────────────────────────────────── */
+  function filtersHtml() {
+    var gs = filterGroups();
+    if (!gs.length) return '';
+    var h = '<div class="cc-filters" aria-label="카테고리 필터">';
+    gs.forEach(function (g) {
+      h += '<div class="cc-frow"><span class="cc-flab">' + esc(g.label) + '</span>' +
+        '<div class="cc-fchips" role="group" aria-label="' + esc(g.label) + ' 필터">';
+      g.chips.forEach(function (c) {
+        h += '<button type="button" class="cc-fchip' + (c.on ? ' on' : '') + (c.n === 0 ? ' zero' : '') + '"' +
+          ' data-fk="' + esc(g.key) + '" data-fv="' + esc(c.v) + '" aria-pressed="' + (c.on ? 'true' : 'false') + '">' +
+          '<span>' + esc(c.label) + '</span><i>' + c.n + '</i></button>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function bindFilterBox(root) {
+    if (!root) return;
+    var chips = root.querySelectorAll('.cc-fchip[data-fk]');
+    Array.prototype.forEach.call(chips, function (b) {
+      b.addEventListener('click', function () {
+        setFilter(b.getAttribute('data-fk'), b.getAttribute('data-fv'));
+      });
+    });
   }
 
   function weekdaysHtml() {
@@ -228,11 +391,26 @@
 
   function draw() {
     if (!DATA) return;
-    app.innerHTML = headerHtml() + weekdaysHtml() + gridHtml() + footHtml() + metaHtml();
+    app.innerHTML = backHtml() + headerHtml() + filtersHtml() + weekdaysHtml() + gridHtml() + footHtml() + metaHtml();
     bind();
   }
 
+  /* ── 뒤로가기 ───────────────────────────────────────────────────────── */
+  function goBack() {
+    var same = false;
+    try {
+      if (document.referrer) same = (new URL(document.referrer, location.href).origin === location.origin);
+    } catch (e) { same = false; }
+    if (same && window.history.length > 1) {
+      try { window.history.back(); return; } catch (e) {}
+    }
+    location.href = '../../';
+  }
+
   function bind() {
+    var bk = document.getElementById('ccBack');
+    if (bk) bk.addEventListener('click', goBack);
+    bindFilterBox(app);
     var navBtns = app.querySelectorAll('[data-nav]');
     Array.prototype.forEach.call(navBtns, function (b) {
       b.addEventListener('click', function () {
@@ -268,6 +446,7 @@
           DATA = d;
           loading = false;
           draw();
+          if (modal && modalDate && modal.classList.contains('open')) renderModal();
         }).catch(function () {
           loading = false;
           draw();
@@ -277,50 +456,82 @@
   }
 
   /* ── 날짜 상세 모달 ───────────────────────────────────────────────────── */
-  function chipClass(it) {
-    if (CHANNEL === 'instagram') return 'cc-chip ig';
-    if (CHANNEL === 'youtube') return 'cc-chip yt';
-    return 'cc-chip';
+  function itemBadges(it) {
+    var b = [];
+    if (CHANNEL === 'blog') {
+      var pf = it.platform || '';
+      if (pf === '네이버') b.push('<span class="cc-badge plat naver">네이버</span>');
+      else if (pf === '티스토리') b.push('<span class="cc-badge plat tistory">티스토리</span>');
+      else if (pf) b.push('<span class="cc-badge plat">' + esc(pf) + '</span>');
+      if (it.source) b.push('<span class="cc-badge src">' + esc(it.source) + '</span>');
+      if (it.time) b.push('<span class="cc-aux">' + esc(it.time) + '</span>');
+    } else if (CHANNEL === 'youtube') {
+      if (it.source) b.push('<span class="cc-badge yt">' + esc(it.source) + '</span>');
+      if (ytShort(it)) b.push('<span class="cc-badge kind short">쇼츠</span>');
+      else b.push('<span class="cc-badge kind video">영상</span>');
+      if (it.time) b.push('<span class="cc-aux">' + esc(it.time) + '</span>');
+    } else {
+      if (it.account) b.push('<span class="cc-badge ig">' + esc(it.account) + '</span>');
+      b.push('<span class="cc-badge kind' + (it.kind === 'reel' ? ' reel' : '') + '">' + esc(igKindLabel(it.kind)) + '</span>');
+      if (it.time) b.push('<span class="cc-aux">' + esc(it.time) + '</span>');
+      if (it.origin === 'local_records') b.push('<span class="cc-aux">로컬 발행 기록</span>');
+    }
+    return b.join('');
   }
-  function openDay(ds) {
-    var arr = (channelData().items || []).filter(function (it) { return it && it.date === ds; });
-    var parts = ds.split('-');
-    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
-    var wd = WD[new Date(y, m - 1, d).getDay()];
-    arr.sort(function (a, b) {
+
+  function itemHtml(it) {
+    var th = (CHANNEL === 'youtube' || CHANNEL === 'instagram') && it.thumb
+      ? '<span class="cc-ith"><img src="' + esc(it.thumb) + '" alt="" loading="lazy"></span>' : '';
+    return '<a class="cc-item' + (th ? ' has-thumb' : '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+      th +
+      '<span class="cc-ibody">' +
+        '<span class="t">' + esc(it.title) + '</span>' +
+        '<span class="m">' + itemBadges(it) + '<span class="lk">열기 →</span></span>' +
+      '</span>' +
+    '</a>';
+  }
+
+  function sortByTime(arr) {
+    return arr.slice().sort(function (a, b) {
       if (a.time && b.time) return a.time < b.time ? -1 : a.time > b.time ? 1 : 0;
       if (a.time) return -1;
       if (b.time) return 1;
       return (b.n || 0) - (a.n || 0);
     });
-    var itemsHtml = arr.length ? arr.map(function (it) {
-      var metaBits = [];
-      metaBits.push('<span class="' + chipClass(it) + '">' + esc(it.source || cur.label) + '</span>');
-      if (it.platform) metaBits.push('<span>' + esc(it.platform) + '</span>');
-      if (it.time) metaBits.push('<span>' + esc(it.time) + '</span>');
-      if (it.origin === 'local_records') metaBits.push('<span>로컬 발행 기록</span>');
-      metaBits.push('<span class="lk">열기 →</span>');
-      return '<a class="cc-item" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<span class="t">' + esc(it.title) + '</span>' +
-        '<span class="m">' + metaBits.join('') + '</span>' +
-      '</a>';
-    }).join('') : '<div class="cc-empty">이 날은 발행 기록이 없습니다.</div>';
+  }
+
+  function renderModal() {
+    if (!modal || !modalDate) return;
+    var ds = modalDate;
+    var arr = sortByTime(filteredItems().filter(function (it) { return it && it.date === ds; }));
+    var parts = ds.split('-');
+    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    var wd = WD[new Date(y, m - 1, d).getDay()];
+    var itemsHtml = arr.length ? arr.map(itemHtml).join('') : '<div class="cc-empty">이 날은 선택한 조건의 발행 기록이 없습니다.</div>';
 
     modal.innerHTML =
       '<div class="cc-sheet" role="document">' +
         '<div class="cc-sheet-h">' +
           '<div><b>' + m + '월 ' + d + '일 (' + wd + ')</b><small>' + arr.length + '건</small></div>' +
-          '<button type="button" class="cc-close" id="ccClose" aria-label="닫기">✕</button>' +
+          '<button type="button" class="cc-close" id="ccClose" aria-label="닫기">✕ 닫기</button>' +
         '</div>' +
+        filtersHtml() +
         '<div class="cc-list">' + itemsHtml + '</div>' +
       '</div>';
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    bindFilterBox(modal);
     var closeBtn = document.getElementById('ccClose');
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
   }
+
+  function openDay(ds) {
+    modalDate = ds;
+    renderModal();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
   function closeModal() {
+    modalDate = null;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

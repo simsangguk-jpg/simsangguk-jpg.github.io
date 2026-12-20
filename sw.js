@@ -1,4 +1,4 @@
-/* 상국포털 Service Worker · V122 (2026-12-20 · 3채널 콘텐츠 캘린더 배너·/content/ 공간 · 캐시 v79)
+/* 상국포털 Service Worker · V123 (2026-12-20 · 콘텐츠 달력 3채널 필터·뒤로가기·수익 탭 인라인 달력 · 캐시 v80)
    - 화면(HTML) 요청은 네트워크 우선(최대 5초) + 실패·지연이면 캐시로 대체.
      → 새로 배포한 본문이 '다음에 열 때'가 아니라 '지금' 뜬다.
    - **데이터 파일(daily_data.enc · latest_revenue.json · widget_data.json · posters.json · *.enc/.json)은
@@ -8,7 +8,7 @@
    - `?t=123…` 처럼 캐시를 피하려고 붙인 쿼리 요청은 **캐시에 저장하지 않는다**(매번 56KB 씩 쌓이던 문제).
    - activate 때 이전 버전 캐시는 전부 지운다(옛 디자인·옛 데이터 부활 방지).
 */
-const SW_VERSION = 'sangguk-portal-v79-2026-12-20';
+const SW_VERSION = 'sangguk-portal-v80-2026-12-20';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 
 /* 데이터 파일 판별 — 이 목록은 절대 캐시 우선으로 돌려주지 않는다 */
