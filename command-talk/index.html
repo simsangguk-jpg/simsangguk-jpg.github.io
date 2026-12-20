@@ -1783,6 +1783,17 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .stsheet .stc-grp.adhoc{background:rgba(254,229,0,.15);color:#FFEE8A;border-color:rgba(254,229,0,.36)}
 .stsheet .stc-grp.notice{background:rgba(167,139,250,.18);color:#C4B5FD;border-color:rgba(167,139,250,.4)}
 @media (max-width:359px){.dgrps .dgrp{font-size:10.5px;gap:2px;padding:4px 2px}.dgrps .dgrp .dg-n{font-size:9px;padding:1px 4px}}
+/* ============================================================================
+ * v1.4.23 — ⚡ 앱 속도·버벅임 제거 (지휘관 지시 2026-12-20 저녁)
+ *   · 처음에는 최신 40건만 그린다 → 위로 스크롤하면 40건씩 더 그린다(이전 메시지 더 보기)
+ *   · 읽음 구분선에 「안 읽은 N건」 — 홈 화면 아이콘 배지 숫자와 같은 값
+ * ==========================================================================*/
+.moreold{display:flex;align-items:center;justify-content:center;gap:5px;align-self:stretch;min-height:44px;margin:2px 0 6px;padding:8px 12px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);color:#C8CAD0;font-size:11.5px;font-weight:800;
+  touch-action:manipulation}
+.moreold:active{background:rgba(255,255,255,.10)}
+.moreold b{color:#FEE500;font-weight:900}
+.readmark .tx .un{margin-left:5px;padding:1px 5px;border-radius:999px;background:rgba(254,229,0,.14);color:#FFEE8A;font-weight:900}
 </style>
 </head>
 <body>
@@ -2281,9 +2292,12 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.4.12 — 일일 체크 보기(기본 카테고리별 · 기존 부대원별) + 카테고리 펼침 상태 */
   dailyView: 'category', dailyCatOpen: {},
   /* v1.4.13 — 📊 실적표 하위 보기(board|daily|revenue) */
-  markAfter: 0, markFirst: 0, markFresh: false, markReady: false };
+  markAfter: 0, markFirst: 0, markFresh: false, markReady: false,
+  /* v1.4.23 — 채팅 창(최신 40건부터 · 위로 스크롤하면 40건씩 더) · 안 읽은 누계 · 창 시작 고정(읽는 중 밀림 방지) */
+  chatWin: 0, markUnread: 0, loadingOlder: false, noAutoOlderUntil: 0, chatWinAnchorId: '' };
 let state = null;
 let saveTimer = null;
+let saveIdle = 0;
 
 function nowMs() { return Date.now(); }
 
@@ -2318,6 +2332,8 @@ function makeToken() {
 function save(immediate) {
   if (!state || ui.locked) return;
   clearTimeout(saveTimer);
+  try { if (saveIdle && typeof cancelIdleCallback === 'function') cancelIdleCallback(saveIdle); } catch (e) { }
+  saveIdle = 0;
   const run = async () => {
     try {
       const sealed = await CryptoBox.seal(JSON.stringify(state));
@@ -2325,7 +2341,11 @@ function save(immediate) {
     } catch (e) { toast('저장 실패 — ' + e.message); }
   };
   if (immediate) return run();
-  saveTimer = setTimeout(run, 260);
+  /* v1.4.23 — 큰 상태(최근 대화 400건)를 암호화해 저장하는 일을 화면이 한가한 유휴 시간에 돌린다.
+     폴링·스크롤 중에 겹쳐 저장이 반복되던 버벅임을 없앤다. 최대 1.5초 안에는 반드시 저장한다. */
+  const go = () => { saveIdle = 0; saveTimer = 0; run(); };
+  if (typeof requestIdleCallback === 'function') saveIdle = requestIdleCallback(go, { timeout: 1500 });
+  else saveTimer = setTimeout(go, 500);
 }
 
 /* ================= security: sensitive scan ================= */
@@ -2835,6 +2855,8 @@ function enterApp(fresh) {
   migrate();
   /* v1.3.7 — 이번 세션의 읽음 지점을 먼저 잡아 두면 처음 그릴 때부터 구분선 자리로 내려간다 */
   try { armReadMark(); } catch (e) { }
+  /* v1.4.23 — 읽음 지점을 안드로이드 네이티브에도 알려 홈 화면 배지 숫자의 기준으로 쓴다 */
+  try { syncReadMarkToNative(readMarkGet(readMarkRoomKey())); } catch (e) { }
   /* v1.3.0 — 상황판 배너 펼침 상태 · 답장 대상 복원 초기화 */
   ui.sbOpen = !!(state.settings && state.settings.sbOpen);
   ui.reply = null;
@@ -2880,9 +2902,11 @@ function render() {
     try { stampChatDom(main); } catch (e) { }
     renderComposer();
     if (ui.markFresh) {
-      /* v1.3.7 — 새로 켰을 때 맨 아래로 박지 않고 '여기까지 읽으셨습니다' 자리로 내려 준다 */
+      /* v1.3.7 — 새로 켰을 때 맨 아래로 박지 않고 '여기까지 읽으셨습니다' 자리로 내려 준다
+         v1.4.23 — 구분선이 이번 창(최신 40건) 밖이면 맨 아래(최신)에서 시작한다 */
       ui.markFresh = false;
-      const go = () => { try { scrollToMark(); } catch (e) { } };
+      try { ui.noAutoOlderUntil = Date.now() + 900; } catch (e) { }
+      const go = () => { try { if (!scrollToMark()) scrollBottom(); } catch (e) { } };
       requestAnimationFrame(go); setTimeout(go, 130);
     } else if (!ui.keepScroll) scrollBottom();
   } else if (ui.tab === 'board') {
@@ -3436,7 +3460,9 @@ let chatBuilt = null;
 function chatEntries() {
   const room = currentRoom();
   const msgs = roomMsgs(room.id);
-  const rmsgs = relayMsgsFor(room.id);
+  /* v1.4.23 — 최신 40건부터(위로 스크롤하면 40건씩 더 그린다) — 예전에는 매번 120건을 통째로 그렸다 */
+  const win = relayWin(room.id);
+  const rmsgs = win.list;
   const relayOn = relayReady();
   /* v1.4.3 — 채팅 상단은 1줄 요약 하나만(상황·일일 체크·동기화·AI 추가는 펼쳤을 때) */
   const lead = chatLeadHtml();
@@ -3485,10 +3511,17 @@ function chatEntries() {
   });
   items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
   let prev = null;
-  /* v1.3.7 — 세션 스냅샷(ui.markAfter) 이후 처음 나오는 '남의 글' 앞에 구분선을 그린다 */
+  /* v1.3.7 — 세션 스냅샷(ui.markAfter) 이후 처음 나오는 '남의 글' 앞에 구분선을 그린다
+     v1.4.23 — 구분선·더보기 줄에 '안 읽은 N건'(홈 화면 배지 숫자와 같은 값)을 함께 적는다 */
   const markAfter = (ui.markAfter > 0) ? ui.markAfter : 0;
+  /* 안 읽은 N건은 '지금 읽음 지점(readMark)' 기준 — 홈 화면 배지(네이티브 read_id)와 같은 값 */
+  const unreadN = relayUnreadCount(readMarkGet(readMarkRoomKey()));
   let markDone = !markAfter;
   const out = [];
+  if (win.hasOlder) {
+    out.push({ key: 'more', sig: 'more|' + win.start + '|' + unreadN,
+      html: '<button class="moreold" id="moreOld" data-act="chat-more" title="이전 메시지 더 불러오기">↑ 이전 메시지 더 보기' + (unreadN > 0 ? ' · <b>안 읽은 ' + unreadN + '건</b>' : '') + '</button>' });
+  }
   items.forEach(it => {
     const dk = dayKey(it.ts);
     const newDay = dk !== lastDay;
@@ -3498,7 +3531,7 @@ function chatEntries() {
     }
     /* v1.3.7 — 카톡처럼 '마지막으로 읽은 글'과 '첫 안 읽은 글' 사이에 「여기까지 읽으셨습니다」 */
     if (!markDone && it.rm && !isMine(it.rm) && (Number(it.rm.id) || 0) > markAfter) {
-      out.push({ key: 'mark', sig: 'mark:' + markAfter, html: readMarkHtml() });
+      out.push({ key: 'mark', sig: 'mark:' + markAfter + ':' + unreadN, html: readMarkHtml(unreadN) });
       markDone = true;
     }
     /* v1.3.1 — 카톡식 묶음: 같은 AI 가 1분 안에 이어 말하면(사이에 다른 말 없음) 첫 줄만 프로필·이름 */
@@ -3915,7 +3948,21 @@ function cancelReply() {
 function jumpToMsg(mid) {
   const key = String(mid == null ? '' : mid);
   if (!key) return;
-  const el = document.querySelector('#msgs .msg[data-mid="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]');
+  const sel = '#msgs .msg[data-mid="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]';
+  let el = document.querySelector(sel);
+  if (!el) {
+    /* v1.4.23 — 창 밖(더 이전)의 원문이면 그 글이 들어오도록 창을 넓혀 그리고 이동한다 */
+    try {
+      const all = state.relayMsgs || [];
+      let idx = -1;
+      for (let i = 0; i < all.length; i++) if (String(all[i].id) === key) { idx = i; break; }
+      if (idx >= 0) {
+        const need = all.length - idx + 6;
+        if (need > chatWinSize()) { ui.chatWin = Math.min(all.length, need); try { patchChat({}); } catch (e) { } }
+        el = document.querySelector(sel);
+      }
+    } catch (e) { }
+  }
   if (!el) { toast('원문이 화면에 없습니다 — 위로 올려 확인해 주세요'); return; }
   try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
   el.classList.add('hl');
@@ -4390,8 +4437,29 @@ function readMarkSet(roomKey, id, quiet) {
     if (!state.readMarks || typeof state.readMarks !== 'object') state.readMarks = {};
     if (Number(state.readMarks[k] || 0) !== v) { state.readMarks[k] = v; changed = true; }
   } catch (e) { }
+  if (v) { try { syncReadMarkToNative(v); } catch (e) { } }
   if (changed && !quiet) { try { save(); } catch (e) { } }
   return true;
+}
+/* v1.4.23 — 읽음 지점을 안드로이드 네이티브에 알린다(홈 화면 아이콘 배지 = 이 지점 뒤 안 읽은 누적) */
+let lastNativeReadSent = 0;
+function syncReadMarkToNative(id) {
+  try {
+    const v = Number(id == null ? 0 : id) || 0;
+    if (v <= 0 || v === lastNativeReadSent) return false;
+    const b = window.CommandTalkNotify;
+    if (!b || typeof b.setReadMark !== 'function') return false;
+    lastNativeReadSent = v;
+    b.setReadMark(v);
+    return true;
+  } catch (e) { return false; }
+}
+/* v1.4.23 — 지점(after) 뒤에 아직 안 읽은 '남의 글' 수 — 구분선·배지 숫자와 같은 기준 */
+function relayUnreadCount(after) {
+  let n = 0;
+  const a = Number(after) || 0;
+  (state.relayMsgs || []).forEach(x => { const id = Number(x.id) || 0; if (id > a && !isMine(x)) n++; });
+  return n;
 }
 /* 서버 대화 중 가장 큰 글 번호 */
 function relayMaxId() {
@@ -4425,6 +4493,97 @@ function relayLastSeenId() {
   }
   return id;
 }
+
+/* ================= v1.4.23 — 채팅 창(최신 40건부터 · 위로 스크롤하면 40건씩 더) =================
+ * 지휘관 지시 — "앱을 킬 때 메시지 창이 갑자기 우르르 올라오거나 버벅거림이 생긴다 · 가볍게 운영".
+ *  · 예전에는 앱을 켤 때마다 최근 120건을 한 번에 DOM 으로 그렸다(긴 보고·표가 섞이면 렌더 60ms+).
+ *  · 이제 최신 CHAT_PAGE(40)건만 그리고, 위로 스크롤하거나 [↑ 이전 메시지 더 보기]를 누르면 40건씩 늘린다.
+ *  · 창을 넓힐 때는 보던 첫 말풍선의 화면 위치를 그대로 잡아 스크롤이 튀지 않는다.
+ *  · 위로 올려 읽는 중(맨 아래가 아닐 때)에는 창 시작을 고정해 새 글이 와도 보던 글이 밀리지 않는다.
+ *  · 안 읽은 글이 60건 이하이면 '여기까지 읽으셨습니다' 구분선이 창 안에 오도록 창을 맞춘다(armReadMark). */
+const CHAT_PAGE = 40;
+function chatWinSize() { return Math.max(CHAT_PAGE, Number(ui.chatWin) || CHAT_PAGE); }
+function relayWin(roomId) {
+  const r = relay();
+  const none = { list: [], total: 0, start: 0, hasOlder: false };
+  if (!relayReady()) return none;
+  if (r.localRoomId !== roomId) return none;
+  if (!(state.relayMembers || []).length && !(state.relayMsgs || []).length) return none;
+  const all = state.relayMsgs || [];
+  const total = all.length;
+  let start = Math.max(0, total - chatWinSize());
+  const anchorId = String(ui.chatWinAnchorId || '');
+  if (anchorId) {
+    for (let k = 0; k < total; k++) {
+      if (String(all[k].id) === anchorId) { if (k < start) start = k; break; }
+    }
+  }
+  return { list: all.slice(start), total: total, start: start, hasOlder: start > 0 };
+}
+function hasOlderChat() {
+  try {
+    const r = relay();
+    if (!relayReady() || r.localRoomId !== (currentRoom() || {}).id) return false;
+    const all = state.relayMsgs || [];
+    if (!all.length) return false;
+    return relayWin((currentRoom() || {}).id).start > 0;
+  } catch (e) { return false; }
+}
+/* 위로 스크롤·버튼 → 이전 메시지 40건을 앞에 더 붙이고 보던 자리를 그대로 잡는다 */
+function loadOlderChat(by) {
+  if (ui.loadingOlder || ui.locked || ui.tab !== 'chat') return false;
+  const main = $('#main'); if (!main) return false;
+  const total = (state.relayMsgs || []).length;
+  const cur = chatWinSize();
+  if (cur >= total) return false;
+  const firstEl = main.querySelector('#msgs .msg[data-mid]') || main.querySelector('#msgs > *');
+  const anchorCk = firstEl ? (firstEl.getAttribute('data-ck') || '') : '';
+  const beforeTop = firstEl ? firstEl.getBoundingClientRect().top : 0;
+  /* 창 시작을 고정해 둔 채(anchor) 읽던 중이면 지금 보이는 양 + 40건이 되게 맞춘다(빠지는 글 없이) */
+  const shownNow = (function () { try { const w = relayWin((currentRoom() || {}).id); return w.total - w.start; } catch (e) { return cur; } })();
+  ui.chatWin = Math.min(total, Math.max(cur, shownNow) + (by || CHAT_PAGE));
+  if (ui.chatWinAnchorId) ui.chatWinAnchorId = '';
+  ui.loadingOlder = true;
+  let done = false;
+  try { done = patchChat({}); } catch (e) { done = false; }
+  if (!done) { ui.keepScroll = true; try { render(); } catch (e) { } ui.keepScroll = false; }
+  const fix = () => {
+    if (!ui.loadingOlder) return;
+    ui.loadingOlder = false;
+    try {
+      const m = $('#main'); if (!m) return;
+      if (anchorCk) {
+        const kids = m.querySelectorAll('#msgs > *');
+        for (let i = 0; i < kids.length; i++) {
+          if (kids[i].getAttribute('data-ck') === anchorCk) {
+            const d = kids[i].getBoundingClientRect().top - beforeTop;
+            if (Math.abs(d) > 1) m.scrollTop += d;
+            return;
+          }
+        }
+      }
+    } catch (e) { }
+  };
+  requestAnimationFrame(fix);
+  setTimeout(fix, 170);
+  return true;
+}
+function maybeLoadOlder() {
+  if (ui.locked || ui.tab !== 'chat' || ui.loadingOlder) return false;
+  if (Date.now() < (ui.noAutoOlderUntil || 0)) return false;
+  const m = $('#main'); if (!m) return false;
+  if (m.scrollTop > 90) return false;
+  if (!hasOlderChat()) return false;
+  return loadOlderChat();
+}
+/* 위로 올려 읽는 중이면 창 시작(맨 위 표시 글)을 고정 — 새 글이 와도 보던 글이 밀리지 않는다 */
+function syncChatWinAnchor() {
+  const m = $('#main'); if (!m) return;
+  if (nearBottom()) { if (ui.chatWinAnchorId) ui.chatWinAnchorId = ''; return; }
+  if (ui.chatWinAnchorId) return;
+  const firstMsg = m.querySelector('#msgs .msg[data-mid]');
+  ui.chatWinAnchorId = firstMsg ? String(firstMsg.getAttribute('data-mid') || '') : '';
+}
 /* 앱을 새로 켰거나 화면으로 돌아온 순간 — 그때의 읽음 지점을 스냅샷으로 잡는다 */
 function armReadMark() {
   ui.markAfter = 0; ui.markFirst = 0; ui.markFresh = false;
@@ -4439,12 +4598,17 @@ function armReadMark() {
   if (!first) return false;                                   /* 안 읽은 글이 0건 — 구분선 없음 */
   ui.markAfter = last;
   ui.markFirst = Number(first.id) || 0;
+  ui.markUnread = relayUnreadCount(last);
+  /* v1.4.23 — 안 읽은 글이 60건 이하이면 구분선이 이번 창 안에 들어오게 창을 맞춘다 */
+  if (ui.markUnread > 0 && ui.markUnread <= 60) ui.chatWin = Math.max(Number(ui.chatWin) || 0, ui.markUnread + 10);
   ui.markFresh = true;                                        /* 이번에는 구분선 자리로 내려 준다 */
   return true;
 }
-function readMarkHtml() {
+function readMarkHtml(n) {
+  const un = Number(n || 0);
   return '<div class="readmark" id="readMark">' +
-    '<span class="ln"></span><span class="tx">' + READMARK_TEXT + '</span><span class="ln r"></span></div>';
+    '<span class="ln"></span><span class="tx">' + READMARK_TEXT +
+    (un > 0 ? ' <span class="un">안 읽은 ' + un + '건</span>' : '') + '</span><span class="ln r"></span></div>';
 }
 /* 구분선이 화면 위쪽(상황판 배너 바로 아래)에 오도록 스크롤 — 아래에 다 들어오면 자연스럽게 멈춘다 */
 function scrollToMark() {
@@ -4456,6 +4620,7 @@ function scrollToMark() {
   const mr = m.getBoundingClientRect(), r = el.getBoundingClientRect();
   const target = Math.max(0, Math.round(m.scrollTop + (r.top - mr.top) - pad));
   try { m.scrollTo({ top: target, behavior: 'auto' }); } catch (e) { try { m.scrollTop = target; } catch (_) { } }
+  try { ui.noAutoOlderUntil = Date.now() + 900; } catch (e) { }   /* v1.4.23 — 구분선으로 내려간 직후 옛 글 자동 더보기 금지 */
   return true;
 }
 /* '최신으로(↓)' — 위로 올려 읽는 중에만 입력줄 바로 위에 뜬다 */
@@ -4490,7 +4655,22 @@ function markBottomRead() {
     return false;
   }
   readTouchAt = t;
-  return readMarkSet(readMarkRoomKey(), id, true);
+  const okSet = readMarkSet(readMarkRoomKey(), id, true);
+  if (okSet) { try { refreshUnreadLabels(); } catch (e) { } }   /* v1.4.23 — 구분선·더보기의 '안 읽은 N건' 즉시 갱신 */
+  return okSet;
+}
+/* v1.4.23 — 구분선·더보기 줄의 「안 읽은 N건」 글자만 제자리에서 바꾼다(전체 패치 없이) */
+function refreshUnreadLabels() {
+  try {
+    const n = relayUnreadCount(readMarkGet(readMarkRoomKey()));
+    const rk = document.getElementById('readMark');
+    if (rk) {
+      const tx = rk.querySelector('.tx');
+      if (tx) tx.innerHTML = READMARK_TEXT + (n > 0 ? ' <span class="un">안 읽은 ' + n + '건</span>' : '');
+    }
+    const mo = document.getElementById('moreOld');
+    if (mo) mo.innerHTML = '↑ 이전 메시지 더 보기' + (n > 0 ? ' · <b>안 읽은 ' + n + '건</b>' : '');
+  } catch (e) { }
 }
 /* 앱을 떠날 때 — 화면에 보였던 마지막 글까지만 읽은 것으로 남긴다(안 읽은 글을 건너뛰지 않는다) */
 function markSeenOnHide() {
@@ -4509,6 +4689,8 @@ function markSentRead() {
 function chatScrollTick() {
   try { updateDownBtn(); } catch (e) { }
   try { markBottomRead(); } catch (e) { }
+  try { syncChatWinAnchor(); } catch (e) { }   /* v1.4.23 — 읽는 중 창 밀림 방지 */
+  try { maybeLoadOlder(); } catch (e) { }      /* v1.4.23 — 위 끝에 닿으면 이전 메시지 40건 더 */
 }
 /* v1.4.8 — 스크롤 이벤트는 한 프레임에 수십 번 온다. 프레임당 한 번만 계산한다 */
 let chatScrollRaf = 0;
@@ -4565,7 +4747,7 @@ function fastSnapshotFromState() {
     let n = 0;
     for (let i = items.length - 1; i >= 0 && n < 14; i--) {
       const it = items[i];
-      if (!it || it.key === 'mark') continue;
+      if (!it || it.key === 'mark' || it.key === 'more') continue;
       tail.unshift(String(it.html || ''));
       n++;
       if (String(it.key || '').indexOf('day:') === 0) break;
@@ -5226,7 +5408,10 @@ function notifyCardHtml() {
 function notifySyncForeground() {
   const b = notifyBridge();
   if (!b || typeof b.foregroundChat !== 'function') return;
-  try { b.foregroundChat(!!(typeof state !== 'undefined' && state && !ui.locked && !document.hidden && ui.tab === 'chat')); } catch (e) { }
+  const on = !!(typeof state !== 'undefined' && state && !ui.locked && !document.hidden && ui.tab === 'chat');
+  try { b.foregroundChat(on); } catch (e) { }
+  /* v1.4.23 — 앱을 떠나는 순간 네이티브가 바로 '안 읽은 누적'을 세어 홈 화면 배지 숫자를 맞춘다 */
+  if (!on && document.hidden && typeof b.syncBadge === 'function') { try { b.syncBadge(); } catch (e) { } }
 }
 function openChatScreen() {
   try {
@@ -5302,7 +5487,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.20 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.23 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -5388,6 +5573,8 @@ function onAct(e) {
     case 'reply': MsgPop.close(); try { Sheet.close(); } catch (e) { } replyToMsgId(el.getAttribute('data-mid')); break;
     /* v1.3.7 — '최신으로(↓)': 읽던 자리에서 맨 아래(새 보고)로 */
     case 'down-new': scrollBottom(); try { updateDownBtn(); } catch (e) { } break;
+    /* v1.4.23 — ↑ 이전 메시지 더 보기 (위로 스크롤과 같은 동작) */
+    case 'chat-more': try { loadOlderChat(); } catch (e) { } break;
     /* v1.3.5 — 내가 올린 글 수정·삭제(⋯ 버튼·길게 누르기) */
     case 'msg-menu': openMsgMenu(el.getAttribute('data-mid'), el.closest('.msg')); break;
     /* v1.3.6 — 카톡식 이모지 반응(이모지 바·반응 남기기 시트에서 토글) */
@@ -5730,8 +5917,9 @@ function bindGlobal() {
     if (document.hidden) {
       if (!ui.locked) {
         ui.hiddenAt = Date.now();
-        /* v1.3.7 — 떠날 때 화면에 보였던 마지막 글까지를 읽은 지점으로 남긴다 */
-        try { markSeenOnHide(); } catch (e) { }
+        /* v1.3.7 — 떠날 때 화면에 보였던 마지막 글까지를 읽은 지점으로 남긴다
+           v1.4.23 — 백그라운드 타이머 지연과 무관하게 바로 저장(읽음 지점 · 배지 기준) */
+        try { if (markSeenOnHide()) save(true); } catch (e) { }
       }
     } else {
       const away = ui.hiddenAt ? (Date.now() - ui.hiddenAt) : 0;
@@ -6186,9 +6374,16 @@ function relayStartPoll() {
 /* v1.3.1 — '지금 동기화': 화면 복귀·포커스·네트워크 복구·↻ 버튼이 부른다.
    멈춘 요청(busy)이 있으면 버리고 새로 가며, 끝나면 폴링을 다시 세운다.
    v1.3.7 — arm=true 면 돌아온 순간의 읽음 지점을 새로 잡는다(그 뒤에 온 글 앞에 '여기까지 읽으셨습니다'). */
+let lastKickAt = 0;
 async function relayKick(reason, arm) {
   if (!state || ui.locked) return null;
   if (!relayReady()) { if (arm) { try { armReadMark(); } catch (e) { } } return null; }
+  /* v1.4.23 — 화면 복귀 때 visibilitychange·focus 가 잇달아 불러 같은 폴링이 두 번 나가던 것을 합친다 */
+  if (reason !== 'manual' && reason !== 'retry' && (Date.now() - lastKickAt) < 400) {
+    if (arm) { try { ui.markReady = true; armReadMark(); } catch (e) { } }
+    return null;
+  }
+  lastKickAt = Date.now();
   const r = relay();
   r.busy = false; r.busyAt = 0;                 /* 이전 요청이 멈춰 있어도 새 요청을 보낸다 */
   let got = null;
@@ -6220,18 +6415,28 @@ async function relayKick(reason, arm) {
       relay().boardChanged = false;
       relay().msgDirty = false;
       /* v1.4.8 — 포커스·복귀 때도 전체를 다시 그리지 않는다. 달라진 말풍선만 패치하고,
-         새 읽음 구분선(freshMark)이 필요하거나 패치가 안 될 때만 전체 render. */
+         새 읽음 구분선(freshMark)이 필요하거나 패치가 안 될 때만 전체 render.
+         v1.4.23 — 새 읽음 구분선도 patchChat 이 제자리에 끼워 넣는다 → 전체 innerHTML 재생성 없이 그 자리로만 내려간다. */
       let patched = false;
-      if (!freshMark && ui.tab === 'chat' && typeof patchChat === 'function') {
+      if (ui.tab === 'chat' && typeof patchChat === 'function') {
         try { patched = patchChat({ fresh: got || [], board: boardCh, msgDirty: msgCh }); } catch (e) { patched = false; }
       }
-      if (!patched) {
+      if (patched) {
+        try { pruneTemps(ui.roomId || 'rm_main'); } catch (e) { }
+        try { renderTop(); } catch (e) { }
+        if (ui.tab === 'chat') {
+          if (freshMark) {
+            ui.markFresh = false;
+            try { ui.noAutoOlderUntil = Date.now() + 900; } catch (e) { }
+            const go = () => { try { if (!scrollToMark()) scrollBottom(); } catch (e) { } };
+            requestAnimationFrame(go); setTimeout(go, 130);
+          } else if (atBottom) scrollBottom();
+        }
+      } else {
         ui.keepScroll = true;
         render();
         if (ui.tab === 'chat' && atBottom && !freshMark) scrollBottom();
         ui.keepScroll = false;
-      } else if (ui.tab === 'chat' && atBottom && !freshMark) {
-        scrollBottom();
       }
     }
   } catch (e) {
@@ -6249,7 +6454,7 @@ async function fastApplySync(got) {
     const msgCh = !!relay().msgDirty;
     const atBottom = nearBottom();
     let patched = false;
-    if (!freshMark && ui.tab === 'chat' && typeof patchChat === 'function') {
+    if (ui.tab === 'chat' && typeof patchChat === 'function') {
       try { patched = patchChat({ fresh: got || [], board: boardCh, msgDirty: msgCh }); } catch (e) { patched = false; }
     }
     relay().boardChanged = false;
@@ -6257,7 +6462,15 @@ async function fastApplySync(got) {
     if (patched) {
       try { pruneTemps(ui.roomId || 'rm_main'); } catch (e) { }
       try { renderTop(); } catch (e) { }
-      if (ui.tab === 'chat' && atBottom) scrollBottom();
+      if (ui.tab === 'chat') {
+        if (freshMark) {
+          /* v1.4.23 — 구분선은 patchChat 이 그 자리에 끼워 넣는다 → 전체 render 없이 그 자리로만 내려간다 */
+          ui.markFresh = false;
+          try { ui.noAutoOlderUntil = Date.now() + 900; } catch (e) { }
+          const go = () => { try { if (!scrollToMark()) scrollBottom(); } catch (e) { } };
+          requestAnimationFrame(go); setTimeout(go, 130);
+        } else if (atBottom) scrollBottom();
+      }
     } else {
       ui.keepScroll = true;
       render();
@@ -6807,7 +7020,12 @@ async function dutyMorningCheck(force) {
     state.settings.dutyCheckDate = today;
     state.settings.dutyCheckedAt = now;
     save();
-    if (ui.tab === 'org' || ui.tab === 'chat') render();
+    /* v1.4.23 — 아침 최신화도 전체 render 대신 바뀐 말풍선만(채팅 탭) */
+    if (ui.tab === 'chat' && typeof patchChat === 'function') {
+      let done = false;
+      try { done = patchChat({}); } catch (e) { done = false; }
+      if (done) { try { renderTop(); } catch (e) { } } else render();
+    } else if (ui.tab === 'org') render();
     const n = (state.staff || []).filter(s => s.duty).length;
     if (force) toast('임무 최신화 완료 · 담당 임무 ' + n + '명');
     return true;
