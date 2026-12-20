@@ -1286,7 +1286,7 @@ html.v14-fs2 #topbar .tb-title{font-size:17.5px}
 .citem .cprog{font-size:9.5px;font-weight:900;padding:0 5px;border-radius:6px;background:rgba(96,165,250,.16);color:#9EC5FF;white-space:nowrap}
 .citem .cprog.on{background:rgba(74,222,128,.16);color:#8BE8B4}
 .citem .ctime{font-size:9.5px;font-weight:800;color:#FFE98A;background:rgba(254,229,0,.12);border-radius:6px;padding:0 5px;white-space:nowrap}
-.citem .cmini{flex:0 0 auto;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:var(--card2);
+.citem .cmini{flex:0 0 auto;min-width:36px;min-height:36px;height:36px;padding:0 7px;border-radius:9px;background:var(--card2);
   border:1px solid var(--line-s);color:#D6D8DC;font-size:10.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
 .citem .cmini.go{background:rgba(254,229,0,.16);border-color:rgba(254,229,0,.4);color:#FFEE8A}
 @media (max-width:359px){.dcat-n{font-size:11.5px}.citem .ctn{font-size:11.5px}}
@@ -1720,6 +1720,17 @@ table.mdt th:first-child,table.mdt td:first-child{white-space:nowrap}
 .stsheet .stc-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:11.5px;font-weight:700;color:#AAB6C6}
 .stsheet .stc-note{margin-top:5px;font-size:11.5px;font-weight:700;color:#FFD84A;line-height:1.4}
 .stsheet .sts-empty{text-align:center;padding:30px 8px;font-size:14px;font-weight:800;color:#9FB3C8}
+/* v1.4.21 — 지휘관·참모총장 직접 완료 분류 (지시 #2965): 시트 카드 [✓ 완료] · [↩ 되돌리기] 40px 3D 버튼 */
+.stsheet .stc-acts{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:9px}
+.stsheet .stc-act{min-height:40px;padding:0 15px;border-radius:12px;font-family:inherit;font-size:13px;font-weight:900;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;border:1px solid rgba(255,255,255,.14);border-bottom-width:4px;border-bottom-style:solid;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.stsheet .stc-act.done{background:linear-gradient(180deg,#8BE84A 0%,#58CC02 100%);color:#0A1A00;border-color:rgba(88,204,2,.6);border-bottom-color:#3F9700;box-shadow:0 2px 8px rgba(88,204,2,.22)}
+.stsheet .stc-act.revert{background:#222B3A;color:#C9D2DE;border-color:rgba(255,255,255,.16);border-bottom-color:#121822}
+.stsheet .stc-act:active{transform:translateY(2px);border-bottom-width:2px}
+.stsheet .stc-donebadge{font-size:11.5px;font-weight:900;color:#8CF062;background:rgba(88,204,2,.16);border:1px solid rgba(88,204,2,.4);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.stsheet .stc-by{margin-top:5px;font-size:11px;font-weight:800;color:#8CF062}
+/* 일일 체크 목록 행 — 36px 완료/되돌리기 버튼 + 체크한 사람 꼬리표 */
+.citem .cmini.revert,.dtask .dmini.revert{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17);color:#C9D2DE}
+.citem .cby{font-size:9.5px;font-weight:800;color:#8BE8B4;background:rgba(74,222,128,.12);border-radius:6px;padding:0 5px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -8375,6 +8386,144 @@ async function dailyRefresh(silent) {
 }
 
 /* ============================================================================
+ * 심톡 v1.4.21 — 지휘관·참모총장 직접 완료 분류 (지휘관 지시 #2965)
+ *   "미발행 목록에 대해서 빨리 체크안한 사람들은 체크하도록 하고
+ *    참모총장은 이걸 나도 체크해서 완료로 분류할 수 있도록 기능 넣어줘"
+ *   서버 v1.14.9: POST /room/:rid/daily-classify {taskId, status:'done'|'todo'}
+ *   · 누르면 즉시 낙관적 UI(목록·상단 완료/진행중/미발행 숫자) → 서버 저장 → 응답으로 확정
+ *   · 실패하면 누르기 전 상태로 되돌린다.
+ * ==========================================================================*/
+const dailyClassifyBusy = {};
+function dailyStatsFromMembers(ms) {
+  const t = { done: 0, inProgress: 0, todo: 0 };
+  const by = { tistory: { done: 0, inProgress: 0, todo: 0, total: 0 }, naver: { done: 0, inProgress: 0, todo: 0, total: 0 },
+    youtube: { done: 0, inProgress: 0, todo: 0, total: 0 }, instagram: { done: 0, inProgress: 0, todo: 0, total: 0 }, etc: { done: 0, inProgress: 0, todo: 0, total: 0 } };
+  (ms || []).forEach(m => (m.tasks || []).forEach(tk => {
+    if (tk.noise) return;
+    const raw = String(tk.category || 'etc');
+    const k = (raw === 'insta') ? 'instagram' : (by[raw] ? raw : 'etc');
+    const kind = tk.done ? 'done' : ((Number(tk.count || 0) > 0) ? 'inProgress' : 'todo');
+    t[kind]++; by[k][kind]++; by[k].total++;
+  }));
+  return { total: t, byCategory: by };
+}
+/* 낙관적 반영 직후 state.daily.summary 와 상단 숫자(state.revenue.summary.total/byCategory)를 다시 센다 */
+function dailyOptimisticRecalc(prevStats) {
+  const d = dailyData();
+  const ms = d.members || [];
+  let tasks = 0, done = 0, partial = 0, todo = 0, noise = 0, ud = 0, ut = 0, membersWithTasks = 0, membersDone = 0;
+  const lastAt = Number((d.summary || {}).lastCheckAt || 0);
+  ms.forEach(m => {
+    const all = m.tasks || [];
+    const core = all.filter(t => !t.noise);
+    m.total = core.length;
+    m.doneCount = core.filter(t => t.done).length;
+    m.unitsDone = core.reduce((a, x) => a + (x.done ? Math.max(1, Number(x.target || 1)) : Math.max(0, Number(x.count || 0))), 0);
+    m.unitsTarget = core.reduce((a, x) => a + Math.max(1, Number(x.target || 1)), 0);
+    m.percent = m.unitsTarget ? Math.round(m.unitsDone / m.unitsTarget * 100) : 0;
+    m.allDone = m.total > 0 && m.doneCount === m.total;
+    m.noiseCount = all.length - core.length;
+    noise += m.noiseCount;
+    if (m.total > 0) { membersWithTasks++; if (m.allDone) membersDone++; }
+    tasks += m.total; done += m.doneCount; ud += m.unitsDone; ut += m.unitsTarget;
+    core.forEach(t => { if (!t.done) { if (Number(t.count || 0) > 0) partial++; else todo++; } });
+  });
+  d.summary = Object.assign({}, d.summary || {}, {
+    date: d.date || d.today || '', members: ms.length, membersWithTasks: membersWithTasks, membersDone: membersDone,
+    tasks: tasks, done: done, partial: partial, inProgress: partial, todo: todo, noise: noise,
+    unitsTarget: ut, unitsDone: ud, percent: ut ? Math.round(ud / ut * 100) : 0, lastCheckAt: lastAt
+  });
+  try {
+    /* 상단 숫자는 서버 판(완료/진행중/미발행)을 기준으로, 이번 변경의 차이만큼만 옮긴다(낙관적 반영) */
+    if (prevStats && state && state.revenue && state.revenue.summary && state.revenue.summary.total) {
+      const after = dailyStatsFromMembers(ms);
+      const cur = state.revenue.summary;
+      ['done', 'inProgress', 'todo'].forEach(k => { cur.total[k] = Math.max(0, Number(cur.total[k] || 0) + (after.total[k] - prevStats.total[k])); });
+      const by = cur.byCategory || (cur.byCategory = {});
+      Object.keys(after.byCategory).forEach(k => {
+        if (!by[k]) by[k] = { done: 0, inProgress: 0, todo: 0, total: 0 };
+        ['done', 'inProgress', 'todo'].forEach(kk => { by[k][kk] = Math.max(0, Number(by[k][kk] || 0) + (after.byCategory[k][kk] - prevStats.byCategory[k][kk])); });
+      });
+    }
+  } catch (e) { }
+}
+function dailySetTaskLocal(taskId, wantDone) {
+  const hit = dailyTaskById(taskId);
+  if (!hit) return null;
+  const t = hit.task, target = Math.max(1, Number(t.target || 1));
+  const prev = { done: !!t.done, count: Number(t.count || 0),
+    times: Array.isArray(t.completedTimes) ? t.completedTimes.slice() : [],
+    checkedBy: t.checkedBy || '', checkedByLabel: t.checkedByLabel || '', checkedAt: t.checkedAt || 0, note: t.note || '' };
+  const beforeStats = dailyStatsFromMembers(dailyData().members || []);
+  t.done = !!wantDone;
+  t.count = wantDone ? target : 0;
+  if (wantDone) {
+    const times = prev.times.slice();
+    if (!times.length) times.push(fmtTime(Date.now()));
+    t.completedTimes = times.slice(0, target);
+  } else {
+    t.completedTimes = [];
+  }
+  t.checkedBy = 'commander'; t.checkedByLabel = '지휘관'; t.checkedAt = Date.now();
+  /* 내 자동 감사 메모는 새 상태에 맞게 바꾸고, 직접 쓴 메모는 덮지 않는다 */
+  if (!t.note || /(?:^|\s)(완료 분류|미발행 되돌림)$/.test(String(t.note).trim())) t.note = wantDone ? '지휘관 완료 분류' : '지휘관 미발행 되돌림';
+  dailyOptimisticRecalc(beforeStats);
+  return prev;
+}
+function dailyRestoreTaskLocal(taskId, prev) {
+  if (!prev) return;
+  const hit = dailyTaskById(taskId);
+  if (!hit) return;
+  const t = hit.task;
+  const beforeStats = dailyStatsFromMembers(dailyData().members || []);
+  t.done = prev.done; t.count = prev.count; t.completedTimes = prev.times.slice();
+  t.checkedBy = prev.checkedBy; t.checkedByLabel = prev.checkedByLabel; t.checkedAt = prev.checkedAt; t.note = prev.note;
+  dailyOptimisticRecalc(beforeStats);
+}
+/* 열려 있는 상태 항목 시트(.stsheet)의 목록·머리 건수만 다시 그린다(스크롤 유지) */
+function refreshStatusSheetOpen() {
+  try {
+    if (!ui.statusSheet) return;
+    const root = $('#sheetRoot');
+    if (!root || !root.classList.contains('on')) return;
+    const sbd = root.querySelector('.sbd');
+    if (!sbd) return;
+    const st = ui.statusSheet;
+    const meta = CHIEF_STATUS_META[String(st.status || '')];
+    if (!meta) return;
+    sbd.innerHTML = chiefStatusSheetInnerHtml(meta.key, st.mid || '');
+  } catch (e) { }
+}
+async function dailyClassifyToggle(taskId, wantDone) {
+  if (!relayReady()) { toast('서버에 연결되면 완료로 분류할 수 있습니다'); return; }
+  const hit = dailyTaskById(taskId);
+  if (!hit) { toast('임무를 찾지 못했습니다'); return; }
+  const key = String(taskId);
+  if (dailyClassifyBusy[key]) return;
+  dailyClassifyBusy[key] = 1;
+  const title0 = hit.task.title || '';
+  const prev = dailySetTaskLocal(taskId, wantDone);
+  if (!ui.locked) render();
+  refreshStatusSheetOpen();
+  try {
+    const d = await dailyApi('/daily-classify', 'POST', { taskId: taskId, status: wantDone ? 'done' : 'todo' });
+    if (!d || !d.ok) throw new Error((d && (d.hint || d.error)) || '분류 실패');
+    dailyApplyPayload(d);
+    save();
+    if (!ui.locked) render();
+    refreshStatusSheetOpen();
+    toast(wantDone ? '✅ 완료로 분류 — ' + title0 : '↩ 미발행으로 되돌림 — ' + title0);
+  } catch (e) {
+    dailyRestoreTaskLocal(taskId, prev);
+    if (!ui.locked) render();
+    refreshStatusSheetOpen();
+    toast('분류 실패: ' + (e.message || ''));
+  } finally {
+    delete dailyClassifyBusy[key];
+  }
+}
+
+/* ============================================================================
  * ① 상황판 폴더 — 📁 실시(대기·진행중) / 📁 완료
  * ==========================================================================*/
 function dirFolderState() {
@@ -8439,15 +8588,20 @@ function dailyTaskRowHtml(m, t) {
   if (target > 1) {
     ctrl = '<span class="dprog' + (done ? ' on' : '') + '">' + (done ? '✓ 완료' : (count + '/' + target)) + '</span>' +
       (count > 0 && !done ? '<button class="dmini" data-act="daily-dec" data-id="' + esc(t.id) + '" title="한 번 빼기">−</button>' : '') +
-      (!done ? '<button class="dmini go" data-act="daily-done" data-id="' + esc(t.id) + '" title="전체 완료로 표시">완료</button>' : '');
+      (!done ? '<button class="dmini go" data-act="daily-done" data-id="' + esc(t.id) + '" title="전체 완료로 표시">✓ 완료</button>' : '');
+  } else if (!done) {
+    /* v1.4.21 — 1회 임무도 [✓ 완료] 버튼으로 바로 완료 분류(지시 #2965) */
+    ctrl = '<button class="dmini go" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button>';
   }
+  /* v1.4.21 — 완료된 항목은 [↩ 되돌리기] 로 미발행(0/목표)으로 되돌린다 */
+  if (done) ctrl += '<button class="dmini revert" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="0" title="미발행으로 되돌리기" aria-label="미발행으로 되돌리기">↩ 되돌리기</button>';
   const meta = [];
   const src = String(t.source || '');
   /* v1.4.3 — 지휘관 지시로 자동으로 들어온 항목(한 문장)은 📣 지시 로 표시한다 */
   if (src.indexOf('order:') === 0 || src.indexOf('directive:') === 0) meta.push('📣 지시');
   if (target > 1) meta.push('목표 ' + target + unit + (count && !done ? ' · 지금 ' + count + unit : ''));
   else meta.push('하루 1' + unit);
-  if (t.checkedAt) meta.push(fmtTime(t.checkedAt) + (t.checkedByLabel ? ' ' + t.checkedByLabel : '') + ' 체크');
+  if (t.checkedAt) meta.push(fmtTime(t.checkedAt) + (t.checkedByLabel ? ' ' + t.checkedByLabel : '') + (done || count > 0 ? ' 체크' : ' 되돌림'));
   if (t.note) meta.push(t.note);
   return '<div class="dtask' + (done ? ' done' : '') + '" data-task="' + esc(t.id) + '">' +
     '<button class="dchk' + (done ? ' on' : '') + '" data-act="daily-toggle" data-id="' + esc(t.id) + '" title="' + (done ? '체크 해제' : (target > 1 ? '한 번 체크(+1)' : '체크')) + '" aria-label="' + (done ? '체크 해제' : '체크') + '">' +
@@ -8519,7 +8673,7 @@ function dailyHtml() {
     out += dailyCategoryViewHtml();
   }
   out += '<div class="dfoot tiny muted">임무 옆 체크박스를 누르면 바로 체크됩니다. 여러 번 하는 임무는 체크박스로 +1, − 로 빼고, 완료로 한 번에 끝낼 수 있습니다. ' +
-    '항목 추가·수정·삭제는 ✏️ 에서, 부대원은 자기 토큰으로 POST /room/main/daily-check 로 스스로 체크합니다.</div>';
+    '항목 추가·수정·삭제는 ✏️ 에서, 부대원은 자기 토큰으로 POST /room/main/daily-classify(또는 daily-check)로 스스로 완료 체크합니다. 완료한 항목은 [↩ 되돌리기]로 되돌릴 수 있습니다.</div>';
   return out;
 }
 
@@ -8661,13 +8815,16 @@ function dailyCatTaskHtml(m, t) {
   const done = !!t.done || count >= target;
   const times = dailyTaskTimes(t);
   const timeHtml = times.length ? '<span class="ctime">🕒 ' + esc(times.join(', ')) + '</span>' : '';
+  /* v1.4.21 — 누가 체크/되돌렸는지 꼬리표(감사 추적, 지시 #2965) */
+  const byHtml = t.checkedByLabel ? '<span class="cby">' + esc(t.checkedByLabel) + (done || count > 0 ? ' 체크' : ' 되돌림') + '</span>' : '';
   return '<div class="citem' + (done ? ' done' : '') + '" data-task="' + esc(t.id) + '">' +
     '<button class="cchk' + (done ? ' on' : '') + '" data-act="daily-toggle" data-id="' + esc(t.id) + '" title="' + (done ? '체크 해제' : (target > 1 ? '한 번 체크(+1)' : '체크')) + '" aria-label="' + (done ? '체크 해제' : '체크') + '">' +
     (done ? '✓' : (target > 1 ? '<span class="plus">+</span>' : '')) + '</button>' +
     '<div class="ctx"><div class="ctn">' + esc(t.title || '') + '</div>' +
     '<div class="cmeta"><span class="cowner">👤 ' + esc(dailyOwnerLabel(m)) + '</span>' +
-    '<span class="cprog' + (done ? ' on' : '') + '">' + (done ? '완료 ' : '') + count + '/' + target + '</span>' + timeHtml + '</div></div>' +
-    (!done && target > 1 ? '<button class="cmini go" data-act="daily-done" data-id="' + esc(t.id) + '" title="전체 완료">완료</button>' : '') +
+    '<span class="cprog' + (done ? ' on' : '') + '">' + (done ? '완료 ' : '') + count + '/' + target + '</span>' + timeHtml + byHtml + '</div></div>' +
+    (!done ? '<button class="cmini go" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button>' : '') +
+    (done ? '<button class="cmini revert" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="0" title="미발행으로 되돌리기" aria-label="미발행으로 되돌리기">↩ 되돌리기</button>' : '') +
     (count > 0 && !done ? '<button class="cmini" data-act="daily-dec" data-id="' + esc(t.id) + '" title="한 번 빼기">−</button>' : '') +
     '</div>';
 }
@@ -8973,33 +9130,59 @@ function chiefDailyStatusItems(status) {
     (d && d.members || []).forEach(m => {
       (m.tasks || []).forEach(t => {
         if (t.noise) return;
-        const st = t.done ? 'done' : (Number(t.count || 0) > 0 ? 'prog' : 'todo');
-        if (st !== status) return;
+        const done = !!t.done;
+        const cnt = Number(t.count || 0), tg = Math.max(1, Number(t.target || 1));
+        const st = done ? 'done' : (cnt > 0 ? 'prog' : 'todo');
+        if (status && status !== 'all' && st !== status) return;
         const who = ((m.role || '') + ' ' + (m.name || '')).trim();
         out.push({ status: st, title: String(t.title || ''), assignee: who,
-          progress: Number(t.count || 0) + '/' + Number(t.target || 1),
+          progress: (done ? tg : cnt) + '/' + tg,
           times: (t.completedTimes || []).slice(0, 4), note: t.note || '',
-          channel: chiefStatusChannelOf(String(t.category || '') + ' ' + String(t.title || '')), source: 'daily' });
+          channel: chiefStatusChannelOf(String(t.category || '') + ' ' + String(t.title || '')),
+          source: 'daily', taskId: t.id, memberId: m.id, done: done, target: tg, count: cnt,
+          checkedByLabel: t.checkedByLabel || '', checkedAt: t.checkedAt || 0 });
       });
     });
   } catch (e) { }
   return out;
 }
+/* v1.4.21 — 참모장 보고 세부 항목을 지금 일일 체크 실데이터와 맞춰 잇는다(taskId 부여 → [✓ 완료]/[↩ 되돌리기]).
+   보고 이후 상태가 바뀐 항목은 실데이터 상태로 대신하고, 일일 체크에 없는 보고 항목은 그대로 둔다. */
 function chiefStatusItems(msg, status) {
-  const parsed = (msg && typeof chiefDetailStatusItems === 'function') ? chiefDetailStatusItems(msg.text).filter(x => x.status === status) : [];
-  const daily = chiefDailyStatusItems(status);
-  if (!parsed.length) return daily;
-  if (!daily.length) return parsed;
-  const norm = s => String(s || '').replace(/\s+/g, '').replace(/[\[\]★]/g, '');
-  const keys = {};
-  parsed.forEach(x => { keys[norm(x.title).slice(0, 12)] = 1; });
-  const out = parsed.slice();
-  daily.forEach(x => { const k = norm(x.title).slice(0, 12); if (k && !keys[k]) { keys[k] = 1; out.push(x); } });
+  const parsed = (msg && typeof chiefDetailStatusItems === 'function') ? chiefDetailStatusItems(msg.text) : [];
+  const dailyAll = chiefDailyStatusItems('all');
+  if (!parsed.length) return dailyAll.filter(x => x.status === status);
+  if (!dailyAll.length) return parsed.filter(x => x.status === status);
+  const norm = s => String(s || '').replace(/\s+/g, '').replace(/[\[\]★…]/g, '');
+  const byKey = {};
+  dailyAll.forEach(x => { const k = norm(x.title).slice(0, 10); if (k) (byKey[k] = byKey[k] || []).push(x); });
+  const used = {};
+  const out = [];
+  parsed.forEach(p => {
+    const k = norm(p.title).slice(0, 10);
+    const cands = (byKey[k] || []).filter(d => !used[String(d.taskId)]);
+    let hit = null;
+    if (cands.length) {
+      const pa = norm(p.assignee).slice(0, 4);
+      hit = (pa && cands.find(d => norm(d.assignee).indexOf(pa) >= 0 || pa.indexOf(norm(d.assignee).slice(0, 4)) >= 0)) || cands[0];
+    }
+    if (hit) {
+      used[String(hit.taskId)] = 1;
+      if (hit.status === status) out.push(hit);
+      return;
+    }
+    if (p.status === status) out.push(p);
+  });
+  dailyAll.forEach(x => {
+    if (used[String(x.taskId)]) return;
+    if (x.status !== status) return;
+    out.push(x);
+  });
   return out;
 }
-function openChiefStatusSheet(status, mid) {
+function chiefStatusSheetInnerHtml(status, mid) {
   const meta = CHIEF_STATUS_META[String(status || '')];
-  if (!meta) return;
+  if (!meta) return '';
   let msg = null;
   try { msg = (mid != null && String(mid) !== '' && typeof findMsgById === 'function') ? findMsgById(String(mid)) : null; } catch (e) { }
   const fromReport = !!(msg && typeof chiefSplitReport === 'function' && chiefSplitReport(msg.text));
@@ -9014,7 +9197,14 @@ function openChiefStatusSheet(status, mid) {
     body += '<div class="sts-list ' + meta.cls + '">';
     items.forEach(it => {
       const ch = it.channel || { key: 'etc', label: '기타', emoji: '⚙️' };
-      body += '<div class="stcard ' + meta.cls + '">' +
+      /* v1.4.21 — 지휘관·참모총장 직접 완료 분류 토글(40px) — 지시 #2965 */
+      const actHtml = it.taskId
+        ? (meta.cls === 'done'
+          ? '<div class="stc-acts"><span class="stc-donebadge">✓ 완료</span>' +
+            '<button type="button" class="stc-act revert" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="0" title="미발행으로 되돌리기" aria-label="미발행으로 되돌리기">↩ 되돌리기</button></div>'
+          : '<div class="stc-acts"><button type="button" class="stc-act done" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button></div>')
+        : '';
+      body += '<div class="stcard ' + meta.cls + '" data-task="' + esc(it.taskId || '') + '">' +
         '<div class="stc-top"><span class="stc-ch ' + esc(ch.key) + '">' + esc(ch.emoji + ' ' + ch.label) + '</span>' +
         (it.progress ? '<span class="stc-prog">' + esc(it.progress) + '</span>' : '') + '</div>' +
         '<div class="stc-title">' + esc(it.title) + '</div>' +
@@ -9022,12 +9212,20 @@ function openChiefStatusSheet(status, mid) {
           (it.assignee ? '<span class="stc-who">👤 ' + esc(it.assignee) + '</span>' : '') +
           (it.times && it.times.length ? '<span class="stc-time">🕒 ' + esc(it.times.join(' · ')) + '</span>' : '') + '</div>' : '') +
         (it.note ? '<div class="stc-note">' + esc(it.note) + '</div>' : '') +
+        (it.checkedByLabel ? '<div class="stc-by">✔ ' + esc(it.checkedByLabel) + (it.done ? ' 완료' : ' 되돌림') + '</div>' : '') +
+        actHtml +
         '</div>';
     });
     body += '</div>';
   }
+  return body;
+}
+function openChiefStatusSheet(status, mid) {
+  const meta = CHIEF_STATUS_META[String(status || '')];
+  if (!meta) return;
+  ui.statusSheet = { status: meta.key, mid: (mid == null ? '' : String(mid)) };
   try {
-    Sheet.open({ title: meta.emoji + ' ' + meta.label + ' 항목', cls: 'stsheet', body: body });
+    Sheet.open({ title: meta.emoji + ' ' + meta.label + ' 항목', cls: 'stsheet', body: chiefStatusSheetInnerHtml(meta.key, ui.statusSheet.mid) });
   } catch (e) { }
 }
 function openBoardStatusSheet(status) {
@@ -9112,7 +9310,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.18 — 🖼️ 표 PNG 이미지 저장 */
   'save-chief', 'save-board',
   /* v1.4.19 — ✅🔄⬜ 3D 타일 누르면 그 상태 항목 목록(지시 #2788) */
-  'chief-status', 'board-status'];
+  'chief-status', 'board-status',
+  /* v1.4.21 — 지휘관·참모총장 직접 완료 분류(지시 #2965) */
+  'daily-classify'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -9128,6 +9328,11 @@ function v141OnAct(e) {
     }
     case 'board-status': {
       openBoardStatusSheet(el.getAttribute('data-status') || '');
+      break;
+    }
+    case 'daily-classify': {
+      /* v1.4.21 — [✓ 완료] / [↩ 되돌리기] (지시 #2965): 즉시 낙관적 반영 → 서버 저장 → 실패 시 원복 */
+      dailyClassifyToggle(id, el.getAttribute('data-done') === '1' || el.getAttribute('data-done') === 'true');
       break;
     }
     case 'share-chief': {
