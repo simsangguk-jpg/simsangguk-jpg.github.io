@@ -1884,6 +1884,69 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .dir .dirbody .dd{margin-top:9px}
 .dir .dirbody .dp{margin-top:7px}
 .dir .dirbody .dm{margin-top:10px;padding-top:2px}
+
+/* ============================================================================
+ * v1.4.29 — 🎙️ 호명 추적 칩(✓ 답신 · 👁 확인 · ⏳ 미확인) + 📡 호명 추적 시트 + 상황판 2분류 배너
+ * ==========================================================================*/
+.mtks{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0;padding:0 2px;max-width:100%;justify-content:flex-end}
+.mtk{display:inline-flex;align-items:center;gap:3px;max-width:100%;border-radius:999px;padding:3px 8px;font-family:inherit;font-size:10px;font-weight:800;line-height:1.2;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#9A9CA4;cursor:pointer;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtk:active{transform:scale(.97)}
+.mtk.reply{background:rgba(140,240,98,.14);border-color:rgba(140,240,98,.45);color:#8CF062}
+.mtk.seen{background:rgba(127,216,255,.13);border-color:rgba(127,216,255,.42);color:#7FD8FF}
+.mtk.unseen{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10);color:#8A8B92}
+.mtk.all{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.45);color:#D4AF37}
+.mtk-sheet{padding-bottom:calc(10px + var(--safe-b))}
+.mtk-row{border:1px solid #2A2F3A;background:#1B1F27;border-radius:12px;padding:9px 11px;margin:8px 0}
+.mtk-rh{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.mtk-rn{font-size:13px;font-weight:900;color:#F2F2F4;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtk-rb{font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.mtk-rb.reply{background:rgba(140,240,98,.14);color:#8CF062;border:1px solid rgba(140,240,98,.45)}
+.mtk-rb.seen{background:rgba(127,216,255,.13);color:#7FD8FF;border:1px solid rgba(127,216,255,.42)}
+.mtk-rb.unseen{background:rgba(255,255,255,.05);color:#8A8B92;border:1px solid rgba(255,255,255,.12)}
+.mtk-ln{font-size:11.5px;line-height:1.55;color:#C9CBD2;word-break:break-word}
+.mtk-ln b{color:#D4AF37;font-weight:800}
+.mtk-sub{font-size:10.5px;color:#8A8B92;margin-top:3px;line-height:1.45;word-break:break-word}
+.dbns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.dbn{display:block;width:100%;text-align:left;font-family:inherit;color:inherit;border-radius:16px;padding:10px 11px 9px;cursor:pointer;touch-action:manipulation;
+  background:#1B1F27;border:1px solid #2A2F3A;-webkit-appearance:none;appearance:none;transition:transform .08s,border-color .15s,box-shadow .15s}
+.dbn:active{transform:translateY(2px)}
+.dbn.fx{border-top:2px solid #D4AF37}
+.dbn.ex{border-top:2px solid #7FD8FF}
+.dbn.on{box-shadow:0 0 0 2px rgba(212,175,55,.45)}
+.dbn.ex.on{box-shadow:0 0 0 2px rgba(127,216,255,.45)}
+.dbn-t{display:block;font-size:11.5px;font-weight:900;color:#F2F2F4;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbn-c{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;font-size:10px;font-weight:800}
+.dbn-c b{font-weight:900;padding:1px 5px;border-radius:6px;background:rgba(255,255,255,.05)}
+.dbn-c b.p{color:#FFD84A}.dbn-c b.i{color:#7FD8FF}.dbn-c b.d{color:#8CF062}
+.dbn-bar{display:block;height:5px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
+.dbn-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D4AF37,#FFE58A)}
+.dbn.ex .dbn-bar i{background:linear-gradient(90deg,#3AA6D8,#7FD8FF)}
+.dbn-p{display:block;font-size:9.5px;color:#9A9CA4;font-weight:800;margin-top:4px}
+.dirf-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.dirf-chip.bk.fx{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.45);color:#E8DDB5}
+.dirf-chip.bk.ex{background:rgba(127,216,255,.13);border-color:rgba(127,216,255,.42);color:#7FD8FF}
+.dirf-chip.bk .dirf-x{color:inherit}
+
+/* v1.4.29b — 지시별 진행률 바·% 배지·⏰ 미갱신 배지·빠른 갱신 칩 (지휘관 요청 #73640) */
+.dir .dirhd{position:relative}
+.dir-pbar{display:block;position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.dir-pbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D4AF37,#FFE58A);transition:width .25s}
+.dir-pbar.full i{background:linear-gradient(90deg,#4FD07A,#8CF062)}
+.dir-pbar.half i{background:linear-gradient(90deg,#3AA6D8,#7FD8FF)}
+.dir-pct{flex:0 0 auto;font-size:10px;font-weight:900;border-radius:999px;padding:2px 6px;background:rgba(212,175,55,.14);color:#D4AF37;border:1px solid rgba(212,175,55,.4);white-space:nowrap;line-height:1.25}
+.dir-pct.full{background:rgba(140,240,98,.14);color:#8CF062;border-color:rgba(140,240,98,.45)}
+.dir-pct.half{background:rgba(127,216,255,.12);color:#7FD8FF;border-color:rgba(127,216,255,.4)}
+.dir-pct.zero{background:rgba(255,255,255,.05);color:#9A9CA4;border-color:rgba(255,255,255,.12)}
+.dir-stale{flex:0 0 auto;font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 6px;background:rgba(248,113,113,.16);color:#FCA5A5;border:1px solid rgba(248,113,113,.45);white-space:nowrap;line-height:1.25}
+.dirprog{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dirprog-l{font-size:10px;color:#8A8B92;font-weight:800}
+.dpc{font-family:inherit;font-size:10.5px;font-weight:900;padding:5px 9px;min-height:28px;border-radius:999px;border:1px solid #2A2F3A;background:#13161C;color:#C9CBD2;cursor:pointer;touch-action:manipulation}
+.dpc:active{transform:translateY(1px)}
+.dpc.on{border-color:#D4AF37;color:#D4AF37;background:rgba(212,175,55,.14)}
+.dpc.full{border-color:rgba(140,240,98,.45);color:#8CF062}
+.dpc.full.on{background:rgba(140,240,98,.16);border-color:#8CF062}
+.dirhint{font-size:10px;color:#8A8B92;padding:6px 16px 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -2381,7 +2444,7 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.4.1 — 상황판(지시) 폴더 접기/펴기 · 상황판 하위 보기(board|daily) · 일일 체크 삭제 확인 */
   boardView: 'board', dirFolders: { open: true, done: false }, dailyDelArm: null,
   /* v1.4.28c — 상황판 숫자 카드 필터(대기·진행중·완료) · 지휘관 지시 카드 펼침(id별) */
-  dirFilter: '', dirOpen: {},
+  dirFilter: '', dirBucket: '', dirOpen: {},
   /* v1.4.12 — 일일 체크 보기(기본 카테고리별 · 기존 부대원별) + 카테고리 펼침 상태 */
   dailyView: 'category', dailyCatOpen: {},
   /* v1.4.13 — 📊 실적표 하위 보기(board|daily|revenue) */
@@ -3526,6 +3589,8 @@ function meBubbleHtml(text, ts, un, pending, m) {
     reactionBarHtml(m) +
     /* v1.4.18 — 표가 든 내 말풍선에도 [🖼️ 이미지 저장] · [📤 공유] */
     tblActsHtml(text, m) +
+    /* v1.4.29 — 지휘관 @호명 말풍선 아래 호명 추적 칩 줄(✓ 답신 · 👁 확인 · ⏳ 미확인) */
+    mtkTrackHtml(m) +
     '</div></div>';
 }
 /* v1.3.2 — 같은 AI 가 이어서 말하면(1분 안 · 사이에 끼어든 말 없음) 첫 줄에만 도형·직책을 단다.
@@ -3609,6 +3674,7 @@ function chatEntries() {
       sig: first => JSON.stringify(['r', rm.id, chatHashText(rm), rm.at, rm.editedAt || 0, rm.unreadCount || 0, rm.reactions || null,
         rm.replyTo ? [rm.replyTo.id, rm.replyTo.author, rm.replyTo.preview] : null, rm.file || null,
         rm.role || '', rm.author || '', rm.kind || '', rm.memberId || '', isMine(rm) ? 1 : 0,
+        isMine(rm) ? mtkSigText(rm) : '',
         st ? st.kind : '', first ? 1 : 0,
         /* v1.4.16 — 참모장 요약 카드의 세부 펼침 상태(chief-toggle) */
         (ui.chiefOpen && ui.chiefOpen[String(rm.id)]) ? 1 : 0])
@@ -5488,7 +5554,22 @@ function ttsOn() {
   try { const v = localStorage.getItem(TTS_STORE_KEY); if (v === '1') return true; if (v === '0') return false; } catch (e) { }
   return !!ui.ttsOn;
 }
-function ttsBridge() { try { return (window.SimTalkTTS && typeof window.SimTalkTTS.speak === 'function') ? window.SimTalkTTS : null; } catch (e) { return null; } }
+function ttsBridge() { try { return (window.SimTalkTTS && (typeof window.SimTalkTTS.speakAs === 'function' || typeof window.SimTalkTTS.speak === 'function')) ? window.SimTalkTTS : null; } catch (e) { return null; } }
+/* v1.4.29 (지휘관 승인 #73558) — 앱 내 무료 Edge 신경망 보이스: 참모총장=남성 Hyunsu · 참모장=여성 SunHi */
+const EDGE_VOICE_MALE = 'ko-KR-HyunsuMultilingualNeural';
+const EDGE_VOICE_FEMALE = 'ko-KR-SunHiNeural';
+function ttsVoiceFor(roleOrAuthor) {
+  const s = String(roleOrAuthor == null ? '' : roleOrAuthor).trim();
+  if (!s) return EDGE_VOICE_MALE;
+  if (s.indexOf('참모총장') >= 0 || s.indexOf('피클1') >= 0) return EDGE_VOICE_MALE;
+  if (s.indexOf('참모장') >= 0 || s.indexOf('제미나이1') >= 0) return EDGE_VOICE_FEMALE;
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return (h & 1) === 0 ? EDGE_VOICE_FEMALE : EDGE_VOICE_MALE;
+}
+function ttsVoiceForMessage(m) {
+  return ttsVoiceFor(String((m && (m.role || m.author)) || '').trim());
+}
 function ttsChipHtml() {
   const on = ttsOn();
   return '<button type="button" class="qchip tts' + (on ? ' on' : '') + '" data-act="tts-toggle" title="켜면 새 AI 보고를 한국어 음성으로 읽어 드립니다 (운전할 때 유용)" aria-pressed="' + (on ? 'true' : 'false') + '">🔊 음성 답변 ' + (on ? 'ON' : 'OFF') + '</button>';
@@ -5585,12 +5666,16 @@ function ttsPickVoice() {
     return ko[0] || null;
   } catch (e) { return null; }
 }
-function ttsSpeakText(text, mid) {
+function ttsSpeakText(text, mid, voice) {
   const t = String(text || '').trim();
   if (!t) return false;
   const b = ttsBridge();
   if (b) {
-    try { const r = b.speak(t, 'ko-KR'); if (String(r || '').indexOf('"ok":true') >= 0) return true; } catch (e) { }
+    try {
+      const vs = String(voice || EDGE_VOICE_MALE);
+      const r = (typeof b.speakAs === 'function') ? b.speakAs(t, vs, 'ko-KR') : b.speak(t, 'ko-KR');
+      if (String(r || '').indexOf('"ok":true') >= 0) return true;
+    } catch (e) { }
   }
   try {
     const ss = window.speechSynthesis, U = window.SpeechSynthesisUtterance;
@@ -5615,7 +5700,7 @@ function ttsSpeakMessage(m) {
   const who = String(m.role || m.author || '').trim();
   ui.ttsSpeakingId = sid;
   try { syncTtsSpeaking(); } catch (e) { }
-  return ttsSpeakText((who ? who + ' 보고. ' : '') + t, sid);
+  return ttsSpeakText((who ? who + ' 보고. ' : '') + t, sid, ttsVoiceForMessage(m));
 }
 function ttsOnIncoming(list) {
   if (!ttsOn() || !Array.isArray(list) || !list.length) return;
@@ -5643,6 +5728,161 @@ function syncTtsSpeaking() {
       b.title = on ? '읽기 멈춤' : '이 보고 소리로 듣기';
     });
   } catch (e) { }
+}
+
+/* ============================================================================
+ * v1.4.29 — @호명 추적 칩 (지휘관 지시 #73585)
+ *   "그리고 내가 호명한 인원들은 그 메시지글 본건지 안본간지 알수 있게해주고 진행하는 방안이 추적되게해줘"
+ *   · 지휘관이 보낸 @호명 메시지 아래 초슬림 추적 칩 줄
+ *     ✓ 답신(초록) = 호명 뒤 그 부대원이 replyTo 또는 후속 메시지로 답함
+ *     👁 확인(하늘) = lastRead >= 메시지 id 또는 lastActiveAt/lastSeen >= 메시지 시각 (currentTask 있으면 표시)
+ *     ⏳ 미확인(회색) = 호명 뒤 아직 활동 기록 없음
+ *   · 추가 D1 조회 0 — 이미 내려온 members(lastRead·lastActiveAt·currentTask) 와 messages 만 계산
+ *   · 칩을 탭하면 현재 작업·읽음 시각·마지막 활동·최근 답신 요약 시트
+ * ==========================================================================*/
+function mtkMemberKey(s) { return String((s && (s.relayId || s.id)) || ''); }
+function mtkStaffForTarget(t) {
+  const staff = state.staff || [];
+  const hit = staff.filter(s => s.title === t || s.name === t || mentionLabel(s) === t);
+  return hit[0] || null;
+}
+function mtkMentionTargets(text) {
+  const targets = mentionTargets();
+  const lower = {};
+  Object.keys(targets).forEach(k => { lower[k.toLowerCase()] = k; });
+  const out = [];
+  const seen = {};
+  const raw = String(text || '');
+  MENTION_RE.lastIndex = 0;
+  let mm;
+  while ((mm = MENTION_RE.exec(raw))) {
+    const hit = targets[mm[1]] ? mm[1] : lower[mm[1].toLowerCase()];
+    if (!hit || seen[hit]) continue;
+    seen[hit] = 1;
+    out.push(hit);
+  }
+  return out;
+}
+function mtkStateFor(m, s) {
+  const msgs = state.relayMsgs || [];
+  const mid = String(m && m.id != null ? m.id : '');
+  const midNum = Number(mid) || 0;
+  const mAt = Number(m && m.at || 0);
+  const sid = String((s && s.relayId) || '');
+  let firstReply = null, recent = null, directLatest = null;
+  for (let i = 0; i < msgs.length; i++) {
+    const x = msgs[i];
+    if (!x || String(x.memberId || '') !== sid) continue;
+    const rt = !!(x.replyTo && String(x.replyTo.id) === mid);
+    const xAt = Number(x.at || 0);
+    if (!(rt || (mAt && xAt > mAt))) continue;
+    if (!firstReply || xAt < Number(firstReply.at || 0)) firstReply = x;
+    if (!recent || xAt >= Number(recent.at || 0)) recent = x;
+    if (rt && (!directLatest || xAt >= Number(directLatest.at || 0))) directLatest = x;
+  }
+  /* 이 호명 글에 직접 replyTo 한 답신이 있으면 그것을 '최근 답신'으로 우선 보여 준다 */
+  if (directLatest) recent = directLatest;
+  const lastRead = Number((s && s.lastRead) || 0);
+  const activeAt = Number((s && (s.lastActiveAt || s.lastSeen)) || 0);
+  const readByMark = midNum > 0 && lastRead >= midNum;
+  const activeAfter = mAt > 0 && activeAt >= mAt;
+  let stateKey = 'unseen';
+  if (firstReply) stateKey = 'reply';
+  else if (readByMark || activeAfter) stateKey = 'seen';
+  return { state: stateKey, reply: firstReply, recent: recent, readByMark: readByMark, activeAfter: activeAfter,
+    lastRead: lastRead, activeAt: activeAt, currentTask: String((s && s.currentTask) || '').trim() };
+}
+function mtkStatusLabel(st) {
+  if (st === 'reply') return '✓ 답신';
+  if (st === 'seen') return '👁 확인';
+  return '⏳ 미확인';
+}
+function mtkShortTask(task) {
+  const t = String(task || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  return t.length > 8 ? t.slice(0, 8) + '…' : t;
+}
+function mtkTrackHtml(m) {
+  if (!m || !isMine(m)) return '';
+  const sid = String(m.id == null ? '' : m.id);
+  if (!/^[0-9]+$/.test(sid)) return '';
+  const targets = mtkMentionTargets(m.text);
+  if (!targets.length) return '';
+  const staff = state.staff || [];
+  const chips = [];
+  let allChip = '';
+  targets.forEach(t => {
+    if (t === '전체') {
+      let rep = 0, seen = 0, un = 0;
+      staff.forEach(s => { const st = mtkStateFor(m, s); if (st.state === 'reply') rep++; else if (st.state === 'seen') seen++; else un++; });
+      allChip = '<button type="button" class="mtk all" data-act="mtk-open" data-mid="' + esc(sid) + '" data-all="1" title="전체 호명 — 답신 ' + rep + ' · 확인 ' + seen + ' · 미확인 ' + un + '">📢 전체 ✓' + rep + ' · 👁' + seen + ' · ⏳' + un + '</button>';
+      return;
+    }
+    const s = mtkStaffForTarget(t);
+    if (!s) return;
+    const st = mtkStateFor(m, s);
+    const lbl = mtkStatusLabel(st.state);
+    let extra = '';
+    let tip = (s.title || s.name || t) + ' · ' + lbl;
+    if (st.state === 'seen' && st.currentTask) { extra = ' · ' + mtkShortTask(st.currentTask); tip += ' · ' + st.currentTask; }
+    if (st.state === 'reply' && st.reply && st.reply.at) extra += ' ' + fmtTime(st.reply.at);
+    chips.push('<button type="button" class="mtk ' + st.state + '" data-act="mtk-open" data-mid="' + esc(sid) + '" data-key="' + esc(mtkMemberKey(s)) + '" title="' + esc(tip) + '">' + esc(t) + ' ' + lbl + esc(extra) + '</button>');
+  });
+  if (!chips.length && !allChip) return '';
+  return '<div class="mtks" data-mid="' + esc(sid) + '">' + allChip + chips.join('') + '</div>';
+}
+function mtkSigText(m) {
+  if (!m || !isMine(m)) return '';
+  const targets = mtkMentionTargets(m.text);
+  if (!targets.length) return '';
+  const parts = [];
+  targets.forEach(t => {
+    if (t === '전체') {
+      let rep = 0, seen = 0, un = 0;
+      (state.staff || []).forEach(s => { const st = mtkStateFor(m, s); if (st.state === 'reply') rep++; else if (st.state === 'seen') seen++; else un++; });
+      parts.push('all:' + rep + ':' + seen + ':' + un);
+      return;
+    }
+    const s = mtkStaffForTarget(t);
+    if (!s) return;
+    const st = mtkStateFor(m, s);
+    parts.push(t + ':' + st.state + ':' + (st.reply ? Number(st.reply.at || 0) : 0) + ':' + mtkShortTask(st.currentTask) + ':' + (st.lastRead || 0) + ':' + (st.activeAt || 0));
+  });
+  return parts.join('|');
+}
+function mtkRowHtml(m, s) {
+  const st = mtkStateFor(m, s);
+  const nm = [s.title, s.name].filter(Boolean).join(' ');
+  const lines = [];
+  if (st.reply) {
+    lines.push('<div class="mtk-ln"><b>✓ 최근 답신</b> ' + esc(fmtTime(st.reply.at)) + ' — ' + esc(excerpt(String((st.recent || st.reply).text || ''), 90)) + '</div>');
+  } else {
+    lines.push('<div class="mtk-ln"><b>✓ 답신</b> 아직 없음</div>');
+  }
+  lines.push('<div class="mtk-ln"><b>🔄 지금 하는 일</b> ' + esc(st.currentTask || '보고 없음') + '</div>');
+  lines.push('<div class="mtk-sub">👁 읽음 ' + (st.readByMark ? '확인 (읽음 지점 #' + st.lastRead + ')' : '기록 없음') + ' · 활동 ' + (st.activeAt ? esc(fmtDT(st.activeAt)) : '기록 없음') + '</div>');
+  return '<div class="mtk-row" data-key="' + esc(mtkMemberKey(s)) + '">' +
+    '<div class="mtk-rh"><span class="mtk-rn">' + esc(nm || '부대원') + '</span><span class="mtk-rb ' + st.state + '">' + mtkStatusLabel(st.state) + '</span></div>' +
+    lines.join('') + '</div>';
+}
+function openMentionTrackSheet(mid, key, all) {
+  const m = (state.relayMsgs || []).find(x => String(x.id) === String(mid));
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  const targets = mtkMentionTargets(m.text);
+  if (!targets.length) { toast('호명된 부대원이 없습니다'); return; }
+  const rows = [];
+  if (all || targets.indexOf('전체') >= 0) {
+    (state.staff || []).forEach(s => { rows.push(mtkRowHtml(m, s)); });
+  } else {
+    targets.forEach(t => { const s = mtkStaffForTarget(t); if (s) rows.push(mtkRowHtml(m, s)); });
+  }
+  const title = '📡 @호명 추적 — ' + (targets.indexOf('전체') >= 0 ? '전체' : targets.join(' · '));
+  Sheet.open({
+    title: title,
+    cls: 'compact mtk-sheet',
+    body: '<div class="mtk-sub" style="padding:0 2px 2px">호명 메시지 #' + esc(String(m.id)) + ' · ' + esc(fmtDT(m.at)) + ' · "' + esc(excerpt(m.text, 60)) + '"</div>' + (rows.length ? rows.join('') : '<div class="mtk-ln" style="padding:10px 2px">추적할 부대원이 없습니다</div>'),
+    footer: '<button class="btn ghost block" data-sc>닫기</button>'
+  });
 }
 /* ================= 조직도 · 다단계 위계 트리 (v1.2.0) =================
  * 지휘관 → 1군단장 → 사단장 → 여단장 … 임의 깊이.
@@ -6371,7 +6611,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.28 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.29 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -6583,6 +6823,50 @@ function onAct(e) {
       } else {
         toast('지시 필터를 해제했습니다');
       }
+      break;
+    }
+    /* v1.4.29b (지휘관 요청 #73640) — 진행률 빠른 갱신 칩: POST /directive {id, progressNote:"[NN%] …"} · 100%면 status 'done' */
+    case 'dir-progress': (async () => {
+      const did = el.getAttribute('data-id') || '';
+      const pct = Math.max(0, Math.min(100, Number(el.getAttribute('data-pct') || 0)));
+      const ds = (typeof dirsOf === 'function') ? dirsOf() : [];
+      const cur = ds.find(x => String(x.id) === String(did)) || null;
+      if (!cur) { toast('지시를 찾지 못했습니다'); return; }
+      const note = dirProgressNoteFor(cur, pct);
+      const body = { id: did, progressNote: note };
+      const st = String(cur.status || 'pending');
+      if (pct >= 100) body.status = 'done';
+      else if (st === 'done') body.status = 'in_progress';
+      else if (pct > 0 && st === 'pending') body.status = 'in_progress';
+      try {
+        await relayDirective(body);
+        if (body.status === 'done') { try { dirFolderState().done = true; } catch (e) { } }
+        render();
+        toast('📊 진행률 ' + pct + '% 보고' + (body.status === 'done' ? ' — 완료 처리' : ''));
+      } catch (e) { toast('진행률 갱신 실패: ' + (e.message || '')); }
+    })(); break;
+    /* v1.4.29 (지휘관 요청 #73618) — 🔁 일일 고정업무 / ⚡ 추가·수시 임무 배너: 그 구분 지시만 필터 · 다시 누르면 전체 */
+    case 'dir-bucket': {
+      const bk = el.getAttribute('data-bucket') || '';
+      const next = (ui.dirBucket === bk) ? '' : bk;
+      ui.dirBucket = (next === 'fixed' || next === 'extra') ? next : '';
+      if (ui.dirBucket) {
+        try { const fd = dirFolderState(); fd.open = true; } catch (e) { }
+      }
+      render();
+      if (ui.dirBucket) {
+        setTimeout(function () {
+          try { const t = document.getElementById('dirSec'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+        }, 80);
+        toast((ui.dirBucket === 'fixed' ? '🔁 일일 고정업무' : '⚡ 추가 · 수시 임무') + '만 보는 중 — 다시 누르면 전체');
+      } else {
+        toast('구분 필터를 해제했습니다');
+      }
+      break;
+    }
+    /* v1.4.29 (지휘관 지시 #73585) — @호명 추적 칩 누름: 부대원별 읽음·진행 상황 시트 */
+    case 'mtk-open': {
+      openMentionTrackSheet(el.getAttribute('data-mid') || '', el.getAttribute('data-key') || '', el.getAttribute('data-all') === '1');
       break;
     }
     /* v1.4.28c (지휘관 지시 #73503) — 지시 카드 누름: 초간결 ↔ 자세히(펼침) */
@@ -8201,6 +8485,119 @@ function situationBannerHtml() {
     '<span class="sl-ar">' + (ui.sbOpen ? '▴' : '▾') + '</span></button>' + body + '</div>';
 }
 
+/* ---------- v1.4.29 (지휘관 요청 #73618) — 지휘관 지시 2분류: 🔁 일일 고정업무 / ⚡ 추가 · 수시 임무 ----------
+ * "상황판을 일일 고정업무로 실시하는 배너와 일일이나 갑자기 부여받게 되는 임무들을 구분해서 관리하자
+ *  별도 카운트되고 진행사항도 추적되게 상황판 세팅해"
+ *  · 서버 필드 bucket/kind/group 이 fixed|daily|routine / extra|adhoc 이면 우선 사용
+ *  · 없으면 제목·내용의 반복 키워드로 결정론적 분류(고정·매일·일일·상시·정기·1일 2회·아침저녁·추적 등)
+ *  · 배너 카드 2개(한 줄) — 각자 대기/진행/완료 카운트 + 진행률 바, 탭하면 그 구분만 필터(다시 누르면 전체) */
+const DIR_BUCKETS = {
+  fixed: { key: 'fixed', icon: '🔁', label: '일일 고정업무', cls: 'fx' },
+  extra: { key: 'extra', icon: '⚡', label: '추가 · 수시 임무', cls: 'ex' }
+};
+const DIR_FIXED_RE = /\[고정임무\]|\[고정\]|고정\s*임무|고정\s*업무|매일|아침\s*[·\/]?\s*저녁|아침저녁|일일|상시|정기|1일\s*2회|하루\s*2회|하루\s*세\s*번|매시간|매주|반복|주기적|추적/;
+function dirBucketOf(d) {
+  if (!d) return 'extra';
+  const raw = String(d.bucket || d.kind || d.group || '').trim().toLowerCase();
+  if (raw) {
+    if (/^(fixed|daily|routine|always|steady|고정|일일|상시)$/.test(raw)) return 'fixed';
+    if (/^(extra|adhoc|ad_hoc|ad-hoc|once|temp|instant|수시|추가)$/.test(raw)) return 'extra';
+  }
+  const s = String(d.title || '') + ' ' + String(d.detail || '');
+  return DIR_FIXED_RE.test(s) ? 'fixed' : 'extra';
+}
+function dirBucketState() {
+  const b = String((ui && ui.dirBucket) || '');
+  return (b === 'fixed' || b === 'extra') ? b : '';
+}
+function dirBucketLabel(key) { const b = DIR_BUCKETS[key]; return b ? (b.icon + ' ' + b.label) : ''; }
+function dirBucketCounts(ds) {
+  const out = {
+    fixed: { total: 0, pending: 0, in_progress: 0, done: 0, percent: 0 },
+    extra: { total: 0, pending: 0, in_progress: 0, done: 0, percent: 0 }
+  };
+  (ds || []).forEach(d => {
+    const c = out[dirBucketOf(d)];
+    const st = String((d && d.status) || 'pending');
+    c.total++;
+    if (st === 'done') c.done++;
+    else if (st === 'in_progress') c.in_progress++;
+    else c.pending++;
+  });
+  ['fixed', 'extra'].forEach(k => { const c = out[k]; c.percent = c.total ? Math.round(c.done / c.total * 100) : 0; });
+  return out;
+}
+function dirBucketEmptyText(st, bk) {
+  const b = DIR_BUCKETS[bk];
+  if (!b) return '';
+  const what = st ? dirStatusName(st) + ' ' : '';
+  return b.icon + ' ' + b.label + ' 중 ' + what + '지시가 없습니다';
+}
+function dirBucketBannersHtml(ds) {
+  const cnt = dirBucketCounts(ds);
+  const cur = dirBucketState();
+  const card = key => {
+    const b = DIR_BUCKETS[key], c = cnt[key], on = cur === key;
+    return '<button type="button" class="dbn ' + b.cls + (on ? ' on' : '') + '" data-act="dir-bucket" data-bucket="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + b.label + '만 보기 (다시 누르면 전체 보기)">' +
+      '<span class="dbn-t">' + b.icon + ' ' + b.label + '</span>' +
+      '<span class="dbn-c"><b class="p">대기 ' + c.pending + '</b><b class="i">진행 ' + c.in_progress + '</b><b class="d">완료 ' + c.done + '</b></span>' +
+      '<span class="dbn-bar"><i style="width:' + c.percent + '%"></i></span>' +
+      '<span class="dbn-p">완료 ' + c.done + '/' + c.total + ' · ' + c.percent + '%</span></button>';
+  };
+  return '<div class="dbns" id="dirBuckets">' + card('fixed') + card('extra') + '</div>';
+}
+/* ---------- v1.4.29b (지휘관 요청 #73640) — 각 지시 진행률 % · 1시간 미갱신 · 빠른 갱신 칩 ----------
+ * "각 임무에 진행사항을 퍼센티지로 진행률 보고하고 각 임무담당자가 시간단위로 최신화해서
+ *  백퍼센트 될때까지 실시간 추적 및 보고되게하자"
+ *  · 진행률: 서버 필드 progress/percent/progressPct → progressNote 안의 "NN%" → 상태 기본값(pending 0 · in_progress 50 · done 100)
+ *  · 1시간 미갱신: 완료가 아니고 updatedAt 이 60분 이상 지났으면 "⏰ N시간 미갱신" 배지
+ *  · 빠른 갱신: 펼친 카드의 0% / 25% / 50% / 75% / 100% 칩 → POST /directive {id, progressNote:"[NN%] …"} (+100% 는 status:'done') */
+const DIR_STALE_MS = 60 * 60 * 1000;
+function dirProgressPctOf(d) {
+  if (!d) return 0;
+  const st = String(d.status || 'pending');
+  if (st === 'done') return 100;
+  const cands = [d.progress, d.progressPct, d.percent, d.progress_pct, d.pct];
+  for (let i = 0; i < cands.length; i++) {
+    if (cands[i] == null || cands[i] === '') continue;
+    const n = Number(cands[i]);
+    if (!isNaN(n)) return Math.max(0, Math.min(100, Math.round(n)));
+  }
+  const mm = String(d.progressNote || '').match(/(\d{1,3})\s*%/);
+  if (mm) return Math.max(0, Math.min(100, Number(mm[1])));
+  if (st === 'in_progress') return 50;
+  return 0;
+}
+function dirProgressClass(pct) {
+  if (pct >= 100) return 'full';
+  if (pct >= 50) return 'half';
+  if (pct > 0) return 'low';
+  return 'zero';
+}
+function dirStaleHours(d, now) {
+  if (!d) return 0;
+  if (String(d.status || 'pending') === 'done') return 0;
+  const at = Number(d.updatedAt || d.updated_at || d.createdAt || 0);
+  if (!at) return 0;
+  const diff = (now || Date.now()) - at;
+  if (diff < DIR_STALE_MS) return 0;
+  return Math.floor(diff / DIR_STALE_MS);
+}
+function dirProgressNoteFor(d, pct) {
+  let note = String((d && d.progressNote) || '').replace(/^\s*\[\s*\d{1,3}\s*%\]\s*/, '').trim();
+  if (!note) note = '진행 ' + pct + '% 보고';
+  return '[' + pct + '%] ' + note;
+}
+function dirProgressChipsHtml(d) {
+  const pct = dirProgressPctOf(d);
+  const did = String(d && d.id != null ? d.id : '');
+  const opts = [0, 25, 50, 75, 100];
+  return '<div class="dirprog" data-id="' + esc(did) + '"><span class="dirprog-l">📊 진행률</span>' +
+    opts.map(v => '<button type="button" class="dpc' + (pct === v ? ' on' : '') + (v === 100 ? ' full' : '') +
+      '" data-act="dir-progress" data-id="' + esc(did) + '" data-pct="' + v + '" title="진행률 ' + v + '%로 보고' +
+      (v === 100 ? ' (완료 처리)' : '') + '">' + v + '%</button>').join('') +
+    '</div>';
+}
 /* ---------- 지시 카드 (v1.4.28c · 지휘관 지시 #73503: 초간결 카드 — 누르면 자세히) ---------- */
 function dirFilterState() {
   const f = String((ui && ui.dirFilter) || '');
@@ -8225,18 +8622,26 @@ function dirCardHtml(d) {
   else btns.push('<button class="btn sm" data-act="dir-status" data-id="' + esc(d.id) + '" data-st="pending">↺ 되돌리기</button>');
   btns.push('<button class="btn sm ghost" data-act="dir-assign" data-id="' + esc(d.id) + '">담당 지정</button>');
   btns.push('<button class="btn sm ghost" data-act="dir-del" data-id="' + esc(d.id) + '" style="color:#F7A3A3">삭제</button>');
-  /* 기본(접힘): 제목 2줄 + 상태 배지 / 담당·시각 + ▸ 자세히. detail·progressNote·버튼은 펼치면 나타난다 */
-  return '<div class="dir ' + dirStatusClass(st) + (open ? ' open' : '') + '" data-dir="' + esc(did) + '">' +
+  /* v1.4.29b — 진행률 % 배지 + 슬림 진행률 바 + 1시간 미갱신 경고 (접힘 상태에서도 보인다) */
+  const pct = (typeof dirProgressPctOf === 'function') ? dirProgressPctOf(d) : 0;
+  const pcls = (typeof dirProgressClass === 'function') ? dirProgressClass(pct) : '';
+  const staleH = (typeof dirStaleHours === 'function') ? dirStaleHours(d) : 0;
+  /* 기본(접힘): 제목 2줄 + 상태 배지 / 담당·시각 + ⏰ 미갱신 + NN% + ▸ 자세히. detail·progressNote·버튼은 펼치면 나타난다 */
+  return '<div class="dir ' + dirStatusClass(st) + (open ? ' open' : '') + '" data-dir="' + esc(did) + '" data-pct="' + pct + '">' +
     '<button type="button" class="dirhd" data-act="dir-open" data-id="' + esc(d.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" title="눌러서 자세히 보기">' +
       '<span class="dir-r1">' + (dirIsAll(d) ? '<span class="dall">📢 전체</span>' : '') +
         '<span class="dn">' + esc(d.title || '') + '</span>' +
         '<span class="st ' + dirStatusClass(st) + '">' + dirStatusLabel(st) + '</span></span>' +
       '<span class="dir-r2"><span class="dir-meta">담당 ' + esc(who || '미지정') + (when ? ' · ' + esc(fmtDT(when)) : '') + '</span>' +
+        (staleH ? '<span class="dir-stale" title="' + staleH + '시간 이상 진행 갱신이 없습니다">⏰ ' + staleH + '시간 미갱신</span>' : '') +
+        '<b class="dir-pct ' + pcls + '" title="진행률 ' + pct + '%">' + pct + '%</b>' +
         '<span class="dir-more">' + (open ? '▾ 접기' : '▸ 자세히') + '</span></span>' +
+      '<span class="dir-pbar ' + pcls + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
     '</button>' +
     '<div class="dirbody">' +
       (d.detail ? '<div class="dd">' + esc(d.detail) + '</div>' : '') +
       (d.progressNote ? '<div class="dp">↳ ' + esc(d.progressNote) + '</div>' : '') +
+      (typeof dirProgressChipsHtml === 'function' ? dirProgressChipsHtml(d) : '') +
       '<div class="dm">' + btns.join('') + '</div>' +
     '</div></div>';
 }
@@ -8305,13 +8710,25 @@ function boardHtml() {
     '<span class="v">' + n + '</span><span class="k">' + k + '</span></button>';
   out += '<div class="bstat" id="dirStats">' +
     statCard('pending', 'p', p, '대기') + statCard('in_progress', 'i', i, '진행중') + statCard('done', 'd', dn, '완료') + '</div>';
+  /* v1.4.29 (지휘관 요청 #73618) — 🔁 일일 고정업무 / ⚡ 추가 · 수시 임무 배너 2개(자체 카운트 + 진행률 바) */
+  out += (typeof dirBucketBannersHtml === 'function' ? dirBucketBannersHtml(ds) : '');
+  /* v1.4.29b (지휘관 요청 #73640) — 진행률 1시간 갱신 안내 */
+  out += '<div class="dirhint">📊 각 지시는 진행률 %로 추적합니다 — 담당은 1시간마다 최신화, 카드를 눌러 0/25/50/75/100% 빠른 보고</div>';
   out += dupBoxHtml();
   /* v1.4.16 — 듀오링고 3D CTA 두 개: ＋ 지시 내리기(지휘관 전용) · 🎯 임무 분장(참모총장·지휘관 → 예하) */
   out += '<div class="pad b3d-acts" style="margin-top:14px">' +
     '<button class="btn primary block b3d-cta" data-act="dir-new">＋ 지시 내리기</button>' +
     '<button class="btn primary block b3d-cta b3d-go2" data-act="delegate-new" title="참모총장·지휘관이 예하 지휘관에게 임무를 맡깁니다">🎯 임무 분장</button></div>';
+  /* v1.4.29 — 구분(고정/수시) 필터 칩 + 기존 상태 필터 칩을 함께 보여 준다 */
+  const bk = (typeof dirBucketState === 'function') ? dirBucketState() : '';
+  const fchips = [];
+  if (bk) {
+    const bb = DIR_BUCKETS[bk];
+    fchips.push('<span class="dirf-chip bk ' + bb.cls + '">' + bb.icon + ' ' + bb.label + '만 보는 중 <button type="button" class="dirf-x" data-act="dir-bucket" data-bucket="" aria-label="구분 필터 해제" title="구분 필터 해제">✕ 해제</button></span>');
+  }
+  if (df) fchips.push('<span class="dirf-chip">🔎 ' + dirStatusName(df) + '만 보는 중 <button type="button" class="dirf-x" data-act="dir-filter" data-status="" aria-label="필터 해제" title="필터 해제">✕ 해제</button></span>');
   out += '<div class="sec" id="dirSec"><h3>📌 지휘관 지시</h3>' +
-    (df ? '<span class="dirf-chip">🔎 ' + dirStatusName(df) + '만 보는 중 <button type="button" class="dirf-x" data-act="dir-filter" data-status="" aria-label="필터 해제" title="필터 해제">✕ 해제</button></span>'
+    (fchips.length ? '<span class="dirf-chips">' + fchips.join('') + '</span>'
         : '<span class="hint">실시 ' + (p + i) + '건 · 완료 ' + dn + '건</span>') + '</div>';
   /* v1.4.1 — 지시 목록을 📁 실시(대기·진행중) / 📁 완료 폴더로 나눠 접기·펴기 */
   out += '<div class="pad">' + (ds.length ? dirFoldersHtml(ds)
@@ -10059,21 +10476,29 @@ function dirFolderState() {
 function dirFoldersHtml(ds) {
   const st = dirFolderState();
   const all = ds || [];
-  /* v1.4.28c (지휘관 지시 #73492) — 숫자 카드 필터 중이면 그 상태의 지시만 한 폴더로 펼쳐 보인다 */
+  /* v1.4.28c (지휘관 지시 #73492) — 숫자 카드 필터 중이면 그 상태의 지시만 한 폴더로 펼쳐 보인다
+     v1.4.29 (지휘관 요청 #73618) — 🔁 일일 고정업무 / ⚡ 추가·수시 임무 구분 필터와 함께 걸린다 */
   const f = (typeof dirFilterState === 'function') ? dirFilterState() : '';
-  if (f) {
-    const list = all.filter(d => String(d.status || 'pending') === f);
+  const bk = (typeof dirBucketState === 'function') ? dirBucketState() : '';
+  if (f || bk) {
+    let list = all.slice();
+    if (bk) list = list.filter(d => dirBucketOf(d) === bk);
+    if (f) list = list.filter(d => String(d.status || 'pending') === f);
     const isDone = (f === 'done');
     const key = isDone ? 'done' : 'open';
     const label = isDone ? '완료' : '실시';
-    const fn = (typeof dirStatusName === 'function') ? dirStatusName(f) : f;
+    const names = [];
+    if (bk) names.push(dirBucketLabel(bk));
+    if (f) names.push((typeof dirStatusName === 'function') ? dirStatusName(f) : f);
+    const fn = names.join(' · ');
     const on = (st[key] == null) ? true : !!st[key];
-    return '<div class="dfolder ' + key + (on ? ' on' : '') + ' dirfilt" data-folder="' + key + '" data-filter="' + esc(f) + '">' +
+    const empty = bk ? dirBucketEmptyText(f, bk) : dirFilterEmptyText(f);
+    return '<div class="dfolder ' + key + (on ? ' on' : '') + ' dirfilt" data-folder="' + key + '" data-filter="' + esc(f) + '" data-bucket="' + esc(bk) + '">' +
       '<button class="dfh" data-act="dir-folder" data-folder="' + key + '" aria-expanded="' + (on ? 'true' : 'false') + '">' +
-      '<span class="dfi">📁</span><span class="dfl">' + label + ' · ' + fn + '</span>' +
+      '<span class="dfi">📁</span><span class="dfl">' + esc(label + ' · ' + fn) + '</span>' +
       '<span class="dfb">' + list.length + '</span>' +
       '<span class="dfs">' + esc(fn + ' 지시 ' + list.length + '건만 보는 중') + '</span><span class="dfa">' + (on ? '▴' : '▾') + '</span></button>' +
-      (on ? '<div class="dfb2">' + (list.length ? list.map(dirCardHtml).join('') : '<div class="dfempty">' + esc(dirFilterEmptyText(f)) + '</div>') + '</div>' : '') +
+      (on ? '<div class="dfb2">' + (list.length ? list.map(dirCardHtml).join('') : '<div class="dfempty">' + esc(empty) + '</div>') + '</div>' : '') +
       '</div>';
   }
   const open = all.filter(d => d.status !== 'done');
