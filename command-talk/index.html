@@ -2295,7 +2295,9 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.4.13 — 📊 실적표 하위 보기(board|daily|revenue) */
   markAfter: 0, markFirst: 0, markFresh: false, markReady: false,
   /* v1.4.23 — 채팅 창(최신 40건부터 · 위로 스크롤하면 40건씩 더) · 안 읽은 누계 · 창 시작 고정(읽는 중 밀림 방지) */
-  chatWin: 0, markUnread: 0, loadingOlder: false, noAutoOlderUntil: 0, chatWinAnchorId: '' };
+  chatWin: 0, markUnread: 0, loadingOlder: false, noAutoOlderUntil: 0, chatWinAnchorId: '',
+  /* v1.4.25 — 🧩 홈 위젯 3종에 넘긴 마지막 스냅샷 서명(바뀐 게 없으면 네이티브를 부르지 않는다) */
+  widgetSig: '' };
 let state = null;
 let saveTimer = null;
 let saveIdle = 0;
@@ -2863,6 +2865,8 @@ function enterApp(fresh) {
   ui.reply = null;
   if (state.settings.screenGuard) setScreenGuard(true);
   render();
+  /* v1.4.25 — 🧩 위젯이 넘긴 화면(조직도·진행표·빠른 답장)이 잠금 해제를 기다리고 있었다면 지금 이동 */
+  try { if (window.__ctPendingOpen) { const _p = window.__ctPendingOpen; window.__ctPendingOpen = null; if (typeof ctOpenTargetNow === 'function') ctOpenTargetNow(_p); } } catch (e) { }
   relayAutoConnect().catch(() => { });
   /* v1.2.1 — 하루 한 번(오전 5시 이후 첫 진입) 부대원 임무·계정을 서버에서 최신으로 맞춘다 */
   setTimeout(() => { try { dutyMorningCheck().catch(() => { }); } catch (e) { } }, 1200);
@@ -4439,6 +4443,7 @@ function readMarkSet(roomKey, id, quiet) {
     if (Number(state.readMarks[k] || 0) !== v) { state.readMarks[k] = v; changed = true; }
   } catch (e) { }
   if (v) { try { syncReadMarkToNative(v); } catch (e) { } }
+  try { if (typeof widgetSyncNative === 'function') widgetSyncNative(); } catch (e) { }
   if (changed && !quiet) { try { save(); } catch (e) { } }
   return true;
 }
@@ -4467,6 +4472,99 @@ function relayMaxId() {
   let m = 0;
   (state.relayMsgs || []).forEach(x => { const n = Number(x.id) || 0; if (n > m) m = n; });
   return m;
+}
+
+/* ================= v1.4.25 — 🧩 홈 위젯 3종으로 최신 상태 밀어 주기 =================
+ * 앱 화면(웹)이 이미 받아 둔 상태를 작은 JSON 으로 네이티브(CommandTalkWidget.sync)에 넘긴다.
+ *  · 위젯이 따로 서버를 부르지 않으므로 배터리·D1 읽기 비용이 0 이다.
+ *  · 바뀐 게 없으면(서명 같음) 부르지 않는다.
+ *  · 전달: 최근 메시지 6개 + 안 읽은 개수 + 참모장 보고 시각 / 임무 요약·채널별 / 부대원 활동 */
+function widgetMembersPayload() {
+  const out = [];
+  try {
+    const act = (state.relayMembers && state.relayMembers.length) ? state.relayMembers : null;
+    if (act) {
+      act.forEach(m => {
+        if (!m || m.active === false) return;
+        out.push({ role: String(m.role || ''), name: String(m.name || ''), aiType: String(m.aiType || ''),
+          pkg: String(m.appPkg || ''), act: Number(m.lastActiveAt || m.lastSeen || 0) });
+      });
+    } else {
+      (state.staff || []).forEach(s => {
+        out.push({ role: String(s.title || ''), name: String(s.name || ''), aiType: '',
+          pkg: String(s.appPkg || ''), act: Number(s.lastActiveAt || 0) });
+      });
+    }
+  } catch (e) { }
+  return out;
+}
+function widgetMissionPayload() {
+  try {
+    if (typeof dailyData !== 'function') return null;
+    const dd = dailyData();
+    const ms = Array.isArray(dd.members) ? dd.members : [];
+    if (!ms.length) return null;
+    const by = { tistory: { d: 0, p: 0, t: 0 }, naver: { d: 0, p: 0, t: 0 }, youtube: { d: 0, p: 0, t: 0 },
+      insta: { d: 0, p: 0, t: 0 }, etc: { d: 0, p: 0, t: 0 } };
+    let done = 0, inProg = 0, todo = 0;
+    ms.forEach(m => (m.tasks || []).forEach(t => {
+      if (!t || t.noise) return;
+      const id = (t.category && by[t.category]) ? t.category : 'etc';
+      if (t.done) { by[id].d++; done++; }
+      else if (Number(t.count || 0) > 0) { by[id].p++; inProg++; }
+      else { by[id].t++; todo++; }
+    }));
+    const s = dd.summary || {};
+    const outDone = (s.done != null) ? Number(s.done) : done;
+    const outProg = (s.inProgress != null) ? Number(s.inProgress) : inProg;
+    const outTodo = (s.todo != null) ? Number(s.todo) : todo;
+    const total = (s.tasks != null) ? Number(s.tasks) : (outDone + outProg + outTodo);
+    const pct = (s.percent != null) ? Number(s.percent) : 0;
+    const CATS = [['tistory', '📝', '티스토리'], ['naver', '📗', '네이버 블로그'], ['youtube', '🎬', '유튜브 쇼츠'],
+      ['insta', '📱', '인스타 릴스'], ['etc', '⚙️', '기타 · 지시']];
+    const cats = CATS.map(c => ({ id: c[0], emoji: c[1], label: c[2], d: by[c[0]].d, p: by[c[0]].p, t: by[c[0]].t }));
+    return { date: String(dd.date || ''), done: outDone, inProg: outProg, todo: outTodo, total: total, pct: pct, cats: cats };
+  } catch (e) { return null; }
+}
+function widgetMsgPayload() {
+  const all = (state.relayMsgs || []).filter(m => m && String(m.text || '').trim());
+  const rk = readMarkGet(readMarkRoomKey());
+  const unread = relayUnreadCount(rk);
+  const tail = all.slice(-6).map(m => ({
+    id: Number(m.id) || 0, role: String(m.role || ''), name: String(m.author || ''),
+    text: excerpt(String(m.text || '').replace(/\s+/g, ' ').trim(), 70),
+    at: Number(m.at) || 0, mine: isMine(m)
+  }));
+  let maxId = 0, chiefAt = 0, chiefWho = '';
+  all.forEach(m => {
+    const n = Number(m.id) || 0; if (n > maxId) maxId = n;
+    const tag = String(m.role || '') + ' ' + String(m.author || '');
+    if (tag.indexOf('참모장') >= 0) {
+      const t = Number(m.at) || 0;
+      if (t >= chiefAt) { chiefAt = t; chiefWho = (String(m.role || '') + ' ' + String(m.author || '')).trim(); }
+    }
+  });
+  return { unread: unread, maxId: maxId, chiefAt: chiefAt, chiefWho: chiefWho, msgs: tail };
+}
+function widgetSnapshotJson() {
+  if (!state) return null;
+  const o = {};
+  try { Object.assign(o, widgetMsgPayload()); } catch (e) { }
+  try { const mp = widgetMissionPayload(); if (mp) o.mission = mp; } catch (e) { }
+  try { o.members = widgetMembersPayload(); } catch (e) { }
+  try { return JSON.stringify(o); } catch (e) { return null; }
+}
+function widgetSyncNative(force) {
+  try {
+    const b = window.CommandTalkWidget;
+    if (!b || typeof b.sync !== 'function' || !state || ui.locked) return false;
+    const j = widgetSnapshotJson();
+    if (!j) return false;
+    if (!force && j === ui.widgetSig) return false;
+    ui.widgetSig = j;
+    b.sync(j);
+    return true;
+  } catch (e) { return false; }
 }
 /* 지점 이후에 '남이 보낸' 첫 글 — 내가 쓴 글은 이미 읽은 것으로 본다 */
 function relayFirstUnread(after) {
@@ -5414,6 +5512,56 @@ function notifySyncForeground() {
   /* v1.4.23 — 앱을 떠나는 순간 네이티브가 바로 '안 읽은 누적'을 세어 홈 화면 배지 숫자를 맞춘다 */
   if (!on && document.hidden && typeof b.syncBadge === 'function') { try { b.syncBadge(); } catch (e) { } }
 }
+/* v1.4.25 — 🧩 위젯에서 넘어온 화면 이동
+ *  · org   → 조직도 탭
+ *  · daily → 상황판 → ✅ 일일 체크(진행표)
+ *  · reply → 채팅 + 답장 대상 선택(지정한 보고 또는 최신 AI 보고) + 입력창 포커스
+ *  · chat  → 채팅 맨 아래 */
+function ctOpenTargetNow(raw) {
+  try {
+    if (!state || ui.locked) return false;
+    let o = {};
+    try { o = typeof raw === 'string' ? (raw ? JSON.parse(raw) : {}) : (raw || {}); } catch (e) { o = {}; }
+    const target = String(o.target || 'chat');
+    try { Sheet.close(); } catch (e) { }
+    if (target === 'org') {
+      if (ui.tab !== 'org') { ui.tab = 'org'; render(); }
+      return true;
+    }
+    if (target === 'daily' || target === 'board') {
+      ui.tab = 'board';
+      if (target === 'daily') ui.boardView = 'daily';
+      render();
+      return true;
+    }
+    if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); }
+    if (target === 'reply') {
+      let rep = null;
+      const rid = Number(o.replyId || 0) || 0;
+      if (rid > 0) {
+        const m = (state.relayMsgs || []).find(x => Number(x.id) === rid);
+        if (m) rep = { id: rid, author: m.author || '부대원', role: m.role || '', preview: excerpt(String(m.text || ''), 60) };
+        else if (o.replyAuthor || o.replyPreview) rep = { id: rid, author: o.replyAuthor || '부대원', role: o.replyRole || '', preview: o.replyPreview || '' };
+      } else {
+        const all = (state.relayMsgs || []).filter(m => m && !isMine(m) && String(m.text || '').trim());
+        const m = all.length ? all[all.length - 1] : null;
+        if (m) rep = { id: Number(m.id) || 0, author: m.author || '부대원', role: m.role || '', preview: excerpt(String(m.text || ''), 60) };
+      }
+      if (rep) { ui.reply = rep; try { syncReplyBar(); } catch (e) { } }
+      render();
+      scrollBottom();
+      setTimeout(() => {
+        try {
+          const ta = $('#ta');
+          if (ta) { ta.focus(); try { ta.setSelection(String(ta.value || '').length); } catch (e) { } }
+        } catch (e) { }
+      }, 180);
+      return true;
+    }
+    scrollBottom();
+    return true;
+  } catch (e) { return false; }
+}
 function openChatScreen() {
   try {
     if (!state || ui.locked) return false;
@@ -5488,7 +5636,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.24 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.25 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -5979,6 +6127,13 @@ function bindGlobal() {
   };
   /* v1.2.2 — 알림을 누르면 앱이 이 함수를 부른다: 바로 지휘본부 채팅으로 */
   window.__ctOpenChat = openChatScreen;
+  /* v1.4.25 — 🧩 홈 위젯 3종이 넘긴 '열 곳' — chat | org | daily | reply(+답장 대상) */
+  window.__ctOpenTarget = function (raw) {
+    try {
+      if (!state || ui.locked) { window.__ctPendingOpen = raw; return true; }   /* 잠금이면 풀린 뒤에 */
+      return ctOpenTargetNow(raw);
+    } catch (e) { return false; }
+  };
   /* 알림 권한을 허용/거부한 직후 네이티브가 알려 준다 → 설정 화면 상태를 다시 읽는다 */
   window.__ctNotifyChanged = function () {
     notifyStatus(true);
@@ -6280,6 +6435,8 @@ async function relayPull(force, full) {
     if (doFull) r.fullAt = nowMs();
     r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     if (dirtyAny) save();
+    /* v1.4.25 — 🧩 바뀐 게 있으면 홈 위젯 3종에 최신 상태를 밀어 넣는다(추가 요청 0) */
+    try { if (dirtyAny && typeof widgetSyncNative === 'function') widgetSyncNative(); } catch (e) { }
     return fresh;
   } catch (e) {
     if (!alive()) return null;
@@ -8636,6 +8793,8 @@ function dailyApplyPayload(d) {
   /* v1.4.13 — 일일 체크 응답에 함께 온 📊 실적표도 반영 */
   if (d.revenueBoard && typeof revenueApplyPayload === 'function') { try { revenueApplyPayload(d.revenueBoard); } catch (e) { } }
   if (d.rbrev) { try { relay().rbrev = d.rbrev; } catch (e) { } }
+  /* v1.4.25 — 🧩 임무 현황이 바뀌면 홈 위젯 ② 에도 바로 반영 */
+  try { if (typeof widgetSyncNative === 'function') widgetSyncNative(); } catch (e) { }
   return changed;
 }
 function v141ApplyPoll(d) {
@@ -8648,6 +8807,8 @@ function v141ApplyPoll(d) {
     if (!d.dailyChecks && Object.keys(d.dailySummary).length) ch = ch;   /* 요약만 바뀐 것은 재그리기 불필요 */
   }
   if (d.dcrev) { try { relay().dcrev = d.dcrev; } catch (e) { } }
+  /* v1.4.25 — 🧩 요약만 바뀐 폴링도 위젯 ② 에 반영 */
+  try { if (typeof widgetSyncNative === 'function') widgetSyncNative(); } catch (e) { }
   return ch;
 }
 function dailyApi(path, method, body) {
