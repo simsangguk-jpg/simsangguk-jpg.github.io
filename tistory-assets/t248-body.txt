@@ -1,0 +1,105 @@
+<div style="padding-bottom:2.2em;">월요일 저녁, 거실 PC를 켰더니 화면 오른쪽 아래에 "Windows 10 지원이 종료되었습니다"라는 안내가 떠 있었습니다. 문서 작업과 아이들 숙제 확인용으로만 쓰는 PC라 그동안 신경을 안 썼는데, 이제는 보안 패치도 받지 못하는 상태입니다. 무료로 윈도우 11로 올릴 수 있는지, 안 되면 새 PC를 사야 하는지, 아니면 유료 보안 업데이트로 버틸 수 있는지 2026년 12월 21일 기준 공식 문서와 국내 시세로 끝까지 계산했습니다.</div>
+
+<div style="padding-bottom:2.2em;">Windows 10은 2025년 10월 14일 일반 지원이 끝났습니다. PC는 계속 켜지고 쓰던 프로그램도 그대로 돌아가지만, 마이크로소프트가 제공하던 기능·보안 업데이트와 기술 지원이 멈췄습니다. 대안은 세 가지입니다. 조건이 맞으면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">무료 업그레이드(0원)</mark>, 조건이 부족하면 개인용 확장 보안 업데이트(ESU)로 버티기, 또는 PC 교체입니다. 세 길의 비용을 나란히 놓고 보겠습니다.</div>
+
+<h2>윈도우 10 지원 종료, 지금은 어디까지 왔을까요</h2>
+
+<div style="padding-bottom:2.2em;">가장 먼저 확인할 것은 개인용 ESU의 기한입니다. 마이크로소프트는 2026년 6월 25일 개인용 ESU를 원래 종료일인 2026년 10월 13일에서 1년 더 늘려 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2027년 10월 12일까지</mark>로 연장했습니다. 이미 등록한 기기는 추가 결제 없이 그날까지 자동 연장되고, 아직 등록하지 않았어도 프로그램이 끝나는 2027년 10월 12일 전까지 언제든 가입할 수 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">비용은 세 가지 중 하나를 고릅니다. PC 설정을 마이크로소프트 계정으로 동기화(Windows Backup)하면 무료, 마이크로소프트 리워드 1,000점을 쓰거나 30달러와 세금을 한 번에 내면 됩니다. 국내 도입 당시 보도 기준 유료 요금은 3만 7,900원이었습니다. 라이선스 1개로 같은 마이크로소프트 계정의 최대 10대까지 쓸 수 있고, 대상은 Windows 10 22H2 Home·Pro·Pro Education·Workstations입니다. ESU는 긴급·중요 보안 업데이트만 주고 새 기능이나 기술 지원은 포함하지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;">기업용 ESU는 별개 프로그램입니다. 1년차가 끝난 2026년 10월 13일부터 2년차·3년차로 이어지고, 1년차 61달러에서 매년 두 배로 올라 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3년 누적은 1대당 427달러</mark>입니다. 누적형이라 2년차인 지금 새로 가입하면 1년차 비용을 함께 내 183달러가 됩니다. 개인은 기업용 ESU를, 기업은 개인용 ESU를 쓸 수 없습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t248-esu-20261221.jpg" alt="Windows 10 ESU 일정·비용 비교: 개인용 2027년 10월 12일까지(무료 설정 동기화·리워드 1,000점·30달러), 기업용 1년차 61달러·2년차 122달러·3년차 244달러 누적 427달러" style="width:100%;height:auto;" /></div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">구분</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">기간</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">1대당 비용</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">대상</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">일반 지원</td><td style="border:1px solid #dfe4ec;padding:10px;">2025-10-14 종료</td><td style="border:1px solid #dfe4ec;padding:10px;">—</td><td style="border:1px solid #dfe4ec;padding:10px;">전체 에디션</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">개인용 ESU</td><td style="border:1px solid #dfe4ec;padding:10px;">2025-10-15 ~ 2027-10-12<br />(2026-06-25 1년 연장)</td><td style="border:1px solid #dfe4ec;padding:10px;"><b>무료</b>(설정 동기화)·리워드 1,000점·30달러(보도 기준 37,900원)+세금</td><td style="border:1px solid #dfe4ec;padding:10px;">Windows 10 22H2 개인용</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">기업용 ESU</td><td style="border:1px solid #dfe4ec;padding:10px;">1년차 ~2026-10-13<br />2년차 ~2027-10-12<br />3년차 ~2028-10-10</td><td style="border:1px solid #dfe4ec;padding:10px;">61달러 → 122달러 → 244달러<br />(매년 2배, 3년 누적 427달러)</td><td style="border:1px solid #dfe4ec;padding:10px;">Enterprise·Education·Pro(상업용)</td></tr>
+</tbody>
+</table>
+
+<h2>윈도우 11 무료 업그레이드는 정말 0원일까요</h2>
+
+<div style="padding-bottom:2.2em;">조건만 맞으면 정말 0원입니다. 마이크로소프트는 Windows 10 정품 PC가 최소 하드웨어 사양을 채우면 Windows 업데이트를 통해 Windows 11로 무료 업그레이드된다고 안내합니다. 소프트웨어 요건은 Windows 10 버전 2004 이상, 2021년 9월 14일 보안 업데이트 이상 두 가지입니다. 하드웨어는 아래 표입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">항목</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">최소 사양</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">확인 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">CPU</td><td style="border:1px solid #dfe4ec;padding:10px;">1GHz·2코어 이상 64비트, 공식 목록(인텔 8세대 Core 이상, AMD 라이젠 2000 이상)</td><td style="border:1px solid #dfe4ec;padding:10px;">PC 상태 검사</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">메모리·저장</td><td style="border:1px solid #dfe4ec;padding:10px;">4GB 이상 / 64GB 이상</td><td style="border:1px solid #dfe4ec;padding:10px;">PC 상태 검사</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">보안</td><td style="border:1px solid #dfe4ec;padding:10px;">UEFI Secure Boot 가능, TPM 2.0</td><td style="border:1px solid #dfe4ec;padding:10px;">msinfo32 / tpm.msc</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">그래픽·화면</td><td style="border:1px solid #dfe4ec;padding:10px;">DirectX 12·WDDM 2.0 / 9인치 초과 720p</td><td style="border:1px solid #dfe4ec;padding:10px;">PC 상태 검사(그래픽 제외)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">첫 설정</td><td style="border:1px solid #dfe4ec;padding:10px;">인터넷 연결 + 마이크로소프트 계정(Home·개인용 Pro)</td><td style="border:1px solid #dfe4ec;padding:10px;">설치 화면</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;">CPU는 공식 지원 목록에 있어야 하고, 지원 여부는 바이오스 설정이 아니라 프로세서 세대가 기준입니다. 표의 조건 하나라도 못 맞추면 무료 업그레이드는 막힙니다. 참고로 윈도우 11 최신 버전 26H2(2026년 9월 29일 배포)의 Home·Pro 업데이트는 2028년 10월 10일까지, 25H2는 2027년 10월 12일까지 이어집니다. 24H2 Home·Pro는 2026년 10월 13일에 지원이 끝났습니다.</div>
+
+<h2>TPM 2.0이 없다고 PC를 꼭 바꿔야 할까요</h2>
+
+<div style="padding-bottom:2.2em;">꼭 그런 건 아닙니다. 마이크로소프트는 최근 5년 안에 출고된 PC는 대부분 TPM 2.0을 지원한다고 안내합니다. 문제는 켜져 있지 않은 경우가 많다는 점입니다. 직접 조립한 PC의 메인보드는 TPM이 꺼진 채 출고되는 경우가 대부분이라, BIOS(UEFI)에서 Intel PTT·AMD fTPM·Security Device 항목을 켜면 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">확인은 Windows 키 + R을 눌러 <b>tpm.msc</b>를 입력하고, TPM 제조 정보의 사양 버전이 2.0인지 보면 됩니다. 또는 Windows 보안 &gt; 장치 보안 &gt; 보안 프로세서에서 '사양 버전 2.0'을 확인합니다. Secure Boot는 UEFI 모드에서 가능해야 하므로 Legacy/CSM을 끄고 UEFI로 바꿉니다. 순서는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">PC 상태 검사 앱(무료) → tpm.msc → CPU 지원 목록 대조</mark>면 끝입니다.</div>
+
+<div style="padding-bottom:2.2em;">다만 CPU가 지원 목록 밖이면 TPM을 켜도 무료 업그레이드는 막힙니다. 검사를 우회한 설치는 마이크로소프트가 권장하지 않으며, 바탕화면에 워터마크가 붙고 지원과 보안 업데이트도 보장되지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t248-check-20261221.jpg" alt="Windows 11 최소 시스템 사양과 TPM 2.0·Secure Boot·지원 CPU 확인 3단계, BIOS에서 Intel PTT·AMD fTPM 켜는 방법" style="width:100%;height:auto;" /></div>
+
+<h2>무료 업그레이드와 PC 교체, 24개월·36개월 총비용은 얼마일까요</h2>
+
+<div style="padding-bottom:2.2em;">교체 비용은 2026년 12월 21일 다나와·쿠팡·마이크로소프트 스토어 시세 기준입니다. 다나와표준PC 홈/오피스용 250701(3200G·8GB·240GB SSD, OS 미포함)은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">425,000원</mark>이고, Windows 11 Home 다운로드 208,000원(컴퓨존 FPP USB 205,000원)을 더하면 633,000원입니다. 5500GT 모델 250401(529,000원)에 윈도우를 더하면 737,000원, i5-14400·16GB·M.2 500GB 조립PC(592,800원)에 윈도우를 더하면 800,800원입니다.</div>
+
+<div style="padding-bottom:2.2em;">노트북 중에는 윈도우 11 Pro가 포함된 에이서 아스파이어 5 A515-56(i5 11세대·20GB·256GB)이 499,000원에 올라 있습니다. 다만 같은 모델명이 지마켓 '리퍼코리아' 판매로는 '중고노트북'으로 표기돼 있어 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">새 제품인지 리퍼·중고 매물인지 확인</mark>하고 사야 합니다. 2026년 하반기 D램·SSD 가격이 크게 올라 같은 예산에 들어가는 메모리·저장 용량이 예전보다 낮아진 점도 감안하셔야 합니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">선택지</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">24개월</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:right;">36개월</th>
+<th style="border:1px solid #dfe4ec;padding:10px;text-align:left;">근거</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">호환 PC 무료 업그레이드</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>0원</b></td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;"><b>0원</b></td><td style="border:1px solid #dfe4ec;padding:10px;">26H2 Home·Pro 지원 2028-10-10까지</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">개인용 ESU만 유지</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">0원(설정 동기화) 또는 37,900원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">불가(2027-10-12 종료)</td><td style="border:1px solid #dfe4ec;padding:10px;">종료 후 업데이트 없음 → 교체</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">최저가 조립PC + Windows 11 Home</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">633,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">633,000원</td><td style="border:1px solid #dfe4ec;padding:10px;">425,000 + 208,000</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">5500GT / i5-14400 + Windows 11</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">737,000원 / 800,800원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">737,000원 / 800,800원</td><td style="border:1px solid #dfe4ec;padding:10px;">529,000 / 592,800 + 208,000</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">Windows 11 포함 노트북(에이서 A515-56)</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">499,000원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">499,000원</td><td style="border:1px solid #dfe4ec;padding:10px;">쿠팡 시세 · 상품 상태 확인 필요</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:10px;">유료 ESU(37,900원) + 최저가 교체</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">670,900원</td><td style="border:1px solid #dfe4ec;padding:10px;text-align:right;">670,900원</td><td style="border:1px solid #dfe4ec;padding:10px;">37,900 + 633,000(2027년 10월 교체 가정)</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t248-total-20261221.jpg" alt="윈도우 11 무료 업그레이드 0원과 최저가 조립PC 633,000원, 5500GT 737,000원, i5-14400 800,800원, 윈도우 11 포함 노트북 499,000원 24개월·36개월 총비용 비교" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">24개월과 36개월 모두 한 번 쓰는 1회성 지출이라 숫자는 같습니다. 호환 PC는 두 기간 모두 0원이고, 비호환 PC의 개인용 ESU는 2027년 10월 12일에 끝나기 때문에 그 전에 교체해야 합니다. 무료 설정 동기화로 ESU를 등록하면 2027년 10월까지 0원으로 버티다가 633,000원짜리 최저가 조립PC로 넘어가는 조합이 가장 저렴합니다.</div>
+
+<h2>그래서 우리 집 PC는 무엇부터 해야 할까요</h2>
+
+<div style="padding-bottom:2.2em;">8세대 인텔 코어나 라이젠 2000 이상 CPU라면 PC 상태 검사 앱과 tpm.msc로 무료 업그레이드(0원)부터 확인하세요. TPM 2.0이 꺼져 있으면 BIOS에서 켜고, Secure Boot는 UEFI 모드로 바꾸면 대부분 통과합니다. 더 오래된 CPU라면 개인용 ESU로 버티면서 49만 9천~80만 원대 교체 비용을 비교하는 편이 낫습니다.</div>
+
+<div style="padding-bottom:2.2em;">교체를 고민 중이라면 최소 사양을 넘는지만이 아니라 램 8GB·256GB SSD가 지금 기준의 최소선인지도 함께 보셔야 합니다. 2026년 하반기 메모리 가격 상승으로 같은 예산의 사양이 낮아졌기 때문에, 조립PC는 OS 별도 구매(208,000원)를 포함한 총액으로 비교해야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 윈도우 11로 올린 뒤 램 8GB와 16GB의 체감 차이, 그리고 연말 D램·SSD 시세를 숫자로 비교해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">여러분 집 PC는 무료 업그레이드가 될까요, 아니면 바꿀 때가 됐을까요. PC 상태 검사 결과를 댓글로 남겨 주시면 다음 글의 기준으로 삼겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 윈도우 11 Home FPP와 저장장치·노트북 액세서리는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 쿠팡 최저가는 판매처 사정에 따라 달라질 수 있습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 21일에 확인한 마이크로소프트 공식 문서(Windows 10 지원 종료·개인용 ESU·기업용 ESU·Windows 11 요구 사양·Windows 11 릴리스 정보·지원 프로세서 목록·TPM 2.0·Secure Boot 안내), 연합뉴스 2026년 6월 25일 기사, Microsoft Store(한국), 다나와 가격비교, 컴퓨존, 쿠팡·바닥가 시세를 기준으로 직접 정리했습니다. 가격·환율·프로모션·지원 일정은 시점과 판매처에 따라 달라질 수 있으니 실제 구매·설치 전에 각 판매처와 마이크로소프트 공식 화면에서 다시 확인하시길 권합니다.</div>
