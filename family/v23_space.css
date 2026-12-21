@@ -617,6 +617,30 @@ body > #sheet {
   background: rgba(10, 18, 36, .82);
   border: 1px solid rgba(103, 232, 249, .22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  /* V28b: 점수판 카드 = 아이 전환 버튼 (div → button) */
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  cursor: pointer; -webkit-appearance: none; appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.v23sb-sc:active { transform: scale(.985); }
+.v23sb-sc:focus-visible { outline: 2px solid rgba(251, 191, 36, .75); outline-offset: 2px; }
+.v23sb-sc-pick {
+  display: inline-block; margin-top: 7px; padding: 2px 8px; border-radius: 20px;
+  font-size: 10px; font-weight: 900; letter-spacing: -.02em;
+  color: #9FB2CC; background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.v23sb-sc.on .v23sb-sc-pick { color: #1a1406; background: #FBBF24; border-color: #FBBF24; }
+.v23sb-hint {
+  margin: -5px 0 11px; padding: 0 2px;
+  font-size: 10.5px; font-weight: 800; color: #9FB2CC; letter-spacing: -.02em;
+}
+.v23sb-hint b { color: #FDE68A; font-weight: 900; }
+.v23sb-tb-h .who {
+  margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+  font-size: 10px; font-weight: 900; color: #FDE68A;
+  background: rgba(251, 191, 36, .14); border: 1px solid rgba(251, 191, 36, .3);
 }
 .v23sb-sc.on { border-color: rgba(251, 191, 36, .6); box-shadow: 0 0 0 1px rgba(251, 191, 36, .3), inset 0 1px 0 rgba(255, 255, 255, .06); }
 .v23sb-sc-h { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 900; color: #F8FAFC; }

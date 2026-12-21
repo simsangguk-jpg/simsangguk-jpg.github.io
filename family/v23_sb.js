@@ -326,11 +326,12 @@
     /* ── 저장하지 않은 변경 알림줄 (상단) — 한 번에 확정하는 💾 저장 ── */
     html += '<div class="v23sb-dirty" id="v23SbDirty" hidden></div>';
 
-    /* ── 상단 종합 점수판 (지섭·지율 각각) ── */
+    /* ── 상단 종합 점수판 (지섭·지율 각각) — V28b: 카드를 누르면 그 아이로 전환 ── */
     html += '<div class="v23sb-score">' + KIDS.map(function (k) {
       var s = scoreOf(m, k.id);
       var up = s.total > 0, dn = s.total < 0;
-      return '<div class="v23sb-sc' + (k.id === selKid ? ' on' : '') + (up ? ' up' : (dn ? ' dn' : '')) + '">' +
+      var on = k.id === selKid;
+      return '<button type="button" class="v23sb-sc' + (on ? ' on' : '') + (up ? ' up' : (dn ? ' dn' : '')) + '" data-v23sb-kid="' + k.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(kidName(k.id)) + ' 상벌점 ' + (on ? '보는 중' : '보기') + '">' +
         '<div class="v23sb-sc-h"><span class="av">' + kidEmoji(k.id) + '</span><b>' + esc(kidName(k.id)) + '</b>' +
         '<span class="mo">' + monthKo(m) + '</span></div>' +
         '<div class="v23sb-sc-pt">' + ptTxt(s.total) + '</div>' +
@@ -339,8 +340,10 @@
         '<span class="n">⚠️ 벌점 <b>' + ptTxt(s.minus) + '</b></span>' +
         '</div>' +
         '<div class="v23sb-sc-var">' + nextMonthLabel(m) + ' 용돈 <b>' + (s.varAmt === 0 ? '변동 없음' : wonTxt(s.varAmt)) + '</b></div>' +
-        '</div>';
-    }).join('') + '</div>';
+        '<span class="v23sb-sc-pick">' + (on ? '✓ 보는 중' : '누르면 전환') + '</span>' +
+        '</button>';
+    }).join('') + '</div>' +
+      '<div class="v23sb-hint">👆 아이 카드를 누르면 아래 <b>상점·벌점 표</b>가 그 아이로 바뀌어요</div>';
 
     /* ── 계산식 — 총 상점/벌점/총점/변동액 → 다음 달 예상 용돈 ── */
     html += '<div class="v23sb-formula">' + KIDS.map(function (k) {
@@ -453,6 +456,7 @@
 
     return '<div class="v23sb-tb ' + (plus ? 'plus' : 'minus') + '">' +
       '<div class="v23sb-tb-h"><b>' + (plus ? '🏅 상점' : '⚠️ 벌점') + '</b>' +
+      '<span class="who">' + kidEmoji(kid) + ' ' + esc(kidName(kid)) + ' 기준</span>' +
       '<span class="sum">합계 ' + ptTxt(sub) + '</span></div>' +
       '<table class="v23sb-tbl"><thead><tr>' +
       '<th class="c-name">항목</th><th class="c-pt">점수</th><th class="c-cnt">누적 횟수</th><th class="c-sum">합계<small>점·원</small></th>' +

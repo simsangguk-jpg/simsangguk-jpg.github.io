@@ -370,3 +370,293 @@ select:focus,
   border-radius: 12px !important;
   border: 1px solid var(--sg-line-strong) !important;
 }
+
+/* ============================================================
+   V28b (2026-12-21) · 상벌점 아이 카드 전환 + 기분 보드 다크/골드
+   + 전 탭 잔여 밝은/파스텔 박스 전수 통일
+   ============================================================ */
+
+/* ── 루트 스크롤: 당겨서 새로고침(풀 투 리프레시) 차단 — 앞/뒤·탭 이동은 그대로 ── */
+html,
+body {
+  overscroll-behavior: none !important;
+  overscroll-behavior-y: none !important;
+}
+
+/* ── ① 상벌점: 아이 카드 = 전환 버튼 (골드 선택 표시) ── */
+#v23SbBoardCard .v23sb-guide {
+  background: var(--sg-card-2) !important;
+  border-color: var(--sg-gold-line) !important;
+}
+#v23SbBoardCard .v23sb-sc {
+  background: var(--sg-card-2) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+  box-shadow: none !important;
+}
+#v23SbBoardCard .v23sb-sc.on {
+  background: #1e232c !important;
+  border: 1.5px solid var(--sg-gold) !important;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, .35), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+#v23SbBoardCard .v23sb-sc-pick {
+  background: rgba(255, 255, 255, .06) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+  color: var(--sg-muted) !important;
+}
+#v23SbBoardCard .v23sb-sc.on .v23sb-sc-pick {
+  background: var(--sg-gold) !important;
+  border-color: var(--sg-gold) !important;
+  color: #111318 !important;
+}
+#v23SbBoardCard .v23sb-hint { color: var(--sg-muted) !important; }
+#v23SbBoardCard .v23sb-hint b { color: var(--sg-gold) !important; }
+#v23SbBoardCard .v23sb-tb-h .who {
+  color: var(--sg-gold) !important;
+  background: var(--sg-gold-soft) !important;
+  border: 1px solid var(--sg-gold-line) !important;
+}
+#v23SbBoardCard .v23sb-kids button.on {
+  background: var(--sg-gold-soft) !important;
+  color: var(--sg-gold) !important;
+  border-color: var(--sg-gold-line) !important;
+}
+#v23SbBoardCard .v23sb-tb.plus .v23sb-tb-h b,
+#v23SbBoardCard .v23sb-tb.plus .sum { color: #6ee7b7 !important; }
+#v23SbBoardCard .v23sb-tb.minus .v23sb-tb-h b,
+#v23SbBoardCard .v23sb-tb.minus .sum { color: #fca5a5 !important; }
+#v23SbHomeCard .v23sb-go,
+#v23SbHomeCard .v23sb-mn-go,
+.v23sb-go {
+  background: var(--sg-gold) !important;
+  background-image: none !important;
+  color: #111318 !important;
+  border: 1px solid var(--sg-gold) !important;
+  box-shadow: none !important;
+  font-weight: 900 !important;
+}
+#v23SbHomeCard .v23sb-go:active { transform: scale(.985) !important; background: var(--sg-gold-dark) !important; }
+
+/* ── ② 소통 > 응원 > 지금 우리 가족 기분: 흰/분홍 파스텔 → 다크 카드 + 골드 테두리 ── */
+#v9MoodCard {
+  background: var(--sg-card) !important;
+  border: 1px solid var(--sg-line) !important;
+}
+.mo9-cell {
+  background: #181c24 !important;
+  background-image: none !important;
+  border: 1px dashed rgba(255, 255, 255, .18) !important;
+  color: var(--sg-ink) !important;
+  box-shadow: none !important;
+}
+/* 기분을 기록한 칸: 골드 테두리 + 또렷한 글씨 */
+.mo9-cell:not(.empty) {
+  background: #1b202a !important;
+  border: 1.5px solid var(--sg-gold-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+.mo9-cell:not(.empty) b { color: var(--sg-ink) !important; }
+.mo9-cell:not(.empty) .note { color: var(--sg-sub) !important; }
+.mo9-cell:not(.empty) .note.none { color: var(--sg-muted) !important; }
+.mo9-cell .note,
+.mo9-cell .note.none { color: var(--sg-muted) !important; }
+.mo9-cell .at { color: var(--sg-muted) !important; }
+.mo9-cell b { color: var(--sg-ink) !important; }
+.mo9-cell.empty .e { opacity: .38 !important; }
+/* 내 칸(누를 수 있는 칸): 골드 강조 */
+.mo9-cell.mine {
+  background: #202531 !important;
+  border: 1.5px solid var(--sg-gold) !important;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, .28) !important;
+}
+.mo9-cell.mine b { color: var(--sg-gold) !important; }
+/* 기분 선택 시트 */
+.mo9-cell.pick {
+  background: var(--sg-card-2) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+.mo9-cell.pick small { color: var(--sg-sub) !important; }
+.mo9-cell.on {
+  background: var(--sg-gold-soft) !important;
+  border: 1.5px solid var(--sg-gold) !important;
+}
+.mo9-cell.on small { color: var(--sg-gold) !important; }
+.mo9-foot .btn {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-gold) !important;
+  border: 1px solid var(--sg-gold-line) !important;
+}
+.mo9-foot .mo9-tip { color: var(--sg-sub) !important; }
+
+/* ── ③ 전 탭 잔여 밝은/파스텔 박스 → V28 다크/골드 ── */
+
+/* 소통 > 채팅: 내 말풍선·전송 버튼(하늘색) → 골드 */
+.msg.me .bubble {
+  background: linear-gradient(180deg, #e2c352 0%, #c9a232 100%) !important;
+  color: #111318 !important;
+  box-shadow: none !important;
+}
+.msg.me .bubble .mtime { color: rgba(17, 19, 24, .72) !important; }
+.chat-composer .csend,
+#chatSend {
+  background: var(--sg-gold) !important;
+  background-image: none !important;
+  color: #111318 !important;
+  border: 1px solid var(--sg-gold) !important;
+  font-weight: 900 !important;
+}
+
+/* 소통 > 의견: 선택 칩(보라) → 골드 소프트 */
+.fb-seg { background: transparent !important; }
+.fb-seg button { background: var(--sg-card-2) !important; color: var(--sg-sub) !important; }
+.fb-seg button.on {
+  background: var(--sg-gold-soft) !important;
+  color: var(--sg-gold) !important;
+  border: 1px solid var(--sg-gold-line) !important;
+  box-shadow: none !important;
+}
+.fb-more {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-gold) !important;
+  border: 1px solid var(--sg-gold-line) !important;
+}
+
+/* 일정 > 달력: 일정 추가·기간 추가 버튼 → 골드 */
+#famCalBanner .c7-dayh .c7-add,
+.c7-add,
+.c7-add.soft {
+  background: var(--sg-gold) !important;
+  background-image: none !important;
+  color: #111318 !important;
+  border: 1px solid var(--sg-gold) !important;
+  font-weight: 900 !important;
+}
+.c7-add.soft {
+  background: var(--sg-gold-soft) !important;
+  color: var(--sg-gold) !important;
+  border-color: var(--sg-gold-line) !important;
+}
+
+/* 우리집 > 소식: 매거진 카테고리 선택 칩(하늘색) → 골드 */
+.mag9-cat {
+  background: var(--sg-card-2) !important;
+  color: var(--sg-sub) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+.mag9-cat.on {
+  background: var(--sg-gold) !important;
+  border-color: var(--sg-gold) !important;
+  color: #111318 !important;
+  font-weight: 900 !important;
+}
+
+/* 우리집 > 마음·테스트: 고민 카드 흰 배경(인라인) → 다크 카드 */
+#v4WorryList > div {
+  background: var(--sg-card-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--sg-line) !important;
+  color: var(--sg-ink) !important;
+  box-shadow: none !important;
+}
+#v4WorryAdd { background: var(--sg-gold) !important; color: #111318 !important; border-color: var(--sg-gold) !important; }
+#v4Worry .v4-adv { background: var(--sg-card-3) !important; border-color: var(--sg-line-strong) !important; }
+#v4Worry .v4-adv button.btn.soft,
+#v4Worry [data-adv-send] { background: var(--sg-gold-soft) !important; color: var(--sg-gold) !important; border: 1px solid var(--sg-gold-line) !important; }
+
+/* 기록 > 위치: 지도 빈 판 격자선(밝은 회색) → 은은한 헤어라인 / 주변찾기 버튼 → 골드 */
+.map-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px) !important;
+  opacity: 1 !important;
+}
+#v22AroundBanner .v22-bn-ask button {
+  background: var(--sg-gold) !important;
+  background-image: none !important;
+  color: #111318 !important;
+  border: 1px solid var(--sg-gold) !important;
+  box-shadow: none !important;
+  font-weight: 900 !important;
+}
+
+/* 인라인 흰 배경(style="background:#fff") 전수 → 다크 카드 (미쁠 아바타 원 제외) */
+[style*="background:#fff"]:not(.f9-av):not(.f9chat-av):not(#chatSend),
+[style*="background: #fff"]:not(.f9-av):not(.f9chat-av):not(#chatSend),
+[style*="background:#FFF"]:not(.f9-av):not(.f9chat-av):not(#chatSend),
+[style*="background: #FFF"]:not(.f9-av):not(.f9chat-av):not(#chatSend),
+[style*="background:#ffffff"]:not(.f9-av):not(.f9chat-av):not(#chatSend),
+[style*="background: #ffffff"]:not(.f9-av):not(.f9chat-av):not(#chatSend) {
+  background: var(--sg-card-2) !important;
+  color: var(--sg-ink) !important;
+}
+
+/* home9.js 인라인 스타일의 남은 파스텔 박스/배지 → 다크 슬레이트 + 골드/은은한 색 포인트 */
+.v9-editbar .btn {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-sub) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+.pod9 .pod9-ph,
+.pod9-cell {
+  background: #0d0f14 !important;
+  border-color: var(--sg-line) !important;
+}
+.pod9-cell.on { border-color: var(--sg-gold) !important; }
+.sh9-cell {
+  background: var(--sg-card-2) !important;
+  border: 1px solid var(--sg-line) !important;
+  color: var(--sg-sub) !important;
+}
+.sh9-cell.today { background: var(--sg-gold-soft) !important; border-color: var(--sg-gold-line) !important; }
+.sh9-cell .d { color: var(--sg-ink) !important; }
+.sh9-cell .w { color: var(--sg-muted) !important; }
+.sh9-cell .sg.work { background: rgba(248, 113, 113, .16) !important; color: #fca5a5 !important; }
+.sh9-cell .sg.rest { background: rgba(52, 211, 153, .16) !important; color: #6ee7b7 !important; }
+.sh9-cell .sg.vac { background: rgba(167, 139, 250, .18) !important; color: #c4b5fd !important; }
+.sh9-cell .su, .sh9-cell .sc, .sh9-cell .sc.off {
+  background: rgba(255, 255, 255, .08) !important;
+  color: var(--sg-sub) !important;
+  border: 1px solid var(--sg-line) !important;
+}
+.dow { background: var(--sg-card-2) !important; color: var(--sg-sub) !important; border-color: var(--sg-line) !important; }
+.dow.on { background: var(--sg-gold-soft) !important; color: var(--sg-gold) !important; border-color: var(--sg-gold-line) !important; }
+.dd9x.today { background: var(--sg-gold-soft) !important; }
+.dd9x-d { background: var(--sg-gold-soft) !important; color: var(--sg-gold) !important; }
+.fo9-badge { background: var(--sg-card-3) !important; color: var(--sg-gold) !important; border: 1px solid var(--sg-line-strong) !important; }
+.fo9-t b i, .fo9-chip {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-gold) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+.fo9-line.mine { background: rgba(212, 175, 55, .08) !important; }
+.fd9-tag, .fd9-re { background: var(--sg-gold-soft) !important; color: var(--sg-gold) !important; }
+.fd9-chip { background: var(--sg-card-3) !important; color: var(--sg-sub) !important; border: 1px solid var(--sg-line) !important; }
+.nw9, .wk9-col, .gl9, .sl9, .sc9, .sb9-me, .sb9-pend {
+  background: var(--sg-card-2) !important;
+  border: 1px solid var(--sg-line) !important;
+  color: var(--sg-sub) !important;
+}
+.sl9.me, .sb9-me.me { border-color: var(--sg-gold-line) !important; background: var(--sg-gold-soft) !important; }
+.wk9-item .lk a, .wk9-item .lk a:last-child, .wk9-near a {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-gold) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+.sl9-bar, .sb9-bar { background: rgba(255, 255, 255, .1) !important; }
+.sl9-zzz { background: var(--sg-card-3) !important; color: #c4b5fd !important; }
+.sc9-step { background: var(--sg-card-3) !important; color: var(--sg-muted) !important; }
+.sc9-step.on { background: var(--sg-gold-soft) !important; color: var(--sg-gold) !important; }
+.sb9-pend-row .ops .no, .sb9-pend-row .wait {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-sub) !important;
+}
+.sb9-adv {
+  background: var(--sg-card-3) !important;
+  background-image: none !important;
+  border: 1px solid var(--sg-gold-line) !important;
+}
+.ly9-row .ops button {
+  background: var(--sg-card-3) !important;
+  color: var(--sg-sub) !important;
+  border: 1px solid var(--sg-line-strong) !important;
+}
+.gl9-mine { background: var(--sg-gold-soft) !important; color: var(--sg-gold) !important; }
