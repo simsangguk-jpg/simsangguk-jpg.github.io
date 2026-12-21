@@ -1853,6 +1853,37 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
   border-radius:999px;font-size:11px;line-height:1;background:rgba(255,255,255,.05);color:#C9CBD2;border:1px solid rgba(255,255,255,.10);touch-action:manipulation}
 .ttsm:active{transform:scale(.96)}
 .ttsm.on{background:rgba(254,229,0,.2);color:#FFEE8A;border-color:rgba(254,229,0,.5)}
+/* ============================================================================
+ * v1.4.28c — 상황판: 대기/진행중/완료 숫자 카드 클릭 필터(#73492) + 지휘관 지시 초간결 카드(#73503)
+ * ==========================================================================*/
+.bstat .b{display:block;width:100%;cursor:pointer;font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:transform .08s,box-shadow .15s,border-color .15s}
+.bstat .b:active{transform:translateY(2px);border-bottom-width:3px}
+.bstat .b .v,.bstat .b .k{display:block}
+.bstat .b.on{box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.bstat .b.p.on{border-color:#FFD84A;box-shadow:0 0 0 2px rgba(255,216,74,.55),0 0 16px rgba(255,216,74,.22)}
+.bstat .b.i.on{border-color:#7FD8FF;box-shadow:0 0 0 2px rgba(127,216,255,.55),0 0 16px rgba(127,216,255,.22)}
+.bstat .b.d.on{border-color:#8CF062;box-shadow:0 0 0 2px rgba(140,240,98,.55),0 0 16px rgba(140,240,98,.22)}
+.bstat .b.on .k::after{content:' ●';font-size:8px;vertical-align:1px}
+.dirf-chip{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;padding:3px 6px 3px 9px;border-radius:999px;background:rgba(254,229,0,.14);border:1px solid rgba(254,229,0,.4);color:#FFEE8A;white-space:nowrap}
+.dirf-chip .dirf-x{border:0;background:rgba(0,0,0,.28);color:#FFEE8A;font-family:inherit;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;cursor:pointer;touch-action:manipulation;min-height:24px}
+.dirf-chip .dirf-x:active{transform:translateY(1px)}
+/* 지휘관 지시 카드 — 기본은 초간결(제목 2줄 + 상태 배지 · 담당·시각 + ▸ 자세히), 누르면 펼침 */
+.dir{padding:0;overflow:hidden}
+.dir .dirhd{display:block;width:100%;padding:11px 12px 9px;text-align:left;font-family:inherit;color:inherit;background:transparent;border:0;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.dir .dirhd:active{background:rgba(255,255,255,.04)}
+.dir .dir-r1{display:flex;align-items:flex-start;gap:7px}
+.dir .dir-r1 .dn{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;font-weight:800;line-height:1.36;color:#F2F2F4;word-break:keep-all}
+.dir.open .dir-r1 .dn{-webkit-line-clamp:unset;display:block;overflow:visible}
+.dir .dir-r1 .st{margin-top:1px}
+.dir .dir-r1 .dall{font-size:9.5px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(254,229,0,.16);color:#FFEE8A;flex:0 0 auto;white-space:nowrap;margin-top:1px}
+.dir .dir-r2{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:10.5px;color:#8A8B92;font-weight:700}
+.dir .dir-meta{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir .dir-more{flex:0 0 auto;color:#FFE98A;font-weight:900;font-size:10.5px;white-space:nowrap}
+.dir .dirbody{display:none;padding:0 12px 11px;border-top:1px dashed var(--line-s)}
+.dir.open .dirbody{display:block}
+.dir .dirbody .dd{margin-top:9px}
+.dir .dirbody .dp{margin-top:7px}
+.dir .dirbody .dm{margin-top:10px;padding-top:2px}
 </style>
 </head>
 <body>
@@ -2349,6 +2380,8 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.4.16 — 참모장 종합 보고 요약 카드의 세부내용 펼침 상태(메시지 id별) */ chiefOpen: {},
   /* v1.4.1 — 상황판(지시) 폴더 접기/펴기 · 상황판 하위 보기(board|daily) · 일일 체크 삭제 확인 */
   boardView: 'board', dirFolders: { open: true, done: false }, dailyDelArm: null,
+  /* v1.4.28c — 상황판 숫자 카드 필터(대기·진행중·완료) · 지휘관 지시 카드 펼침(id별) */
+  dirFilter: '', dirOpen: {},
   /* v1.4.12 — 일일 체크 보기(기본 카테고리별 · 기존 부대원별) + 카테고리 펼침 상태 */
   dailyView: 'category', dailyCatOpen: {},
   /* v1.4.13 — 📊 실적표 하위 보기(board|daily|revenue) */
@@ -4098,10 +4131,38 @@ function insertVoiceText(text, opts) {
   else toast('🎤 받아쓰기 — 보내기 전에 확인해 주세요');
   return true;
 }
-window.__ctVoiceResult = function (raw) {
-  voiceUiOn(false);
+/* v1.4.28d (지휘관 지시 #73524) — APK 헤드리스 SpeechRecognizer 의 말하는 중(partial) 결과 → 입력칸에 실시간 반영 */
+window.__ctVoiceInterim = function (raw) {
   let r = {};
   try { r = typeof raw === 'string' ? JSON.parse(raw) : (raw || {}); } catch (e) { r = {}; }
+  const t = String((r && r.text) || '').trim();
+  const v = _voice;
+  if (v && v.mode === 'native' && !v.done && !v.stopped) {
+    v.lastHeardAt = Date.now();
+    if (t) { v.session = t; paintVoiceDraft(v); }
+    return true;
+  }
+  return false;
+};
+window.__ctVoiceResult = function (raw) {
+  let r = {};
+  try { r = typeof raw === 'string' ? JSON.parse(raw) : (raw || {}); } catch (e) { r = {}; }
+  const v = _voice;
+  if (v && v.mode === 'native' && !v.done) {
+    /* 헤드리스 인식기 확정 결과 — 누적 텍스트에 합치고 기존 3초 무수정 자동 전송 타이머로 연결 */
+    if (r && r.ok && r.text) {
+      v.session = String(r.text).trim();
+      v.lastHeardAt = Date.now();
+      finalizeVoice(v);
+      return true;
+    }
+    const errN = String((r && r.error) || '');
+    if (errN === 'cancelled') { finalizeVoice(v, { quiet: true, noAutoSend: true }); return true; }
+    finalizeVoice(v, { error: errN || 'failed' });
+    return false;
+  }
+  /* 예전 RecognizerIntent 팝업 폴백(세션 없이 결과만 온 경우) */
+  voiceUiOn(false);
   if (r && r.ok && r.text) { insertVoiceText(r.text); return true; }
   const err = String((r && r.error) || '');
   if (err === 'cancelled') return true;
@@ -4190,6 +4251,7 @@ function finalizeVoice(v, opts) {
   try { clearInterval(v.graceTimer); clearTimeout(v.restartTimer); clearTimeout(v.finishTimer); } catch (e) { }
   if (_voice === v) _voice = null;
   if (_voiceRec) { try { _voiceRec.abort(); } catch (e) { } _voiceRec = null; }
+  if (v.mode === 'native') { try { const nat = voiceNative(); if (nat && typeof nat.stop === 'function') nat.stop(); } catch (e) { } }
   if (!opts.noPaint) { commitVoiceSession(v); paintVoiceDraft(v); }
   const added = String(v.acc || '').trim();
   voiceUiOn(false);
@@ -4217,11 +4279,16 @@ function stopVoiceInput(opts) {
     if (opts.noAutoSend) v.noAutoSend = true;
     if (opts.quiet) v.quiet = true;
     if (_voiceRec) { try { _voiceRec.stop(); } catch (e) { } }
+    /* v1.4.28d — APK 헤드리스 정지: stopListening()/cancel() 을 부른다 */
+    if (v.mode === 'native') { try { const nat = voiceNative(); if (nat && typeof nat.stop === 'function') nat.stop(); } catch (e) { } }
     clearTimeout(v.finishTimer);
     v.finishTimer = setTimeout(function () { if (_voice === v && !v.done) finalizeVoice(v); }, 220);
     return;
   }
-  if (ui.voiceOn) { voiceUiOn(false); }   /* 네이티브 인식기 창이 떠 있는 동안의 표시만 끈다 */
+  if (ui.voiceOn) {
+    try { const nat = voiceNative(); if (nat && typeof nat.stop === 'function') nat.stop(); } catch (e) { }
+    voiceUiOn(false);
+  }
 }
 function toggleVoiceInput() {
   /* v1.4.27 — 🎤 음성 입력을 시작하면 재생 중인 🔊 음성 답변(TTS)은 즉시 멈춘다(피드백 루프 방지) */
@@ -4257,7 +4324,21 @@ function toggleVoiceInput() {
   if (nat) {
     try {
       const j = JSON.parse(nat.start('ko-KR') || '{}');
-      if (j && j.ok) { voiceUiOn(true); toast('🎤 듣는 중… 잠깐 쉬어도 안 꺼져요'); return; }
+      if (j && j.ok) {
+        /* v1.4.28d — APK 헤드리스 SpeechRecognizer 세션: interim(실시간)·final(3초 자동 전송)을 받는다 */
+        const now = Date.now();
+        const v = { mode: 'native', stopped: false, done: false, noAutoSend: false, quiet: false, restarts: 0,
+          base: String(ta.value || ''), acc: '', session: '', lastHeardAt: now, startedAt: now,
+          graceTimer: 0, restartTimer: 0, finishTimer: 0 };
+        _voice = v;
+        voiceUiOn(true);
+        v.graceTimer = setInterval(function () {
+          if (_voice !== v || v.done || v.stopped) return;
+          if (Date.now() - (v.lastHeardAt || v.startedAt) >= VOICE_SILENCE_GRACE_MS) stopVoiceInput({ quiet: true });
+        }, 200);
+        toast('🎤 듣는 중… 잠깐 쉬어도 안 꺼져요');
+        return;
+      }
     } catch (e) { }
   }
   toast('🎤 이 기기에서는 음성 입력을 쓸 수 없습니다 — 키보드로 입력해 주세요');
@@ -6485,6 +6566,39 @@ function onAct(e) {
     case 'jump': jumpToMsg(el.getAttribute('data-mid')); break;
     /* v1.3.9 — 지시 대상은 부대원 카드의 ＋ 지시에서도 바로 넘어온다(직책·계정·임무가 보이는 시트) */
     case 'dir-new': openDirectiveSheet(el.getAttribute('data-id') || ''); break;
+    /* v1.4.28c (지휘관 지시 #73492) — 대기/진행중/완료 숫자 카드: 그 상태 지시만 필터 · 다시 누르면 해제 */
+    case 'dir-filter': {
+      const fst = el.getAttribute('data-status') || '';
+      const next = (ui.dirFilter === fst) ? '' : fst;
+      ui.dirFilter = next;
+      if (next) {
+        try { const fd = dirFolderState(); if (next === 'done') fd.done = true; else fd.open = true; } catch (e) { }
+      }
+      render();
+      if (next) {
+        setTimeout(function () {
+          try { const t = document.getElementById('dirSec'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+        }, 80);
+        toast('📌 ' + dirStatusLabel(next) + ' 지시만 보는 중 — 카드를 다시 누르면 해제');
+      } else {
+        toast('지시 필터를 해제했습니다');
+      }
+      break;
+    }
+    /* v1.4.28c (지휘관 지시 #73503) — 지시 카드 누름: 초간결 ↔ 자세히(펼침) */
+    case 'dir-open': {
+      const dId = el.getAttribute('data-id') || '';
+      if (!ui.dirOpen || typeof ui.dirOpen !== 'object') ui.dirOpen = {};
+      const nOpen = !ui.dirOpen[dId];
+      ui.dirOpen[dId] = nOpen;
+      const card = el.closest ? el.closest('.dir') : null;
+      if (card) {
+        card.classList.toggle('open', nOpen);
+        el.setAttribute('aria-expanded', nOpen ? 'true' : 'false');
+        const more = el.querySelector('.dir-more'); if (more) more.textContent = nOpen ? '▾ 접기' : '▸ 자세히';
+      } else { render(); }
+      break;
+    }
     /* v1.3.9 — 📣 원터치 호출: 부대원 고르기 → 호출 보내기 / 🚀 앱 열기 / @ 붙여 쓰기 */
     case 'call-open': openCallSheet(el.getAttribute('data-id') || ''); break;
     case 'call-pick': openCallSheet(el.getAttribute('data-id') || ''); break;
@@ -8087,25 +8201,44 @@ function situationBannerHtml() {
     '<span class="sl-ar">' + (ui.sbOpen ? '▴' : '▾') + '</span></button>' + body + '</div>';
 }
 
-/* ---------- 지시 카드 ---------- */
+/* ---------- 지시 카드 (v1.4.28c · 지휘관 지시 #73503: 초간결 카드 — 누르면 자세히) ---------- */
+function dirFilterState() {
+  const f = String((ui && ui.dirFilter) || '');
+  return (f === 'pending' || f === 'in_progress' || f === 'done') ? f : '';
+}
+function dirStatusName(st) { return st === 'in_progress' ? '진행중' : (st === 'done' ? '완료' : '대기'); }
+function dirFilterEmptyText(st) {
+  if (st === 'pending') return '현재 대기 중인 지시가 없습니다';
+  if (st === 'in_progress') return '현재 진행중인 지시가 없습니다';
+  if (st === 'done') return '완료된 지시가 아직 없습니다';
+  return '';
+}
 function dirCardHtml(d) {
   const st = d.status || 'pending';
   const who = dirWho(d);
   const when = d.updatedAt || d.createdAt || 0;
+  const did = String(d.id == null ? '' : d.id);
+  const open = !!(ui.dirOpen && ui.dirOpen[did]);
   const btns = [];
   if (st !== 'in_progress') btns.push('<button class="btn sm" data-act="dir-status" data-id="' + esc(d.id) + '" data-st="in_progress">▶ 시작</button>');
   if (st !== 'done') btns.push('<button class="btn sm primary" data-act="dir-status" data-id="' + esc(d.id) + '" data-st="done">✓ 완료</button>');
   else btns.push('<button class="btn sm" data-act="dir-status" data-id="' + esc(d.id) + '" data-st="pending">↺ 되돌리기</button>');
   btns.push('<button class="btn sm ghost" data-act="dir-assign" data-id="' + esc(d.id) + '">담당 지정</button>');
   btns.push('<button class="btn sm ghost" data-act="dir-del" data-id="' + esc(d.id) + '" style="color:#F7A3A3">삭제</button>');
-  return '<div class="dir ' + dirStatusClass(st) + '">' +
-    '<div class="dt">' + (dirIsAll(d) ? '<span class="dall">📢 전체</span>' : '') +
-    '<span class="dn">' + esc(d.title || '') + '</span>' +
-    '<span class="st ' + dirStatusClass(st) + '">' + dirStatusLabel(st) + '</span></div>' +
-    (d.detail ? '<div class="dd">' + esc(d.detail) + '</div>' : '') +
-    (d.progressNote ? '<div class="dp">↳ ' + esc(d.progressNote) + '</div>' : '') +
-    '<div class="dm">' + (who ? '<span class="chip gray" style="padding:1px 7px;font-size:9.5px">담당 ' + esc(who) + '</span>' : '<span class="chip gray" style="padding:1px 7px;font-size:9.5px">담당 미지정</span>') +
-    (when ? '<span class="tiny">' + esc(fmtDT(when)) + '</span>' : '') + '<span class="spacer"></span>' + btns.join('') + '</div></div>';
+  /* 기본(접힘): 제목 2줄 + 상태 배지 / 담당·시각 + ▸ 자세히. detail·progressNote·버튼은 펼치면 나타난다 */
+  return '<div class="dir ' + dirStatusClass(st) + (open ? ' open' : '') + '" data-dir="' + esc(did) + '">' +
+    '<button type="button" class="dirhd" data-act="dir-open" data-id="' + esc(d.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" title="눌러서 자세히 보기">' +
+      '<span class="dir-r1">' + (dirIsAll(d) ? '<span class="dall">📢 전체</span>' : '') +
+        '<span class="dn">' + esc(d.title || '') + '</span>' +
+        '<span class="st ' + dirStatusClass(st) + '">' + dirStatusLabel(st) + '</span></span>' +
+      '<span class="dir-r2"><span class="dir-meta">담당 ' + esc(who || '미지정') + (when ? ' · ' + esc(fmtDT(when)) : '') + '</span>' +
+        '<span class="dir-more">' + (open ? '▾ 접기' : '▸ 자세히') + '</span></span>' +
+    '</button>' +
+    '<div class="dirbody">' +
+      (d.detail ? '<div class="dd">' + esc(d.detail) + '</div>' : '') +
+      (d.progressNote ? '<div class="dp">↳ ' + esc(d.progressNote) + '</div>' : '') +
+      '<div class="dm">' + btns.join('') + '</div>' +
+    '</div></div>';
 }
 
 /* ---------- 부대원 상황 한 줄 (v1.3.9 — 계정·실제 임무·바로 지시 / v1.3.10 — 실시·진행·예정 3단계) ---------- */
@@ -8164,16 +8297,22 @@ function boardHtml() {
   out += (typeof revenueMetricsHtml === 'function' ? revenueMetricsHtml() : '');
   /* v1.4.13 — 📊 한눈에 보는 부대별 담당·수익 실적표 배너 */
   out += (typeof revenueBannerHtml === 'function' ? revenueBannerHtml() : '');
-  out += '<div class="bstat">' +
-    '<div class="b p"><div class="v">' + p + '</div><div class="k">대기</div></div>' +
-    '<div class="b i"><div class="v">' + i + '</div><div class="k">진행중</div></div>' +
-    '<div class="b d"><div class="v">' + dn + '</div><div class="k">완료</div></div></div>';
+  /* v1.4.28c (지휘관 지시 #73492) — 대기/진행중/완료 숫자 카드를 누르면 그 상태 지시만 필터(다시 누르면 해제) */
+  const df = (typeof dirFilterState === 'function') ? dirFilterState() : '';
+  const statCard = (fst, cls, n, k) =>
+    '<button type="button" class="b ' + cls + (df === fst ? ' on' : '') + '" data-act="dir-filter" data-status="' + fst +
+    '" aria-pressed="' + (df === fst ? 'true' : 'false') + '" title="' + k + ' 지시만 보기 (다시 누르면 해제)">' +
+    '<span class="v">' + n + '</span><span class="k">' + k + '</span></button>';
+  out += '<div class="bstat" id="dirStats">' +
+    statCard('pending', 'p', p, '대기') + statCard('in_progress', 'i', i, '진행중') + statCard('done', 'd', dn, '완료') + '</div>';
   out += dupBoxHtml();
   /* v1.4.16 — 듀오링고 3D CTA 두 개: ＋ 지시 내리기(지휘관 전용) · 🎯 임무 분장(참모총장·지휘관 → 예하) */
   out += '<div class="pad b3d-acts" style="margin-top:14px">' +
     '<button class="btn primary block b3d-cta" data-act="dir-new">＋ 지시 내리기</button>' +
     '<button class="btn primary block b3d-cta b3d-go2" data-act="delegate-new" title="참모총장·지휘관이 예하 지휘관에게 임무를 맡깁니다">🎯 임무 분장</button></div>';
-  out += '<div class="sec"><h3>📌 지휘관 지시</h3><span class="hint">실시 ' + (p + i) + '건 · 완료 ' + dn + '건</span></div>';
+  out += '<div class="sec" id="dirSec"><h3>📌 지휘관 지시</h3>' +
+    (df ? '<span class="dirf-chip">🔎 ' + dirStatusName(df) + '만 보는 중 <button type="button" class="dirf-x" data-act="dir-filter" data-status="" aria-label="필터 해제" title="필터 해제">✕ 해제</button></span>'
+        : '<span class="hint">실시 ' + (p + i) + '건 · 완료 ' + dn + '건</span>') + '</div>';
   /* v1.4.1 — 지시 목록을 📁 실시(대기·진행중) / 📁 완료 폴더로 나눠 접기·펴기 */
   out += '<div class="pad">' + (ds.length ? dirFoldersHtml(ds)
     : dirFoldersHtml([])) + '</div>';
@@ -9920,6 +10059,23 @@ function dirFolderState() {
 function dirFoldersHtml(ds) {
   const st = dirFolderState();
   const all = ds || [];
+  /* v1.4.28c (지휘관 지시 #73492) — 숫자 카드 필터 중이면 그 상태의 지시만 한 폴더로 펼쳐 보인다 */
+  const f = (typeof dirFilterState === 'function') ? dirFilterState() : '';
+  if (f) {
+    const list = all.filter(d => String(d.status || 'pending') === f);
+    const isDone = (f === 'done');
+    const key = isDone ? 'done' : 'open';
+    const label = isDone ? '완료' : '실시';
+    const fn = (typeof dirStatusName === 'function') ? dirStatusName(f) : f;
+    const on = (st[key] == null) ? true : !!st[key];
+    return '<div class="dfolder ' + key + (on ? ' on' : '') + ' dirfilt" data-folder="' + key + '" data-filter="' + esc(f) + '">' +
+      '<button class="dfh" data-act="dir-folder" data-folder="' + key + '" aria-expanded="' + (on ? 'true' : 'false') + '">' +
+      '<span class="dfi">📁</span><span class="dfl">' + label + ' · ' + fn + '</span>' +
+      '<span class="dfb">' + list.length + '</span>' +
+      '<span class="dfs">' + esc(fn + ' 지시 ' + list.length + '건만 보는 중') + '</span><span class="dfa">' + (on ? '▴' : '▾') + '</span></button>' +
+      (on ? '<div class="dfb2">' + (list.length ? list.map(dirCardHtml).join('') : '<div class="dfempty">' + esc(dirFilterEmptyText(f)) + '</div>') + '</div>' : '') +
+      '</div>';
+  }
   const open = all.filter(d => d.status !== 'done');
   const done = all.filter(d => d.status === 'done');
   const fp = open.filter(d => d.status === 'pending').length;
