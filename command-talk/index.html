@@ -1794,6 +1794,46 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .moreold:active{background:rgba(255,255,255,.10)}
 .moreold b{color:#FEE500;font-weight:900}
 .readmark .tx .un{margin-left:5px;padding:1px 5px;border-radius:999px;background:rgba(254,229,0,.14);color:#FFEE8A;font-weight:900}
+
+/* ============================================================================
+ * v1.4.26 — 🎤 간편 입력(음성·빠른 지시 칩·원터치 응답) + 📋 진행표 즉시 반영·일괄 체크
+ * ==========================================================================*/
+/* 음성 입력 — 입력칸 안 오른쪽 작은 🎤 (입력줄 높이는 그대로) */
+.inputbox .micbtn{width:30px;height:30px;min-width:30px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:transparent;border:0;color:#B9BBC2;font-size:15px;line-height:1;padding:0;touch-action:manipulation}
+.inputbox .micbtn:active{background:rgba(255,255,255,.09)}
+.inputbox .micbtn.on{background:rgba(254,229,0,.18);color:#FFEE8A;animation:micPulse 1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* 빠른 지시 칩 — 입력줄 위 한 줄(가로 스크롤) · ⚡ 로 접기/펴기 */
+.qchips{display:flex;gap:5px;align-items:center;overflow-x:auto;padding:0 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qchips.off .qchip:not(.tg){display:none}
+.qchip{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.055);color:#C9CBD2;border:1px solid rgba(255,255,255,.09);white-space:nowrap;touch-action:manipulation}
+.qchip:active{transform:scale(.96);background:rgba(254,229,0,.16);color:#FFEE8A}
+.qchip.armed{background:rgba(254,229,0,.22);color:#FFEE8A;border-color:rgba(254,229,0,.5)}
+.qchip.tg{min-width:26px;padding:0;justify-content:center;background:rgba(254,229,0,.12);color:#FEE500;border-color:rgba(254,229,0,.32)}
+/* 원터치 응답 — report/chief 말풍선 아래 [승인][보류][재확인] (인용 답장) */
+.otr{display:flex;gap:4px;flex-wrap:wrap;padding-left:1px;margin-top:1px}
+.otb{display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.06);color:#D5D7DD;border:1px solid rgba(255,255,255,.10);white-space:nowrap;touch-action:manipulation}
+.otb:active{transform:scale(.96)}
+.otb.ok{background:rgba(74,222,128,.12);color:#8BE8B4;border-color:rgba(74,222,128,.36)}
+.otb.hold{background:rgba(254,229,0,.10);color:#FFEE8A;border-color:rgba(254,229,0,.34)}
+.otb.re{background:rgba(96,165,250,.12);color:#9CCBFF;border-color:rgba(96,165,250,.36)}
+/* 진행표 — 보이는 항목 일괄 완료 · 행 즉시 반영 */
+.dtools .btn.batch{background:rgba(74,222,128,.14);color:#9BEBB9;border-color:rgba(74,222,128,.4);font-weight:900}
+.dtools .btn.batch.armed{background:rgba(254,229,0,.22);color:#FFEE8A;border-color:rgba(254,229,0,.55)}
+.dcat-batch{display:flex;align-items:center;justify-content:center;gap:4px;width:calc(100% - 16px);margin:5px 8px 3px;min-height:30px;
+  border-radius:10px;font-size:11px;font-weight:800;background:rgba(74,222,128,.10);color:#8BE8B4;border:1px solid rgba(74,222,128,.30);touch-action:manipulation}
+.dcat-batch:active{transform:scale(.985)}
+.dcat-batch.armed{background:rgba(254,229,0,.20);color:#FFEE8A;border-color:rgba(254,229,0,.5)}
+.citem.opt-flash,.dtask.opt-flash{animation:optFlash .45s ease}
+@keyframes optFlash{0%{background:rgba(254,229,0,.22)}100%{background:transparent}}
+
+/* v1.4.26 — 📢 강조 (미발행 임무 담당자에게 강조 알림 · 5초 연타 방지) */
+.citem .cmini.nudge,.dtask .dmini.nudge,.stsheet .stc-act.nudge{background:rgba(251,146,60,.15);border-color:rgba(251,146,60,.42);color:#FFC28C;font-size:10px;padding:0 6px}
+.citem .cmini.nudge:disabled,.dtask .dmini.nudge:disabled,.stsheet .stc-act.nudge:disabled{opacity:.55;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#9A9CA4}
+@media (max-width:359px){.citem .cmini.nudge,.dtask .dmini.nudge{font-size:9.5px;padding:0 5px}}
 </style>
 </head>
 <body>
@@ -2297,7 +2337,9 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.4.23 — 채팅 창(최신 40건부터 · 위로 스크롤하면 40건씩 더) · 안 읽은 누계 · 창 시작 고정(읽는 중 밀림 방지) */
   chatWin: 0, markUnread: 0, loadingOlder: false, noAutoOlderUntil: 0, chatWinAnchorId: '',
   /* v1.4.25 — 🧩 홈 위젯 3종에 넘긴 마지막 스냅샷 서명(바뀐 게 없으면 네이티브를 부르지 않는다) */
-  widgetSig: '' };
+  widgetSig: '',
+  /* v1.4.26 — 🎤 음성 입력 듣는 중 · ⚡ 빠른 지시 칩(기본 켬) · 진행표 일괄 완료 두 번 누르기 확인 */
+  voiceOn: false, quickChipsOn: null, dailyBatchArm: null };
 let state = null;
 let saveTimer = null;
 let saveIdle = 0;
@@ -3454,6 +3496,8 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     reactionBarHtml(m) +
     /* v1.4.18 — 표가 든 말풍선 아래 [🖼️ 이미지 저장] · [📤 공유] (참모장 요약 카드는 .cs-acts 안에 따로) */
     (chiefSum ? '' : tblActsHtml(text, m)) +
+    /* v1.4.26 — 보고·종합보고 말풍선 아래 원터치 응답 [승인][보류][재확인] (그 글을 인용한 답장) */
+    quickReplyBarHtml(m) +
     '</div></div>';
 }
 /* v1.4.8 — 채팅 상단 요약(상황 1줄 + 결재·분장 띠). 이 부분이 바뀌었을 때만 이 부분만 다시 그린다 */
@@ -3788,13 +3832,184 @@ function composerHtml() {
   return '<div class="composer">' +
     '<div id="replySlot">' + replyBarHtml() + '</div>' +
     '<div id="attSlot">' + attPreviewHtml() + '</div>' +
+    /* v1.4.26 — ⚡ 빠른 지시 칩 한 줄(입력줄 위 · 가로 스크롤 · ⚡ 로 접기/펴기) */
+    quickChipsHtml() +
     '<div class="mentionbar' + (ui.mbOpen ? ' on' : '') + '" id="mentionBar">' + mentionHtml() + '</div>' +
     '<div class="inputrow"><button class="iconbtn at' + (ui.mbOpen ? ' on' : '') + '" data-act="mb-toggle" title="@직책 호출">@</button>' +
     '<button class="attach" data-act="attach" title="사진·파일 보내기">📎</button><div class="inputbox">' +
     '<textarea id="ta" rows="1" enterkeyhint="enter" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
     esc(composerPlaceholder()) + '">' + esc(ui.draft || '') + '</textarea>' +
+    /* v1.4.26 — 🎤 음성 입력 버튼(입력칸 안 오른쪽 · 입력줄 높이 그대로) */
+    '<button type="button" class="micbtn' + (ui.voiceOn ? ' on' : '') + '" data-act="voice-input" title="음성 입력" aria-label="음성 입력">' + (ui.voiceOn ? '⏺' : '🎤') + '</button>' +
     '</div>' +
     '<button class="send" data-act="send" title="전송"><svg viewBox="0 0 24 24"><path d="M12 19.5V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>';
+}
+/* ================= v1.4.26 — 🎤 간편 입력 (음성 · 빠른 지시 칩 · 원터치 응답) =================
+   지휘관 요청 — "채팅 입력을 간편하게": 말로 입력(🎤), 한 줄 빠른 지시 칩, 보고 아래 [승인][보류][재확인].
+   · 기존 입력줄(Enter 줄바꿈 · @호출 · 📎 첨부 · 노란 ↑ 전송)은 손대지 않고 그 옆에만 얹는다. */
+const QUICK_CHIPS = ['진행 보고해', '승인합니다', '보류합니다', '완료 확인', '담당자 지정해', '요약해 줘'];
+const QUICK_REPLIES = [
+  { key: 'ok', cls: 'ok', label: '✅ 승인', text: '승인합니다' },
+  { key: 'hold', cls: 'hold', label: '⏸ 보류', text: '보류합니다' },
+  { key: 're', cls: 're', label: '🔁 재확인', text: '재확인해 주세요' }
+];
+function quickChipsOn() {
+  try { if (ui.quickChipsOn != null) return !!ui.quickChipsOn; } catch (e) { }
+  try { if (state && state.settings && state.settings.quickChips != null) return !!state.settings.quickChips; } catch (e) { }
+  return true;
+}
+function quickChipsHtml() {
+  const on = quickChipsOn();
+  return '<div class="qchips' + (on ? '' : ' off') + '" id="quickChips" role="group" aria-label="빠른 지시 칩">' +
+    '<button type="button" class="qchip tg" data-act="quick-chips-toggle" title="' + (on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기') + '" aria-expanded="' + (on ? 'true' : 'false') + '">⚡</button>' +
+    QUICK_CHIPS.map(t => '<button type="button" class="qchip" data-act="quick-chip" data-text="' + esc(t) + '" title="누르면 입력칸에 넣고, 같은 칩을 한 번 더 누르면 바로 보냅니다">' + esc(t) + '</button>').join('') +
+    '</div>';
+}
+function syncQuickChips() {
+  const box = document.querySelector('#composerHost .qchips');
+  if (!box) return;
+  const on = quickChipsOn();
+  box.classList.toggle('off', !on);
+  const tg = box.querySelector('.qchip.tg');
+  if (tg) { tg.setAttribute('aria-expanded', on ? 'true' : 'false'); tg.title = on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기'; }
+  Array.prototype.forEach.call(box.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
+}
+function toggleQuickChips() {
+  ui.quickChipsOn = !quickChipsOn();
+  try { if (state && state.settings) { state.settings.quickChips = ui.quickChipsOn; save(); } } catch (e) { }
+  syncQuickChips();
+  toast(ui.quickChipsOn ? '⚡ 빠른 지시 칩을 펼쳤습니다' : '⚡ 빠른 지시 칩을 접었습니다');
+}
+/* 빠른 지시 칩 — 첫 탭: 입력칸에 넣기(고쳐 쓸 수 있게) · 같은 칩을 한 번 더 탭: 바로 전송 */
+function quickChipTap(text) {
+  const tx = String(text || '').trim();
+  if (!tx) return;
+  const ta = $('#ta');
+  if (!ta) { toast('채팅 화면에서만 빠른 지시를 쓸 수 있습니다'); return; }
+  const cur = String(ta.value || '').trim();
+  const box = document.querySelector('#composerHost .qchips');
+  const resetArmed = () => {
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
+  };
+  if (cur === tx) {
+    resetArmed();
+    ui.draft = tx;
+    doSend();
+    return;
+  }
+  ta.value = cur ? (cur + ' ' + tx) : tx;
+  ui.draft = ta.value;
+  try { autosizeTa(); ta.focus(); } catch (e) { }
+  if (box) {
+    resetArmed();
+    Array.prototype.forEach.call(box.querySelectorAll('.qchip[data-act="quick-chip"]'), c => {
+      if (c.getAttribute('data-text') === tx) { c.classList.add('armed'); c.textContent = tx + ' · 보내기'; }
+    });
+  }
+  toast('⚡ 입력칸에 넣었습니다 — 한 번 더 누르면 바로 보냅니다');
+}
+/* AI 보고(report)·참모장 종합(chief) 말풍선 아래 원터치 응답 — 누른 글이 인용(답장)으로 붙는다 */
+function quickReplyBarHtml(m) {
+  if (!m) return '';
+  const kind = String(m.kind || '');
+  if (kind !== 'report' && kind !== 'chief') return '';
+  const sid = String(m.id == null ? '' : m.id);
+  if (!/^[0-9]+$/.test(sid)) return '';
+  return '<div class="otr" role="group" aria-label="원터치 응답">' +
+    QUICK_REPLIES.map(q => '<button type="button" class="otb ' + q.cls + '" data-act="quick-reply" data-mid="' + esc(sid) + '" data-text="' + esc(q.text) + '" title="' + esc(q.text) + ' — 이 글을 인용해 바로 보냅니다">' + q.label + '</button>').join('') +
+    '</div>';
+}
+function quickReplySend(mid, text) {
+  const tx = String(text || '').trim();
+  if (!tx) return;
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  ui.reply = { id: m.id, author: m.author || '상대', role: m.role || '', preview: excerpt(String(m.text || ''), 60) };
+  try { syncReplyBar(); } catch (e) { }
+  sendText(tx);
+  toast('↩ ' + tx + ' — 인용 답장으로 보냈습니다');
+}
+/* ---------- 🎤 음성 입력 — 웹 SpeechRecognition(ko-KR) 우선, 없으면 APK 네이티브 브리지(RecognizerIntent) ---------- */
+let _voiceRec = null;
+function voiceWebCtor() { try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; } }
+function voiceNative() { try { return (window.CommandTalkVoice && typeof window.CommandTalkVoice.start === 'function') ? window.CommandTalkVoice : null; } catch (e) { return null; } }
+function voiceUiOn(on) {
+  ui.voiceOn = !!on;
+  try {
+    const b = document.querySelector('#composerHost .micbtn');
+    if (b) { b.classList.toggle('on', !!on); b.textContent = on ? '⏺' : '🎤'; b.title = on ? '음성 입력 끄기' : '음성 입력'; }
+  } catch (e) { }
+}
+function insertVoiceText(text) {
+  const t = String(text || '').trim();
+  if (!t) { toast('🎤 알아들은 말이 없습니다 — 다시 말해 주세요'); return; }
+  const ta = $('#ta');
+  if (!ta) { toast('채팅 화면에서만 음성 입력을 쓸 수 있습니다'); return; }
+  const cur = String(ta.value || '');
+  ta.value = cur && !/\s$/.test(cur) ? (cur + ' ' + t) : (cur + t);
+  ui.draft = ta.value;
+  try { autosizeTa(); ta.focus(); } catch (e) { }
+  toast('🎤 받아쓰기 — 보내기 전에 확인해 주세요');
+}
+window.__ctVoiceResult = function (raw) {
+  voiceUiOn(false);
+  let r = {};
+  try { r = typeof raw === 'string' ? JSON.parse(raw) : (raw || {}); } catch (e) { r = {}; }
+  if (r && r.ok && r.text) { insertVoiceText(r.text); return true; }
+  const err = String((r && r.error) || '');
+  if (err === 'cancelled') return true;
+  toast('🎤 음성 입력을 쓸 수 없습니다' + (err ? ' (' + err + ')' : ''));
+  return false;
+};
+function stopVoiceInput() {
+  if (_voiceRec) { try { _voiceRec.stop(); } catch (e) { } try { _voiceRec.abort(); } catch (e) { } _voiceRec = null; }
+  voiceUiOn(false);
+}
+function toggleVoiceInput() {
+  if (ui.voiceOn && _voiceRec) { stopVoiceInput(); toast('🎤 음성 입력을 멈췄습니다'); return; }
+  const Ctor = voiceWebCtor();
+  if (Ctor) {
+    try {
+      const rec = new Ctor();
+      _voiceRec = rec;
+      rec.lang = 'ko-KR';
+      rec.interimResults = false;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = function () { voiceUiOn(true); };
+      rec.onresult = function (ev) {
+        try {
+          const rs = ev && ev.results ? ev.results : [];
+          let txt = '';
+          for (let i = 0; i < rs.length; i++) { const r0 = rs[i]; if (r0 && r0[0] && r0[0].transcript) txt += (txt ? ' ' : '') + r0[0].transcript; }
+          if (txt.trim()) insertVoiceText(txt);
+        } catch (e) { }
+      };
+      rec.onerror = function (ev) {
+        const er = String((ev && ev.error) || '');
+        voiceUiOn(false); _voiceRec = null;
+        if (er === 'aborted') return;
+        if ((er === 'not-allowed' || er === 'service-not-allowed' || er === 'network' || er === 'language-not-supported') && voiceNative()) {
+          try { const j = JSON.parse(voiceNative().start('ko-KR') || '{}'); if (j && j.ok) { voiceUiOn(true); return; } } catch (e) { }
+        }
+        toast(er === 'no-speech' ? '🎤 알아들은 말이 없습니다 — 다시 말해 주세요' : '🎤 음성 입력을 쓸 수 없습니다' + (er ? ' (' + er + ')' : ''));
+      };
+      rec.onend = function () { _voiceRec = null; voiceUiOn(false); };
+      rec.start();
+      voiceUiOn(true);
+      toast('🎤 듣는 중… 말씀해 주세요');
+      return;
+    } catch (e) { _voiceRec = null; voiceUiOn(false); }
+  }
+  const nat = voiceNative();
+  if (nat) {
+    try {
+      const j = JSON.parse(nat.start('ko-KR') || '{}');
+      if (j && j.ok) { voiceUiOn(true); return; }
+    } catch (e) { }
+  }
+  toast('🎤 이 기기에서는 음성 입력을 쓸 수 없습니다 — 키보드로 입력해 주세요');
 }
 /* v1.4.3 — @호출 칩 열기/닫기(입력줄은 다시 만들지 않는다) */
 function syncMentionBar() {
@@ -5636,7 +5851,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.25 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.26 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -5810,6 +6025,11 @@ function onAct(e) {
       el.textContent = old || '기기에 저장';
     })(); break;
     case 'reply-cancel': cancelReply(); break;
+    /* v1.4.26 — 🎤 간편 입력: 음성 · 빠른 지시 칩 · 원터치 응답(인용 답장) */
+    case 'voice-input': toggleVoiceInput(); break;
+    case 'quick-chips-toggle': toggleQuickChips(); break;
+    case 'quick-chip': quickChipTap(el.getAttribute('data-text') || ''); break;
+    case 'quick-reply': quickReplySend(el.getAttribute('data-mid') || '', el.getAttribute('data-text') || ''); break;
     case 'jump': jumpToMsg(el.getAttribute('data-mid')); break;
     /* v1.3.9 — 지시 대상은 부대원 카드의 ＋ 지시에서도 바로 넘어온다(직책·계정·임무가 보이는 시트) */
     case 'dir-new': openDirectiveSheet(el.getAttribute('data-id') || ''); break;
@@ -7884,7 +8104,8 @@ function attPreviewHtml() {
 }
 function composerPlaceholder() {
   if (pendAtts().length) return '사진과 함께 보낼 글 — ↑ 전송 버튼으로 보내기';
-  return (state.staff || []).length ? '지시 입력 — @직책 으로 호명' : '＋ AI 추가로 부대원을 먼저 부르세요';
+  /* v1.4.26 — 입력칸 안 🎤 버튼이 생겨 칸이 좁아져도 한 줄에 들어가게 짧게 */
+  return (state.staff || []).length ? '지시 입력 — @호명' : '＋ AI 추가로 부대원을 먼저 부르세요';
 }
 function syncAttBar() {
   const slot = $('#attSlot');
@@ -8800,7 +9021,8 @@ function dailyApplyPayload(d) {
 function v141ApplyPoll(d) {
   if (!d || !state) return false;
   let ch = false;
-  if (d.dailyChecks) ch = dailyApplyPayload(d) || ch;
+  /* v1.4.26 — 방금 누른 체크가 서버에 가는 중이면 묵은 폴링 응답으로 되돌리지 않는다 */
+  if (d.dailyChecks && !dailyAnyPending()) ch = dailyApplyPayload(d) || ch;
   if (d.dailySummary && typeof d.dailySummary === 'object') {
     const cur = dailyData();
     cur.summary = d.dailySummary;
@@ -8846,6 +9068,13 @@ async function dailyRefresh(silent) {
  *   · 실패하면 누르기 전 상태로 되돌린다.
  * ==========================================================================*/
 const dailyClassifyBusy = {};
+/* v1.4.26 — 진행표 즉시 반영: 체크·분류·일괄 요청이 끝날 때까지 폴링의 묵은 목록으로 덮지 않는다 */
+const dailyPendingOps = {};
+function dailyAnyPending() {
+  for (const k in dailyClassifyBusy) { if (dailyClassifyBusy[k]) return true; }
+  for (const k in dailyPendingOps) { if (dailyPendingOps[k]) return true; }
+  return false;
+}
 function dailyStatsFromMembers(ms) {
   const t = { done: 0, inProgress: 0, todo: 0 };
   const by = { tistory: { done: 0, inProgress: 0, todo: 0, total: 0 }, naver: { done: 0, inProgress: 0, todo: 0, total: 0 },
@@ -8922,6 +9151,31 @@ function dailySetTaskLocal(taskId, wantDone) {
   dailyOptimisticRecalc(beforeStats);
   return prev;
 }
+/* v1.4.26 — 체크박스(+1)·−·완료 도 즉시 반영: 로컬 상태를 먼저 바꾸고 실패하면 dailyRestoreTaskLocal 로 원복 */
+function dailyApplyCountLocal(taskId, count, wantDone) {
+  const hit = dailyTaskById(taskId);
+  if (!hit) return null;
+  const t = hit.task, target = Math.max(1, Number(t.target || 1));
+  const prev = { done: !!t.done, count: Number(t.count || 0),
+    times: Array.isArray(t.completedTimes) ? t.completedTimes.slice() : [],
+    checkedBy: t.checkedBy || '', checkedByLabel: t.checkedByLabel || '', checkedAt: t.checkedAt || 0, note: t.note || '' };
+  const beforeStats = dailyStatsFromMembers(dailyData().members || []);
+  const c = Math.max(0, Math.min(target, Number(count) || 0));
+  const dn = (wantDone != null) ? !!wantDone : (c >= target);
+  t.count = dn && target === 1 ? 1 : c;
+  t.done = dn;
+  if (dn) {
+    const times = prev.times.slice();
+    while (times.length < Math.max(1, c)) times.push(fmtTime(Date.now()));
+    t.completedTimes = times.slice(0, target);
+  } else if (c === 0) {
+    t.completedTimes = [];
+  }
+  t.checkedBy = 'commander'; t.checkedByLabel = '지휘관'; t.checkedAt = Date.now();
+  if (!t.note || /(?:^|\s)(완료 분류|미발행 되돌림|체크)$/.test(String(t.note).trim())) t.note = dn ? '지휘관 완료 분류' : (c > 0 ? '지휘관 진행 체크' : '지휘관 체크 해제');
+  dailyOptimisticRecalc(beforeStats);
+  return prev;
+}
 function dailyRestoreTaskLocal(taskId, prev) {
   if (!prev) return;
   const hit = dailyTaskById(taskId);
@@ -8946,6 +9200,160 @@ function refreshStatusSheetOpen() {
     sbd.innerHTML = chiefStatusSheetInnerHtml(meta.key, st.mid || '');
   } catch (e) { }
 }
+/* ============================================================================
+ * 심톡 v1.4.26 — 📋 진행표 즉시 반영 DOM 패치 (전체 render 없이 바뀐 행·숫자만)
+ *   · 체크박스·[✓ 완료]·[↩ 되돌리기]·일괄 완료를 누르면 그 행만 바로 바꾸고 서버 응답은 뒤에서 기다린다.
+ *   · 실패하면 state.daily 를 원복(dailyRestoreTaskLocal)하고 이 함수로 화면도 원래대로 되돌린다.
+ * ==========================================================================*/
+function _dailyEscSel(v) { return String(v == null ? '' : v).replace(/["\\]/g, '\\$&'); }
+function _dailySwapHtml(el, html) {
+  if (!el || !html) return false;
+  try {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = String(html).trim();
+    const nn = tpl.content.firstElementChild;
+    if (!nn) return false;
+    el.replaceWith(nn);
+    return true;
+  } catch (e) { return false; }
+}
+function dailyCatHeaderCounts(grp, cat) {
+  const ms = dailyData().members || [];
+  let done = 0, total = 0;
+  ms.forEach(m => (m.tasks || []).forEach(t => {
+    if (dailyGroupOfTask(t) !== grp) return;
+    if (dailyCatOfTask(t, m) !== cat) return;
+    total++;
+    if (t.done || Number(t.count || 0) >= Number(t.target || 1)) done++;
+  }));
+  return { done: done, total: total };
+}
+function dailyRepaintLive(taskIds) {
+  try {
+    if (ui.locked || ui.tab !== 'board' || ui.boardView !== 'daily') return false;
+    const main = $('#main');
+    if (!main) return false;
+    const ms = dailyData().members || [];
+    /* ① 머리 숫자 — 탭·구분 칩·오늘 요약 카드 */
+    const tabs = main.querySelector('#bviewtabs'); if (tabs) tabs.outerHTML = boardSubTabsHtml();
+    const grps = main.querySelector('#dailyGroups'); if (grps) grps.outerHTML = dailyGroupChipsHtml();
+    const top = main.querySelector('#dailyTop'); if (top) top.outerHTML = dailyTopHtml();
+    const ids = taskIds || [];
+    if (!ids.length) return true;
+    const mids = {};
+    ids.forEach(id => { const h = dailyTaskById(id); if (h) mids[h.member.id] = 1; });
+    if (dailyViewMode() === 'member') {
+      /* ② 부대원별 보기 — 바뀐 부대원 카드만 다시 끼운다 */
+      Object.keys(mids).forEach(mid => {
+        const card = main.querySelector('.dmem[data-member="' + _dailyEscSel(mid) + '"]');
+        const m = ms.find(x => x.id === mid);
+        if (card && m) _dailySwapHtml(card, dailyMemberCardHtml(m));
+      });
+      return true;
+    }
+    /* ③ 카테고리별 보기 — 바뀐 항목 행 + 그 분류·구분 머리만 */
+    const touchedCat = {}, touchedGrp = {};
+    ids.forEach(id => {
+      const hit = dailyTaskById(id);
+      if (!hit) return;
+      const t = hit.task;
+      const grp = dailyGroupOfTask(t), cat = dailyCatOfTask(t, hit.member);
+      touchedCat[grp + ':' + cat] = 1; touchedGrp[grp] = 1;
+      const row = main.querySelector('.citem[data-task="' + _dailyEscSel(id) + '"]');
+      if (row) {
+        const at = [];
+        try { at.push(row); } catch (e) { }
+        const okSwap = _dailySwapHtml(row, dailyCatTaskHtml(hit.member, t));
+        const nowRow = main.querySelector('.citem[data-task="' + _dailyEscSel(id) + '"]');
+        if (okSwap && nowRow) {
+          nowRow.classList.add('opt-flash');
+          setTimeout(() => { try { nowRow.classList.remove('opt-flash'); } catch (e) { } }, 480);
+        }
+      }
+    });
+    Object.keys(touchedCat).forEach(k => {
+      const p = k.split(':'); const grp = p[0], cat = p[1];
+      const card = main.querySelector('.dcat[data-group="' + _dailyEscSel(grp) + '"][data-cat="' + _dailyEscSel(cat) + '"]');
+      if (!card) return;
+      const c = dailyCatDefC(cat);
+      const cnt = dailyCatHeaderCounts(grp, cat);
+      const open = dailyCatOpen(k);
+      const hb = card.querySelector('.dcat-h');
+      if (hb) hb.outerHTML = dailyCatHeadHtml(c, cnt.done, cnt.total, open, k);
+      card.classList.toggle('all', cnt.total > 0 && cnt.done === cnt.total);
+      const undone = cnt.total - cnt.done;
+      const list = card.querySelector('.dcat-list');
+      const bb = card.querySelector('.dcat-batch');
+      if (list) {
+        if (undone > 0 && !bb) {
+          const bh = '<button type="button" class="dcat-batch" data-act="daily-batch-done" data-scope="cat" data-group="' + esc(grp) + '" data-cat="' + esc(cat) + '" title="이 분류에서 보이는 미완료 ' + undone + '건을 한 번에 완료로">✅ 이 분류 보이는 항목 일괄 완료 (' + undone + ')</button>';
+          const tpl = document.createElement('template'); tpl.innerHTML = bh.trim();
+          const n = tpl.content.firstElementChild; if (n) list.insertBefore(n, list.firstChild);
+        } else if (bb) {
+          if (undone > 0) bb.textContent = '✅ 이 분류 보이는 항목 일괄 완료 (' + undone + ')';
+          else bb.remove();
+        }
+      }
+    });
+    Object.keys(touchedGrp).forEach(gid => {
+      const sec = main.querySelector('.dgrpsec[data-group="' + _dailyEscSel(gid) + '"]');
+      if (!sec) return;
+      const listAll = [];
+      ms.forEach(m => (m.tasks || []).forEach(t => { if (dailyGroupOfTask(t) === gid) listAll.push(t); }));
+      const done = listAll.filter(t => t.done || Number(t.count || 0) >= Number(t.target || 1)).length;
+      const filter = dailyGroupFilter();
+      const collapsible = filter === 'all';
+      const open = collapsible ? dailyGrpOpen(gid) : true;
+      const hb = sec.querySelector('.dgs-h');
+      if (hb) hb.outerHTML = dailyGroupHeadHtml(gid, { done: done, total: listAll.length }, open, collapsible);
+    });
+    return true;
+  } catch (e) { return false; }
+}
+/* 지금 화면에 그려진 미완료 항목 id (scopeSel 없으면 #main 전체 — 보이는 항목 = 펼쳐진 목록) */
+function dailyVisibleUnfinishedIds(scopeSel) {
+  let root = null;
+  try { root = scopeSel ? document.querySelector(scopeSel) : document.getElementById('main'); } catch (e) { root = null; }
+  if (!root) return [];
+  const out = [], seen = {};
+  Array.prototype.forEach.call(root.querySelectorAll('.citem:not(.done)[data-task], .dtask:not(.done)[data-task]'), n => {
+    const id = n.getAttribute('data-task') || '';
+    if (id && !seen[id]) { seen[id] = 1; out.push(id); }
+  });
+  return out.filter(id => { const h = dailyTaskById(id); return !!(h && !(h.task.done || Number(h.task.count || 0) >= Number(h.task.target || 1))); });
+}
+/* 보이는 항목 일괄 완료 — 낙관적 반영(행 즉시) → POST /daily-classify {taskIds[], status:'done'} (60건씩) → 실패 시 원복 */
+async function dailyBatchClassify(ids, btn) {
+  if (!relayReady()) { toast('서버에 연결되면 일괄 완료할 수 있습니다'); return; }
+  const todo = (ids || []).filter(id => { const h = dailyTaskById(id); return !!(h && !(h.task.done || Number(h.task.count || 0) >= Number(h.task.target || 1))); });
+  if (!todo.length) { toast('일괄 완료할 미완료 항목이 없습니다'); return; }
+  const prevs = {};
+  todo.forEach(id => { prevs[id] = dailySetTaskLocal(id, true); });
+  dailyRepaintLive(todo);
+  refreshStatusSheetOpen();
+  const key = 'batch:' + todo.length + ':' + todo[0];
+  dailyPendingOps[key] = 1;
+  try {
+    for (let i = 0; i < todo.length; i += 60) {
+      const chunk = todo.slice(i, i + 60);
+      const d = await dailyApi('/daily-classify', 'POST', { taskIds: chunk, status: 'done' });
+      if (!d || !d.ok) throw new Error((d && (d.hint || d.error)) || '일괄 분류 실패');
+      dailyApplyPayload(d);
+    }
+    save();
+    dailyRepaintLive(todo);
+    refreshStatusSheetOpen();
+    toast('✅ ' + todo.length + '건을 한 번에 완료로 분류했습니다');
+  } catch (e) {
+    todo.forEach(id => dailyRestoreTaskLocal(id, prevs[id]));
+    dailyRepaintLive(todo);
+    refreshStatusSheetOpen();
+    toast('일괄 완료 실패 — 원래대로 되돌렸습니다' + (e && e.message ? ': ' + e.message : ''));
+  } finally {
+    delete dailyPendingOps[key];
+    try { if (btn && document.body.contains(btn)) btn.disabled = false; } catch (e) { }
+  }
+}
 async function dailyClassifyToggle(taskId, wantDone) {
   if (!relayReady()) { toast('서버에 연결되면 완료로 분류할 수 있습니다'); return; }
   const hit = dailyTaskById(taskId);
@@ -8955,19 +9363,20 @@ async function dailyClassifyToggle(taskId, wantDone) {
   dailyClassifyBusy[key] = 1;
   const title0 = hit.task.title || '';
   const prev = dailySetTaskLocal(taskId, wantDone);
-  if (!ui.locked) render();
+  /* v1.4.26 — 전체 render 대신 그 행·숫자만 즉시 바꾼다(즉시 반영 · 실패 시 원복) */
+  dailyRepaintLive([taskId]);
   refreshStatusSheetOpen();
   try {
     const d = await dailyApi('/daily-classify', 'POST', { taskId: taskId, status: wantDone ? 'done' : 'todo' });
     if (!d || !d.ok) throw new Error((d && (d.hint || d.error)) || '분류 실패');
     dailyApplyPayload(d);
     save();
-    if (!ui.locked) render();
+    dailyRepaintLive([taskId]);
     refreshStatusSheetOpen();
     toast(wantDone ? '✅ 완료로 분류 — ' + title0 : '↩ 미발행으로 되돌림 — ' + title0);
   } catch (e) {
     dailyRestoreTaskLocal(taskId, prev);
-    if (!ui.locked) render();
+    dailyRepaintLive([taskId]);
     refreshStatusSheetOpen();
     toast('분류 실패: ' + (e.message || ''));
   } finally {
@@ -8975,6 +9384,70 @@ async function dailyClassifyToggle(taskId, wantDone) {
   }
 }
 
+/* ============================================================================
+ * 심톡 v1.4.26 — 📢 강조 (지휘관 추가 요청 id 3433)
+ *   · 진행표(카테고리별·부대원별·미발행 항목 시트)의 미완료 행마다 [📢 강조].
+ *   · 누르면 지휘본부 채팅으로 담당자·임무 제목을 담은 강조 알림을 보낸다(POST /room/:rid/send).
+ *   · 5초 동안은 다시 못 누른다(버튼 '📢 보냄' + 비활성) — 연타로 도배되지 않게.
+ *   · 문장 끝이 '회신해 주세요'(공백) 인 이유: 서버 classifyCommanderOrder 가 '보고해'·'해주세요' 를
+ *     새 지시로 분류해 오늘 일일 체크에 같은 항목을 하나 더 만들지 않게 하려고(서버 변경 없이).
+ * ==========================================================================*/
+const DAILY_NUDGE_GUARD_MS = 5000;
+const dailyNudgeUntil = {};
+function dailyNudgeRemaining(id) {
+  const u = Number(dailyNudgeUntil[String(id == null ? '' : id)] || 0);
+  return Math.max(0, u - Date.now());
+}
+function dailyNudgeBtnHtml(t, cls) {
+  const id = String((t && t.id) == null ? '' : t.id);
+  const rem = dailyNudgeRemaining(id);
+  return '<button type="button" class="' + (cls || 'cmini') + ' nudge' + (rem > 0 ? ' sent' : '') + '" data-act="daily-nudge" data-id="' + esc(id) + '"' + (rem > 0 ? ' disabled' : '') +
+    ' title="' + (rem > 0 ? '방금 강조 알림을 보냈습니다' : '담당자에게 미발행 강조 알림을 지휘본부로 보냅니다') + '" aria-label="강조 알림">' + (rem > 0 ? '📢 보냄' : '📢 강조') + '</button>';
+}
+function dailyNudgePaint(id) {
+  try {
+    const rem = dailyNudgeRemaining(id);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-act="daily-nudge"][data-id="' + _dailyEscSel(id) + '"]'), b => {
+      b.disabled = rem > 0;
+      b.classList.toggle('sent', rem > 0);
+      b.textContent = rem > 0 ? '📢 보냄' : '📢 강조';
+      b.title = rem > 0 ? '방금 강조 알림을 보냈습니다' : '담당자에게 미발행 강조 알림을 지휘본부로 보냅니다';
+    });
+  } catch (e) { }
+}
+function dailyNudgeText(owner, title) {
+  return '[지휘관 강조] @' + owner + ' — 「' + title + '」 미발행 상태입니다. 진행 현황·완료 예정 시각을 바로 회신해 주세요.';
+}
+async function dailyNudgeTask(taskId, fallback) {
+  if (!relayReady()) { toast('서버에 연결되면 강조 알림을 보낼 수 있습니다'); return; }
+  const key = String(taskId || '');
+  if (!key) return;
+  const hit = dailyTaskById(key);
+  const title = hit ? String(hit.task.title || '').trim() : String((fallback && fallback.title) || '').trim();
+  if (!title) { toast('임무를 찾지 못했습니다'); return; }
+  if (hit && (hit.task.done || Number(hit.task.count || 0) >= Number(hit.task.target || 1))) { toast('이미 완료된 항목입니다'); return; }
+  if (dailyNudgeRemaining(key) > 0) { toast('방금 강조 알림을 보냈습니다 — 잠시 후 다시 보낼 수 있어요'); return; }
+  let owner = '';
+  if (hit) owner = ((hit.member.id === '__all__' || hit.member.shared) ? '전체' : dailyOwnerLabel(hit.member)).trim();
+  if (!owner) owner = String((fallback && fallback.assignee) || '').trim();
+  if (!owner) owner = '담당자';
+  const text = dailyNudgeText(owner, title);
+  dailyNudgeUntil[key] = Date.now() + DAILY_NUDGE_GUARD_MS;
+  dailyNudgePaint(key);
+  setTimeout(() => {
+    if (dailyNudgeRemaining(key) <= 0) { try { delete dailyNudgeUntil[key]; } catch (e) { } dailyNudgePaint(key); }
+  }, DAILY_NUDGE_GUARD_MS + 80);
+  try {
+    const ok = await relaySendOrder(text, 'order', null, null);
+    if (!ok) throw new Error('전송 실패');
+    try { relayKick('daily-nudge').catch(() => { }); } catch (e) { }
+    toast('지휘본부에 강조 알림 보냈어요');
+  } catch (e) {
+    try { delete dailyNudgeUntil[key]; } catch (err) { }
+    dailyNudgePaint(key);
+    toast('강조 알림 실패: ' + (e.message || '서버 연결을 확인해 주세요'));
+  }
+}
 /* ============================================================================
  * ① 상황판 폴더 — 📁 실시(대기·진행중) / 📁 완료
  * ==========================================================================*/
@@ -9047,6 +9520,8 @@ function dailyTaskRowHtml(m, t) {
   }
   /* v1.4.21 — 완료된 항목은 [↩ 되돌리기] 로 미발행(0/목표)으로 되돌린다 */
   if (done) ctrl += '<button class="dmini revert" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="0" title="미발행으로 되돌리기" aria-label="미발행으로 되돌리기">↩ 되돌리기</button>';
+  /* v1.4.26 — 미완료 행이면 체크 버튼 옆에 [📢 강조] (담당자에게 강조 알림) */
+  if (!done) ctrl = dailyNudgeBtnHtml(t, 'dmini') + ctrl;
   /* v1.4.22 — 구분 꼬리표(상시 · 추가 · 참고) — 부대원별 보기에서도 상시/추가가 구분되게 */
   const gdef = dailyGroupDefC(dailyGroupOfTask(t));
   const meta = [gdef.emoji + ' ' + gdef.label];
@@ -9084,6 +9559,7 @@ function dailyMemberCardHtml(m) {
     percent = ut ? Math.round(ud / ut * 100) : 0;
   }
   const allDone = total > 0 && done === total;
+  const undoneN = tasks.filter(t => !(t.done || Number(t.count || 0) >= Number(t.target || 1))).length;
   return '<div class="dmem' + (allDone ? ' all' : '') + '" data-member="' + esc(m.id || '') + '">' +
     '<div class="dmh">' + pbgHtml(m.role || m.name || '', m.kind || '', 'sm') +
     '<div class="dmc"><div class="dmn">' + esc(m.role || '직책 없음') + '<em>' + esc(m.name || '') + '</em>' +
@@ -9093,6 +9569,8 @@ function dailyMemberCardHtml(m) {
     '<button class="dmini" data-act="daily-manage" data-id="' + esc(m.id || '') + '" title="일일 임무 관리">✏️</button></div>' +
     '<div class="dbar sm"><i style="width:' + Math.max(0, Math.min(100, percent)) + '%"></i></div>' +
     '<div class="dtasks">' + tasks.map(t => dailyTaskRowHtml(m, t)).join('') + '</div>' +
+    /* v1.4.26 — 이 부대원 카드에서 보이는 미완료 항목 일괄 완료 */
+    (undoneN > 0 ? '<button type="button" class="dcat-batch" data-act="daily-batch-done" data-scope="member" data-member="' + esc(m.id || '') + '" title="이 부대원 카드에서 보이는 미완료 ' + undoneN + '건을 한 번에 완료로">✅ 이 부대원 보이는 항목 일괄 완료 (' + undoneN + ')</button>' : '') +
     '</div>';
 }
 function dailyEmptyMemberHtml(m) {
@@ -9101,22 +9579,13 @@ function dailyEmptyMemberHtml(m) {
     ' <em style="font-style:normal;color:#7E8088;font-weight:600">일일 임무 없음</em></span>' +
     '<button class="dmini go" data-act="daily-task-new" data-id="' + esc(m.id || '') + '" title="일일 임무 추가">＋ 임무</button></div>';
 }
-function dailyHtml() {
+/* v1.4.26 — 오늘 요약 카드만 따로 그린다(즉시 반영 패치에서 이 카드만 바꿔 끼운다) */
+function dailyTopHtml() {
   const d = dailyData();
   const sm = dailySummary();
-  const ms = d.members || [];
   const date = d.date || d.today || '';
   const total = Number(sm.tasks || 0), done = Number(sm.done || 0), pct = Number(sm.percent || 0);
-  let out = boardSubTabsHtml();
-  /* v1.4.12 — 카테고리별 보기(기본) | 부대원별 보기(기존 그대로) 전환 */
-  out += dailyViewToggleHtml();
-  /* v1.4.22 — 구분 칩 필터: 전체 / ⚙️ 상시 / ➕ 추가 / 📎 참고 (건수 배지) */
-  out += dailyGroupChipsHtml();
-  out += '<div class="dtools">' +
-    '<button class="btn sm primary" data-act="daily-task-new">＋ 임무 추가</button>' +
-    '<button class="btn sm" data-act="daily-sync" title="담당 임무(duty)에서 매일 실시 임무를 다시 불러옵니다">🔄 담당 임무로 채우기</button>' +
-    '<button class="btn sm" data-act="daily-refresh" title="오늘 일일 체크 새로고침">↻ 새로고침</button></div>';
-  out += '<div class="dcard" id="dailyTop">' +
+  return '<div class="dcard" id="dailyTop">' +
     '<div class="dt1"><span class="dd">' + esc(date || '오늘') + ' 오늘 일일 체크</span><span class="dp">' + pct + '%</span></div>' +
     '<div class="dbar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>' +
     '<div class="dsum"><span>✅ 임무 <b>' + done + '</b>/' + total + '</span>' +
@@ -9127,6 +9596,22 @@ function dailyHtml() {
     ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다</div>' +
     /* v1.4.17 — ✅ 오늘 일일 체크 현황을 카톡·문자로 바로 공유 */
     '<div class="dshare"><button class="sh3d" data-act="share-daily" title="오늘 일일 체크 현황을 카카오톡·문자로 공유">📤 공유</button></div></div>';
+}
+function dailyHtml() {
+  const d = dailyData();
+  const ms = d.members || [];
+  let out = boardSubTabsHtml();
+  /* v1.4.12 — 카테고리별 보기(기본) | 부대원별 보기(기존 그대로) 전환 */
+  out += dailyViewToggleHtml();
+  /* v1.4.22 — 구분 칩 필터: 전체 / ⚙️ 상시 / ➕ 추가 / 📎 참고 (건수 배지) */
+  out += dailyGroupChipsHtml();
+  out += '<div class="dtools">' +
+    '<button class="btn sm primary" data-act="daily-task-new">＋ 임무 추가</button>' +
+    '<button class="btn sm" data-act="daily-sync" title="담당 임무(duty)에서 매일 실시 임무를 다시 불러옵니다">🔄 담당 임무로 채우기</button>' +
+    '<button class="btn sm" data-act="daily-refresh" title="오늘 일일 체크 새로고침">↻ 새로고침</button>' +
+    /* v1.4.26 — 지금 화면에 보이는 미완료 항목 한 번에 완료(두 번 눌러 확인) */
+    '<button class="btn sm batch" data-act="daily-batch-done" data-scope="visible" title="화면에 보이는 미완료 항목을 모두 완료로 (한 번 더 눌러 확인)">✅ 보이는 항목 일괄 완료</button></div>';
+  out += dailyTopHtml();
   if (!ms.length) {
     out += '<div class="empty" style="padding:22px 16px"><b>불러온 일일 임무가 없습니다</b><span>↻ 새로고침을 누르거나 서버 연결을 확인해 주세요.</span></div>';
     return out;
@@ -9361,6 +9846,13 @@ function dailyGroupHeadHtml(gid, cnt, open, collapsible) {
     ? '<button type="button" class="dgs-h ' + gid + '" data-act="daily-group-open" data-group="' + gid + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + inner + '</button>'
     : '<div class="dgs-h ' + gid + '">' + inner + '</div>';
 }
+function dailyCatHeadHtml(c, done, total, open, key) {
+  return '<button class="dcat-h" data-act="daily-cat" data-cat="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+    '<span class="dcat-e">' + c.emoji + '</span><span class="dcat-n">' + esc(c.label) + '</span>' +
+    '<span class="dcat-b' + (done === total ? ' done' : '') + '">' + done + '/' + total + '</span>' +
+    '<span class="dcat-p">' + (total ? Math.round(done / total * 100) + '%' : '—') + '</span>' +
+    '<span class="dcat-a">' + (open ? '▴' : '▾') + '</span></button>';
+}
 function dailyCatCardsHtml(list, gid) {
   let out = '';
   DAILY_CATS_C.forEach(c => {
@@ -9370,14 +9862,14 @@ function dailyCatCardsHtml(list, gid) {
     const done = sub.filter(x => x.t.done || Number(x.t.count || 0) >= Number(x.t.target || 1)).length;
     const key = gid + ':' + c.id;
     const open = dailyCatOpen(key);
+    const undone = total - done;
     out += '<div class="dcat' + (done === total ? ' all' : '') + '" data-cat="' + c.id + '" data-group="' + gid + '">' +
-      '<button class="dcat-h" data-act="daily-cat" data-cat="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-      '<span class="dcat-e">' + c.emoji + '</span><span class="dcat-n">' + esc(c.label) + '</span>' +
-      '<span class="dcat-b' + (done === total ? ' done' : '') + '">' + done + '/' + total + '</span>' +
-      '<span class="dcat-p">' + (total ? Math.round(done / total * 100) + '%' : '—') + '</span>' +
-      '<span class="dcat-a">' + (open ? '▴' : '▾') + '</span></button>';
+      dailyCatHeadHtml(c, done, total, open, key);
     if (open) {
-      out += '<div class="dcat-list">' + sub.map(x => dailyCatTaskHtml(x.m, x.t)).join('') + '</div>';
+      out += '<div class="dcat-list">' +
+        /* v1.4.26 — 이 분류에서 보이는 미완료 항목 일괄 완료(두 번 눌러 확인) */
+        (undone > 0 ? '<button type="button" class="dcat-batch" data-act="daily-batch-done" data-scope="cat" data-group="' + esc(gid) + '" data-cat="' + esc(c.id) + '" title="이 분류에서 보이는 미완료 ' + undone + '건을 한 번에 완료로">✅ 이 분류 보이는 항목 일괄 완료 (' + undone + ')</button>' : '') +
+        sub.map(x => dailyCatTaskHtml(x.m, x.t)).join('') + '</div>';
     }
     out += '</div>';
   });
@@ -9403,6 +9895,8 @@ function dailyCatTaskHtml(m, t) {
     '<div class="ctx"><div class="ctn">' + esc(t.title || '') + '</div>' +
     '<div class="cmeta"><span class="cowner">👤 ' + esc(dailyOwnerLabel(m)) + '</span>' +
     '<span class="cprog' + (done ? ' on' : '') + '">' + (done ? '완료 ' : '') + count + '/' + target + '</span>' + timeHtml + byHtml + '</div></div>' +
+    /* v1.4.26 — 미완료 행이면 [📢 강조] (체크 버튼 옆 · 담당자에게 강조 알림) */
+    (!done ? dailyNudgeBtnHtml(t, 'cmini') : '') +
     (!done ? '<button class="cmini go" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button>' : '') +
     (done ? '<button class="cmini revert" data-act="daily-classify" data-id="' + esc(t.id) + '" data-done="0" title="미발행으로 되돌리기" aria-label="미발행으로 되돌리기">↩ 되돌리기</button>' : '') +
     (count > 0 && !done ? '<button class="cmini" data-act="daily-dec" data-id="' + esc(t.id) + '" title="한 번 빼기">−</button>' : '') +
@@ -9787,7 +10281,7 @@ function chiefStatusSheetInnerHtml(status, mid) {
         ? (meta.cls === 'done'
           ? '<div class="stc-acts"><span class="stc-donebadge">✓ 완료</span>' +
             '<button type="button" class="stc-act revert" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="0" title="미발행으로 되돌리기" aria-label="미발행으로 되돌리기">↩ 되돌리기</button></div>'
-          : '<div class="stc-acts"><button type="button" class="stc-act done" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button></div>')
+          : '<div class="stc-acts">' + dailyNudgeBtnHtml({ id: it.taskId }, 'stc-act') + '<button type="button" class="stc-act done" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button></div>')
         : '';
       body += '<div class="stcard ' + meta.cls + '" data-task="' + esc(it.taskId || '') + '">' +
         '<div class="stc-top"><span class="stc-ch ' + esc(ch.key) + '">' + esc(ch.emoji + ' ' + ch.label) + '</span>' + grpHtml +
@@ -9899,7 +10393,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.21 — 지휘관·참모총장 직접 완료 분류(지시 #2965) */
   'daily-classify',
   /* v1.4.22 — 할일 구분 칩 필터(상시·추가·참고) + 구역 접기·펴기 (지시 #3027) */
-  'daily-group', 'daily-group-open'];
+  'daily-group', 'daily-group-open',
+  /* v1.4.26 — 보이는 항목 일괄 완료 · 미발행 임무 📢 강조 알림 */
+  'daily-batch-done', 'daily-nudge'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -9920,6 +10416,46 @@ function v141OnAct(e) {
     case 'daily-classify': {
       /* v1.4.21 — [✓ 완료] / [↩ 되돌리기] (지시 #2965): 즉시 낙관적 반영 → 서버 저장 → 실패 시 원복 */
       dailyClassifyToggle(id, el.getAttribute('data-done') === '1' || el.getAttribute('data-done') === 'true');
+      break;
+    }
+    case 'daily-nudge': {
+      /* v1.4.26 — 📢 강조: 미발행 임무 담당자에게 지휘본부로 강조 알림(5초 연타 방지) */
+      const hitN = dailyTaskById(id);
+      dailyNudgeTask(id, hitN ? null : { title: '', assignee: '' });
+      break;
+    }
+    case 'daily-batch-done': {
+      /* v1.4.26 — 보이는 미완료 항목 일괄 완료: 첫 탭은 확인(4초), 한 번 더 누르면 저장 */
+      const scope = el.getAttribute('data-scope') || 'visible';
+      const gidA = el.getAttribute('data-group') || '', catA = el.getAttribute('data-cat') || '', midA = el.getAttribute('data-member') || '';
+      let rootSel = '#main';
+      if (scope === 'cat') rootSel = '.dcat[data-group="' + _dailyEscSel(gidA) + '"][data-cat="' + _dailyEscSel(catA) + '"]';
+      else if (scope === 'member') rootSel = '.dmem[data-member="' + _dailyEscSel(midA) + '"]';
+      const ids = dailyVisibleUnfinishedIds(rootSel);
+      if (!ids.length) { toast('보이는 미완료 항목이 없습니다'); break; }
+      const key = scope + ':' + gidA + ':' + catA + ':' + midA;
+      const now = Date.now();
+      if (!ui.dailyBatchArm || ui.dailyBatchArm.key !== key || now - ui.dailyBatchArm.at > 4000) {
+        const arm = { key: key, at: now, t: 0 };
+        arm.t = setTimeout(() => {
+          if (ui.dailyBatchArm === arm) ui.dailyBatchArm = null;
+          try {
+            if (document.body.contains(el)) {
+              el.classList.remove('armed');
+              el.textContent = (scope === 'cat') ? ('✅ 이 분류 보이는 항목 일괄 완료 (' + ids.length + ')')
+                : (scope === 'member') ? ('✅ 이 부대원 보이는 항목 일괄 완료 (' + ids.length + ')')
+                : '✅ 보이는 항목 일괄 완료';
+            }
+          } catch (e) { }
+        }, 4000);
+        ui.dailyBatchArm = arm;
+        el.classList.add('armed');
+        el.textContent = '한 번 더 → ' + ids.length + '건 완료';
+        toast('✅ 보이는 ' + ids.length + '건을 완료로 — 한 번 더 누르면 저장합니다');
+        break;
+      }
+      ui.dailyBatchArm = null;
+      dailyBatchClassify(ids, el);
       break;
     }
     case 'share-chief': {
@@ -10027,37 +10563,71 @@ function v141OnAct(e) {
       break;
     }
     case 'daily-toggle': {
+      /* v1.4.26 — 누르는 순간 행을 먼저 바꾼다(낙관적) → 서버 저장 → 실패 시 원복 + 짧은 토스트 */
+      if (!relayReady()) { toast('서버에 연결되면 체크할 수 있습니다'); break; }
       const hit = dailyTaskById(id);
       if (!hit) { toast('임무를 찾지 못했습니다'); break; }
+      if (dailyPendingOps['t:' + id]) break;
       const t = hit.task, target = Math.max(1, Number(t.target || 1));
       const done = !!t.done || Number(t.count || 0) >= target;
       const body = target > 1
         ? (done ? { taskId: id, done: false, count: 0 } : { taskId: id, count: Math.min(target, Number(t.count || 0) + 1) })
         : { taskId: id, done: !done };
+      const prev = target > 1
+        ? dailyApplyCountLocal(id, done ? 0 : Math.min(target, Number(t.count || 0) + 1), done ? false : null)
+        : dailySetTaskLocal(id, !done);
+      dailyPendingOps['t:' + id] = 1;
+      dailyRepaintLive([id]); refreshStatusSheetOpen();
       dailyPostCheck(body).then(d => {
         if (!d) return;
-        render();
+        dailyRepaintLive([id]); refreshStatusSheetOpen();
         const nv = dailyTaskById(id);
         if (nv) toast(nv.task.done ? '✅ 완료 — ' + nv.task.title
           : (target > 1 ? nv.task.title + ' ' + nv.task.count + '/' + target : '체크 해제 — ' + nv.task.title));
-      }).catch(err => toast('체크 실패: ' + (err.message || '')));
+      }).catch(err => {
+        dailyRestoreTaskLocal(id, prev);
+        dailyRepaintLive([id]); refreshStatusSheetOpen();
+        toast('체크 실패 — 되돌렸습니다: ' + (err.message || ''));
+      }).finally(() => { delete dailyPendingOps['t:' + id]; });
       break;
     }
     case 'daily-done': {
+      if (!relayReady()) { toast('서버에 연결되면 체크할 수 있습니다'); break; }
+      if (dailyPendingOps['t:' + id]) break;
+      const prev = dailySetTaskLocal(id, true);
+      if (!prev) break;
+      dailyPendingOps['t:' + id] = 1;
+      dailyRepaintLive([id]); refreshStatusSheetOpen();
       dailyPostCheck({ taskId: id, done: true }).then(d => {
         if (!d) return;
-        render(); toast('✅ 완료로 표시했습니다');
-      }).catch(err => toast('체크 실패: ' + (err.message || '')));
+        dailyRepaintLive([id]); refreshStatusSheetOpen();
+        toast('✅ 완료로 표시했습니다');
+      }).catch(err => {
+        dailyRestoreTaskLocal(id, prev);
+        dailyRepaintLive([id]); refreshStatusSheetOpen();
+        toast('체크 실패 — 되돌렸습니다: ' + (err.message || ''));
+      }).finally(() => { delete dailyPendingOps['t:' + id]; });
       break;
     }
     case 'daily-dec': {
+      if (!relayReady()) { toast('서버에 연결되면 체크할 수 있습니다'); break; }
       const hit = dailyTaskById(id);
       if (!hit) break;
+      if (dailyPendingOps['t:' + id]) break;
       const count = Math.max(0, Number(hit.task.count || 0) - 1);
+      const prev = dailyApplyCountLocal(id, count, count >= Math.max(1, Number(hit.task.target || 1)) ? true : false);
+      if (!prev) break;
+      dailyPendingOps['t:' + id] = 1;
+      dailyRepaintLive([id]); refreshStatusSheetOpen();
       dailyPostCheck({ taskId: id, count: count }).then(d => {
         if (!d) return;
-        render(); toast('− 진행 ' + count + '/' + Math.max(1, Number(hit.task.target || 1)));
-      }).catch(err => toast('체크 실패: ' + (err.message || '')));
+        dailyRepaintLive([id]); refreshStatusSheetOpen();
+        toast('− 진행 ' + count + '/' + Math.max(1, Number(hit.task.target || 1)));
+      }).catch(err => {
+        dailyRestoreTaskLocal(id, prev);
+        dailyRepaintLive([id]); refreshStatusSheetOpen();
+        toast('체크 실패 — 되돌렸습니다: ' + (err.message || ''));
+      }).finally(() => { delete dailyPendingOps['t:' + id]; });
       break;
     }
     case 'daily-task-new': openDailyTaskSheet(id || ''); break;
