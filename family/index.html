@@ -40,7 +40,7 @@
   --safe-t:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overscroll-behavior-y:none;overscroll-behavior:none}
 body{
   background:var(--bg);
   color:var(--ink);
@@ -50,6 +50,7 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
   overscroll-behavior-y:none;
+  overscroll-behavior:none;
 }
 button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
 button{cursor:pointer;border:none;background:none}
@@ -628,7 +629,7 @@ body::after{
 <!-- V25 · 홈 슬림 대시보드 · 위치 허브 · 마음/테스트 허브 (테마 위에 얹는 레이아웃만) -->
 <link rel="stylesheet" href="./v25_home.css?v=26">
 <link rel="stylesheet" href="./v26c_fix.css?v=26p">
-<link rel="stylesheet" href="./v28_sangguk.css?v=28">
+<link rel="stylesheet" href="./v28_sangguk.css?v=28b">
 <div class="saving-bar" id="savingBar"></div>
 
 <!-- ============ 부팅 ============ -->
@@ -4409,7 +4410,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="./v20_profile.js?v=25"></script>
 <script src="./v21_locmap.js?v=1"></script>
 <script src="./v22_around.js?v=4"></script>
-<script src="./v23_sb.js?v=26p"></script>
+<script src="./v23_sb.js?v=28b"></script>
 <script src="./v25_home.js?v=26p"></script>
 </body>
 </html>
