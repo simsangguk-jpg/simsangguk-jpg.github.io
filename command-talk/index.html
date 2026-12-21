@@ -1565,35 +1565,55 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .ninv:active,.ninv2:active{transform:translateY(2px);border-bottom-width:2px}
 .tree .kid > .ln{border-left:2px solid #2E3A4C}
 .tree .kid > .br{border-top:2px solid #2E3A4C}
-/* ---------- ⑤ 참모장 종합 보고: 듀오링고 요약 카드 + [▼ 세부내용 전체 보기] ---------- */
-.bubble.crb-sum{background:linear-gradient(170deg,rgba(255,214,107,.10),var(--ai-bg) 42%);border:1px solid rgba(255,214,107,.38);padding:10px 11px}
+/* ---------- ⑤ 참모장 종합 보고: 표만 딱 · 세부 내용 접힘 · 다크/골드 테마 (v1.4.28 · 지휘관 지시 id 3519) ---------- */
+.bubble.crb-sum{background:#13161C;border:1px solid #2A2F3A;padding:10px 11px}
 .chiefsum{display:block}
-.chiefsum .cs-title{font-size:12.5px;font-weight:900;color:#FFD86B;line-height:1.4;word-break:keep-all;margin-bottom:7px}
-.chiefsum .cs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.chiefsum .cs-tile{border-radius:15px;padding:8px 3px 6px;text-align:center;border:1px solid rgba(255,255,255,.10);border-bottom-width:5px;border-bottom-style:solid;background:#1A2130}
-.chiefsum .cs-tile b{display:block;font-size:28px;font-weight:900;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.chiefsum .cs-tile span{display:block;font-size:10.5px;font-weight:900;margin-top:2px;color:#C6CCD8}
-.chiefsum .cs-tile.done{background:linear-gradient(180deg,rgba(88,204,2,.24),rgba(88,204,2,.08));border-color:rgba(88,204,2,.45);border-bottom-color:#3F9700}
-.chiefsum .cs-tile.prog{background:linear-gradient(180deg,rgba(255,200,0,.22),rgba(255,200,0,.07));border-color:rgba(255,200,0,.42);border-bottom-color:#D9A000}
-.chiefsum .cs-tile.todo{background:linear-gradient(180deg,rgba(255,75,75,.20),rgba(255,75,75,.06));border-color:rgba(255,75,75,.40);border-bottom-color:#C93434}
-.chiefsum .cs-tile.done b{color:#8CF062}
-.chiefsum .cs-tile.prog b{color:#FFD84A}
-.chiefsum .cs-tile.todo b{color:#FF8F8F}
-.chiefsum .cs-chips{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:8px}
-.chiefsum .cs-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#1A2130;border:1px solid rgba(255,255,255,.10);border-bottom:3px solid rgba(255,255,255,.14);color:#D6DAE2;white-space:nowrap}
-.chiefsum .cs-chip b{color:#FFE066;font-weight:900;font-size:11.5px}
-.chiefsum .cs-chip small{color:#8A8F9B;font-size:9px;font-weight:700}
-.chiefsum .cs-focus{margin-top:8px;padding:7px 8px 6px;border-radius:13px;background:rgba(255,200,0,.08);border:1px solid rgba(255,200,0,.25)}
-.chiefsum .csf-h{font-size:10.5px;font-weight:900;color:#FFD86B;margin-bottom:3px;letter-spacing:.02em}
-.chiefsum .csf-row{font-size:11px;line-height:1.5;color:#EAE2C8;padding:1px 0;word-break:keep-all;overflow-wrap:anywhere}
-.chiefsum .cs-note{margin-top:6px;font-size:9.5px;color:#8A8F9B;font-weight:600}
-.chiefsum .cs-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:9px;padding:10px;border:0;border-radius:14px;
-  background:linear-gradient(180deg,#7BE81F,#58CC02);color:#0B2400;font-size:13.5px;font-weight:900;letter-spacing:.2px;box-shadow:0 4px 0 #3F9700;cursor:pointer;touch-action:manipulation;font-family:inherit}
-.chiefsum .cs-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3F9700}
-.chiefsum.open .cs-btn{background:linear-gradient(180deg,#3B4658,#2B3444);color:#E6E9EF;box-shadow:0 4px 0 #1A2130}
-.chiefsum .cs-btn-a{font-size:11px}
+.chiefsum .cs-title{font-size:12.5px;font-weight:900;color:#D4AF37;line-height:1.4;word-break:keep-all;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chiefsum.open .cs-title{white-space:normal}
+.chiefsum .cs-metric{font-size:11.5px;font-weight:800;color:#E6E1D2;line-height:1.45;margin-bottom:7px;word-break:keep-all}
+.chiefsum .cs-metric .cr-star{color:#D4AF37;background:none}
+.chiefsum .cs-tbl-wrap{display:block;max-width:100%;overflow-x:auto;border:1px solid #2A2F3A;border-radius:10px;background:#1B1F27;-webkit-overflow-scrolling:touch}
+.chiefsum table.cs-tbl{width:100%;border-collapse:collapse;border-spacing:0;font-size:11.5px;line-height:1.3;table-layout:fixed}
+.chiefsum table.cs-tbl th,.chiefsum table.cs-tbl td{padding:5px 4px;text-align:center;border-bottom:1px solid #2A2F3A}
+.chiefsum table.cs-tbl tr:last-child td,.chiefsum table.cs-tbl tr:last-child th{border-bottom:0}
+.chiefsum table.cs-tbl thead th{background:#13161C;color:#D4AF37;font-size:10.5px;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+.chiefsum table.cs-tbl th:first-child{width:40%}
+.chiefsum table.cs-tbl thead th:first-child{text-align:left;padding-left:8px}
+.chiefsum table.cs-tbl tbody th{text-align:left;font-weight:800;color:#E2E5EA;font-size:11.5px;white-space:nowrap;padding-left:8px}
+.chiefsum table.cs-tbl td.c{color:#D9DDE4;font-weight:800;font-variant-numeric:tabular-nums}
+.chiefsum table.cs-tbl tr.sum th,.chiefsum table.cs-tbl tr.sum td{background:rgba(212,175,55,.10);color:#EBD48E;font-weight:900;border-top:1px solid rgba(212,175,55,.35)}
+.chiefsum table.cs-tbl tr.sum td.c{color:#EBD48E}
+.chiefsum .cs-num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:24px;padding:0 4px;border-radius:7px;border:1px solid transparent;background:transparent;color:inherit;font-family:inherit;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.chiefsum .cs-num:active{background:rgba(212,175,55,.16);border-color:#2A2F3A}
+.chiefsum .cs-num.done{color:#86E7A6}
+.chiefsum .cs-num.prog{color:#E8CD6B}
+.chiefsum .cs-num.todo{color:#F2A0A0}
+.chiefsum table.cs-tbl tr.sum .cs-num{color:#EBD48E}
+.chiefsum .cs-acts{display:block;margin-top:8px}
+.chiefsum .cs-acts .cs-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:38px;margin:0;padding:7px 10px;border:1px solid #2A2F3A;border-radius:10px;background:#1B1F27;color:#D4AF37;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.1px;cursor:pointer;touch-action:manipulation}
+.chiefsum .cs-acts .cs-btn:active{background:#222733;transform:translateY(1px)}
+.chiefsum.open .cs-acts .cs-btn{color:#CFC6A8}
+.chiefsum .cs-btn-a{font-size:10px}
 .chiefsum .chief-detail{display:none}
-.chiefsum.open .chief-detail{display:block;margin-top:9px;padding-top:7px;border-top:1px dashed rgba(255,214,107,.3)}
+.chiefsum.open .chief-detail{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed #2A2F3A}
+/* 펼친 세부 내용도 다크/골드로 — 보라·파랑 배경/테두리 없이 */
+.chiefsum .cr-h1{color:#D4AF37;border-left-color:#D4AF37}
+.chiefsum .cr-h1 .cr-role{background:#1B1F27;color:#D4AF37;border-color:#2A2F3A}
+.chiefsum .cr-h2{color:#E8DDB5;border-bottom-color:#2A2F3A}
+.chiefsum .cr-h3{color:#D8D3C4}
+.chiefsum .cr-h3::before{background:#D4AF37}
+.chiefsum .cr-badge.ok{background:rgba(74,222,128,.12);color:#8BE8B4;border-color:rgba(74,222,128,.34)}
+.chiefsum .cr-badge.warn{background:rgba(212,175,55,.14);color:#E8CD6B;border-color:rgba(212,175,55,.4)}
+.chiefsum .cr-badge.bad{background:rgba(248,113,113,.14);color:#F5A3A3;border-color:rgba(248,113,113,.4)}
+.chiefsum .cr-star,.chiefsum .cr-key{color:#E8CD6B;background:rgba(212,175,55,.14)}
+.chiefsum .cr-time{color:#E8DDB5}
+.chiefsum .cr-p,.chiefsum .cr-li{color:#D6D8DE}
+.chiefsum table.mdt{background:#13161C;border-color:#2A2F3A}
+.chiefsum table.mdt th{background:#1B1F27;color:#D4AF37;border-color:#2A2F3A}
+.chiefsum table.mdt td{border-color:#2A2F3A;color:#D8DBE1}
+.chiefsum table.mdt tbody tr.sum td{background:rgba(212,175,55,.10);color:#EBD48E}
+.chiefsum .cr .msg-link.mdt-url{color:#D9C98E;border-color:#2A2F3A;background:#1B1F27}
+.chiefsum .mdb{color:#D4AF37;font-weight:900}
 
 /* ============================================================================
  * v1.4.17 — 📤 카톡·문자 바로 공유 버튼 (지휘관 지시 #2703)
@@ -1606,10 +1626,6 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
   background:linear-gradient(180deg,#2C3E56,#1E2C40);border:1px solid rgba(127,216,255,.36);border-bottom:4px solid #0E6FA6;
   color:#BFE9FF;font-size:11.5px;font-weight:900;letter-spacing:.1px;white-space:nowrap;cursor:pointer;touch-action:manipulation;font-family:inherit;flex:0 0 auto}
 .sh3d:active{transform:translateY(2px);border-bottom-width:2px}
-/* ① 참모장 종합 보고 요약 카드 — [▼ 세부내용 전체 보기] 옆 [📤 공유] */
-.chiefsum .cs-acts{display:flex;align-items:stretch;gap:7px;margin-top:9px}
-.chiefsum .cs-acts .cs-btn{flex:1;width:auto;min-width:0;margin-top:0}
-.chiefsum .cs-acts .sh3d{min-height:44px;padding:0 12px;border-radius:14px;font-size:12.5px;box-shadow:0 4px 0 #0E6FA6}
 /* ② 📈 오늘 수익 · ⚡ 작업속도 패널 헤더 */
 .rvm-h .rvm-hr{display:inline-flex;align-items:center;gap:6px;min-width:0;margin-left:auto}
 .rvm-h .rvm-u{overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -1644,12 +1660,6 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .tbl-acts{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap;padding-left:2px}
 .tbl-acts .img3d,.tbl-acts .cp3d,.tbl-acts .sh3d{min-height:34px;padding:0 10px;font-size:11px;border-bottom-width:3px;border-radius:11px}
 .msg.me .tbl-acts{justify-content:flex-end;padding-right:2px}
-/* ② 참모장 종합 보고 요약 카드 하단 — [▼ 세부내용 전체 보기] 아래 [🖼️ 이미지 저장] · [📤 공유] 2열 */
-.chiefsum .cs-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex-wrap:nowrap}
-.chiefsum .cs-acts .cs-btn{grid-column:1 / -1;width:100%;min-height:44px}
-.chiefsum .cs-acts .img3d,.chiefsum .cs-acts .sh3d{min-height:44px;padding:0 8px;border-radius:14px;font-size:12px;width:100%}
-.chiefsum .cs-acts .img3d{box-shadow:0 4px 0 #6B4FBF}
-.chiefsum .cs-acts .sh3d{box-shadow:0 4px 0 #0E6FA6}
 /* ③ 상황판 📈 오늘 수익 · ⚡ 작업속도 패널 헤더 */
 .rvm-h .rvm-t{white-space:nowrap;flex:0 0 auto}
 .rvm-h .rvm-hr{gap:5px}
@@ -1671,27 +1681,6 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 /* 채팅 표 — 첫 열(모델명·상품명)도 단어 중간에서 끊기지 않게 하고, 넓은 표는 가로 스크롤(.mdt-wrap)로 본다 */
 table.mdt{width:max-content;min-width:100%}
 table.mdt th:first-child,table.mdt td:first-child{white-space:nowrap}
-/* ============================================================================
- * v1.4.19 — 참모장 종합 보고 카드 기본 접힘 (지휘관 지시 #2775 · #2788)
- *   접으면 제목 1줄 · 3D 타일 3개(완료/진행중/미완료 — 누르면 항목 목록) · 채널 미니칩 · [▼ 세부내용 전체 보기].
- *   펼치면 ★꼭 확인·전체 건수·세부내용. 카드 안 별도 저장·공유 버튼 없음(롱프레스 메뉴로 공유).
- * ==========================================================================*/
-.chiefsum:not(.open) .cs-title{font-size:11.5px;line-height:1.35;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chiefsum:not(.open) .cs-tiles{gap:5px}
-.chiefsum:not(.open) .cs-tile{padding:5px 3px 4px;border-radius:12px;border-bottom-width:4px}
-.chiefsum:not(.open) .cs-tile b{font-size:21px}
-.chiefsum:not(.open) .cs-tile span{font-size:9.5px;margin-top:1px}
-.chiefsum:not(.open) .cs-chips{flex-wrap:nowrap;overflow-x:auto;gap:3px 4px;margin-top:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.chiefsum:not(.open) .cs-chips::-webkit-scrollbar{display:none}
-.chiefsum:not(.open) .cs-chip{font-size:9.5px;padding:2px 6px;border-bottom-width:2px;flex:0 0 auto}
-.chiefsum:not(.open) .cs-chip b{font-size:10.5px}
-.chiefsum:not(.open) .cs-chip small{font-size:8.5px}
-.chiefsum:not(.open) .cs-focus,.chiefsum:not(.open) .cs-note{display:none}
-.chiefsum:not(.open) .cs-acts{margin-top:5px;display:block}
-.chiefsum:not(.open) .cs-acts .cs-btn{min-height:34px;margin-top:0;border-radius:11px;font-size:11.5px;box-shadow:0 3px 0 #3F9700}
-/* 타일은 버튼 — 누를 수 있게 보이게 3D 눌림 효과 */
-.chiefsum .cs-tile{display:block;width:100%;font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
-.chiefsum .cs-tile:active{transform:translateY(2px);border-bottom-width:3px}
 .numban .nb-cell{display:block;width:100%;font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
 /* ✅🔄⬜ 상태 항목 바텀시트 — 듀오링고 3D 카드 (지시 #2788) */
 .sheet.stsheet{padding-bottom:calc(18px + var(--safe-b))}
@@ -6301,7 +6290,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.27 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.28 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -10412,7 +10401,7 @@ function looksStructuredReport(text) {
   if (hasH) return true;
   return (hasNum || hasKr) && hasBadge;
 }
-function useReportRenderer(m, text) { return isChiefMsg(m) || looksStructuredReport(text); }
+function useReportRenderer(m, text) { return isChiefMsg(m) || looksStructuredReport(text) || (typeof isChiefSummaryText === 'function' && isChiefSummaryText(text)); }
 function reportInline(raw) {
   const s = String(raw == null ? '' : raw);
   /* v1.4.19 — **굵게** 는 별표 기호 없이 금색 굵은 글씨로 */
@@ -10504,12 +10493,112 @@ function reportBodyRaw(text) {
  *  구분선이 없는 예전 보고는 기존 reportBodyHtml 그대로 그린다.
  * ==========================================================================*/
 const CHIEF_DETAIL_MARK = '[[세부내용]]';
-function isChiefSummaryText(text) { return String(text || '').indexOf(CHIEF_DETAIL_MARK) >= 0; }
+/* ============================================================================
+ * 심톡 v1.4.28 — 📊 참모장 종합 보고: 표만 딱 · 세부 내용 접힘 · 다크/골드 테마 통일 (지휘관 지시 id 3519)
+ *   "너무 길다 표만 딱 표시하고 밑에 내용은 세부적으로 지난번차럼 선택해서 보도록하자
+ *    그리고 기존 테마와 유사하게 하자"
+ *   · 접힘(기본): 제목 1줄 + 📊 숫자 1줄 + 요약표(채널 | 완료 | 진행중 | 미완료) + [▸ 세부 내용 보기]
+ *   · 펼침: ★ 꼭 확인 · 1. 채널별 세부 현황 · 참모장 종합 의견 · 참고 기록 (다시 누르면 접힘)
+ *   · [[세부내용]] 구분선이 없어도 숫자 줄 + 표 + 아래 내용이면 표 이후를 자동으로 접는다
+ *   · 미발행·미실시 표기(표 머리·본문 배지 포함)는 화면에서 미완료 로 통일
+ * ==========================================================================*/
+function chiefDisplayText(raw) {
+  /* 옛 표기 미발행·미실시 → 미완료 (지휘관 지시 3505·3519) */
+  return String(raw == null ? '' : raw)
+    .replace(/\[\[세부내용\]\]/g, '세부내용')
+    .replace(/미발행/g, '미완료')
+    .replace(/미실시/g, '미완료');
+}
+/* 구분선 마커 — 한 줄 전체가 [[세부내용]] 인 실제 구분선만 찾는다.
+   (v1.4.27까지는 indexOf 로 찾아 "접힘 영역([[세부내용]])으로 분리…" 같은 본문 속 언급에서 잘려
+    요약이 어색하게 보였다 — id 3520 보고서의 ★ 꼭 확인 1번 줄이 바로 그 사례) */
 function chiefSplitReport(text) {
   const t = String(text == null ? '' : text);
-  const i = t.indexOf(CHIEF_DETAIL_MARK);
-  if (i < 0) return null;
-  return { head: t.slice(0, i), detail: t.slice(i + CHIEF_DETAIL_MARK.length).replace(/^\s*\n/, '') };
+  const re = /(^|\n)[ \t]*\[\[세부내용\]\][ \t]*(?=\n|$)/;
+  const m = re.exec(t);
+  if (!m) return null;
+  const i = m.index + m[1].length;
+  const end = m.index + m[0].length;
+  return { head: t.slice(0, i).replace(/\s+$/, ''), detail: t.slice(end).replace(/^\s*\n/, '') };
+}
+const CHIEF_METRIC_RE = /완료\s*\d+\s*건?\s*·\s*진행중\s*\d+\s*건?\s*·\s*(?:미완료|미실시|미발행)\s*\d+\s*건?/;
+function chiefScanSummary(text) {
+  const lines = String(text == null ? '' : text).split(/\r?\n/);
+  let titleIdx = -1, metricIdx = -1, tblStart = -1, tblEnd = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const ln = String(lines[i] || '').trim();
+    if (!ln) continue;
+    if (titleIdx < 0 && /■/.test(ln)) { titleIdx = i; continue; }
+    if (metricIdx < 0 && CHIEF_METRIC_RE.test(ln)) { metricIdx = i; continue; }
+    if (tblStart < 0 && metricIdx >= 0 && i > metricIdx && /^\|/.test(ln)) {
+      let j = i;
+      while (j < lines.length && /^\|/.test(String(lines[j] || '').trim())) j++;
+      if (j - i >= 2) { tblStart = i; tblEnd = j; i = j - 1; }
+    }
+  }
+  if (metricIdx < 0 || tblStart < 0) return null;
+  if (titleIdx < 0 || titleIdx > metricIdx) {
+    titleIdx = -1;
+    for (let i = 0; i < metricIdx; i++) { if (String(lines[i] || '').trim()) { titleIdx = i; break; } }
+  }
+  return {
+    title: titleIdx >= 0 ? String(lines[titleIdx] || '').trim() : '',
+    metric: String(lines[metricIdx] || '').trim(),
+    tableLines: lines.slice(tblStart, tblEnd).map(x => String(x || '').trim()),
+    tail: lines.slice(tblEnd).join('\n').trim()
+  };
+}
+/* 보고서를 [표 핵심] + [접힘 세부] 두 겹으로 나눈다.
+   ① [[세부내용]] 구분선이 있으면 앞은 머리(head) · 뒤는 세부(detail)
+   ② 머리에서 제목·📊 숫자 줄·요약표만 핵심으로 남기고 ★ 꼭 확인·1. 채널별 세부 현황 등
+      표 아래에 붙은 글은 전부 접힘 쪽으로 보낸다.
+   ③ 구분선이 없어도 숫자 줄 + 표 + 그 아래 내용이 있으면 표 이후를 자동으로 접는다. */
+function chiefLayers(text) {
+  const t = String(text == null ? '' : text);
+  const sp = chiefSplitReport(t);
+  const headText = sp ? sp.head : t;
+  const detailText = sp ? sp.detail : '';
+  const sc = chiefScanSummary(headText);
+  if (sc) {
+    let fold = sc.tail || '';
+    if (detailText) fold = fold ? (fold.replace(/\s+$/, '') + '\n\n' + detailText) : detailText;
+    return { title: sc.title, metric: sc.metric, tableLines: sc.tableLines, fold: fold };
+  }
+  if (!sp) return null;
+  /* v1.4.28b (지휘관 지시 3534) — 참모총장(report) 보고 등 [[세부내용]] 마커가 있는 보고:
+     숫자 줄이 없어도 첫 줄(제목) + 📊 숫자 줄(있으면) + 표(있으면)만 접힘 화면에 두고 나머지는 접는다. */
+  const lines = headText.split(/\r?\n/);
+  let titleIdx = -1, metricIdx = -1, tblStart = -1, tblEnd = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const ln = String(lines[i] || '').trim();
+    if (!ln) continue;
+    if (titleIdx < 0) { titleIdx = i; continue; }
+    if (metricIdx < 0 && CHIEF_METRIC_RE.test(ln)) { metricIdx = i; continue; }
+    if (tblStart < 0 && /^\|/.test(ln)) {
+      let j = i;
+      while (j < lines.length && /^\|/.test(String(lines[j] || '').trim())) j++;
+      if (j - i >= 2) { tblStart = i; tblEnd = j; i = j - 1; }
+    }
+  }
+  const rest = [];
+  lines.forEach((raw, i) => {
+    const ln = String(raw || '').trim();
+    if (!ln) return;
+    if (i === titleIdx || i === metricIdx) return;
+    if (tblStart >= 0 && i >= tblStart && i < tblEnd) return;
+    rest.push(raw);
+  });
+  let fold = rest.join('\n').trim();
+  if (detailText) fold = fold ? (fold.replace(/\s+$/, '') + '\n\n' + detailText) : detailText;
+  return {
+    title: titleIdx >= 0 ? String(lines[titleIdx] || '').trim() : '',
+    metric: metricIdx >= 0 ? String(lines[metricIdx] || '').trim() : '',
+    tableLines: tblStart >= 0 ? lines.slice(tblStart, tblEnd).map(x => String(x || '').trim()) : [],
+    fold: fold
+  };
+}
+function isChiefSummaryText(text) {
+  return !!chiefLayers(text) || !!chiefSplitReport(text);
 }
 function chiefSummaryModel(headText) {
   const lines = String(headText || '').split(/\r?\n/);
@@ -10519,7 +10608,7 @@ function chiefSummaryModel(headText) {
     const line = String(raw || '').trim();
     if (!line) return;
     if (!m.title && /■/.test(line)) { m.title = line; return; }
-    const nm = line.match(/완료\s*(\d+)\s*건\s*·\s*진행중\s*(\d+)\s*건\s*·\s*(?:미완료|미실시|미발행)\s*(\d+)\s*건/);
+    const nm = line.match(/완료\s*(\d+)\s*건?\s*·\s*진행중\s*(\d+)\s*건?\s*·\s*(?:미완료|미실시|미발행)\s*(\d+)\s*건?/);
     if (nm) {
       m.done = Number(nm[1]); m.prog = Number(nm[2]); m.todo = Number(nm[3]);
       const tm = line.match(/전체\s*(\d+)\s*건/); if (tm) m.total = Number(tm[1]);
@@ -10551,44 +10640,77 @@ function chiefSummaryModel(headText) {
   });
   return m;
 }
+function chiefCellText(raw) {
+  return chiefDisplayText(String(raw == null ? '' : raw).replace(/\*\*/g, '')).trim();
+}
+/* 요약표 — | 채널 | 완료 | 진행중 | 미완료 | 를 다크/골드 표로. 숫자 칸을 누르면 그 상태 항목 시트(기존 기능 유지) */
+function chiefTableHtml(lines, midS) {
+  const rows = [];
+  (lines || []).forEach(raw => {
+    const ln = String(raw || '').trim();
+    if (!/^\|/.test(ln)) return;
+    const cells = ln.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    if (cells.length && cells.every(c => /^:?-{2,}:?$/.test(c) || /^-+$/.test(c) || /^:+$/.test(c))) return; /* |---| 구분선 */
+    rows.push(cells);
+  });
+  if (!rows.length) return '';
+  const head = rows[0];
+  const body = rows.slice(1);
+  const cols = head.map(h => {
+    const t = chiefCellText(h);
+    if (/미완료|미실시|미발행/.test(t)) return 'todo';
+    if (/진행중/.test(t)) return 'prog';
+    if (/완료/.test(t)) return 'done';
+    return '';
+  });
+  const colLabel = { done: '완료', prog: '진행중', todo: '미완료' };
+  let out = '<div class="cs-tbl-wrap"><table class="cs-tbl"><thead><tr>';
+  head.forEach((c, i) => { out += '<th scope="col"' + (i ? ' class="c"' : '') + '>' + esc(chiefCellText(c)) + '</th>'; });
+  out += '</tr></thead><tbody>';
+  body.forEach(r => {
+    const label = chiefCellText(r[0] || '');
+    const isSum = /합계|총계/.test(label);
+    out += '<tr' + (isSum ? ' class="sum"' : '') + '>';
+    r.forEach((c, i) => {
+      const txt = chiefCellText(c);
+      if (i === 0) { out += '<th scope="row">' + esc(txt) + '</th>'; return; }
+      const k = cols[i] || '';
+      if (k && /^\d+$/.test(txt)) {
+        out += '<td class="c"><button type="button" class="cs-num ' + k + '" data-act="chief-status" data-status="' + k +
+          '" data-mid="' + esc(midS) + '" title="' + esc(colLabel[k] + ' 항목 보기') + '" aria-label="' + esc(colLabel[k] + ' ' + txt + '건 항목 보기') + '">' + esc(txt) + '</button></td>';
+      } else {
+        out += '<td class="c">' + esc(txt) + '</td>';
+      }
+    });
+    out += '</tr>';
+  });
+  out += '</tbody></table></div>';
+  return out;
+}
+function chiefMetricHtml(metric) {
+  let s = chiefDisplayText(String(metric || '')).trim();
+  if (!s) return '';
+  if (s.indexOf('📊') < 0) s = '📊 ' + s;
+  return '<div class="cs-metric">' + reportInline(s) + '</div>';
+}
 function chiefSummaryHtml(text, mid) {
-  const sp = chiefSplitReport(text);
-  if (!sp) return reportBodyHtml(text);
-  const sm = chiefSummaryModel(sp.head);
-  if (sm.done == null) return reportBodyHtml(text);   /* 숫자 요약을 못 읽으면 기존 공문서 렌더 그대로 */
   const midS = String(mid == null ? '' : mid);
   const open = !!(ui.chiefOpen && ui.chiefOpen[midS]);
-  const all = (sm.done || 0) + (sm.prog || 0) + (sm.todo || 0);
-  const pct = all ? Math.round((sm.done || 0) / all * 100) : 0;
+  const L = chiefLayers(text);
+  if (!L) {
+    /* 숫자 요약·표 구조를 못 읽으면 구분선만 지우고 기존 공문서 렌더 그대로 */
+    return reportBodyHtml(chiefDisplayText(String(text == null ? '' : text).replace(/(^|\n)[ \t]*\[\[세부내용\]\][ \t]*(?=\n|$)/g, '\n')));
+  }
   let out = '<div class="chiefsum' + (open ? ' open' : '') + '" data-mid="' + esc(midS) + '">';
-  out += '<div class="cs-title">' + reportInline(sm.title || '[참모장] 종합 보고') + '</div>';
-  /* v1.4.19 — 지휘관 지시 #2775: 접힌 기본 상태는 필수 요약만 작게 — 숫자 1줄 + 미니 막대 + 필수 1줄 */
-  /* v1.4.19 — 지휘관 지시 #2775·#2788: 접힌 기본은 제목 + 3D 타일 3개(누를 수 있음) + 채널 미니칩 + [▼ 세부내용 전체 보기].
-     타일을 누르면 그 상태의 실제 항목만 큼직한 시트(openChiefStatusSheet)로 바로 펼쳐 보인다. */
-  out += '<div class="cs-tiles">' +
-    '<button type="button" class="cs-tile done" data-k="done" data-act="chief-status" data-status="done" data-mid="' + esc(midS) + '" title="완료 항목 보기"><b>' + sm.done + '</b><span>✅ 완료</span></button>' +
-    '<button type="button" class="cs-tile prog" data-k="prog" data-act="chief-status" data-status="prog" data-mid="' + esc(midS) + '" title="진행중 항목 보기"><b>' + sm.prog + '</b><span>🔄 진행중</span></button>' +
-    '<button type="button" class="cs-tile todo" data-k="todo" data-act="chief-status" data-status="todo" data-mid="' + esc(midS) + '" title="미완료 항목 보기"><b>' + sm.todo + '</b><span>⬜ 미완료</span></button>' +
-    '</div>';
-  if (sm.cats.length) {
-    out += '<div class="cs-chips">' + sm.cats.map(c =>
-      '<span class="cs-chip c-' + esc(c.key) + '" title="' + esc(c.label + ' · 완료 ' + c.done + ' · 진행중 ' + c.prog + ' · 미완료 ' + c.todo) + '">' +
-      esc((c.emoji ? c.emoji + ' ' : '') + c.label) + ' <b>' + c.done + '</b><small>/' + c.total + '</small></span>').join('') + '</div>';
+  out += '<div class="cs-title">' + reportInline(chiefDisplayText(L.title || '[참모장] 종합 보고')) + '</div>';
+  out += chiefMetricHtml(L.metric);
+  out += chiefTableHtml(L.tableLines, midS);
+  if (L.fold && L.fold.trim()) {
+    out += '<div class="cs-acts">' +
+      '<button type="button" class="cs-btn" data-act="chief-toggle" data-mid="' + esc(midS) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="cs-btn-a">' + (open ? '▾' : '▸') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체보기') + '</span></button></div>';
+    out += '<div class="chief-detail">' + reportBodyHtml(chiefDisplayText(L.fold)) + '</div>';
   }
-  if (sm.focus.length) {
-    out += '<div class="cs-focus"><div class="csf-h">★ 꼭 확인</div>' +
-      sm.focus.map(x => '<div class="csf-row">' + reportInline(x) + '</div>').join('') + '</div>';
-  }
-  out += '<div class="cs-note">전체 ' + (sm.total != null ? sm.total : all) + '건 · 완료율 ' + pct + '%' +
-    (sm.noise ? ' · 변경 알림 ' + sm.noise + '건 참고' : '') + '</div>';
-  /* v1.4.17 — 하단 액션 줄: [▼ 세부내용 펼쳐 보기]
-     v1.4.19 — 지휘관 지시 #2775: 참모장 카드 안의 별도 [🖼️ 이미지 저장]·[📤 공유] 버튼은 없앤다.
-     필요할 때는 말풍선을 길게 눌러(롱프레스) 뜨는 메뉴의 공유(share)로 지금처럼 이미지+텍스트를 보낸다.
-     (일반 표 말풍선과 상황판 패널의 저장·공유 버튼은 그대로 둔다.) */
-  out += '<div class="cs-acts">' +
-    '<button class="cs-btn" data-act="chief-toggle" data-mid="' + esc(midS) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-    '<span class="cs-btn-a">' + (open ? '▲' : '▼') + '</span><span class="cs-btn-t">' + (open ? '세부내용 접기' : '세부내용 전체 보기') + '</span></button></div>';
-  out += '<div class="chief-detail">' + reportBodyHtml(sp.detail) + '</div>';
   out += '</div>';
   return out;
 }
@@ -10975,8 +11097,9 @@ function v141OnAct(e) {
       ui.chiefOpen[mid] = open;
       if (box) box.classList.toggle('open', open);
       el.setAttribute('aria-expanded', open ? 'true' : 'false');
-      const a1 = el.querySelector('.cs-btn-a'); if (a1) a1.textContent = open ? '▲' : '▼';
-      const t1 = el.querySelector('.cs-btn-t'); if (t1) t1.textContent = open ? '세부내용 접기' : '세부내용 전체 보기';
+      /* v1.4.28 — 접힘: ▸ 세부내용 전체보기 / 펼침: ▾ 세부내용 접기 (지휘관 지시 3534) */
+      const a1 = el.querySelector('.cs-btn-a'); if (a1) a1.textContent = open ? '▾' : '▸';
+      const t1 = el.querySelector('.cs-btn-t'); if (t1) t1.textContent = open ? '세부내용 접기' : '세부내용 전체보기';
       break;
     }
     case 'delegate-new': {
