@@ -755,7 +755,7 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .sheet.compact .rxwho-grp{padding:7px 2px 6px}
 .sheet.compact .rxwho-gh{margin-bottom:6px}
 .sheet.compact .rxwho-p{height:28px;font-size:11.5px}
-#toast{position:fixed;left:50%;bottom:calc(176px + var(--safe-b) + var(--kb,0px));transform:translateX(-50%) translateY(10px);
+#toast{position:fixed;left:50%;bottom:calc(176px + var(--safe-b) + var(--kb,0px) + var(--vlift,0px));transform:translateX(-50%) translateY(10px);
   background:#2A2A30;border:1px solid var(--line-s);color:#F2F2F4;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
   z-index:120;opacity:0;pointer-events:none;transition:.18s;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -1189,7 +1189,7 @@ html.ct-native .tabbar{padding:3px 6px 3px}
 
 /* --- ⑥ 띄워진 버튼 위치 --- */
 .downbtn{bottom:78px}
-#toast{bottom:calc(128px + var(--safe-b) + var(--kb,0px))}
+#toast{bottom:calc(128px + var(--safe-b) + var(--kb,0px) + var(--vlift,0px))}
 
 /* --- ⑦ 글자 크기 옵션을 새 기본값에 맞춤(보통 13.2 · 크게 14.4 · 아주 크게 16) --- */
 html.v14-fs1 body{font-size:15.5px}
@@ -1958,6 +1958,66 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .dpc.full{border-color:rgba(140,240,98,.45);color:#8CF062}
 .dpc.full.on{background:rgba(140,240,98,.16);border-color:#8CF062}
 .dirhint{font-size:10px;color:#8A8B92;padding:6px 16px 0;line-height:1.5}
+
+/* ============================================================================
+ * v1.4.31 — 🎤 음성 입력 실시간 미리보기 바(#voiceLiveBox) — 듣는 중 실시간 자막 / ⏱ 자동 전송 대기
+ *  슬림 다크/골드 카드 · 입력줄 바로 위 · 확정 문장 흰색 16px 굵게 + 임시 문장 하늘색 16px 굵게
+ * ==========================================================================*/
+.vlive{margin:0 0 6px;padding:7px 10px 8px;border-radius:14px;background:linear-gradient(180deg,#1B1F27,#13161C);
+  border:1px solid rgba(212,175,55,.46);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);touch-action:manipulation}
+.vlive.listening{border-color:rgba(212,175,55,.56)}
+.vlive.countdown{border-color:rgba(254,229,0,.58)}
+.vlive .vl-hd{display:flex;align-items:center;gap:6px;min-height:24px}
+.vlive .vl-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#FF5A5A;
+  box-shadow:0 0 0 3px rgba(255,90,90,.24);animation:vlBlink .9s ease-in-out infinite}
+@keyframes vlBlink{0%,100%{background:#FF5A5A;box-shadow:0 0 0 3px rgba(255,90,90,.28);opacity:1}
+  50%{background:#FFD84A;box-shadow:0 0 0 5px rgba(255,216,74,.18);opacity:.6}}
+.vlive .vl-title{flex:1 1 auto;min-width:0;font-size:12px;font-weight:900;color:#FFEE8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlive .vl-stop{flex:0 0 auto;height:28px;padding:0 12px;border-radius:999px;border:1px solid rgba(254,229,0,.48);
+  background:rgba(254,229,0,.16);color:#FEE500;font-family:inherit;font-size:11.5px;font-weight:900;touch-action:manipulation}
+.vlive .vl-stop:active{transform:scale(.96)}
+.vlive .vl-body{margin-top:5px;font-size:16px;line-height:1.42;letter-spacing:-.01em;font-weight:800;color:#FFFFFF;
+  max-height:112px;overflow-y:auto;word-break:break-word;white-space:pre-wrap;-webkit-overflow-scrolling:touch}
+.vlive .vl-conf{color:#FFFFFF}
+.vlive .vl-inter{color:#9BDCFF}
+.vlive .vl-final{color:#FFFFFF}
+.vlive .vl-wait{color:#7E8089;font-size:13px;font-weight:600}
+.vlive .vl-prog{margin-top:7px}
+.vlive .vl-progrow{display:flex;align-items:center;gap:8px}
+.vlive .vl-progtx{flex:0 0 auto;font-size:12px;font-weight:900;color:#FFEE8A;white-space:nowrap}
+.vlive .vl-progtx b{color:#FEE500;font-weight:900}
+.vlive .vl-pbar{flex:1 1 auto;height:4px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+.vlive .vl-pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#D4AF37,#FEE500);transition:width .2s linear}
+.vlive .vl-btns{display:flex;gap:6px;margin-top:8px}
+.vlive .vl-btn{flex:1 1 0;min-height:36px;padding:0 8px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:900;
+  border:1px solid #2A2F3A;background:#1B1F27;color:#E6E7EA;touch-action:manipulation;white-space:nowrap}
+.vlive .vl-btn:active{transform:translateY(1px)}
+.vlive .vl-btn.edit{border-color:rgba(212,175,55,.55);color:#FFEE8A;background:rgba(212,175,55,.12)}
+.vlive .vl-btn.clear{color:#C9CBD2}
+.vlive .vl-btn.now{border-color:#FEE500;background:#FEE500;color:#141400}
+
+/* ============================================================================
+ * v1.4.31 (지휘관 요청 #74070) — ✂️ 일부 복사 시트(#selCopyModal) · 복사 메뉴(답장 바로 밑)
+ * ==========================================================================*/
+.pop-row.copy .lb,.pop-row.selcopy .lb{color:#FFEE8A;font-weight:800}
+.pop-row.copy .ic,.pop-row.selcopy .ic{color:#FFE58A}
+.sheet.selcopysheet{background:#13161C;border:1px solid rgba(212,175,55,.52);border-bottom:0;box-shadow:0 -10px 34px rgba(0,0,0,.55)}
+.sheet.selcopysheet .grab{background:rgba(212,175,55,.6)}
+.sheet.selcopysheet .stt{padding:6px 16px 8px}
+.sheet.selcopysheet .stt h2{font-size:13.5px;font-weight:900;color:#FFEE8A;letter-spacing:0}
+.sheet.selcopysheet .sbd{padding:0 12px}
+.sheet.selcopysheet .sft{padding:10px 12px 0;gap:8px}
+#selCopyModal .sel-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 7px;
+  font-size:11.5px;font-weight:700;color:#B9BBC2}
+#selCopyModal .sel-hint b{flex:0 0 auto;font-size:11px;font-weight:900;color:#FFEE8A;background:rgba(212,175,55,.14);
+  border:1px solid rgba(212,175,55,.42);border-radius:999px;padding:2px 8px;white-space:nowrap}
+#selCopyModal .sel-box{max-height:44vh;min-height:120px;overflow-y:auto;padding:12px 13px;border-radius:14px;
+  background:#1B1F27;border:1px solid #2A2F3A;color:#F7F7F9;font-size:16px;line-height:1.62;font-weight:500;
+  white-space:pre-wrap;word-break:break-word;
+  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;cursor:text;touch-action:pan-y}
+#selCopyModal .sel-box::selection{background:rgba(254,229,0,.35)}
+#selCopyModal .sel-box{caret-color:#FEE500}
+.sheet .sft .btn.goldline{background:rgba(212,175,55,.12);color:#FFEE8A;border:1px solid rgba(212,175,55,.5);box-shadow:none}
 </style>
 </head>
 <body>
@@ -4044,12 +4104,11 @@ function composerHtml() {
   return '<div class="composer">' +
     '<div id="replySlot">' + replyBarHtml() + '</div>' +
     '<div id="attSlot">' + attPreviewHtml() + '</div>' +
-    /* v1.4.27 — 🎤 듣는 중 상태 막대 · ⏱ 3초 자동 전송 카운트다운 막대(켜졌을 때만 높이를 차지) */
-    '<div id="voiceSlot">' + voiceStatusHtml() + '</div>' +
-    '<div id="autoSendSlot">' + autoSendBarHtml() + '</div>' +
     /* v1.4.26 — ⚡ 빠른 지시 칩 한 줄(입력줄 위 · 가로 스크롤 · ⚡ 로 접기/펴기) */
     quickChipsHtml() +
     '<div class="mentionbar' + (ui.mbOpen ? ' on' : '') + '" id="mentionBar">' + mentionHtml() + '</div>' +
+    /* v1.4.31 — 🎤 음성 입력 실시간 미리보기 바(#voiceLiveBox) — 입력줄 바로 위 · 듣는 중 실시간 자막 / ⏱ 자동 전송 대기 */
+    '<div id="voiceLiveSlot">' + voiceLiveHtml(voiceLiveMode()) + '</div>' +
     '<div class="inputrow"><button class="iconbtn at' + (ui.mbOpen ? ' on' : '') + '" data-act="mb-toggle" title="@직책 호출">@</button>' +
     '<button class="attach" data-act="attach" title="사진·파일 보내기">📎</button><div class="inputbox">' +
     '<textarea id="ta" rows="1" enterkeyhint="enter" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
@@ -4208,35 +4267,135 @@ function voiceUiOn(on) {
   } catch (e) { }
   try { syncVoiceStatus(); } catch (e) { }
 }
-/* 🎤 듣는 중 상태 막대 — "잠깐 쉬어도 안 꺼져요" 안내 + ■ 정지 */
-function voiceStatusHtml() {
-  if (!ui.voiceOn) return '';
-  return '<div class="vstatus" id="voiceStatus" role="status" aria-live="polite">' +
-    '<span class="vdot"></span><span class="vtx">🎤 듣는 중… (잠깐 쉬어도 안 꺼져요)</span>' +
-    '<button type="button" class="vstop" data-act="voice-stop" title="음성 입력 정지">■ 정지</button></div>';
+/* ---------- v1.4.31 — 🎤 음성 입력 실시간 미리보기 바(#voiceLiveBox) · ⏱ 자동 전송 대기 (지휘관 요청 #73941) ----------
+ * 지휘관 요청: "구글어시스트로 말을 해서 올라가는거는 좋아 다만 그걸 내가 적은 글자를 바로 볼수 있게해서
+ *  잘 작성되고 있는지 보여줘 오타가 있는지 등이 안보이니 다르게 올라가는 경우가 있다"
+ *  · 듣는 중(listening): ● 🎤 듣는 중... + [■ 중지] · 누적 확정 문장(흰색 16px 굵게) + 말하는 중 임시 문장(하늘색)을 큰 글씨로 실시간
+ *  · 말 종료 후 자동 전송 대기(countdown 3→2→1): 최종 텍스트를 크게 그대로 노출 + ⏱ N초 뒤 자동 전송 진행 막대
+ *      + [수정](자동 전송 즉시 취소 + 입력칸 포커스/커서) · [취소](글자 비우기 + 닫기) · [바로 전송](즉시 전송)
+ *  · 입력칸 터치·수정 · 미리보기 바 터치 → 자동 전송 즉시 취소(글자 보존 · 오발송 금지) */
+function voiceLiveMode() {
+  if (_voice && !_voice.done) return 'listening';
+  if (_autoSend) return 'countdown';
+  return '';
 }
-function syncVoiceStatus() {
-  const slot = document.querySelector('#composerHost #voiceSlot');
+/* 확정 문장(흰색)과 말하는 중 임시 문장(하늘색) 분리 — 웹 SpeechRecognition 은 isFinal 경계 · APK 헤드리스는 누적(acc)과 현재 조각(session) */
+function voiceLiveParts(v) {
+  if (!v) return { confirmed: '', interim: '' };
+  const acc = String(v.acc || '').trim();
+  if (v.mode === 'native') return { confirmed: acc, interim: String(v.session || '').trim() };
+  const fin = String(v.finalText || '').trim();
+  const inter = String(v.interimText || '').trim();
+  if (fin || inter) return { confirmed: voiceMergeText(acc, fin), interim: inter };
+  return { confirmed: acc, interim: String(v.session || '').trim() };
+}
+function voiceLiveCountdownText() {
+  const ta = $('#ta');
+  const cur = ta ? String(ta.value || '') : '';
+  return (cur || String((_autoSend && _autoSend.snap) || '')).trim();
+}
+function autoSendProgressPct() {
+  if (!_autoSend) return 0;
+  const left = Math.max(0, _autoSend.endAt - Date.now());
+  return Math.max(0, Math.min(100, Math.round((1 - left / VOICE_AUTO_SEND_MS) * 100)));
+}
+function voiceLiveHtml(mode) {
+  if (mode === 'listening') {
+    return '<div id="voiceLiveBox" class="vlive listening" data-mode="listening" role="status" aria-live="polite">' +
+      '<div class="vl-hd"><span class="vl-dot" aria-hidden="true"></span><span class="vl-title">🎤 듣는 중...</span>' +
+      '<button type="button" class="vl-stop" data-act="voice-stop" title="음성 입력 중지" aria-label="음성 입력 중지">■ 중지</button></div>' +
+      '<div class="vl-body" id="voiceLiveBody"></div></div>';
+  }
+  if (mode === 'countdown') {
+    const sec = autoSendRemainSec();
+    const pct = autoSendProgressPct();
+    return '<div id="voiceLiveBox" class="vlive countdown" data-mode="countdown" role="status" aria-live="polite" data-act="autosend-edit" title="눌러서 수정 — 자동 전송을 멈춥니다">' +
+      '<div class="vl-body" id="voiceLiveBody"><span class="vl-final">' + esc(voiceLiveCountdownText()) + '</span></div>' +
+      '<div class="vl-prog"><div class="vl-progrow"><span class="vl-progtx">⏱ <b id="vlSec">' + sec + '초</b> 뒤 자동 전송</span>' +
+      '<span class="vl-pbar" aria-hidden="true"><i id="vlPbar" style="width:' + pct + '%"></i></span></div></div>' +
+      '<div class="vl-btns">' +
+      '<button type="button" class="vl-btn edit" data-act="autosend-edit" title="자동 전송을 멈추고 입력칸에서 고치기">✏️ 수정</button>' +
+      '<button type="button" class="vl-btn clear" data-act="autosend-clear" title="글자를 지우고 닫기">✕ 취소</button>' +
+      '<button type="button" class="vl-btn now" data-act="autosend-now" title="3초 기다리지 않고 바로 보내기">↑ 바로 전송</button>' +
+      '</div></div>';
+  }
+  return '';
+}
+function updateVoiceLiveListening(box) {
+  if (!box) return;
+  const body = box.querySelector('#voiceLiveBody');
+  if (!body) return;
+  const p = voiceLiveParts(_voice);
+  const conf = p.confirmed, inter = p.interim;
+  /* 겹치는 말(재시작 조각)은 voiceMergeText 로 합친 뒤 임시 꼬리만 남겨 입력칸 글자와 정확히 같게 보여 준다 */
+  const merged = voiceMergeText(conf, inter);
+  let tail = inter;
+  if (conf && merged.indexOf(conf) === 0) tail = merged.slice(conf.length).replace(/^\s+/, '');
+  else if (!conf) tail = merged;
+  const sig = conf + '\u0001' + tail;
+  if (box._vlSig === sig) return;
+  box._vlSig = sig;
+  if (!conf && !tail) {
+    body.innerHTML = '<span class="vl-wait">말씀하세요 — 인식되는 글자가 여기에 바로 보입니다</span>';
+    return;
+  }
+  body.innerHTML = (conf ? '<span class="vl-conf">' + esc(conf) + '</span>' : '') +
+    (tail ? ((conf ? ' ' : '') + '<span class="vl-inter">' + esc(tail) + '</span>') : '');
+  try { body.scrollTop = body.scrollHeight; } catch (e) { }
+}
+function updateVoiceLiveCountdown(box) {
+  if (!box || !_autoSend) return;
+  const sec = autoSendRemainSec();
+  const sn = box.querySelector('#vlSec');
+  if (sn && sn.textContent !== sec + '초') sn.textContent = sec + '초';
+  const pb = box.querySelector('#vlPbar');
+  if (pb) pb.style.width = autoSendProgressPct() + '%';
+  const body = box.querySelector('#voiceLiveBody');
+  const txt = voiceLiveCountdownText();
+  if (body && box._vlSig !== txt) {
+    box._vlSig = txt;
+    body.innerHTML = '<span class="vl-final">' + esc(txt) + '</span>';
+    try { body.scrollTop = body.scrollHeight; } catch (e) { }
+  }
+}
+/* v1.4.31b — 미리보기 바가 떠 있는 동안 토스트가 바·버튼 위로 뜨도록(--vlift) — 바의 실제 화면 위치 기준 */
+function voiceToastLift(box) {
+  let v = '0px';
+  try {
+    if (box) {
+      const r = box.getBoundingClientRect();
+      const need = Math.round((window.innerHeight || 844) - r.top + 10 - 128);
+      if (need > 0) v = need + 'px';
+    }
+  } catch (e) { }
+  try {
+    const de = document.documentElement;
+    if (de && de.style.getPropertyValue('--vlift') !== v) de.style.setProperty('--vlift', v);
+  } catch (e) { }
+}
+/* 듣는 중 / 자동 전송 대기를 #voiceLiveSlot 에 맞춘다 — 카운트다운 중에는 버튼을 다시 그리지 않고(터치 유지) 숫자·막대만 갱신 */
+function syncVoiceLive() {
+  const slot = document.querySelector('#composerHost #voiceLiveSlot');
   if (!slot) return;
-  const h = voiceStatusHtml();
-  if (slot.innerHTML !== h) slot.innerHTML = h;
+  const mode = voiceLiveMode();
+  if (!mode) { if (slot.innerHTML !== '') slot.innerHTML = ''; voiceToastLift(null); return; }
+  let box = slot.querySelector('#voiceLiveBox');
+  if (!box || box.getAttribute('data-mode') !== mode) {
+    slot.innerHTML = voiceLiveHtml(mode);
+    box = slot.querySelector('#voiceLiveBox');
+  }
+  if (!box) return;
+  if (mode === 'listening') updateVoiceLiveListening(box);
+  else updateVoiceLiveCountdown(box);
+  voiceToastLift(box);
 }
+/* 이전 이름 유지(호출부 그대로) */
+function syncVoiceStatus() { syncVoiceLive(); }
+function syncAutoSendBar() { syncVoiceLive(); }
 /* ---------- ⏱ 3초 무수정 자동 전송 카운트다운 ---------- */
 function autoSendRemainSec() {
   if (!_autoSend) return 0;
   return Math.max(1, Math.ceil((_autoSend.endAt - Date.now()) / 1000));
-}
-function autoSendBarHtml() {
-  if (!_autoSend) return '';
-  return '<div class="autosend" id="autoSendBar" role="status" aria-live="polite">' +
-    '<span class="abar">⏱ <b>' + autoSendRemainSec() + '초</b> 뒤 자동 전송</span>' +
-    '<button type="button" class="acancel" data-act="autosend-cancel" title="자동 전송 취소">취소</button></div>';
-}
-function syncAutoSendBar() {
-  const slot = document.querySelector('#composerHost #autoSendSlot');
-  if (!slot) return;
-  const h = autoSendBarHtml();
-  if (slot.innerHTML !== h) slot.innerHTML = h;
 }
 function cancelAutoSend(silent) {
   if (!_autoSend) return false;
@@ -4271,6 +4430,35 @@ function startAutoSendCountdown() {
   syncAutoSendBar();
   return true;
 }
+/* v1.4.31 — ⏱ 자동 전송 대기 미리보기 3버튼: [수정] · [취소] · [바로 전송] + 미리보기 바 터치 */
+function autoSendEdit() {
+  const had = !!_autoSend;
+  if (had) cancelAutoSend(true);
+  const ta = $('#ta');
+  if (ta) {
+    try {
+      ta.focus();
+      const n = String(ta.value || '').length;
+      try { ta.setSelectionRange(n, n); } catch (e) { }
+    } catch (e) { }
+  }
+  if (had) toast('✏️ 수정 모드 — 자동 전송을 멈췄습니다. 고친 뒤 ↑ 전송을 눌러 주세요');
+}
+function autoSendClear() {
+  if (_autoSend) cancelAutoSend(true);
+  const ta = $('#ta');
+  if (ta) { ta.value = ''; try { autosizeTa(); } catch (e) { } }
+  ui.draft = '';
+  toast('✕ 음성 입력을 취소했습니다 — 글자를 지웠습니다');
+}
+function autoSendNow() {
+  const ta = $('#ta'); if (!ta) return;
+  if (!String(ta.value || '').trim()) { if (_autoSend) cancelAutoSend(true); toast('보낼 글이 없습니다'); return; }
+  if (_autoSend) cancelAutoSend(true);
+  try { doSend(); } catch (e) { }
+  const ta2 = $('#ta');
+  if (ta2 && !String(ta2.value || '').trim()) toast('↑ 바로 전송했습니다');
+}
 /* 네이티브(RecognizerIntent) 결과처럼 이미 끝난 음성 텍스트를 입력칸에 붙이고 3초 자동 전송을 건다 */
 function insertVoiceText(text, opts) {
   opts = opts || {};
@@ -4295,7 +4483,18 @@ window.__ctVoiceInterim = function (raw) {
   const v = _voice;
   if (v && v.mode === 'native' && !v.done && !v.stopped) {
     v.lastHeardAt = Date.now();
-    if (t) { v.session = t; paintVoiceDraft(v); }
+    if (t) { v.session = t; v.interimText = t; paintVoiceDraft(v); }
+    return true;
+  }
+  return false;
+};
+/* v1.4.31 — APK 헤드리스 인식기가 침묵 뒤 새 조각을 다시 듣기 시작할 때 호출:
+   직전 조각(session)을 확정(acc)으로 넘겨 다음 부분 결과가 누적 문장을 덮어쓰지 않게 한다 */
+window.__ctVoiceSegment = function () {
+  const v = _voice;
+  if (v && v.mode === 'native' && !v.done && !v.stopped) {
+    commitVoiceSession(v);
+    paintVoiceDraft(v);
     return true;
   }
   return false;
@@ -4313,7 +4512,8 @@ window.__ctVoiceResult = function (raw) {
       return true;
     }
     const errN = String((r && r.error) || '');
-    if (errN === 'cancelled') { finalizeVoice(v, { quiet: true, noAutoSend: true }); return true; }
+    /* v1.4.31 — 앱이 3.5초 무음 유예로 조용히 마친 경우(자연 종료) — 들은 글이 있으면 3초 자동 전송 대기로 잇는다(전엔 자동 전송을 건너뛰었다) */
+    if (errN === 'cancelled') { finalizeVoice(v, { quiet: true }); return true; }
     finalizeVoice(v, { error: errN || 'failed' });
     return false;
   }
@@ -4334,12 +4534,15 @@ function paintVoiceDraft(v) {
   if (ta.value !== out) ta.value = out;
   ui.draft = ta.value;
   try { autosizeTa(); } catch (e) { }
+  /* v1.4.31 — 말하는 중에도 실시간 미리보기 바(#voiceLiveBox)에 큰 글씨로 바로 반영 */
+  try { syncVoiceStatus(); } catch (e) { }
 }
 function commitVoiceSession(v) {
   if (!v) return;
   const s = String(v.session || '').trim();
   if (s) v.acc = voiceMergeText(v.acc || '', s);
   v.session = '';
+  v.finalText = ''; v.interimText = '';
 }
 /* 웹 SpeechRecognition 한 세션(재시작 때마다 같은 설정을 다시 붙인다) */
 function configureWebRec(rec, v) {
@@ -4366,6 +4569,8 @@ function configureWebRec(rec, v) {
         else interim += (interim ? ' ' : '') + t;
       }
     } catch (e) { }
+    v.finalText = finals.trim();
+    v.interimText = interim.trim();
     v.session = (finals + (finals && interim ? ' ' : '') + interim).trim();
     paintVoiceDraft(v);
   };
@@ -4541,7 +4746,9 @@ function renderComposer(clear) {
           setTimeout(() => { ui.draft = ta.value; autosizeTa(); }, 0);
         }
       });
-      ta.addEventListener('focus', () => applyViewportSoon());
+      /* v1.4.31 — 입력칸을 터치해도 자동 전송 즉시 취소(글자는 그대로 둔다 · 오발송 금지) */
+      ta.addEventListener('pointerdown', () => { if (_autoSend) cancelAutoSend(false); });
+      ta.addEventListener('focus', () => { if (_autoSend) cancelAutoSend(false); applyViewportSoon(); });
     }
   } else {
     /* 입력 중에는 입력칸을 다시 만들지 않는다 — 포커스·커서·키보드가 유지되어 글이 계속 보인다 */
@@ -4852,14 +5059,16 @@ const MsgPop = {
       (mine ? popRow('msg-edit', mid, '✏️', '수정', 'strong') +
         popRow('msg-del', mid, '🗑️', '삭제', 'danger') : '') +
       popRow('reply', mid, '↩', '답장') +
+      /* v1.4.31 (지휘관 요청 #74070) — "복사버튼은 답장 밑에" · 📋 복사(전체) · ✂️ 일부 복사(드래그 선택 복사) */
+      popRow('msg-copy', mid, '📋', '복사', 'copy') +
+      popRow('msg-selcopy', mid, '✂️', '일부 복사', 'selcopy') +
       /* v1.4.17 — 📤 이 말풍선을 카톡·문자로 바로 공유(지휘관 지시 #2703) */
       popRow('msg-share', mid, '📤', '공유', 'share') +
       /* v1.4.18 — 🖼️ 표가 든 글은 PNG 이미지로도 저장(지휘관 지시 2026-12-19) */
       (hasMdTable(m.text) ? popRow('msg-saveimg', mid, '🖼️', '이미지 저장', 'img') : '') +
       /* v1.4.20 — 🔗 이 글의 사이트 주소만 복사(지휘관 지시 #2814) */
       (msgHasShareLinks(m.text) ? popRow('msg-copyurls', mid, '🔗', '주소 복사', 'cpu') : '') +
-      popRow('v14-save', mid, '⭐', '저장') +
-      popRow('msg-copy', mid, '📋', '복사') + '</div>';
+      popRow('v14-save', mid, '⭐', '저장') + '</div>';
     root.innerHTML = '<div class="popbk"></div>' +
       '<div class="pop' + (emojiOnly ? ' emoji-only' : ' tail') + '" role="dialog" aria-label="' + esc(mine ? '내 글 관리' : '메시지 메뉴') + '">' +
       emojiBarHtml(m, 'pop-rx') + rows + '</div>';
@@ -4920,6 +5129,84 @@ const MsgPop = {
 function popRow(act, mid, icon, label, cls) {
   return '<button class="pop-row' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-mid="' + esc(String(mid)) + '" role="menuitem">' +
     '<span class="ic">' + icon + '</span><span class="lb">' + label + '</span></button>';
+}
+/* ================= v1.4.31 (지휘관 요청 #74070) · ✂️ 일부 복사 — 내용 중 고른 부분만 선택 복사 =================
+ * 지휘관 요청: "복사를 내용중에 선택적복사가되게 기능넣자 그리고 복사버튼은 답장 밑에 넣자"
+ *  · 메시지 메뉴(길게 누르기 · ⋯)에서 ↩ 답장 바로 밑에 📋 복사 · ✂️ 일부 복사
+ *  · #selCopyModal — 다크/골드 시트 안에 원문(표·[[세부내용]]는 읽기 좋은 평문)을 16px 로 크게 표시(user-select:text)
+ *  · 하단 [선택 복사](드래그 선택 영역만 복사 · 선택 없으면 안내 토스트) · [전체 복사] · [닫기] */
+let _selCopyLast = '';
+function msgSelCopyText(m) {
+  if (!m) return '';
+  try {
+    if (typeof sharePrettyBody === 'function') {
+      const t = sharePrettyBody(String(m.text || ''));
+      if (t) return t;
+    }
+  } catch (e) { }
+  return String(m.text || '');
+}
+function selCopySelection(box) {
+  box = box || document.getElementById('selCopyText');
+  if (!box) return '';
+  try {
+    const sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return '';
+    const s = String(sel.toString() || '');
+    if (!s) return '';
+    try { if (!box.contains(sel.getRangeAt(0).commonAncestorContainer)) return ''; } catch (e) { }
+    return s;
+  } catch (e) { return ''; }
+}
+function selCopyCountUpdate() {
+  const cnt = document.getElementById('selCount');
+  if (!cnt) { _selCopyLast = ''; return; }
+  const s = selCopySelection();
+  if (s.trim()) _selCopyLast = s;
+  cnt.textContent = (s ? nf(s.length) : '0') + '자 선택';
+}
+function selCopySelected() {
+  let s = selCopySelection();
+  if (!s.trim() && _selCopyLast.trim()) s = _selCopyLast;   /* 버튼을 누르며 선택이 접혀도 방금 고른 부분을 복사 */
+  s = String(s || '').replace(/\u00a0/g, ' ');
+  if (!s.trim()) { toast('복사할 부분을 먼저 길게 눌러 선택해 주세요'); return; }
+  copyText(s).then(ok => toast(ok ? ('✂ 선택한 ' + nf(s.length) + '자를 복사했습니다') : '복사에 실패했습니다'));
+}
+function selCopyAll() {
+  const box = document.getElementById('selCopyText');
+  const t = box ? String(box.textContent || '') : '';
+  if (!t.trim()) { toast('복사할 내용이 없습니다'); return; }
+  copyText(t).then(ok => toast(ok ? ('📋 전체 ' + nf(t.length) + '자를 복사했습니다') : '복사에 실패했습니다'));
+}
+function openSelCopySheet(mid) {
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  const body = msgSelCopyText(m);
+  _selCopyLast = '';
+  Sheet.open({
+    title: '✂ 일부 복사 — 복사할 부분만 골라 선택하세요',
+    cls: 'selcopysheet',
+    noClose: true,
+    body: '<div id="selCopyModal" class="selcopy" data-mid="' + esc(String(mid)) + '">' +
+      '<div class="sel-hint"><span>손가락으로 복사할 단어·문장만 길게 눌러 선택하세요</span><b id="selCount">0자 선택</b></div>' +
+      '<div class="sel-box" id="selCopyText" tabindex="0" role="textbox" aria-multiline="true" aria-readonly="true">' + esc(body) + '</div>' +
+      '</div>',
+    footer: '<button class="btn ghost" style="flex:0.8" data-sc id="selCopyClose">닫기</button>' +
+      '<button class="btn ghost goldline" style="flex:1" id="selCopyAll">전체 복사</button>' +
+      '<button class="btn primary" style="flex:1.25" id="selCopySel">선택 복사</button>',
+    onMount(root) {
+      const bSel = $('#selCopySel', root), bAll = $('#selCopyAll', root);
+      if (bSel) bSel.onclick = () => { try { selCopyCountUpdate(); } catch (e) { } selCopySelected(); };
+      if (bAll) bAll.onclick = selCopyAll;
+      /* 버튼을 눌러도 글 선택이 접히지 않게 */
+      [bSel, bAll].forEach(b => {
+        if (!b) return;
+        b.addEventListener('mousedown', e => e.preventDefault());
+        b.addEventListener('touchstart', () => { try { selCopyCountUpdate(); } catch (err) { } }, { passive: true });
+      });
+      setTimeout(() => { try { selCopyCountUpdate(); } catch (e) { } }, 60);
+    }
+  });
 }
 /* 스크롤 · 화면 회전 · Esc → 팝업을 즉시 닫는다(카톡과 같은 동작) */
 function bindMsgPop() {
@@ -6701,7 +6988,7 @@ function settingsHtml() {
     '<div class="setrow"><div class="sl"><div class="sn">마지막 확인</div><div class="sd">' + (r.lastAt ? fmtDT(r.lastAt) : '아직 없음') + (r.err ? ' · ' + esc(r.err) : '') + '</div></div></div>' +
     '</div>' +
     '<div class="pad" style="margin-top:16px"><div class="tiny muted" style="line-height:1.75">서버 주소·키는 앱에 미리 들어 있어 따로 설정할 필요가 없습니다.<br>AI 연동은 각 AI 앱에서 <b>초대 문구를 붙여넣는 것</b>으로 끝납니다.</div></div>' +
-    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.29 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
+    '<div class="pad" style="margin:22px 0 10px;text-align:center"><div class="tiny" style="color:#6E6F74">심톡 v1.4.31 · 지휘관 ' + esc(state.commander.title) + ' ' + esc(state.commander.name) + '</div></div>';
 }
 function openSettingsSheet() {
   ui.poll = null;
@@ -6812,6 +7099,13 @@ function onAct(e) {
       copyText(String(mm.text || '')).then(ok => { try { Sheet.close(); } catch (e) { } toast(ok ? '📋 글자를 복사했습니다' : '복사에 실패했습니다'); });
       break;
     }
+    /* v1.4.31 (지휘관 요청 #74070) — ✂️ 일부 복사: 내용 중 드래그 선택한 부분만 복사하는 다크/골드 시트(#selCopyModal) */
+    case 'msg-selcopy': {
+      MsgPop.close();
+      try { Sheet.close(); } catch (e) { }
+      openSelCopySheet(el.getAttribute('data-mid'));
+      break;
+    }
     /* v1.4.17 — 📤 말풍선 공유: 작성자·시각·본문(참모장 보고는 [[세부내용]]·표를 읽기 좋게)을 카톡·문자·메모로
        v1.4.18 — 표가 든 글이면 표 PNG 이미지 + 클릭 링크 텍스트를 한 번에 공유(shareMsgData) */
     case 'msg-share': {
@@ -6880,6 +7174,10 @@ function onAct(e) {
     /* v1.4.27 — 듣는 중 ■ 정지 · ⏱ 3초 자동 전송 [취소] */
     case 'voice-stop': stopVoiceInput(); break;
     case 'autosend-cancel': cancelAutoSend(false); break;
+    /* v1.4.31 — ⏱ 자동 전송 대기 미리보기 3버튼 · 미리보기 바 터치: [수정] · [취소] · [바로 전송] */
+    case 'autosend-edit': autoSendEdit(); break;
+    case 'autosend-clear': autoSendClear(); break;
+    case 'autosend-now': autoSendNow(); break;
     /* v1.4.27 — 🔊 음성 답변 토글 · 말풍선별 듣기/정지 */
     case 'tts-toggle': toggleTts(); break;
     case 'tts-msg': {
@@ -7201,6 +7499,8 @@ function openPwChange() {
 /* ================= boot ================= */
 function bindGlobal() {
   document.addEventListener('click', onAct, false);
+  /* v1.4.31 — ✂️ 일부 복사 시트: 드래그로 선택한 글자 수 실시간 표시 */
+  try { document.addEventListener('selectionchange', () => { try { selCopyCountUpdate(); } catch (e) { } }); } catch (e) { }
   /* v1.3.3 — 사진·파일 선택 결과 받기 */
   ['attImg', 'attAny'].forEach(id => {
     const el = document.getElementById(id);
