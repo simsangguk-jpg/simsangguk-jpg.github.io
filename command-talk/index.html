@@ -1410,7 +1410,11 @@ table.mdt{width:100%;border-collapse:collapse;border-spacing:0;font-size:11.5px;
 table.mdt th{background:rgba(127,219,255,.16);color:#CFEFFF;font-weight:900;font-size:11px;padding:5px 7px;
   border:1px solid rgba(127,219,255,.22);text-align:left;white-space:nowrap}
 table.mdt td{padding:4px 7px;border:1px solid var(--line);color:#DDE1E6;vertical-align:middle;word-break:keep-all}
-table.mdt th:not(:first-child),table.mdt td:not(:first-child){text-align:center;white-space:nowrap}
+/* v1.4.29b (#73733) — 숫자 열만 가운데(.mdt-c), 설명 텍스트 열은 왼쪽(.mdt-l)으로 반듯하게 */
+table.mdt th:not(:first-child),table.mdt td:not(:first-child){text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.mdt th.mdt-c,table.mdt td.mdt-c{text-align:center;white-space:nowrap}
+table.mdt th.mdt-l,table.mdt td.mdt-l{text-align:left;white-space:normal}
+table.mdt.mdt-flow{width:100%;table-layout:auto}
 table.mdt tbody tr:nth-child(even) td{background:rgba(255,255,255,.022)}
 table.mdt tbody tr.sum td{background:rgba(254,229,0,.09);color:#FFEE8A;font-weight:900}
 table.mdt tbody tr.sum td:first-child{color:#FFE98A}
@@ -1581,6 +1585,9 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .chiefsum table.cs-tbl thead th:first-child{text-align:left;padding-left:8px}
 .chiefsum table.cs-tbl tbody th{text-align:left;font-weight:800;color:#E2E5EA;font-size:11.5px;white-space:nowrap;padding-left:8px}
 .chiefsum table.cs-tbl td.c{color:#D9DDE4;font-weight:800;font-variant-numeric:tabular-nums}
+/* v1.4.29b (#73733) — 설명 텍스트 열은 왼쪽 정렬(넓은 화면에서 가운데 정렬로 줄이 흐트러지지 않게) */
+.chiefsum table.cs-tbl th.ctxt{text-align:left;padding-left:8px}
+.chiefsum table.cs-tbl td.ctxt{text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding-left:8px;font-weight:700;color:#D8DBE1}
 .chiefsum table.cs-tbl tr.sum th,.chiefsum table.cs-tbl tr.sum td{background:rgba(212,175,55,.10);color:#EBD48E;font-weight:900;border-top:1px solid rgba(212,175,55,.35)}
 .chiefsum table.cs-tbl tr.sum td.c{color:#EBD48E}
 .chiefsum .cs-num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:24px;padding:0 4px;border-radius:7px;border:1px solid transparent;background:transparent;color:inherit;font-family:inherit;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
@@ -1678,6 +1685,10 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .cr .mdb,.chiefsum .mdb{color:#FFD666;font-weight:900}
 .bubble .mdb{color:#FFD666;font-weight:900}
 .msg.me .bubble .mdb{color:#7A4A00}
+/* v1.4.29b (#73733) — 인라인 백틱(`text`) → 기호 없이 담백한 강조 텍스트(과한 박스 없음) */
+.ctic{color:#9BDCFF;font-weight:800;letter-spacing:0}
+.msg.me .bubble .ctic{color:#0B3F7A}
+.cr .ctic,.chiefsum .ctic{color:#E6D9A8;font-weight:800}
 /* 채팅 표 — 첫 열(모델명·상품명)도 단어 중간에서 끊기지 않게 하고, 넓은 표는 가로 스크롤(.mdt-wrap)로 본다 */
 table.mdt{width:max-content;min-width:100%}
 table.mdt th:first-child,table.mdt td:first-child{white-space:nowrap}
@@ -1965,8 +1976,8 @@ try { if (location.protocol === 'file:') document.documentElement.classList.add(
 <div id="popRoot"></div>
 <div id="toast"></div>
 <!-- v1.3.3 — 사진·파일 선택(APK 는 네이티브 파일 선택기, 웹은 브라우저 선택기) -->
-<input type="file" id="attImg" accept="image/*" hidden>
-<input type="file" id="attAny" hidden>
+<input type="file" id="attImg" accept="image/*" multiple hidden>
+<input type="file" id="attAny" multiple hidden>
 <script>
 /* ================= 심톡 (구 COMMAND TALK) — core (v1.1.4) ================= */
 'use strict';
@@ -3359,6 +3370,59 @@ function mdBoldInlineHtml(raw, inlineFn) {
     return r.b ? '<strong class="mdb">' + h + '</strong>' : h;
   }).join('');
 }
+/* ================= v1.4.29b (지휘관 요청 #73733) · 인라인 백틱(`text`) =================
+   스크린샷 오류: 표·본문(접힘·펼침)에 `@호명` · `✓ 답신` · `sw v45` 같은 인라인 백틱이 그대로 보였다.
+   → 기호 ` 는 남기지 않고 담백한 강조 텍스트(span.ctic · 박스 없음)로 그린다. **굵게** 와 함께 써도 깨지지 않게
+   토큰 [{b: 굵게, code: 백틱, t: 글자}] 로 나눈다. 짝 없는 백틱은 기호만 지운다. HTML 은 언제나 esc() 를 거친다(XSS 없음). */
+function mdInlineTokens(raw) {
+  const s = String(raw == null ? '' : raw);
+  if (s.indexOf('`') < 0 && s.indexOf('**') < 0) return s ? [{ b: 0, code: 0, t: s }] : [];
+  const segs = [];
+  let last = 0, i = 0;
+  while (i < s.length) {
+    if (s.charAt(i) === '`') {
+      const j = s.indexOf('`', i + 1);
+      if (j > i + 1) {
+        if (i > last) segs.push({ code: 0, t: s.slice(last, i) });
+        segs.push({ code: 1, t: s.slice(i + 1, j) });
+        i = j + 1; last = i; continue;
+      }
+      i++;   /* 짝 없는 백틱은 기호만 지운다 */
+      continue;
+    }
+    i++;
+  }
+  if (last < s.length) segs.push({ code: 0, t: s.slice(last) });
+  let total = 0;
+  segs.forEach(sg => { if (!sg.code) total += (sg.t.match(/\*\*/g) || []).length; });
+  const out = [];
+  let b = 0, seen = 0;
+  segs.forEach(sg => {
+    if (sg.code) { if (sg.t) out.push({ b: b, code: 1, t: sg.t }); return; }
+    let buf = '';
+    for (let k = 0; k < sg.t.length; k++) {
+      if (sg.t.charAt(k) === '*' && sg.t.charAt(k + 1) === '*') {
+        seen++;
+        if (total % 2 === 1 && seen === total) { k++; continue; }   /* 짝 없는 마지막 ** 는 기호만 지운다 */
+        if (buf) { out.push({ b: b, code: 0, t: buf }); buf = ''; }
+        b = b ? 0 : 1; k++; continue;
+      }
+      buf += sg.t.charAt(k);
+    }
+    if (buf) out.push({ b: b, code: 0, t: buf });
+  });
+  return out.filter(function (x) { return x.t !== ''; });
+}
+function mdInlineHtml(raw, innerFn) {
+  return mdInlineTokens(raw).map(function (r) {
+    if (r.code) {
+      const ch = '<span class="ctic">' + esc(r.t) + '</span>';
+      return r.b ? '<strong class="mdb">' + ch + '</strong>' : ch;
+    }
+    const h = innerFn(r.t);
+    return r.b ? '<strong class="mdb">' + h + '</strong>' : h;
+  }).join('');
+}
 /* 표 셀 전용 — URL 은 도메인 라벨 링크(누르면 새 탭·외부 브라우저로 열림), 나머지는 cellFn.
    cellFn 이 안에서 URL_RE 를 다시 쓰므로 여기서는 별도 정규식으로 위치를 먼저 모은다(무한 증식 방지). */
 function mdTableUrlCellHtml(raw, cellFn) {
@@ -3382,7 +3446,7 @@ function mdTableUrlCellHtml(raw, cellFn) {
 }
 function richTextInline(text, mine) {
   const raw = String(text == null ? '' : text);
-  if (raw.indexOf('**') >= 0) return mdBoldInlineHtml(raw, function (t) { return richTextInlineCore(t, mine); });
+  if (raw.indexOf('**') >= 0 || raw.indexOf('`') >= 0) return mdInlineHtml(raw, function (t) { return richTextInlineCore(t, mine); });
   return richTextInlineCore(raw, mine);
 }
 function richTextInlineCore(text, mine) {
@@ -3416,6 +3480,20 @@ function isPipeSep(cells) {
   if (!cells || cells.length < 2) return false;
   return cells.every(c => /^:?-{2,}:?$/.test(String(c).replace(/\s+/g, '')));
 }
+/* ================= v1.4.29b (지휘관 요청 #73733) · 표 열 정렬 =================
+   넓은 화면(Fold8 펼침)에서 설명 문장 열이 가운데 정렬돼 여러 줄이 지저분했다.
+   · 짧은 숫자(1~3자리, %·원·건·명·개·회 단위 포함)만 가운데 정렬 유지(.mdt-c · nowrap)
+   · 그 밖의 설명 텍스트 열은 왼쪽 정렬(.mdt-l)로 줄을 반듯하게 맞춘다. 첫 열은 늘 왼쪽. */
+function mdCellPlain(raw) {
+  return String(raw == null ? '' : raw)
+    .replace(/\*\*/g, '').replace(/`/g, '').replace(/<[^>]*>/g, '').trim();
+}
+function mdCellIsShortNum(raw) {
+  const t = mdCellPlain(raw);
+  if (!t || t.length > 12) return false;
+  /* 숫자(가격·비율·건수·날짜/시각·단위)만으로 된 짧은 칸 — 문장이 들어간 설명 칸은 false */
+  return /^[0-9+\-−±₩$,./: ]*[0-9][0-9+\-−±₩$,./: ]*(?:원|달러|%|명|건|개|회|시간|분|초|일)?$/.test(t);
+}
 function mdTableHtml(rows, cellFn) {
   if (!rows || !rows.length) return '';
   const fn = (typeof cellFn === 'function') ? cellFn : function (t) { return esc(String(t == null ? '' : t)); };
@@ -3423,13 +3501,25 @@ function mdTableHtml(rows, cellFn) {
   if (cols < 2) return '';
   const norm = r => { const o = (r || []).slice(0, cols); while (o.length < cols) o.push(''); return o; };
   const head = norm(rows[0]);
-  let h = '<div class="mdt-wrap"><table class="mdt"><thead><tr>';
-  head.forEach(c => { h += '<th>' + fn(c) + '</th>'; });
+  const body = rows.slice(1).map(norm);
+  /* 열마다: 값이 하나 이상 있고 전부 짧은 숫자면 숫자 열(가운데) — 하나라도 문장이면 텍스트 열(왼쪽) */
+  const numCol = [];
+  for (let ci = 1; ci < cols; ci++) {
+    let any = false, allNum = true;
+    body.forEach(r => { const t = mdCellPlain(r[ci]); if (!t) return; any = true; if (!mdCellIsShortNum(r[ci])) allNum = false; });
+    numCol[ci] = any && allNum;
+  }
+  /* 긴 설명 칸이 있는 표(.mdt-flow)는 말풍선 너비에 맞춰 줄바꿈한다(가로 잘림 방지)
+     — 숫자·짧은 라벨만 있는 비교표는 기존처럼 가로 스크롤(.mdt-wrap) 유지 */
+  let hasLongText = false;
+  body.forEach(r => { for (let ci = 1; ci < cols; ci++) { if (!numCol[ci] && mdCellPlain(r[ci]).length >= 12) hasLongText = true; } });
+  let h = '<div class="mdt-wrap"><table class="mdt' + (hasLongText ? ' mdt-flow' : '') + '"><thead><tr>';
+  head.forEach((c, ci) => { h += '<th' + (ci ? ' class="' + (numCol[ci] ? 'mdt-c' : 'mdt-l') + '"' : '') + '>' + fn(c) + '</th>'; });
   h += '</tr></thead><tbody>';
-  rows.slice(1).map(norm).forEach(r => {
+  body.forEach(r => {
     const sum = /합계|총계/.test(String(r[0] || ''));
     h += '<tr' + (sum ? ' class="sum"' : '') + '>';
-    r.forEach(c => { h += '<td>' + fn(c) + '</td>'; });
+    r.forEach((c, ci) => { h += '<td' + (ci ? ' class="' + (numCol[ci] ? 'mdt-c' : 'mdt-l') + '"' : '') + '>' + fn(c) + '</td>'; });
     h += '</tr>';
   });
   h += '</tbody></table></div>';
@@ -8696,11 +8786,11 @@ function boardHtml() {
   const staff = state.staff || [];
   const at = relay().lastAt || situationData().at || 0;
   let out = (typeof boardSubTabsHtml === 'function' ? boardSubTabsHtml() : '');
-  /* v1.4.14 — 맨 위 숫자 요약 배너(완료·진행중·미완료 + 채널별 건수 칩) */
-  out += (typeof boardNumberSummaryHtml === 'function' ? boardNumberSummaryHtml() : '');
-  /* v1.4.15 — 📈 오늘 수익·⚡ 작업속도 통합 요약 패널 */
-  out += (typeof revenueMetricsHtml === 'function' ? revenueMetricsHtml() : '');
-  /* v1.4.13 — 📊 한눈에 보는 부대별 담당·수익 실적표 배너 */
+  /* v1.4.29b (지휘관 지시 #73733) — 📌 상황판 탭과 📊 실적표 탭에 똑같이 겹쳐 보이던
+     [51 완료 · 4 진행중 · 147 미완료] 숫자 배너(boardNumberSummaryHtml)와
+     [📈 오늘 수익 · ⚡ 오늘 작업속도] 패널(revenueMetricsHtml)은 📊 실적표 탭에서만 한 번 보여 준다.
+     상황판 탭에는 슬림한 이동 카드(revenueBannerHtml)만 남긴다(기능 삭제 없음 · 위치만 정리). */
+  /* v1.4.13 — 📊 한눈에 보는 부대별 담당·수익 실적표 배너(슬림 이동 카드) */
   out += (typeof revenueBannerHtml === 'function' ? revenueBannerHtml() : '');
   /* v1.4.28c (지휘관 지시 #73492) — 대기/진행중/완료 숫자 카드를 누르면 그 상태 지시만 필터(다시 누르면 해제) */
   const df = (typeof dirFilterState === 'function') ? dirFilterState() : '';
@@ -10985,9 +11075,10 @@ function looksStructuredReport(text) {
 function useReportRenderer(m, text) { return isChiefMsg(m) || looksStructuredReport(text) || (typeof isChiefSummaryText === 'function' && isChiefSummaryText(text)); }
 function reportInline(raw) {
   const s = String(raw == null ? '' : raw);
-  /* v1.4.19 — **굵게** 는 별표 기호 없이 금색 굵은 글씨로 */
-  if (s.indexOf('**') >= 0 && typeof mdBoldInlineHtml === 'function') {
-    return mdBoldInlineHtml(s, function (t) { return reportInlineCore(t); });
+  /* v1.4.19 — **굵게** 는 별표 기호 없이 금색 굵은 글씨로
+     v1.4.29b (#73733) — 인라인 백틱(`text`)도 기호 없이 담백한 강조 텍스트(span.ctic)로 */
+  if ((s.indexOf('**') >= 0 || s.indexOf('`') >= 0) && typeof mdInlineHtml === 'function') {
+    return mdInlineHtml(s, function (t) { return reportInlineCore(t); });
   }
   return reportInlineCore(s);
 }
@@ -11222,7 +11313,13 @@ function chiefSummaryModel(headText) {
   return m;
 }
 function chiefCellText(raw) {
-  return chiefDisplayText(String(raw == null ? '' : raw).replace(/\*\*/g, '')).trim();
+  return chiefDisplayText(String(raw == null ? '' : raw).replace(/\*\*/g, '').replace(/`/g, '')).trim();
+}
+/* v1.4.29b (#73733) — 표 칸 HTML: 백틱·굵게가 있는 칸은 reportInline 으로(기호 없이 강조), 아니면 기존처럼 esc */
+function chiefCellHtml(raw) {
+  const t = chiefDisplayText(String(raw == null ? '' : raw)).trim();
+  if ((t.indexOf('`') >= 0 || t.indexOf('**') >= 0) && typeof reportInline === 'function') return reportInline(t);
+  return esc(t);
 }
 /* 요약표 — | 채널 | 완료 | 진행중 | 미완료 | 를 다크/골드 표로. 숫자 칸을 누르면 그 상태 항목 시트(기존 기능 유지) */
 function chiefTableHtml(lines, midS) {
@@ -11245,8 +11342,9 @@ function chiefTableHtml(lines, midS) {
     return '';
   });
   const colLabel = { done: '완료', prog: '진행중', todo: '미완료' };
+  /* v1.4.29b (#73733) — 완료·진행중·미완료 숫자 열은 가운데 정렬 유지, 설명 텍스트 열은 왼쪽 정렬(.ctxt) */
   let out = '<div class="cs-tbl-wrap"><table class="cs-tbl"><thead><tr>';
-  head.forEach((c, i) => { out += '<th scope="col"' + (i ? ' class="c"' : '') + '>' + esc(chiefCellText(c)) + '</th>'; });
+  head.forEach((c, i) => { out += '<th scope="col"' + (i ? ' class="c' + (cols[i] ? '' : ' ctxt') + '"' : '') + '>' + chiefCellHtml(c) + '</th>'; });
   out += '</tr></thead><tbody>';
   body.forEach(r => {
     const label = chiefCellText(r[0] || '');
@@ -11254,13 +11352,13 @@ function chiefTableHtml(lines, midS) {
     out += '<tr' + (isSum ? ' class="sum"' : '') + '>';
     r.forEach((c, i) => {
       const txt = chiefCellText(c);
-      if (i === 0) { out += '<th scope="row">' + esc(txt) + '</th>'; return; }
+      if (i === 0) { out += '<th scope="row">' + chiefCellHtml(c) + '</th>'; return; }
       const k = cols[i] || '';
       if (k && /^\d+$/.test(txt)) {
         out += '<td class="c"><button type="button" class="cs-num ' + k + '" data-act="chief-status" data-status="' + k +
           '" data-mid="' + esc(midS) + '" title="' + esc(colLabel[k] + ' 항목 보기') + '" aria-label="' + esc(colLabel[k] + ' ' + txt + '건 항목 보기') + '">' + esc(txt) + '</button></td>';
       } else {
-        out += '<td class="c">' + esc(txt) + '</td>';
+        out += '<td class="c' + (k ? '' : ' ctxt') + '">' + chiefCellHtml(c) + '</td>';
       }
     });
     out += '</tr>';
