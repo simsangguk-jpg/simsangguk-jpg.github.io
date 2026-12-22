@@ -1031,6 +1031,37 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 .dsum{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11px;color:#B7B9C0}
 .dsum b{color:#F2F2F4;font-weight:900}
 .dtiny{font-size:10.5px;color:#8A8B92;margin-top:8px;line-height:1.55}
+/* v1.4.37 — ✅ 일일 체크 상단 큰 숫자 (전체 · 완료 · 진행 · 미완료 · 완료율) — 지휘관 지시 #75707 */
+.dstat{margin:12px var(--pad-x) 0;padding:13px 12px 11px;border-radius:18px;
+  background:linear-gradient(165deg,#1A2130,#12151C);border:1px solid rgba(255,238,214,.14)}
+.dstat .dst-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.dstat .dst-t{font-size:13px;font-weight:900;color:#F2F2F4;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstat .dst-p{font-size:12px;font-weight:900;color:#FFEE8A;white-space:nowrap}
+.dstat .dst-p b{font-size:20px;font-weight:900;color:#FFEE8A;line-height:1;margin-left:2px}
+.dstat .dst-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dstat .dst-c{border-radius:13px;padding:9px 2px 8px;text-align:center;border:1px solid rgba(255,255,255,.10);border-bottom-width:4px;border-bottom-style:solid;background:#1A2130;min-width:0}
+.dstat .dst-n{font-size:30px;font-weight:900;line-height:1.02;letter-spacing:-.03em;color:#F2F2F4;font-variant-numeric:tabular-nums}
+.dstat .dst-k{margin-top:4px;font-size:10.5px;font-weight:900;color:#C6CCD8;white-space:nowrap}
+.dstat .dst-c.all{border-bottom-color:#3B4660;background:linear-gradient(180deg,rgba(120,144,190,.20),rgba(120,144,190,.07))}
+.dstat .dst-c.done{border-color:rgba(88,204,2,.45);border-bottom-color:#3F9700;background:linear-gradient(180deg,rgba(88,204,2,.24),rgba(88,204,2,.10))}
+.dstat .dst-c.done .dst-n{color:#8CF062}
+.dstat .dst-c.prog{border-color:rgba(255,200,0,.45);border-bottom-color:#D9A000;background:linear-gradient(180deg,rgba(255,200,0,.22),rgba(255,200,0,.08))}
+.dstat .dst-c.prog .dst-n{color:#FFD84A}
+.dstat .dst-c.todo{border-color:rgba(255,75,75,.42);border-bottom-color:#C93434;background:linear-gradient(180deg,rgba(255,75,75,.20),rgba(255,75,75,.07))}
+.dstat .dst-c.todo .dst-n{color:#FF8F8F}
+.dstat .dst-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+.dstat .dst-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4ADE80,#FEE500)}
+.dstat .dst-line{margin-top:8px;font-size:11px;font-weight:800;color:#AEB4BE;line-height:1.5;word-break:keep-all}
+.dstat .dst-line b{color:#F2F2F4;font-weight:900}
+@media (max-width:359px){.dstat .dst-n{font-size:24px}.dstat .dst-k{font-size:9.5px}}
+/* v1.4.37 — 상태 시트 상단 숫자 줄 */
+.stsheet .sts-nums{margin:0 0 11px;padding:10px 12px;border-radius:13px;background:#161B24;border:1px solid rgba(255,255,255,.10);
+  font-size:12px;font-weight:800;color:#B9C2CF;line-height:1.55;text-align:center;word-break:keep-all}
+.stsheet .sts-nums b{font-weight:900;color:#F2F2F4}
+.stsheet .sts-nums .sn-d b{color:#8CF062}
+.stsheet .sts-nums .sn-p b{color:#FFD84A}
+.stsheet .sts-nums .sn-t b{color:#FF8F8F}
+.stsheet .sts-nums small{display:block;margin-top:2px;font-size:11px;color:#FFEE8A;font-weight:900}
 .dmem{margin:10px var(--pad-x) 0;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .dmem.all{border-color:rgba(74,222,128,.35);background:linear-gradient(160deg,rgba(74,222,128,.08),var(--card) 55%)}
 .dmem .dmh{display:flex;align-items:center;gap:9px}
@@ -3186,8 +3217,10 @@ function renderTop() {
   } else if (ui.tab === 'board') {
     if (ui.boardView === 'daily') {
       const ds = (typeof dailySummary === 'function') ? (dailySummary() || {}) : {};
+      /* v1.4.37 — 상단 헤더에도 전체·완료·진행·미완료·완료율 숫자를 전시 */
+      const dsc = (typeof dailyStatCounts === 'function') ? dailyStatCounts() : { total: Number(ds.tasks || 0), done: Number(ds.done || 0), prog: 0, todo: 0, pct: Number(ds.percent || 0) };
       html = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
-        '<div class="tb-sub">' + esc('오늘 ' + (ds.done || 0) + '/' + (ds.tasks || 0) + ' 완료 · ' + (ds.percent || 0) + '%' + (ds.lastCheckAt ? ' · 마지막 ' + fmtTime(ds.lastCheckAt) : '')) + '</div></div>' +
+        '<div class="tb-sub">' + esc('전체 ' + dsc.total + ' · 완료 ' + dsc.done + ' · 진행 ' + dsc.prog + ' · 미완료 ' + dsc.todo + ' · 완료율 ' + dsc.pct + '%') + '</div></div>' +
         '<button class="tb-btn" data-act="daily-task-new" title="일일 임무 추가">' + ICON.plus + '</button>' + gear + lock;
     } else if (ui.boardView === 'revenue') {
       /* v1.4.13 — 📊 실적표 하위 보기 헤더 */
@@ -6886,6 +6919,35 @@ function ctOpenTargetNow(raw) {
       render();
       return true;
     }
+    /* v1.4.35 — 임무 위젯의 채널 칸을 누르면 그 카테고리 세부 항목으로 바로: ct_open="cat:tistory|naver|youtube|insta|etc" */
+    const catM = /^cat:([a-z0-9_-]+)$/.exec(target);
+    if (catM) {
+      const cid = catM[1];
+      ui.tab = 'board';
+      ui.boardView = 'daily';
+      ui.dailyView = 'category';
+      ui.dailyGroup = 'all';
+      try {
+        if (!ui.dailyCatOpen || typeof ui.dailyCatOpen !== 'object') ui.dailyCatOpen = {};
+        if (!ui.dailyGrpOpen || typeof ui.dailyGrpOpen !== 'object') ui.dailyGrpOpen = {};
+        (typeof DAILY_GROUPS_C !== 'undefined' ? DAILY_GROUPS_C : []).forEach(function (g) {
+          ui.dailyCatOpen[g.id + ':' + cid] = true;
+          ui.dailyGrpOpen[g.id] = true;
+        });
+      } catch (e) { }
+      render();
+      setTimeout(function () {
+        try {
+          const el = document.querySelector('.dcat[data-cat="' + cid + '"]');
+          if (!el) return;
+          try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e2) { el.scrollIntoView(); }
+          el.style.transition = 'box-shadow .3s';
+          el.style.boxShadow = '0 0 0 2px #FFC800, 0 0 18px rgba(255,200,0,.65)';
+          setTimeout(function () { try { el.style.boxShadow = ''; } catch (e3) { } }, 2600);
+        } catch (e) { }
+      }, 240);
+      return true;
+    }
     if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); }
     if (target === 'reply') {
       let rep = null;
@@ -10391,6 +10453,40 @@ function dailySummary() {
     lastCheckAt: ms.reduce((a, m) => Math.max(a, m.lastCheckAt || 0), 0)
   };
 }
+/* v1.4.37 — ✅ 일일 체크 상단 큰 숫자: 전체 · 완료 · 진행 · 미완료 · 완료율 (지휘관 지시 #75707) */
+function dailyStatCounts() {
+  const s = dailySummary() || {};
+  let total = Number(s.tasks || 0), done = Number(s.done || 0);
+  let prog = (s.inProgress != null) ? Number(s.inProgress) : ((s.partial != null) ? Number(s.partial) : NaN);
+  let todo = (s.todo != null) ? Number(s.todo) : NaN;
+  if (!isFinite(prog) || !isFinite(todo)) {
+    prog = 0; todo = 0;
+    (dailyData().members || []).forEach(m => (m.tasks || []).forEach(t => {
+      if (t.noise) return;
+      const tg = Math.max(1, Number(t.target || 1)), cnt = Number(t.count || 0);
+      if (t.done || cnt >= tg) return;
+      if (cnt > 0) prog++; else todo++;
+    }));
+  }
+  const pct = total ? Math.round(done / total * 100) : 0;
+  return { total: total, done: done, prog: prog, todo: todo, pct: pct };
+}
+function dailyStatBannerHtml() {
+  const c = dailyStatCounts();
+  const d = dailyData();
+  return '<div class="dstat" id="dailyStatTop" role="status" aria-label="오늘 일일 체크 숫자 요약">' +
+    '<div class="dst-h"><span class="dst-t">✅ 오늘 일일 체크 숫자' + (d.date ? ' · ' + esc(d.date) : '') + '</span>' +
+    '<span class="dst-p">완료율<b>' + c.pct + '%</b></span></div>' +
+    '<div class="dst-row">' +
+    '<div class="dst-c all"><div class="dst-n">' + c.total + '</div><div class="dst-k">전체</div></div>' +
+    '<div class="dst-c done"><div class="dst-n">' + c.done + '</div><div class="dst-k">✅ 완료</div></div>' +
+    '<div class="dst-c prog"><div class="dst-n">' + c.prog + '</div><div class="dst-k">🔄 진행</div></div>' +
+    '<div class="dst-c todo"><div class="dst-n">' + c.todo + '</div><div class="dst-k">⬜ 미완료</div></div>' +
+    '</div>' +
+    '<div class="dst-bar"><i style="width:' + Math.max(0, Math.min(100, c.pct)) + '%"></i></div>' +
+    '<div class="dst-line">전체 <b>' + c.total + '</b> · 완료 <b>' + c.done + '</b> · 진행 <b>' + c.prog + '</b> · 미완료 <b>' + c.todo + '</b> (완료율 <b>' + c.pct + '%</b>)</div>' +
+    '</div>';
+}
 function dailyTaskById(taskId) {
   const ms = dailyData().members || [];
   for (let i = 0; i < ms.length; i++) {
@@ -10643,6 +10739,7 @@ function dailyRepaintLive(taskIds) {
     /* ① 머리 숫자 — 탭·구분 칩·오늘 요약 카드 */
     const tabs = main.querySelector('#bviewtabs'); if (tabs) tabs.outerHTML = boardSubTabsHtml();
     const grps = main.querySelector('#dailyGroups'); if (grps) grps.outerHTML = dailyGroupChipsHtml();
+    const statTop = main.querySelector('#dailyStatTop'); if (statTop) statTop.outerHTML = dailyStatBannerHtml();
     const top = main.querySelector('#dailyTop'); if (top) top.outerHTML = dailyTopHtml();
     const ids = taskIds || [];
     if (!ids.length) return true;
@@ -11021,7 +11118,8 @@ function dailyTopHtml() {
     '<div class="dbar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>' +
     '<div class="dsum"><span>✅ 임무 <b>' + done + '</b>/' + total + '</span>' +
     '<span>명령 완료 <b>' + Number(sm.membersDone || 0) + '</b>/' + Number(sm.membersWithTasks || 0) + '명</span>' +
-    '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span></div>' +
+    '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span>' +
+    (function () { const c = (typeof dailyStatCounts === 'function') ? dailyStatCounts() : null; return c ? '<span>🔄 진행 <b>' + c.prog + '</b></span><span>⬜ 미완료 <b>' + c.todo + '</b></span>' : ''; })() + '</div>' +
     dailyGroupSumHtml() +
     '<div class="dtiny">' + (sm.lastCheckAt ? '마지막 체크 ' + esc(fmtTime(sm.lastCheckAt)) : '아직 체크 없음') +
     ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다</div>' +
@@ -11032,6 +11130,8 @@ function dailyHtml() {
   const d = dailyData();
   const ms = d.members || [];
   let out = boardSubTabsHtml();
+  /* v1.4.37 — 지휘관 지시(#75707): 일일체크 화면 상단에 큰 숫자(전체·완료·진행·미완료·완료율) 전시 */
+  out += dailyStatBannerHtml();
   /* v1.4.12 — 카테고리별 보기(기본) | 부대원별 보기(기존 그대로) 전환 */
   out += dailyViewToggleHtml();
   /* v1.4.22 — 구분 칩 필터: 전체 / ⚙️ 상시 / ➕ 추가 / 📎 참고 (건수 배지) */
@@ -11839,7 +11939,10 @@ function chiefStatusSheetInnerHtml(status, mid) {
   const fromReport = !!(msg && typeof chiefSplitReport === 'function' && chiefSplitReport(msg.text));
   const items = msg ? chiefStatusItems(msg, meta.key) : chiefDailyStatusItems(meta.key);
   const srcTxt = fromReport ? '참모장 종합 보고 세부내용' : (msg ? '보고 세부 없음 · 오늘 일일 체크 기준' : '상황판 · 오늘 일일 체크 기준');
-  let body = '<div class="sts-head ' + meta.cls + '">' +
+  /* v1.4.37 — 지휘관 지시(#75707): 항목 시트 맨 위에도 전체·완료·진행·미완료·완료율 숫자 */
+  const dcS = (typeof dailyStatCounts === 'function') ? dailyStatCounts() : null;
+  const numsHtml = dcS ? '<div class="sts-nums" id="stsNums">전체 <b>' + dcS.total + '</b> · <span class="sn-d">완료 <b>' + dcS.done + '</b></span> · <span class="sn-p">진행 <b>' + dcS.prog + '</b></span> · <span class="sn-t">미완료 <b>' + dcS.todo + '</b></span><small>완료율 ' + dcS.pct + '%</small></div>' : '';
+  let body = numsHtml + '<div class="sts-head ' + meta.cls + '">' +
     '<span class="sts-emoji">' + meta.emoji + '</span>' +
     '<div class="sts-ht"><b>' + meta.label + ' ' + items.length + '건</b><small>' + esc(srcTxt) + '</small></div></div>';
   if (!items.length) {
