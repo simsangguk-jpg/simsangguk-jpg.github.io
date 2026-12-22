@@ -391,6 +391,8 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
   background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.34)}
 .replybar .ra{font-size:11px;font-weight:900;color:#FFE95C;flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .replybar .rt{flex:1;min-width:0;font-size:11px;color:#C9CBD2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v1.4.40 — 🔔 답장(replyTo) 자동 호출 배지(서버 v1.14.19) */
+.replybar .rcall{flex:0 0 auto;font-size:10px;font-weight:900;color:#9AE6B4;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);border-radius:999px;padding:2px 6px;white-space:nowrap}
 .replybar .rx{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.08);color:#E6E7EA;font-size:12px;font-weight:900;flex:0 0 auto}
 .quote{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;max-width:100%;text-align:left;margin:0 0 6px;padding:6px 9px;border-radius:10px;
   background:rgba(255,255,255,.10);border-left:3px solid rgba(255,255,255,.42);overflow:hidden}
@@ -4460,6 +4462,8 @@ function replyBarHtml() {
   return '<div class="replybar" id="replyBar">' +
     '<span class="ra">↩ ' + esc(who) + ' 에게 답장</span>' +
     '<span class="rt">' + esc(excerpt(r.preview || '', 60)) + '</span>' +
+    /* v1.4.40 — 🔔 답장만 보내도 원글 작성자 자동 호출(서버 v1.14.19) */
+    (r.call ? '<span class="rcall" title="보내면 원글 작성자를 자동으로 호출합니다">🔔 ' + esc(r.call) + '</span>' : '') +
     '<button class="rx" data-act="reply-cancel" title="답장 취소">✕</button></div>';
 }
 function syncReplyBar() {
@@ -5232,17 +5236,27 @@ function findMsgById(mid) {
   const key = String(mid == null ? '' : mid);
   if (!key) return null;
   const rm = (state.relayMsgs || []).find(x => String(x.id) === key);
-  if (rm) return { id: rm.id, author: rm.author || (isMine(rm) ? 'SIM' : '부대원'), role: rm.role || '', text: rm.text || '', at: rm.at || 0, editedAt: rm.editedAt || 0, reactions: rm.reactions || null, replyTo: rm.replyTo || null, from: isMine(rm) ? 'me' : 'ai' };
+  if (rm) return { id: rm.id, author: rm.author || (isMine(rm) ? 'SIM' : '부대원'), role: rm.role || '', text: rm.text || '', at: rm.at || 0, editedAt: rm.editedAt || 0, reactions: rm.reactions || null, replyTo: rm.replyTo || null, memberId: rm.memberId || '', from: isMine(rm) ? 'me' : 'ai' };
   const lm = roomMsgs(currentRoom() ? currentRoom().id : '').find(x => String(x.id) === key);
   if (lm) return { id: lm.id, author: lm.from === 'me' ? 'SIM' : (lm.author || '부대원'), role: lm.role || '', text: lm.text || '', at: lm.ts || 0, reactions: lm.reactions || null, replyTo: lm.replyTo || null, from: lm.from || 'me' };
   return null;
 }
+/* v1.4.40 — 🔔 답장 대상이 부대원이면 "OO 자동 호출" 배지에 쓸 이름(서버 v1.14.19 가 원글 작성자를 자동 호출) */
+function replyCallLabel(m) {
+  try {
+    if (!m || m.from === 'me') return '';
+    const s = m.memberId ? staffByRelayId(m.memberId) : null;
+    const hit = s || (state.staff || []).find(x => (m.author && (x.name === m.author || x.title === m.author)));
+    if (!hit) return '';
+    return mentionLabel(hit) || hit.name || hit.title || '';
+  } catch (e) { return ''; }
+}
 function setReply(m) {
   if (!m) return;
-  ui.reply = { id: m.id, author: m.author || '상대', role: m.role || '', preview: excerpt(String(m.text || ''), 60) };
+  ui.reply = { id: m.id, author: m.author || '상대', role: m.role || '', preview: excerpt(String(m.text || ''), 60), call: replyCallLabel(m) };
   syncReplyBar();
   const ta = $('#ta'); if (ta) { try { ta.focus(); } catch (e) { } }
-  toast('↩ ' + ui.reply.author + ' 에게 답장');
+  toast('↩ ' + ui.reply.author + ' 에게 답장' + (ui.reply.call ? ' · 🔔 ' + ui.reply.call + ' 자동 호출' : ''));
 }
 function replyToMsgId(mid) {
   const m = findMsgById(mid);
@@ -6519,6 +6533,23 @@ function mtkMentionTargets(text) {
   }
   return out;
 }
+/* v1.4.40 — 지휘관 답글(replyTo)도 호명으로 추적: 원글 작성자(부대원)를 호명 대상에 더한다.
+   서버 v1.14.19 가 지휘관 답글의 원글 작성자를 자동 호출(calledByCommander)하는 것과 같은 기준. */
+function mtkCallTargets(m) {
+  const out = mtkMentionTargets(m && m.text);
+  try {
+    const rt = m && m.replyTo;
+    if (rt && rt.author) {
+      const s = mtkStaffForTarget(String(rt.author));
+      if (s) {
+        const lb = mentionLabel(s) || s.name || '';
+        const have = out.some(t => t === lb || t === s.name || t === s.title || mtkStaffForTarget(t) === s);
+        if (!have && lb) out.push(lb);
+      }
+    }
+  } catch (e) { }
+  return out;
+}
 function mtkStateFor(m, s) {
   const msgs = state.relayMsgs || [];
   const mid = String(m && m.id != null ? m.id : '');
@@ -6562,7 +6593,7 @@ function mtkTrackHtml(m) {
   if (!m || !isMine(m)) return '';
   const sid = String(m.id == null ? '' : m.id);
   if (!/^[0-9]+$/.test(sid)) return '';
-  const targets = mtkMentionTargets(m.text);
+  const targets = mtkCallTargets(m);
   if (!targets.length) return '';
   const staff = state.staff || [];
   const chips = [];
@@ -6589,7 +6620,7 @@ function mtkTrackHtml(m) {
 }
 function mtkSigText(m) {
   if (!m || !isMine(m)) return '';
-  const targets = mtkMentionTargets(m.text);
+  const targets = mtkCallTargets(m);
   if (!targets.length) return '';
   const parts = [];
   targets.forEach(t => {
@@ -6624,7 +6655,7 @@ function mtkRowHtml(m, s) {
 function openMentionTrackSheet(mid, key, all) {
   const m = (state.relayMsgs || []).find(x => String(x.id) === String(mid));
   if (!m) { toast('원문을 찾지 못했습니다'); return; }
-  const targets = mtkMentionTargets(m.text);
+  const targets = mtkCallTargets(m);
   if (!targets.length) { toast('호명된 부대원이 없습니다'); return; }
   const rows = [];
   if (all || targets.indexOf('전체') >= 0) {
