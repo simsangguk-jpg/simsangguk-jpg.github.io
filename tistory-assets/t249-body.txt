@@ -1,0 +1,102 @@
+<div style="padding-bottom:2.2em;">12월 10일 정식 출시 첫날, 서울 성수동 젠틀몬스터 매장 앞에는 개점 전부터 줄이 생겼습니다. 눈이 나쁜 사람이 안경을 쓰면 세상이 조금 더 선명해지듯, 이번에는 안경을 눌러 외국어를 번역하고, 고개를 돌려 사진을 찍고, 길을 묻는 일이 가능해졌다는 이야기가 퍼졌습니다. 2026년 12월 22일 오전에 젠틀몬스터 공식 온라인 스토어와 삼성전자 뉴스룸, 삼성 US 스펙 페이지, 연합뉴스·전자신문 보도, 그리고 출시 후 실사용기를 남긴 구매자들의 기록을 함께 대조했습니다. 65만 원짜리 '삼성 AI 안경'이 정말 살 만한 물건인지, 받기까지 얼마나 걸리는지, 사기 전에 무엇을 확인해야 하는지 정리했습니다.</div>
+
+<div style="padding-bottom:2.2em;">제품 이름은 젠틀몬스터 인텔리전트 아이웨어입니다. 삼성전자가 카메라·칩·배터리를, 구글이 제미나이와 안드로이드 XR을, 젠틀몬스터가 프레임 디자인을 맡았습니다. 먼저 결론을 적으면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">본체는 65만~70만 원이고 국내 판매는 16종, 그중 4종은 이미 품절이며, 가장 인기 있는 두 모델은 지금 주문하면 2027년 5월에 받습니다.</mark></div>
+
+<h2>65만~70만 원 16종, 일주일 만에 4종이 품절됐습니다</h2>
+
+<div style="padding-bottom:2.2em;">국내 판매 가격은 65만 원, 68만 원, 70만 원 세 가지입니다. 가격이 갈리는 이유는 기능이 아니라 프레임 디자인과 색상입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">GGS001·GGS002가 65만 원, GGS003·GGS004와 GGS005·GGS006의 기본 색이 68만 원, GGS005의 G23·P9와 GGS006의 R15·Y12가 70만 원</mark>입니다. 16종 모두 카메라 12MP, 저장공간 64GB, 최대 9시간 배터리를 똑같이 씁니다. 국내에는 젠틀몬스터 컬렉션만 들어오고, 미국에서 함께 팔리는 워비파커 14종은 국내에 없습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">라인업</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">구성 · 가격</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">재고</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 22일 주문 시 출고</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>GGS001</b><br>스퀘어 안경·선글라스</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>650,000원</b><br>01(클리어) · 01(G) · 01(BL)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;color:#a82c2c;">01(BL) 품절</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 9차 2027년 5월 3~10일<br>01(G) 6차 3월 8~15일</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>GGS002</b><br>라운드 안경·선글라스</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>650,000원</b><br>01(클리어) · 01(G) · 01(BR)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;color:#a82c2c;">01(G)·01(BR) 품절</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 7차 2027년 5월 10~17일</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>GGS003</b><br>스퀘어 선글라스</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>680,000원</b><br>01 · 01(BR)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">―</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 4차 2027년 2월 22일~3월 1일</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>GGS004</b><br>캣아이 선글라스</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>680,000원</b><br>01 · 01(BR)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;color:#a82c2c;">01(BR) 품절</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 3차 3월 8~15일</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>GGS005</b><br>캣아이 선글라스</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 <b>680,000원</b><br>G23·P9 <b>700,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">―</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 4차 2월 8~15일</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>GGS006</b><br>오벌 선글라스</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 <b>680,000원</b><br>R15·Y12 <b>700,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">―</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">01 4차 2월 22일~3월 1일</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;">출시 일주일 만에 16종 중 4종이 품절됐고, 젠틀몬스터는 추가 생산을 삼성전자에 요청했습니다(전자신문 12월 16일). 12월 22일 공식몰에서 가장 인기 있는 클리어 렌즈 안경형 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">GGS001 01은 9차 출고로 2027년 5월 3~10일, GGS002 01은 7차 출고로 5월 10~17일</mark>에 순차 발송됩니다. 12월 16일 기준 오프라인 판매는 일시 중단됐고, 삼성 강남·삼성스토어 홍대점은 체험만 되고 구매는 젠틀몬스터 공식 채널에서 합니다. 사전판매는 11월 12일 1차, 11월 27일 2차로 진행됐고 정식 출시일은 12월 10일입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t249-lineup-20261222.jpg" alt="2026년 12월 22일 젠틀몬스터 인텔리전트 아이웨어 16종 가격·품절·출고 일정: GGS001·002 65만 원, GGS003~006 68만~70만 원, 4종 품절, GGS001 01은 2027년 5월 3~10일 출고" style="width:100%;height:auto;" /></div>
+
+<h2>스펙은 메타와 비슷한데 9그램 가볍고 저장공간은 두 배</h2>
+
+<div style="padding-bottom:2.2em;">경쟁 상대는 지난 5월 25일 국내에 들어온 메타의 AI 안경입니다. 가장 많이 비교되는 레이밴 메타 3세대는 74만 원부터인데, 삼성 인텔리전트 아이웨어는 65만 원부터입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">무게는 39.6~43.9g(대표 41g)로 레이밴 메타 3세대(51.5~54.5g)보다 9~10g 가볍고, 저장공간은 64GB로 두 배(32GB)</mark>입니다. 충전 케이스를 더한 사용 시간도 72시간(7회 추가 충전)으로 레이밴 메타 3세대(50시간 추가)보다 깁니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">항목</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">삼성 · 젠틀몬스터 인텔리전트 아이웨어</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">레이밴 메타 3세대 (국내)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">국내 정가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>650,000원부터</b> (GGS001·002)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">740,000원부터</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">무게</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>39.6~43.9g</b> (대표 41g)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">51.5~54.5g</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">배터리(본체)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">최대 9시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">최대 9시간</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">케이스 포함</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>최대 72시간</b> (7회 추가 충전)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">최대 50시간 추가</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">저장공간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>64GB</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">32GB</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">카메라·영상</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">12MP HDR · 3K 30fps · 사진 3024×4032</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">12MP · 3K 30fps · 사진 3024×4032</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">마이크</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4개 · 스피커 2개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>6개</b> · 오픈이어 스피커</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">화면</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">도수렌즈</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인증 안경원 교체 · 현재 단초점만</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>공식 지원</b> (단초점·누진·변색)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">AI · 호환</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">제미나이(+갤럭시 빅스비) · One UI 9.0+/iOS 26.6+</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">메타 AI · 안드로이드·iOS</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;">둘 다 화면이 없는 카메라 AI 안경이고, 카메라 화소·영상 해상도·본체 9시간은 같습니다. 삼성은 가벼움과 저장공간, 메타는 마이크 수와 도수렌즈 지원 범위에서 앞섭니다. 더 저렴한 선택지도 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">메타 글래스는 40만 원대, 오클리 메타 HSTN은 72만 원·뱅가드는 90만 원</mark>입니다. 다만 뱅가드는 도수렌즈를 넣을 수 없고, 메타의 디스플레이 모델(레이밴 디스플레이)은 국내에 팔지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t249-compare-20261222.jpg" alt="삼성 인텔리전트 아이웨어와 레이밴 메타 3세대 비교표: 국내 정가 65만 원 vs 74만 원, 무게 41g vs 51.5g, 저장공간 64GB vs 32GB, 배터리 9시간, 케이스 72시간 vs 50시간" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">기본 하드웨어도 정리해 두겠습니다. 카메라는 왼쪽 프레임에 단 12MP HDR, 사진은 3024×4032 세로형, 영상은 3K 30fps입니다. 칩은 퀄컴 스냅드래곤 AR1 1세대, 메모리 2GB·저장공간 64GB, Wi-Fi 6E·블루투스 5.4, 생활 방수 IPX4입니다. 충전 케이스는 가로 172.5mm·무게 194.5g이고, 30분에 60%까지 충전됩니다. 만 18세 이상 Google 계정이 필요합니다.</div>
+
+<h2>화면은 없습니다 — 번역·촬영·질문 세 가지로 씁니다</h2>
+
+<div style="padding-bottom:2.2em;">렌즈에는 아무것도 뜨지 않습니다. 눈앞의 것을 카메라로 보고, 귀에 꽂히는 소리로 답하는 구조입니다. 제미나이에게 주변 사물이나 메뉴판을 물어보고, 70개 이상 언어를 실시간으로 통역해 듣습니다. 번역 기능은 Google 번역 앱이 필요하고, 오른쪽 안경다리를 한 손가락으로 누르면 제미나이가 켜지며 두 손가락을 대면 실시간 통역 모드가 실행됩니다. 갤럭시 폰과 연결하면 빅스비도 쓸 수 있고, 회의 중 화이트보드를 찍어 요약한 뒤 삼성 노트에 저장하거나 Google Meet로 보는 장면을 실시간 공유할 수 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">국내 지도 환경은 짚어 둘 부분이 있습니다. 연합뉴스가 일주일간 직접 써 본 결과 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">구글 지도 도보 길안내는 국내 법적 규제로 지원되지 않았고, 현재 위치도 행정동 단위까지만 답했습니다.</mark> 젠틀몬스터 공식 제품 페이지에는 도보 안내에 네이버 지도 앱 연동이 필요하다고 적혀 있지만 운영체제에 따라 적용 시점이 다릅니다. 길찾기를 주 기능으로 기대한다면 매장에서 먼저 확인하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">실사용 후기에서 착용감과 카메라 평은 좋은 편입니다. 25년간 안경을 쓴 구매자는 "보통 안경과 전혀 위화감이 없다"고 했고(미코), 일주일 써 본 리뷰어는 "41g이라 발열이 거의 느껴지지 않고 하루 종일 쓰게 된다"고 전했습니다. 반대로 오픈이어 스피커라 조용한 도서관·사무실에서는 소리가 옆 사람에게 새고, 어두운 곳에서는 플래시가 없어 사진이 흐려집니다.</div>
+
+<div style="padding-bottom:2.2em;">배터리 수치는 공식 표기(복합 사용 최대 9시간)와 실제 사용이 꽤 다릅니다. 해외 리뷰를 옮긴 글에 따르면 음악을 볼륨 50%로 1시간 들으면 100%에서 88%로, 지하철에서 최대 볼륨에 가깝게 1시간 쓰면 70%까지 떨어졌습니다. 가볍게 쓰면 하루를 보내고도 70%가 남는 경우도 있었습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">영상 촬영을 자주 섞거나 음악을 오래 들을 거라면 케이스를 함께 들고 다니는 편이 안전합니다.</mark></div>
+
+<h2>먼저 써 본 사람들이 공통으로 말한 불편</h2>
+
+<div style="padding-bottom:2.2em;">첫째는 폰 호환입니다. 갤럭시는 One UI 9.0 이상(Android 17 Q2), 픽셀은 Android 17 Q3·픽셀 7 이상, 아이폰은 iOS 26.6 이상·iPhone 13 이상(6GB RAM)이어야 합니다. 연합뉴스 기자가 쓰던 갤럭시 Z 폴드4는 연결되지 않아 다른 기기를 빌려야 했고, 아이폰 13 기본형·미니는 램이 4GB라 조건에서 빠질 수 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">65만 원을 내기 전에 내 폰이 목록에 있는지부터 확인하세요.</mark></div>
+
+<div style="padding-bottom:2.2em;">둘째는 도수렌즈입니다. 본체에는 도수 없는 렌즈가 들어 있고, 렌즈값은 본체 가격에 포함되지 않습니다. 젠틀몬스터·자이스 비전케어의 교육·인증을 마친 안경원(인텔리전트 아이웨어 비전 스튜디오)에서만 교체하도록 권장하며, 현재는 단초점만 되고 누진다초점은 추후 나옵니다. 한 구매자는 1.60 굴절률 변색렌즈(포토퓨전 X)에 24만 원을 내고 7일을 기다렸습니다(다모앙 12월 11일). 인증 안경원이 아닌 곳에서 렌즈를 바꾸다 프레임·부품이 상하면 무상 보증에서 빠지고, 렌즈를 추가해 주문한 제품은 반품이 되지 않습니다. 품질보증은 1년, 일반 반품은 수령 후 7일 이내 미사용·구성품 완비 상태여야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">셋째는 촬영 제한입니다. 동영상은 가로로 찍을 수 없고 세로로만 저장됩니다. 리뷰어에 따르면 3K 고화질은 1분, 기본 설정은 1분 30초까지입니다. 셔터를 누르고 폰 앱에서 확인하기까지 몇 초가 걸려 고개를 돌리면 옆 풍경이 찍힐 수 있고, 플래시가 없어 밤이나 어두운 실내 화질은 기대에 못 미칩니다. 충전 케이스는 194.5g으로 생각보다 부피가 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">넷째는 소리와 터치입니다. 삼성 멤버스 체험기에서는 체험 매장 기준 2초가량 반응이 늦거나 통역이 한 번씩 건너뛰었고, 연합뉴스 일주일 실사용에서는 길거리·식당처럼 소음이 많은 곳에서 통역이 매끄럽지 않았습니다. 머리카락이 스치면 터치가 오작동하거나, 짧은 질문 뒤에도 제미나이 마이크가 열려 있어 주변 대화를 주워 들을 수 있다는 해외 리뷰도 있습니다. 음량도 미디어와 알림이 따로 조절되지 않는다는 지적이 있었습니다.</div>
+
+<div style="padding-bottom:2.2em;">다섯째는 착용감입니다. 전자부품이 안경다리에 들어 있어 일반 안경처럼 열을 가해 다리를 구부리는 피팅이 불가하고, 젠틀몬스터 제품 페이지에도 "본 제품은 피팅이 불가합니다"라고 적혀 있습니다. 사이즈는 단일이고, 달리거나 운동할 때 콧등에서 흘러내리는 경우가 잦았습니다. 뿔테가 두꺼워 시야 가장자리가 조금 답답하다는 반응도 있습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t249-check-20261222.jpg" alt="삼성 AI 안경 구매 전 확인 5가지: 폰 호환 One UI 9.0·iOS 26.6, 도수렌즈 별도·인증 안경원, 세로 촬영 1분, 구글 지도 도보 안내 불가, 피팅 불가·반품 7일" style="width:100%;height:auto;" /></div>
+
+<h2>그래서 누가 사고, 누가 기다려야 하나요</h2>
+
+<div style="padding-bottom:2.2em;">살 만한 사람은 분명합니다. 최신 갤럭시나 아이폰을 쓰고, 외국어 메뉴판·여행 통역처럼 짧은 질문이 잦으며, 손대지 않고 1인칭 영상도 찍고 싶다면 후보가 됩니다. 안경을 패션 소품처럼 여겨 65만 원대 신제품을 먼저 써 보고 싶은 경우에도 젠틀몬스터 16종의 디자인 선택 폭은 장점입니다. 지금 돈을 내고 2027년 5월까지 기다려도 괜찮은지가 마지막 기준입니다.</div>
+
+<div style="padding-bottom:2.2em;">반대로 기다리는 편이 나은 경우도 있습니다. 렌즈에 글자가 뜨는 디스플레이를 기대하거나, 누진다초점 렌즈가 필요한 분, 구글 지도로 국내 도보 길안내를 받고 싶은 분, 오래된 갤럭시·아이폰을 쓰는 분은 지금 사면 아쉬울 수 있습니다. 연말 선물로 지금 받아야 한다면 출고 일정부터 확인하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">본체값만 보면 65만 원이지만, 도수렌즈·케이스·기다림까지 계산하면 '첫 안경'보다는 '두 번째 AI 기기'로 사는 편이 안전합니다.</mark> 출시 첫 주 품귀는 디자인과 'AI 안경'에 대한 기대가 크다는 뜻이지만, 아직은 화면이 없고 일부 기능이 함께 자라는 단계입니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 40만 원대 메타 글래스와 90만 원 오클리 메타 뱅가드까지 넣어, 용도별 AI 안경 총비용을 같은 방식으로 비교해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">여러분은 AI 안경에 65만 원을 낼 만하다고 보시나요? 가장 기대되는 기능과 가장 걸리는 점을 댓글로 남겨 주시면 다음 비교의 기준으로 삼겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 AI 안경과 함께 쓰는 충전 케이블·노트북·태블릿 액세서리는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 인텔리전트 아이웨어 본체는 젠틀몬스터 공식 온라인 스토어와 공식 매장에서 판매합니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 22일 오전에 확인한 젠틀몬스터 공식 온라인 스토어 제품·렌즈 커스터마이징·비전 스튜디오 안내, 삼성전자 뉴스룸(2026년 7월 22일·11월 12일), 삼성 US 인텔리전트 아이웨어 스펙 페이지, 메타 한국 스토어, 연합뉴스(2026년 11월 12일·11월 13일·12월 20일), 전자신문(11월 12일·12월 16일), 다모앙 구매 후기(12월 11일), 미코 사용기(12월 21일), 삼성 멤버스 체험기, ZEISS 인텔리전트 아이웨어 비전 스튜디오 안내를 기준으로 직접 정리했습니다. 가격·재고·출고 일정·프로모션은 시점과 판매처에 따라 달라질 수 있으니 실제 주문 전에 젠틀몬스터 공식 화면에서 다시 확인하시길 권합니다.</div>
