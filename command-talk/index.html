@@ -1025,6 +1025,8 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 .dcard .dt1{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dcard .dd{font-size:12px;font-weight:800;color:#C6C8CE;letter-spacing:.01em}
 .dcard .dp{font-size:22px;font-weight:900;color:#FFEE8A;line-height:1}
+.dcard .dpr{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.dcard .dpr small{font-size:11px;font-weight:900;color:#C6C8CE}
 .dbar{height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
 .dbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4ADE80,#FEE500);transition:width .25s}
 .dbar.sm{height:6px;margin-top:8px}
@@ -1039,9 +1041,14 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 .dstat .dst-p{font-size:12px;font-weight:900;color:#FFEE8A;white-space:nowrap}
 .dstat .dst-p b{font-size:20px;font-weight:900;color:#FFEE8A;line-height:1;margin-left:2px}
 .dstat .dst-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.dstat .dst-c{border-radius:13px;padding:9px 2px 8px;text-align:center;border:1px solid rgba(255,255,255,.10);border-bottom-width:4px;border-bottom-style:solid;background:#1A2130;min-width:0}
-.dstat .dst-n{font-size:30px;font-weight:900;line-height:1.02;letter-spacing:-.03em;color:#F2F2F4;font-variant-numeric:tabular-nums}
-.dstat .dst-k{margin-top:4px;font-size:10.5px;font-weight:900;color:#C6CCD8;white-space:nowrap}
+.dstat .dst-c{border-radius:13px;padding:9px 2px 8px;text-align:center;border:1px solid rgba(255,255,255,.10);border-bottom-width:4px;border-bottom-style:solid;background:#1A2130;min-width:0;
+  display:block;width:100%;font-family:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .08s ease,border-bottom-width .08s ease,filter .08s ease}
+/* v1.4.38 — 큰 숫자 타일 누르면 그 상태 목록(지휘관 지시 #75951) */
+.dstat .dst-c:active{transform:translateY(2px);border-bottom-width:2px;filter:brightness(1.15)}
+.dstat .dst-c:focus-visible{outline:2px solid #FFEE8A;outline-offset:2px}
+.dstat .dst-n{display:block;font-size:30px;font-weight:900;line-height:1.02;letter-spacing:-.03em;color:#F2F2F4;font-variant-numeric:tabular-nums}
+.dstat .dst-k{display:block;margin-top:4px;font-size:10.5px;font-weight:900;color:#C6CCD8;white-space:nowrap}
 .dstat .dst-c.all{border-bottom-color:#3B4660;background:linear-gradient(180deg,rgba(120,144,190,.20),rgba(120,144,190,.07))}
 .dstat .dst-c.done{border-color:rgba(88,204,2,.45);border-bottom-color:#3F9700;background:linear-gradient(180deg,rgba(88,204,2,.24),rgba(88,204,2,.10))}
 .dstat .dst-c.done .dst-n{color:#8CF062}
@@ -1054,14 +1061,34 @@ html.v14-eye .noticebar{background:linear-gradient(180deg,rgba(233,201,106,.16),
 .dstat .dst-line{margin-top:8px;font-size:11px;font-weight:800;color:#AEB4BE;line-height:1.5;word-break:keep-all}
 .dstat .dst-line b{color:#F2F2F4;font-weight:900}
 @media (max-width:359px){.dstat .dst-n{font-size:24px}.dstat .dst-k{font-size:9.5px}}
-/* v1.4.37 — 상태 시트 상단 숫자 줄 */
-.stsheet .sts-nums{margin:0 0 11px;padding:10px 12px;border-radius:13px;background:#161B24;border:1px solid rgba(255,255,255,.10);
-  font-size:12px;font-weight:800;color:#B9C2CF;line-height:1.55;text-align:center;word-break:keep-all}
-.stsheet .sts-nums b{font-weight:900;color:#F2F2F4}
-.stsheet .sts-nums .sn-d b{color:#8CF062}
-.stsheet .sts-nums .sn-p b{color:#FFD84A}
-.stsheet .sts-nums .sn-t b{color:#FF8F8F}
-.stsheet .sts-nums small{display:block;margin-top:2px;font-size:11px;color:#FFEE8A;font-weight:900}
+/* v1.4.37 — 상태 시트 상단 숫자 줄 · v1.4.38 숫자도 눌러 상태 전환 + 구분 필터 칩 + 카테고리 헤더 */
+.stsheet .sts-nums{margin:0 0 11px;padding:9px 9px 8px;border-radius:13px;background:#161B24;border:1px solid rgba(255,255,255,.10)}
+.stsheet .sts-nums .sn-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.stsheet .sts-nums .sn-btn{display:block;width:100%;min-width:0;padding:6px 2px 5px;border-radius:10px;font-family:inherit;font-size:11px;font-weight:900;line-height:1.2;color:#B9C2CF;text-align:center;white-space:nowrap;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-bottom-width:3px;border-bottom-style:solid;border-bottom-color:rgba(255,255,255,.16);
+  -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.stsheet .sts-nums .sn-btn b{display:block;font-size:19px;font-weight:900;color:#F2F2F4;line-height:1.1;font-variant-numeric:tabular-nums}
+.stsheet .sts-nums .sn-btn.done b{color:#8CF062}
+.stsheet .sts-nums .sn-btn.prog b{color:#FFD84A}
+.stsheet .sts-nums .sn-btn.todo b{color:#FF8F8F}
+.stsheet .sts-nums .sn-btn.on{border-color:rgba(255,238,138,.7);border-bottom-color:#B99B00;background:rgba(255,238,138,.13);color:#FFEE8A}
+.stsheet .sts-nums .sn-btn:active{transform:translateY(1px);border-bottom-width:2px}
+.stsheet .sts-nums .sn-btn:focus-visible{outline:2px solid #FFEE8A;outline-offset:2px}
+.stsheet .sts-nums small{display:block;margin-top:6px;font-size:10.5px;color:#FFEE8A;font-weight:900;text-align:center;line-height:1.35}
+.stsheet .sts-grps{display:grid;grid-template-columns:1fr 1.34fr 1fr 1fr;gap:5px;margin:0 0 12px}
+.stsheet .sts-grp{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:38px;padding:0 4px;border-radius:11px;font-family:inherit;font-size:11.5px;font-weight:900;line-height:1;color:#C6CCD8;white-space:nowrap;cursor:pointer;
+  background:#1A2130;border:1px solid rgba(255,255,255,.12);border-bottom-width:3px;border-bottom-style:solid;border-bottom-color:#0E1219;
+  -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.stsheet .sts-grp small{font-size:10.5px;font-weight:900;padding:2px 5px;border-radius:999px;background:rgba(255,255,255,.09);color:#F2F2F4}
+.stsheet .sts-grp.on{background:linear-gradient(180deg,#FFEE8A,#F2D44A);color:#1A1500;border-color:rgba(255,238,138,.8);border-bottom-color:#B99B00}
+.stsheet .sts-grp.on small{background:rgba(0,0,0,.16);color:#1A1500}
+.stsheet .sts-grp:active{transform:translateY(1px);border-bottom-width:2px}
+.stsheet .sts-grp:focus-visible{outline:2px solid #FFEE8A;outline-offset:2px}
+.stsheet .sts-cat{margin:0 0 13px}
+.stsheet .sts-cat-h{display:flex;align-items:center;gap:6px;margin:0 2px 7px}
+.stsheet .sts-cat-e{font-size:16px;line-height:1}
+.stsheet .sts-cat-n{font-size:15px;font-weight:900;color:#F2F2F4}
+.stsheet .sts-cat-b{margin-left:auto;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#FFE98A;border:1px solid rgba(255,255,255,.12);white-space:nowrap}
 .dmem{margin:10px var(--pad-x) 0;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .dmem.all{border-color:rgba(74,222,128,.35);background:linear-gradient(160deg,rgba(74,222,128,.08),var(--card) 55%)}
 .dmem .dmh{display:flex;align-items:center;gap:9px}
@@ -3220,7 +3247,7 @@ function renderTop() {
       /* v1.4.37 — 상단 헤더에도 전체·완료·진행·미완료·완료율 숫자를 전시 */
       const dsc = (typeof dailyStatCounts === 'function') ? dailyStatCounts() : { total: Number(ds.tasks || 0), done: Number(ds.done || 0), prog: 0, todo: 0, pct: Number(ds.percent || 0) };
       html = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
-        '<div class="tb-sub">' + esc('전체 ' + dsc.total + ' · 완료 ' + dsc.done + ' · 진행 ' + dsc.prog + ' · 미완료 ' + dsc.todo + ' · 완료율 ' + dsc.pct + '%') + '</div></div>' +
+        '<div class="tb-sub">' + esc('전체 ' + dsc.total + ' · 완료 ' + dsc.done + ' · 진행 ' + dsc.prog + ' · 미완료 ' + dsc.todo + ' · 임무 완료율 ' + dsc.pct + '%') + '</div></div>' +
         '<button class="tb-btn" data-act="daily-task-new" title="일일 임무 추가">' + ICON.plus + '</button>' + gear + lock;
     } else if (ui.boardView === 'revenue') {
       /* v1.4.13 — 📊 실적표 하위 보기 헤더 */
@@ -10474,17 +10501,21 @@ function dailyStatCounts() {
 function dailyStatBannerHtml() {
   const c = dailyStatCounts();
   const d = dailyData();
-  return '<div class="dstat" id="dailyStatTop" role="status" aria-label="오늘 일일 체크 숫자 요약">' +
+  /* v1.4.38 — 지휘관 지시(#75951): 큰 숫자 타일 4개를 버튼으로 — 누르면 그 상태 목록이 바로 열린다 */
+  const tile = (status, cls, num, label, hint) =>
+    '<button type="button" class="dst-c ' + cls + '" data-act="daily-stat" data-status="' + status + '" title="' + esc(label + ' ' + num + '건 — 눌러서 목록 보기') + '" aria-label="' + esc(label + ' ' + num + '건 — 눌러서 목록 보기') + '">' +
+    '<span class="dst-n">' + num + '</span><span class="dst-k">' + hint + '</span></button>';
+  return '<div class="dstat" id="dailyStatTop" role="group" aria-label="오늘 일일 체크 숫자 요약 — 숫자를 누르면 목록이 열립니다">' +
     '<div class="dst-h"><span class="dst-t">✅ 오늘 일일 체크 숫자' + (d.date ? ' · ' + esc(d.date) : '') + '</span>' +
-    '<span class="dst-p">완료율<b>' + c.pct + '%</b></span></div>' +
+    '<span class="dst-p" title="임무 건수 기준 완료율 ' + c.done + '/' + c.total + '">임무 <b>' + c.pct + '%</b></span></div>' +
     '<div class="dst-row">' +
-    '<div class="dst-c all"><div class="dst-n">' + c.total + '</div><div class="dst-k">전체</div></div>' +
-    '<div class="dst-c done"><div class="dst-n">' + c.done + '</div><div class="dst-k">✅ 완료</div></div>' +
-    '<div class="dst-c prog"><div class="dst-n">' + c.prog + '</div><div class="dst-k">🔄 진행</div></div>' +
-    '<div class="dst-c todo"><div class="dst-n">' + c.todo + '</div><div class="dst-k">⬜ 미완료</div></div>' +
+    tile('all', 'all', c.total, '전체', '전체') +
+    tile('done', 'done', c.done, '완료', '✅ 완료') +
+    tile('prog', 'prog', c.prog, '진행', '🔄 진행') +
+    tile('todo', 'todo', c.todo, '미완료', '⬜ 미완료') +
     '</div>' +
     '<div class="dst-bar"><i style="width:' + Math.max(0, Math.min(100, c.pct)) + '%"></i></div>' +
-    '<div class="dst-line">전체 <b>' + c.total + '</b> · 완료 <b>' + c.done + '</b> · 진행 <b>' + c.prog + '</b> · 미완료 <b>' + c.todo + '</b> (완료율 <b>' + c.pct + '%</b>)</div>' +
+    '<div class="dst-line">임무 기준 완료율 <b>' + c.pct + '%</b> (' + c.done + '/' + c.total + ') · 전체 <b>' + c.total + '</b> · 완료 <b>' + c.done + '</b> · 진행 <b>' + c.prog + '</b> · 미완료 <b>' + c.todo + '</b> · 숫자를 누르면 목록이 열립니다</div>' +
     '</div>';
 }
 function dailyTaskById(taskId) {
@@ -11114,15 +11145,15 @@ function dailyTopHtml() {
   const date = d.date || d.today || '';
   const total = Number(sm.tasks || 0), done = Number(sm.done || 0), pct = Number(sm.percent || 0);
   return '<div class="dcard" id="dailyTop">' +
-    '<div class="dt1"><span class="dd">' + esc(date || '오늘') + ' 오늘 일일 체크</span><span class="dp">' + pct + '%</span></div>' +
+    '<div class="dt1"><span class="dd">' + esc(date || '오늘') + ' 오늘 일일 체크</span><span class="dpr" title="세부 단위 건수 기준 완료율 ' + Number(sm.unitsDone || 0) + '/' + Number(sm.unitsTarget || 0) + '"><small>세부 건수</small><span class="dp">' + pct + '%</span></span></div>' +
     '<div class="dbar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>' +
     '<div class="dsum"><span>✅ 임무 <b>' + done + '</b>/' + total + '</span>' +
     '<span>명령 완료 <b>' + Number(sm.membersDone || 0) + '</b>/' + Number(sm.membersWithTasks || 0) + '명</span>' +
-    '<span>건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span>' +
+    '<span>세부 건수 <b>' + Number(sm.unitsDone || 0) + '</b>/' + Number(sm.unitsTarget || 0) + '</span>' +
     (function () { const c = (typeof dailyStatCounts === 'function') ? dailyStatCounts() : null; return c ? '<span>🔄 진행 <b>' + c.prog + '</b></span><span>⬜ 미완료 <b>' + c.todo + '</b></span>' : ''; })() + '</div>' +
     dailyGroupSumHtml() +
     '<div class="dtiny">' + (sm.lastCheckAt ? '마지막 체크 ' + esc(fmtTime(sm.lastCheckAt)) : '아직 체크 없음') +
-    ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다</div>' +
+    ' · 부대원은 임무를 끝낼 때마다 스스로 체크합니다<br>※ 위 큰 숫자·상단 %는 <b>임무 건수</b>(완료/전체), 이 카드 %는 <b>세부 단위 건수</b>(완료 건수/목표 건수) 기준입니다.</div>' +
     /* v1.4.17 — ✅ 오늘 일일 체크 현황을 카톡·문자로 바로 공유 */
     '<div class="dshare"><button class="sh3d" data-act="share-daily" title="오늘 일일 체크 현황을 카카오톡·문자로 공유">📤 공유</button></div></div>';
 }
@@ -11801,6 +11832,8 @@ function chiefSummaryHtml(text, mid) {
  *   · 모양: 듀오링고 3D 카드(상태 색 테두리 — 완료 초록 · 진행중 노랑 · 미완료 빨강) 바텀시트
  * ==========================================================================*/
 const CHIEF_STATUS_META = {
+  /* v1.4.38 — 지휘관 지시(#75951): 일일 체크 큰 숫자 '전체' 타일 → 전체 항목 목록 */
+  all: { key: 'all', label: '전체', emoji: '📂', cls: 'all' },
   done: { key: 'done', label: '완료', emoji: '✅', cls: 'done' },
   prog: { key: 'prog', label: '진행중', emoji: '🔄', cls: 'prog' },
   todo: { key: 'todo', label: '미완료', emoji: '⬜', cls: 'todo' }
@@ -11900,10 +11933,12 @@ function chiefDailyStatusItems(status) {
 /* v1.4.21 — 참모장 보고 세부 항목을 지금 일일 체크 실데이터와 맞춰 잇는다(taskId 부여 → [✓ 완료]/[↩ 되돌리기]).
    보고 이후 상태가 바뀐 항목은 실데이터 상태로 대신하고, 일일 체크에 없는 보고 항목은 그대로 둔다. */
 function chiefStatusItems(msg, status) {
+  /* v1.4.38 — status 'all' 이면 상태를 가리지 않고 모두 돌려준다 */
+  const want = s => (!status || status === 'all' || s === status);
   const parsed = (msg && typeof chiefDetailStatusItems === 'function') ? chiefDetailStatusItems(msg.text) : [];
   const dailyAll = chiefDailyStatusItems('all');
-  if (!parsed.length) return dailyAll.filter(x => x.status === status);
-  if (!dailyAll.length) return parsed.filter(x => x.status === status);
+  if (!parsed.length) return dailyAll.filter(x => want(x.status));
+  if (!dailyAll.length) return parsed.filter(p => want(p.status));
   const norm = s => String(s || '').replace(/\s+/g, '').replace(/[\[\]★…]/g, '');
   const byKey = {};
   dailyAll.forEach(x => { const k = norm(x.title).slice(0, 10); if (k) (byKey[k] = byKey[k] || []).push(x); });
@@ -11919,17 +11954,44 @@ function chiefStatusItems(msg, status) {
     }
     if (hit) {
       used[String(hit.taskId)] = 1;
-      if (hit.status === status) out.push(hit);
+      if (want(hit.status)) out.push(hit);
       return;
     }
-    if (p.status === status) out.push(p);
+    if (want(p.status)) out.push(p);
   });
   dailyAll.forEach(x => {
     if (used[String(x.taskId)]) return;
-    if (x.status !== status) return;
+    if (!want(x.status)) return;
     out.push(x);
   });
   return out;
+}
+/* v1.4.38 — 지휘관 지시(#75951): 시트 안에서 구분(전체·일일(상시)·추가·참고) 필터 + 카테고리별 헤더·건수 배지 */
+const STS_CAT_SHORT = { tistory: '티스토리', naver: '네이버', youtube: '유튜브', insta: '인스타', etc: '기타' };
+const STS_CAT_CH = {
+  tistory: { key: 'tistory', label: '티스토리', emoji: '📝' },
+  naver: { key: 'naver', label: '네이버', emoji: '📗' },
+  youtube: { key: 'youtube', label: '유튜브', emoji: '🎬' },
+  insta: { key: 'instagram', label: '인스타', emoji: '📱' },
+  etc: { key: 'etc', label: '기타', emoji: '⚙️' }
+};
+function stsGroupOfItem(it) {
+  const g = String((it && it.group) || '');
+  if (g === 'routine' || g === 'adhoc' || g === 'notice') return g;
+  if (it && it.taskId && typeof dailyTaskById === 'function') {
+    const h = dailyTaskById(it.taskId);
+    if (h) return dailyGroupOfTask(h.task);
+  }
+  return 'adhoc';
+}
+function stsCatOfItem(it) {
+  if (it && it.taskId && typeof dailyTaskById === 'function') {
+    const h = dailyTaskById(it.taskId);
+    if (h) return dailyCatOfTask(h.task, h.member);
+  }
+  const ck = String((it && it.channel && it.channel.key) || 'etc');
+  if (ck === 'instagram') return 'insta';
+  return (ck === 'tistory' || ck === 'naver' || ck === 'youtube' || ck === 'insta' || ck === 'etc') ? ck : 'etc';
 }
 function chiefStatusSheetInnerHtml(status, mid) {
   const meta = CHIEF_STATUS_META[String(status || '')];
@@ -11939,48 +12001,85 @@ function chiefStatusSheetInnerHtml(status, mid) {
   const fromReport = !!(msg && typeof chiefSplitReport === 'function' && chiefSplitReport(msg.text));
   const items = msg ? chiefStatusItems(msg, meta.key) : chiefDailyStatusItems(meta.key);
   const srcTxt = fromReport ? '참모장 종합 보고 세부내용' : (msg ? '보고 세부 없음 · 오늘 일일 체크 기준' : '상황판 · 오늘 일일 체크 기준');
-  /* v1.4.37 — 지휘관 지시(#75707): 항목 시트 맨 위에도 전체·완료·진행·미완료·완료율 숫자 */
+  /* v1.4.37 — 지휘관 지시(#75707): 항목 시트 맨 위에도 전체·완료·진행·미완료·완료율 숫자
+     v1.4.38 — 그 숫자도 버튼으로: 누르면 그 상태 목록으로 바로 바뀐다 */
   const dcS = (typeof dailyStatCounts === 'function') ? dailyStatCounts() : null;
-  const numsHtml = dcS ? '<div class="sts-nums" id="stsNums">전체 <b>' + dcS.total + '</b> · <span class="sn-d">완료 <b>' + dcS.done + '</b></span> · <span class="sn-p">진행 <b>' + dcS.prog + '</b></span> · <span class="sn-t">미완료 <b>' + dcS.todo + '</b></span><small>완료율 ' + dcS.pct + '%</small></div>' : '';
-  let body = numsHtml + '<div class="sts-head ' + meta.cls + '">' +
+  const snBtn = (k, label, num, cls) => '<button type="button" class="sn-btn ' + cls + (meta.key === k ? ' on' : '') + '" data-act="sts-status" data-status="' + k + '" aria-pressed="' + (meta.key === k ? 'true' : 'false') + '" title="' + esc(label + ' ' + num + '건 목록 보기') + '"><b>' + num + '</b>' + label + '</button>';
+  const numsHtml = dcS ? '<div class="sts-nums" id="stsNums"><div class="sn-row">' +
+    snBtn('all', '전체', dcS.total, 'all') + snBtn('done', '완료', dcS.done, 'done') + snBtn('prog', '진행', dcS.prog, 'prog') + snBtn('todo', '미완료', dcS.todo, 'todo') +
+    '</div><small>임무 완료율 ' + dcS.pct + '% (' + dcS.done + '/' + dcS.total + ' 기준)</small></div>' : '';
+  /* 구분 필터: [전체] [일일(상시)] [추가] [참고] — 일일(상시)만 따로 눌러 볼 수 있다 */
+  const stS = (ui.statusSheet && typeof ui.statusSheet === 'object') ? ui.statusSheet : {};
+  const gf = (stS.group === 'routine' || stS.group === 'adhoc' || stS.group === 'notice') ? stS.group : 'all';
+  const grpLabel = { all: '전체', routine: '일일(상시)', adhoc: '추가', notice: '참고' };
+  const gCount = { all: items.length, routine: 0, adhoc: 0, notice: 0 };
+  items.forEach(it => { const g = stsGroupOfItem(it); gCount[g] = (gCount[g] || 0) + 1; });
+  const shown = (gf === 'all') ? items : items.filter(it => stsGroupOfItem(it) === gf);
+  const chipsHtml = '<div class="sts-grps" id="stsGroups" role="group" aria-label="구분 필터 — 전체·일일(상시)·추가·참고">' +
+    ['all', 'routine', 'adhoc', 'notice'].map(g =>
+      '<button type="button" class="sts-grp ' + g + (gf === g ? ' on' : '') + '" data-act="sts-group" data-group="' + g + '" aria-pressed="' + (gf === g ? 'true' : 'false') + '" title="' + grpLabel[g] + ' ' + (gCount[g] || 0) + '건">' +
+      grpLabel[g] + '<small>' + (gCount[g] || 0) + '</small></button>').join('') + '</div>';
+  let body = numsHtml + chipsHtml +
+    '<div class="sts-head ' + meta.cls + '">' +
     '<span class="sts-emoji">' + meta.emoji + '</span>' +
-    '<div class="sts-ht"><b>' + meta.label + ' ' + items.length + '건</b><small>' + esc(srcTxt) + '</small></div></div>';
+    '<div class="sts-ht"><b>' + meta.label + ' ' + shown.length + '건' + (gf !== 'all' ? ' · ' + grpLabel[gf] : '') + '</b><small>' + esc(srcTxt) + '</small></div></div>';
   if (!items.length) {
     body += '<div class="sts-empty">' + meta.emoji + ' ' + meta.label + ' 항목이 없습니다</div>';
-  } else {
-    body += '<div class="sts-list ' + meta.cls + '">';
-    items.forEach(it => {
-      const ch = it.channel || { key: 'etc', label: '기타', emoji: '⚙️' };
-      /* v1.4.22 — 구분 꼬리표(상시 · 추가 · 참고) */
-      const gd = it.group ? dailyGroupDefC(it.group) : null;
-      const grpHtml = gd ? '<span class="stc-grp ' + it.group + '">' + gd.emoji + ' ' + gd.label + '</span>' : '';
-      /* v1.4.21 — 지휘관·참모총장 직접 완료 분류 토글(40px) — 지시 #2965 */
-      const actHtml = it.taskId
-        ? (meta.cls === 'done'
-          ? '<div class="stc-acts"><span class="stc-donebadge">✓ 완료</span>' +
-            '<button type="button" class="stc-act revert" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="0" title="미완료로 되돌리기" aria-label="미완료로 되돌리기">↩ 되돌리기</button></div>'
-          : '<div class="stc-acts">' + dailyNudgeBtnHtml({ id: it.taskId }, 'stc-act') + '<button type="button" class="stc-act done" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button></div>')
-        : '';
-      body += '<div class="stcard ' + meta.cls + '" data-task="' + esc(it.taskId || '') + '">' +
-        '<div class="stc-top"><span class="stc-ch ' + esc(ch.key) + '">' + esc(ch.emoji + ' ' + ch.label) + '</span>' + grpHtml +
-        (it.progress ? '<span class="stc-prog">' + esc(it.progress) + '</span>' : '') + '</div>' +
-        '<div class="stc-title">' + esc(it.title) + '</div>' +
-        ((it.assignee || (it.times && it.times.length)) ? '<div class="stc-meta">' +
-          (it.assignee ? '<span class="stc-who">👤 ' + esc(it.assignee) + '</span>' : '') +
-          (it.times && it.times.length ? '<span class="stc-time">🕒 ' + esc(it.times.join(' · ')) + '</span>' : '') + '</div>' : '') +
-        (it.note ? '<div class="stc-note">' + esc(it.note) + '</div>' : '') +
-        (it.checkedByLabel ? '<div class="stc-by">✔ ' + esc(it.checkedByLabel) + (it.done ? ' 완료' : ' 되돌림') + '</div>' : '') +
-        actHtml +
-        '</div>';
-    });
-    body += '</div>';
+    return body;
   }
+  if (!shown.length) {
+    body += '<div class="sts-empty">' + (gf === 'notice'
+      ? '📎 참고는 직책·계통 변경 알림(집계 제외)이라 ' + meta.label + ' 목록에는 들어가지 않습니다'
+      : grpLabel[gf] + ' 구분에 ' + meta.label + ' 항목이 없습니다') + '</div>';
+    return body;
+  }
+  const cardHtml = it => {
+    const cat = stsCatOfItem(it);
+    const ch = STS_CAT_CH[cat] || STS_CAT_CH.etc;
+    /* v1.4.22 — 구분 꼬리표(상시 · 추가 · 참고) */
+    const gid = stsGroupOfItem(it);
+    const gd = dailyGroupDefC(gid);
+    const grpHtml = '<span class="stc-grp ' + gid + '">' + gd.emoji + ' ' + gd.label + '</span>';
+    const stCls = (it.status === 'done' || it.status === 'prog' || it.status === 'todo') ? it.status : meta.cls;
+    const itemDone = (it.status === 'done') || (meta.cls === 'done' && it.status == null);
+    /* v1.4.21 — 지휘관·참모총장 직접 완료 분류 토글(40px) — 지시 #2965 */
+    const actHtml = it.taskId
+      ? (itemDone
+        ? '<div class="stc-acts"><span class="stc-donebadge">✓ 완료</span>' +
+          '<button type="button" class="stc-act revert" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="0" title="미완료로 되돌리기" aria-label="미완료로 되돌리기">↩ 되돌리기</button></div>'
+        : '<div class="stc-acts">' + dailyNudgeBtnHtml({ id: it.taskId }, 'stc-act') + '<button type="button" class="stc-act done" data-act="daily-classify" data-id="' + esc(it.taskId) + '" data-done="1" title="완료로 분류" aria-label="완료로 분류">✓ 완료</button></div>')
+      : '';
+    return '<div class="stcard ' + stCls + '" data-task="' + esc(it.taskId || '') + '" data-cat="' + esc(cat) + '">' +
+      '<div class="stc-top"><span class="stc-ch ' + esc(ch.key) + '">' + esc(ch.emoji + ' ' + ch.label) + '</span>' + grpHtml +
+      (it.progress ? '<span class="stc-prog">' + esc(it.progress) + '</span>' : '') + '</div>' +
+      '<div class="stc-title">' + esc(it.title) + '</div>' +
+      ((it.assignee || (it.times && it.times.length)) ? '<div class="stc-meta">' +
+        (it.assignee ? '<span class="stc-who">👤 ' + esc(it.assignee) + '</span>' : '') +
+        (it.times && it.times.length ? '<span class="stc-time">🕒 ' + esc(it.times.join(' · ')) + '</span>' : '') + '</div>' : '') +
+      (it.note ? '<div class="stc-note">' + esc(it.note) + '</div>' : '') +
+      (it.checkedByLabel ? '<div class="stc-by">✔ ' + esc(it.checkedByLabel) + (it.done ? ' 완료' : ' 되돌림') + '</div>' : '') +
+      actHtml +
+      '</div>';
+  };
+  /* 카테고리(티스토리 · 네이버 · 유튜브 · 인스타 · 기타) 헤더 + 건수 배지로 그룹화 */
+  const catIds = (typeof DAILY_CATS_C !== 'undefined' && DAILY_CATS_C.length) ? DAILY_CATS_C.map(c => c.id) : ['tistory', 'naver', 'youtube', 'insta', 'etc'];
+  catIds.forEach(cid => {
+    const sub = shown.filter(it => stsCatOfItem(it) === cid);
+    if (!sub.length) return;
+    const def = (typeof dailyCatDefC === 'function') ? dailyCatDefC(cid) : { emoji: (STS_CAT_CH[cid] || STS_CAT_CH.etc).emoji };
+    const shortN = STS_CAT_SHORT[cid] || '기타';
+    body += '<div class="sts-cat" data-cat="' + cid + '">' +
+      '<div class="sts-cat-h"><span class="sts-cat-e">' + def.emoji + '</span><span class="sts-cat-n">' + esc(shortN) + '</span>' +
+      '<span class="sts-cat-b">' + esc(shortN + ' ' + sub.length + '건') + '</span></div>' +
+      '<div class="sts-list ' + meta.cls + '">' + sub.map(cardHtml).join('') + '</div></div>';
+  });
   return body;
 }
-function openChiefStatusSheet(status, mid) {
+function openChiefStatusSheet(status, mid, group) {
   const meta = CHIEF_STATUS_META[String(status || '')];
   if (!meta) return;
-  ui.statusSheet = { status: meta.key, mid: (mid == null ? '' : String(mid)) };
+  const gf = (group === 'routine' || group === 'adhoc' || group === 'notice') ? group : 'all';
+  ui.statusSheet = { status: meta.key, mid: (mid == null ? '' : String(mid)), group: gf };
   try {
     Sheet.open({ title: meta.emoji + ' ' + meta.label + ' 항목', cls: 'stsheet', body: chiefStatusSheetInnerHtml(meta.key, ui.statusSheet.mid) });
   } catch (e) { }
@@ -12073,7 +12172,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.22 — 할일 구분 칩 필터(상시·추가·참고) + 구역 접기·펴기 (지시 #3027) */
   'daily-group', 'daily-group-open',
   /* v1.4.26 — 보이는 항목 일괄 완료 · 미완료 임무 📢 강조 알림 */
-  'daily-batch-done', 'daily-nudge'];
+  'daily-batch-done', 'daily-nudge',
+  /* v1.4.38 — 일일 체크 큰 숫자 타일 → 그 상태 목록 시트(지시 #75951) · 시트 안 구분 필터·상태 전환 */
+  'daily-stat', 'sts-group', 'sts-status'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -12082,6 +12183,23 @@ function v141OnAct(e) {
   const id = el.getAttribute('data-id') || '';
   ui.lastAct = Date.now();
   switch (act) {
+    /* v1.4.38 — 일일 체크 상단 큰 숫자 타일(전체·완료·진행·미완료) → 그 상태 항목 목록 시트 */
+    case 'daily-stat': {
+      openChiefStatusSheet(el.getAttribute('data-status') || 'all', '', 'all');
+      break;
+    }
+    case 'sts-status': {
+      const curS = ui.statusSheet || {};
+      openChiefStatusSheet(el.getAttribute('data-status') || 'all', curS.mid || '', curS.group || 'all');
+      break;
+    }
+    case 'sts-group': {
+      if (!ui.statusSheet) break;
+      const gS = el.getAttribute('data-group') || 'all';
+      ui.statusSheet.group = (gS === 'routine' || gS === 'adhoc' || gS === 'notice') ? gS : 'all';
+      refreshStatusSheetOpen();
+      break;
+    }
     /* v1.4.19 — 완료·진행중·미완료 타일 → 그 상태 항목만 큼직한 바텀시트 */
     case 'chief-status': {
       openChiefStatusSheet(el.getAttribute('data-status') || '', el.getAttribute('data-mid') || '');
@@ -12955,8 +13073,8 @@ function shareDailyText() {
   L.push('✅ 심톡 · ' + shareRoomName() + ' — 오늘 일일 체크' + (date ? ' (' + date + ')' : ''));
   L.push(fmtDT(Date.now()));
   L.push('');
-  L.push('• ✅ 임무 ' + done + '/' + total + ' (' + pct + '%)');
-  L.push('• 명령 완료 ' + Number(sm.membersDone || 0) + '/' + Number(sm.membersWithTasks || 0) + '명 · 건수 ' + Number(sm.unitsDone || 0) + '/' + Number(sm.unitsTarget || 0));
+  L.push('• ✅ 임무 ' + done + '/' + total + ' (임무 기준 ' + (total ? Math.round(done / total * 100) : 0) + '%)');
+  L.push('• 명령 완료 ' + Number(sm.membersDone || 0) + '/' + Number(sm.membersWithTasks || 0) + '명 · 세부 건수 ' + Number(sm.unitsDone || 0) + '/' + Number(sm.unitsTarget || 0) + ' (세부 건수 기준 ' + pct + '%)');
   const bm = (typeof boardNumberModel === 'function') ? boardNumberModel() : null;
   if (bm && bm.byCategory) {
     const bc = bm.byCategory;
