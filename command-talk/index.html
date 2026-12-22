@@ -2076,6 +2076,53 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 #selCopyModal .sel-box::selection{background:rgba(254,229,0,.35)}
 #selCopyModal .sel-box{caret-color:#FEE500}
 .sheet .sft .btn.goldline{background:rgba(212,175,55,.12);color:#FFEE8A;border:1px solid rgba(212,175,55,.5);box-shadow:none}
+/* ================= v1.4.39 — 🚨 긴급보고알림 (지휘관 지시 #3943 · 서버 v1.14.18) ================= */
+.tb-urg{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:2px;height:34px;min-width:34px;padding:0 7px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#8E9097;font-size:14px;font-weight:900;line-height:1}
+.tb-urg b{font-size:11.5px;font-weight:900}
+.tb-urg.on{color:#fff;background:linear-gradient(180deg,#FF4B4B,#C81E1E);border-color:#FF9A9A;box-shadow:0 0 0 1px rgba(255,214,10,.35),0 0 12px rgba(255,60,60,.65);animation:urgPulse 1.5s ease-in-out infinite}
+.tb-urg:active{transform:translateY(1px)}
+@keyframes urgPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,214,10,.35),0 0 9px rgba(255,60,60,.45)}50%{box-shadow:0 0 0 2px rgba(255,214,10,.8),0 0 18px rgba(255,70,60,.9)}}
+.urg-banner{margin:8px 10px 2px;padding:11px 12px;border-radius:14px;display:flex;align-items:center;gap:7px;width:calc(100% - 20px);text-align:left;
+  background:linear-gradient(135deg,#3A0D10 0%,#5A1414 55%,#3A1A08 100%);border:1px solid #FF6B6B;color:#FFE7E7;font-size:13.5px;font-weight:900;line-height:1.3;
+  box-shadow:0 6px 20px rgba(200,20,20,.35),inset 0 0 0 1px rgba(255,214,10,.18)}
+.urg-banner b{color:#FFD60A;font-size:15px;flex:0 0 auto}
+.urg-banner .ub-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urg-banner .ub-go{margin-left:auto;flex:0 0 auto;padding:5px 9px;border-radius:999px;background:#FFD60A;color:#3A0D10;font-size:11.5px;font-weight:900}
+.urg-banner:active{transform:translateY(1px)}
+.qchip.urgchip{background:rgba(255,77,77,.14);color:#FFB4B4;border-color:rgba(255,107,107,.45)}
+.qchip.urgchip.on{background:linear-gradient(180deg,#FF4B4B,#C81E1E);color:#fff;border-color:#FFC9C9;box-shadow:0 0 10px rgba(255,60,60,.6)}
+.qchips.off .qchip.urgchip{display:inline-flex}
+.urg-modebar{display:none;align-items:center;gap:6px;padding:5px 12px 2px;font-size:11.5px;font-weight:900;color:#FFB4B4}
+.composer.urgent-on .urg-modebar{display:flex}
+.composer.urgent-on .inputbox{border-color:#FF6B6B!important;box-shadow:0 0 0 1px rgba(255,107,107,.5),0 0 14px rgba(255,60,60,.28)}
+.composer.urgent-on .send{background:linear-gradient(180deg,#FF5B5B,#D01F1F)!important}
+.composer.urgent-on .send svg{stroke:#fff!important}
+.sheet.urgsheet{background:#150E0F;border:1px solid rgba(255,107,107,.55);border-bottom:0;box-shadow:0 -12px 36px rgba(0,0,0,.6)}
+.sheet.urgsheet .grab{background:rgba(255,107,107,.65)}
+.sheet.urgsheet .stt h2{color:#FFD0D0;font-size:15px;font-weight:900}
+.sheet.urgsheet .sbd{padding:0 12px 14px;max-height:70vh;overflow-y:auto}
+.urg-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 8px}
+.urg-count{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,77,77,.16);border:1px solid rgba(255,107,107,.5);color:#FFB4B4;font-size:12px;font-weight:900}
+.urg-count b{color:#FFD60A;font-size:14px}
+.urg-perm{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;min-height:32px;border-radius:999px;border:1px solid rgba(255,214,10,.55);background:rgba(255,214,10,.12);color:#FFE58A;font-size:11.5px;font-weight:900}
+.urg-perm.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.1);color:#9AE6B4}
+.urg-perm:active{transform:translateY(1px)}
+.urg-hint{font-size:11px;color:#9C8E8E;line-height:1.55;padding:0 2px 9px}
+.urg-item{border:1px solid #3B2426;background:linear-gradient(180deg,#201417,#190F11);border-radius:15px;padding:11px 12px 10px;margin-bottom:9px}
+.urg-item .uh{display:flex;align-items:center;gap:6px;margin-bottom:5px;min-width:0}
+.urg-item .uw{font-size:12.5px;font-weight:900;color:#FFE1E1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urg-item .ut{margin-left:auto;flex:0 0 auto;font-size:10.5px;color:#A89494;font-weight:700}
+.urg-item .ux{margin:0;padding:0 1px;font-size:13.5px;line-height:1.55;color:#F4ECEC;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.urg-item .ua{display:flex;align-items:center;gap:6px;margin-top:9px}
+.urg-item .urg-jump,.urg-item .urg-resolve{min-height:38px;border-radius:11px;font-size:12.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px}
+.urg-item .urg-jump{flex:1 1 0;background:#261A1C;border:1px solid #4B2E30;color:#D9B8B8}
+.urg-item .urg-resolve{flex:1.5 1 0;background:linear-gradient(180deg,#FFD60A,#E0A800);border:1px solid #FFE58A;color:#2B1A00;box-shadow:0 3px 0 #8C6A00}
+.urg-item .urg-resolve:active{transform:translateY(2px);box-shadow:0 1px 0 #8C6A00}
+.urg-item .urg-badge{flex:0 0 auto;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:#C81E1E;color:#fff}
+.urg-empty{padding:26px 10px;text-align:center;color:#9C8E8E;font-size:13px;font-weight:700;line-height:1.6}
+.chip.urg{background:#C81E1E;color:#fff;border:0;font-weight:900}
+.bubble.urgb{border-color:#FF6B6B!important;box-shadow:0 0 0 1px rgba(255,107,107,.35),0 0 14px rgba(255,60,60,.22)!important}
+.msg.me .bubble.urgb{background:#3A1416!important}
 </style>
 </head>
 <body>
@@ -3038,7 +3085,7 @@ function migrate() {
     since: cachedMsgs.length ? (Number(oldRelay.since || oldRelay.lastId || 0) || maxCachedId) : 0,
     lastId: Number(oldRelay.lastId || 0) || maxCachedId,
     rrev: oldRelay.rrev || '', brev: oldRelay.brev || '', drev: oldRelay.drev || '',
-    dcrev: oldRelay.dcrev || '', rbrev: oldRelay.rbrev || '', rmev: oldRelay.rmev || '',
+    dcrev: oldRelay.dcrev || '', rbrev: oldRelay.rbrev || '', rmev: oldRelay.rmev || '', urev: oldRelay.urev || '',
     chg: (typeof oldRelay.chg === 'number') ? oldRelay.chg : 0,
     fullAt: Number(oldRelay.fullAt || 0) || 0,
     ok: false,
@@ -3155,6 +3202,13 @@ function enterApp(fresh) {
   render();
   /* v1.4.25 — 🧩 위젯이 넘긴 화면(조직도·진행표·빠른 답장)이 잠금 해제를 기다리고 있었다면 지금 이동 */
   try { if (window.__ctPendingOpen) { const _p = window.__ctPendingOpen; window.__ctPendingOpen = null; if (typeof ctOpenTargetNow === 'function') ctOpenTargetNow(_p); } } catch (e) { }
+  /* v1.4.39 — 🚨 브라우저 알림(?urgent=1)·서비스워커 알림에서 들어오면 긴급 시트를 바로 연다 */
+  try {
+    if (/[?&]urgent=1/.test(location.search)) {
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
+      setTimeout(function () { try { openUrgentSheet(); } catch (e) { } }, 350);
+    }
+  } catch (e) { }
   relayAutoConnect().catch(() => { });
   /* v1.2.1 — 하루 한 번(오전 5시 이후 첫 진입) 부대원 임무·계정을 서버에서 최신으로 맞춘다 */
   setTimeout(() => { try { dutyMorningCheck().catch(() => { }); } catch (e) { } }, 1200);
@@ -3221,6 +3275,258 @@ function render() {
   /* v1.4.15 — 다음에 앱을 켤 때 첫 프레임에 바로 그릴 수 있게 마지막 화면을 가볍게 캐시 */
   try { if (typeof scheduleFastCache === 'function') scheduleFastCache(); } catch (e) { }
 }
+/* ============================================================================
+ * v1.4.39 — 🚨 긴급보고알림 (지휘관 지시 #3943 · 서버 v1.14.18)
+ *  · 부대원이 kind:"urgent" 또는 [🚨 긴급]/휴대폰 인증·로그인 대기·본인확인·승인 필요로 보고하면
+ *    상단 배지·배너 + 이 시트에 미해결 건이 뜨고, [✓ 해결]로 내린다.
+ *  · 브라우저 Notification API(허용 시 새 긴급 건 즉시 알림) · 앱(APK)은 네이티브 상단 알림을 함께 쓴다.
+ *  · 기존 입력줄(Enter 줄바꿈 · ↑ 전송 · @ · 📎 · 🎤)은 그대로 두고 ⚡ 칩 옆 🚨 토글만 얹는다.
+ * ==========================================================================*/
+function urgentStateObj() {
+  if (!state.urgent || typeof state.urgent !== 'object') state.urgent = { rev: '', items: [], count: 0, notifiedId: 0 };
+  const u = state.urgent;
+  if (!Array.isArray(u.items)) u.items = [];
+  if (typeof u.count !== 'number') u.count = u.items.length;
+  if (typeof u.notifiedId !== 'number') u.notifiedId = 0;
+  if (typeof u.rev !== 'string') u.rev = '';
+  return u;
+}
+function urgentItems() { try { return urgentStateObj().items || []; } catch (e) { return []; } }
+function urgentCountOf() { try { const u = urgentStateObj(); return Math.max(Number(u.count) || 0, (u.items || []).length); } catch (e) { return 0; } }
+function urgentWho(it) {
+  if (!it) return '부대원';
+  const st = staffByRelayId(it.memberId);
+  const role = (st && st.title) || it.role || '';
+  const name = (st && st.name) || it.author || '';
+  if (role && name && role !== name) return '[' + role + '] ' + name;
+  return role || name || '부대원';
+}
+function urgentTimeText(ts) {
+  const t = Number(ts) || 0;
+  if (!t) return '';
+  const d = new Date(t);
+  return ((dayKey(t) === dayKey(Date.now())) ? '' : fmtDate(t) + ' ') + fmtTime(t);
+}
+function urgentBannerHtml() {
+  const n = urgentCountOf();
+  if (!n) return '';
+  return '<button type="button" class="urg-banner" data-act="urgent-open" aria-label="긴급보고알림 ' + n + '건 — 눌러서 확인·해결">' +
+    '<span>🚨 긴급보고</span><b>' + n + '건</b><span class="ub-t">미해결 — 지휘관 조치 필요</span><span class="ub-go">확인 ›</span></button>';
+}
+function urgentTopBtnHtml() {
+  const n = urgentCountOf();
+  return '<button type="button" class="tb-urg' + (n ? ' on' : '') + '" data-act="urgent-open" title="🚨 긴급보고알림' + (n ? ' ' + n + '건' : '') + '" aria-label="긴급보고알림' + (n ? ' ' + n + '건' : '') + '">🚨' + (n ? '<b>' + n + '</b>' : '') + '</button>';
+}
+function urgentChipHtml() {
+  const on = !!ui.urgentSend;
+  return '<button type="button" class="qchip urgchip' + (on ? ' on' : '') + '" data-act="urgent-toggle" aria-pressed="' + (on ? 'true' : 'false') + '" title="긴급보고알림으로 보내기(한 번 보내면 자동 해제)">🚨 긴급' + (on ? ' ON' : '') + '</button>';
+}
+function urgentPermInfo() {
+  let webSupported = false, webPerm = 'unsupported';
+  try { webSupported = (typeof Notification !== 'undefined'); if (webSupported) webPerm = Notification.permission; } catch (e) { }
+  const nb = notifyBridge();
+  const nativeAvail = !!(nb && typeof nb.status === 'function');
+  let nativePerm = true, nativeEnabled = true;
+  if (nativeAvail) { const n = notifyStatus() || {}; nativePerm = n.permission !== false; nativeEnabled = n.enabled !== false; }
+  return { webSupported: webSupported, webPerm: webPerm, nativeAvail: nativeAvail, nativePerm: nativePerm, nativeEnabled: nativeEnabled };
+}
+function urgentPermBtnHtml() {
+  const p = urgentPermInfo();
+  if (p.nativeAvail && p.nativePerm) return '<span class="urg-perm ok">🔔 앱 긴급 알림 켜짐</span>';
+  if (p.nativeAvail && !p.nativePerm) return '<button type="button" class="urg-perm" data-act="urgent-notify-perm">🔔 앱 알림 권한 허용</button>';
+  if (!p.webSupported) return '<span class="urg-perm" style="border-color:#4B2E30;color:#9C8E8E;background:transparent">🔕 알림 미지원</span>';
+  if (p.webPerm === 'granted') return '<span class="urg-perm ok">🔔 브라우저 알림 켜짐</span>';
+  if (p.webPerm === 'denied') return '<span class="urg-perm" style="border-color:#4B2E30;color:#9C8E8E;background:transparent">🔕 차단됨 — 브라우저 설정에서 허용</span>';
+  return '<button type="button" class="urg-perm" data-act="urgent-notify-perm">🔔 알림 허용</button>';
+}
+function urgentSheetItemHtml(it) {
+  const id = esc(String(it.id == null ? '' : it.id));
+  return '<div class="urg-item" data-uid="' + id + '">' +
+    '<div class="uh"><span class="urg-badge">🚨 긴급</span><span class="uw">' + esc(urgentWho(it)) + '</span><span class="ut">' + esc(urgentTimeText(it.at)) + '</span></div>' +
+    '<div class="ux">' + esc(String(it.text || '')) + '</div>' +
+    '<div class="ua"><button type="button" class="urg-jump" data-act="urgent-jump" data-mid="' + id + '">↪ 원문 보기</button>' +
+    '<button type="button" class="urg-resolve" data-act="urgent-resolve" data-mid="' + id + '">✓ 해결</button></div></div>';
+}
+function urgentSheetInnerHtml() {
+  const items = urgentItems();
+  const n = urgentCountOf();
+  const p = urgentPermInfo();
+  const hint = p.nativeAvail
+    ? '새 긴급보고가 오면 앱이 소리·진동·상단 배너로 즉시 알립니다. [✓ 해결]을 누르면 목록에서 내려갑니다.'
+    : '새 긴급보고가 도착하면 브라우저 알림으로 즉시 알려 줍니다. [✓ 해결]을 누르면 목록에서 내려갑니다.';
+  return '<div class="urg-top"><span class="urg-count">🚨 미해결 <b>' + n + '</b>건</span>' + urgentPermBtnHtml() + '</div>' +
+    '<div class="urg-hint">' + esc(hint) + '</div>' +
+    (items.length ? items.map(urgentSheetItemHtml).join('') : '<div class="urg-empty">현재 미해결 긴급보고가 없습니다.<br>휴대폰 인증·로그인 대기·승인 필요로 막히면 부대원이 이곳으로 바로 보고합니다.</div>');
+}
+function openUrgentSheet() {
+  try {
+    Sheet.open({ title: '🚨 긴급보고알림', cls: 'urgsheet', body: urgentSheetInnerHtml() });
+  } catch (e) { }
+  /* 열 때 서버에서 최신 목록을 한 번 받아 맞춘다 */
+  refreshUrgent(true).then(ok => { if (ok) { try { refreshUrgentSheetOpen(); renderTop(); if (ui.tab === 'chat') patchChat({}); } catch (e) { } } }).catch(() => { });
+}
+function refreshUrgentSheetOpen() {
+  try {
+    const root = $('#sheetRoot');
+    if (!root || !root.querySelector('.sheet.urgsheet')) return;
+    const bd = root.querySelector('.sheet.urgsheet .sbd');
+    if (bd) bd.innerHTML = urgentSheetInnerHtml();
+  } catch (e) { }
+}
+async function refreshUrgent(force) {
+  if (!relayReady() || !state) return false;
+  try {
+    const d = await relayJson('GET', '/api/room/' + encodeURIComponent(relay().roomId) + '/urgent', null, masterHeaders());
+    if (!d || !d.ok) return false;
+    const u = urgentStateObj();
+    const items = Array.isArray(d.items) ? d.items : [];
+    u.items = items; u.count = Number(d.count != null ? d.count : items.length);
+    if (d.rev) { u.rev = d.rev; relay().urev = d.rev; }
+    const maxId = items.reduce((m, it) => Math.max(m, Number(it.id) || 0), 0);
+    if (force === true && !u.notifiedId) u.notifiedId = maxId;
+    try { save(); } catch (e) { }
+    return true;
+  } catch (e) { return false; }
+}
+function applyUrgentPoll(d, doFull) {
+  if (!d || (d.urgentCount == null && !d.urev && !Array.isArray(d.urgentItems))) return false;
+  const u = urgentStateObj();
+  let changed = false;
+  if (typeof d.urgentCount === 'number' && u.count !== d.urgentCount) { u.count = d.urgentCount; changed = true; }
+  if (d.urev) { u.rev = d.urev; relay().urev = d.urev; }
+  if (Array.isArray(d.urgentItems)) {
+    const before = JSON.stringify(u.items || []);
+    const after = JSON.stringify(d.urgentItems);
+    if (before !== after) { u.items = d.urgentItems; changed = true; }
+    u.count = d.urgentItems.length;
+    const items = d.urgentItems;
+    const maxId = items.reduce((m, it) => Math.max(m, Number(it.id) || 0), 0);
+    if (doFull || !u.notifiedId) {
+      /* 처음 불러온 과거 긴급 건으로 알림이 쏟아지지 않게 현재 위치부터 센다 */
+      u.notifiedId = Math.max(Number(u.notifiedId) || 0, maxId);
+    } else {
+      const fresh = items.filter(it => (Number(it.id) || 0) > Number(u.notifiedId || 0));
+      if (fresh.length) {
+        u.notifiedId = maxId;
+        urgentBrowserNotify(fresh);
+      }
+    }
+    if (changed) refreshUrgentSheetOpen();
+  } else if (d.urev && u.rev && d.urev !== u.rev) {
+    try { refreshUrgent(false).then(() => { try { refreshUrgentSheetOpen(); } catch (e) { } }); } catch (e) { }
+  } else if ((Number(u.count) || 0) > 0 && !(u.items || []).length) {
+    try { refreshUrgent(false).then(() => { try { refreshUrgentSheetOpen(); renderTop(); } catch (e) { } }); } catch (e) { }
+  }
+  return changed;
+}
+function urgentBrowserNotify(items) {
+  try {
+    if (!items || !items.length) return 0;
+    const p = urgentPermInfo();
+    if (!p.webSupported || p.webPerm !== 'granted') return 0;
+    let sent = 0;
+    items.forEach(it => {
+      const title = '🚨 긴급보고 — ' + urgentWho(it);
+      const opts = { body: excerpt(String(it.text || ''), 150), tag: 'ct-urgent-' + it.id, renotify: true, data: { url: './?urgent=1' } };
+      try {
+        const nn = new Notification(title, opts);
+        nn.onclick = function () { try { window.focus(); } catch (e) { } try { openUrgentSheet(); } catch (e) { } try { nn.close(); } catch (e) { } };
+        sent++;
+      } catch (e) {
+        /* 안드로이드 크롬 등은 생성자 대신 ServiceWorkerRegistration.showNotification 을 쓴다 */
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then(reg => { try { reg.showNotification(title, opts); } catch (e2) { } }).catch(() => { });
+            sent++;
+          }
+        } catch (e3) { }
+      }
+    });
+    return sent;
+  } catch (e) { return 0; }
+}
+function requestUrgentPermission() {
+  const p = urgentPermInfo();
+  if (p.nativeAvail) {
+    const b = notifyBridge();
+    try {
+      if (!p.nativeEnabled && b && typeof b.setEnabled === 'function') b.setEnabled(true);
+      if (b && typeof b.permission === 'function') b.permission();
+      notifyStatus(true);
+    } catch (e) { }
+    setTimeout(() => { try { refreshUrgentSheetOpen(); } catch (e) { } }, 700);
+    toast('🔔 앱 알림 권한을 요청했습니다');
+    return;
+  }
+  if (!p.webSupported) { toast('이 브라우저는 알림을 지원하지 않습니다'); return; }
+  if (p.webPerm === 'denied') { toast('브라우저 설정에서 이 사이트 알림을 허용해 주세요'); return; }
+  try {
+    Promise.resolve(Notification.requestPermission()).then(res => {
+      try { refreshUrgentSheetOpen(); } catch (e) { }
+      if (res === 'granted') {
+        toast('🔔 긴급보고 브라우저 알림을 허용했습니다');
+        const items = urgentItems();
+        if (items.length) urgentBrowserNotify(items.slice(0, 3));
+      } else toast('알림이 허용되지 않았습니다');
+    }).catch(() => { toast('알림 권한 요청에 실패했습니다'); });
+  } catch (e) { toast('알림 권한을 요청하지 못했습니다'); }
+}
+function syncUrgentToggle() {
+  try {
+    const on = !!ui.urgentSend;
+    const c = document.querySelector('#composerHost .composer');
+    if (c) c.classList.toggle('urgent-on', on);
+    const b = document.querySelector('#composerHost .urgchip');
+    if (b) {
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '🚨 긴급 ON' : '🚨 긴급';
+    }
+    const mb = document.querySelector('#composerHost .urg-modebar');
+    if (mb) mb.textContent = on ? '🚨 긴급보고 모드 — 보내면 긴급보고알림으로 등록됩니다 (한 번 보내면 자동 해제)' : '';
+  } catch (e) { }
+}
+function toggleUrgentSend() {
+  ui.urgentSend = !ui.urgentSend;
+  syncUrgentToggle();
+  toast(ui.urgentSend ? '🚨 긴급보고 모드 — 지금 보내는 글은 긴급보고알림으로 등록됩니다' : '긴급보고 모드를 껐습니다');
+  if (ui.urgentSend) { try { const ta = $('#ta'); if (ta) ta.focus(); } catch (e) { } }
+}
+async function urgentResolve(id) {
+  const key = String(id == null ? '' : id);
+  if (!key) return;
+  if (!relayReady()) { toast('서버에 연결되면 해결 처리할 수 있습니다'); return; }
+  try {
+    const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/urgent/resolve', { messageId: Number(key) || key }, masterHeaders());
+    if (!d || !d.ok) throw new Error((d && (d.hint || d.error)) || '해결 처리 실패');
+    const u = urgentStateObj();
+    if (Array.isArray(d.items)) { u.items = d.items; u.count = d.items.length; }
+    else { u.items = (u.items || []).filter(x => String(x.id) !== key); u.count = u.items.length; }
+    if (d.rev) { u.rev = d.rev; relay().urev = d.rev; }
+    try { save(); } catch (e) { }
+    refreshUrgentSheetOpen();
+    try { renderTop(); } catch (e) { }
+    try { if (ui.tab === 'chat') patchChat({}); } catch (e) { }
+    toast('✓ 긴급보고 해결 처리 — 남은 미해결 ' + u.count + '건');
+  } catch (e) {
+    toast('해결 처리 실패: ' + (e.message || ''));
+    try { refreshUrgent(false).then(() => { refreshUrgentSheetOpen(); renderTop(); }); } catch (e2) { }
+  }
+}
+function urgentJumpToMsg(mid) {
+  const key = String(mid == null ? '' : mid);
+  if (!key) return;
+  try { Sheet.close(); } catch (e) { }
+  if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); }
+  setTimeout(() => { try { jumpToMsg(key); } catch (e) { } }, 180);
+}
+function urgentOpenFromExternal() {
+  /* 앱 알림·브라우저 알림(서비스워커)에서 넘어오면 긴급 시트를 바로 연다 */
+  try {
+    if (!state || ui.locked) { window.__ctPendingOpen = JSON.stringify({ target: 'urgent' }); return; }
+    openUrgentSheet();
+  } catch (e) { }
+}
 function renderTop() {
   const room = currentRoom();
   const t = $('#topbar');
@@ -3232,6 +3538,8 @@ function renderTop() {
   const cnt = '<span class="cnt">' + n + '</span>';
   const lock = '<button class="tb-btn" data-act="lock" title="잠금">' + ICON.lock + '</button>';
   const gear = '<button class="tb-btn" data-act="settings-open" title="설정">' + ICON.gear + '</button>';
+  /* v1.4.39 — 🚨 긴급보고알림 배지(미해결 건수 · 모든 탭 상단) */
+  const urgBtn = urgentTopBtnHtml();
   let html = '', oneLine = false;
   if (ui.tab === 'chat') {
     const ap = (function () { try { return v14State().approvalsPending || 0; } catch (e) { return 0; } })();
@@ -3239,6 +3547,7 @@ function renderTop() {
     oneLine = true;
     html = '<div class="tb-main"><div class="tb-title"><span class="rm">' + esc(room.name) + '</span>' + cnt +
       '<span class="tb-meta">· 심톡 · ' + esc(relayShortStatus(rr)) + '</span></div></div>' +
+      urgBtn +
       '<button class="tb-btn tbbtn" data-act="v14-drawer" title="방 메뉴(서랍)">☰' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
       gear + lock;
   } else if (ui.tab === 'board') {
@@ -3248,24 +3557,24 @@ function renderTop() {
       const dsc = (typeof dailyStatCounts === 'function') ? dailyStatCounts() : { total: Number(ds.tasks || 0), done: Number(ds.done || 0), prog: 0, todo: 0, pct: Number(ds.percent || 0) };
       html = '<div class="tb-main"><div class="tb-title">✅ 일일 체크' + cnt + '</div>' +
         '<div class="tb-sub">' + esc('전체 ' + dsc.total + ' · 완료 ' + dsc.done + ' · 진행 ' + dsc.prog + ' · 미완료 ' + dsc.todo + ' · 임무 완료율 ' + dsc.pct + '%') + '</div></div>' +
-        '<button class="tb-btn" data-act="daily-task-new" title="일일 임무 추가">' + ICON.plus + '</button>' + gear + lock;
+        '<button class="tb-btn" data-act="daily-task-new" title="일일 임무 추가">' + ICON.plus + '</button>' + urgBtn + gear + lock;
     } else if (ui.boardView === 'revenue') {
       /* v1.4.13 — 📊 실적표 하위 보기 헤더 */
       const rs = (typeof revenueData === 'function') ? (revenueData().summary || {}) : {};
       html = '<div class="tb-main"><div class="tb-title">📊 수익 실적표' + cnt + '</div>' +
-        '<div class="tb-sub">' + esc('완료 실적 ' + (rs.items || 0) + '건 · 임무 ' + (rs.done || 0) + '/' + (rs.tasks || 0) + ' · ' + (rs.percent || 0) + '%') + '</div></div>' + gear + lock;
+        '<div class="tb-sub">' + esc('완료 실적 ' + (rs.items || 0) + '건 · 임무 ' + (rs.done || 0) + '/' + (rs.tasks || 0) + ' · ' + (rs.percent || 0) + '%') + '</div></div>' + urgBtn + gear + lock;
     } else {
       html = '<div class="tb-main"><div class="tb-title">상황판' + cnt + '</div>' +
         '<div class="tb-sub">' + esc(situationLine()) + '</div></div>' +
-        '<button class="tb-btn" data-act="dir-new" title="지시 추가">' + ICON.plus + '</button>' + gear + lock;
+        '<button class="tb-btn" data-act="dir-new" title="지시 추가">' + ICON.plus + '</button>' + urgBtn + gear + lock;
     }
   } else if (ui.tab === 'settings') {
     html = '<div class="tb-main"><div class="tb-title">설정</div>' +
-      '<div class="tb-sub">' + esc(sub) + '</div></div>' + lock;
+      '<div class="tb-sub">' + esc(sub) + '</div></div>' + urgBtn + lock;
   } else {
     html = '<div class="tb-main"><div class="tb-title">조직도' + cnt + '</div>' +
       '<div class="tb-sub">' + esc(sub) + '</div></div>' +
-      '<button class="tb-btn" data-act="add-open" title="AI 추가">' + ICON.plus + '</button>' + gear + lock;
+      '<button class="tb-btn" data-act="add-open" title="AI 추가">' + ICON.plus + '</button>' + urgBtn + gear + lock;
   }
   /* v1.4.8 — 헤더 내용이 그대로면 DOM 을 다시 만들지 않는다(폴링 패치 때 깜빡임·재배치 방지) */
   t.classList.toggle('one-line', oneLine);
@@ -3795,7 +4104,7 @@ function meBubbleHtml(text, ts, un, pending, m) {
     '<span class="swip">↩</span>' +
     (mine ? '<button class="midx" data-act="msg-menu" data-mid="' + esc(sid) + '" title="수정·삭제">···</button>' : '') +
     '<div class="body">' +
-    '<div class="linerow"><div class="bubble">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
+    '<div class="linerow"><div class="bubble' + (m.kind === 'urgent' ? ' urgb' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
     /* v1.4.18 — 표가 든 내 말풍선에도 [🖼️ 이미지 저장] · [📤 공유] */
     tblActsHtml(text, m) +
@@ -3821,7 +4130,7 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     (cont
       ? '<div class="whoc">' + (chips || '') + rbtn + '</div>'
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
-    '<div class="linerow"><div class="bubble' + (crb ? ' crb' : '') + (chiefSum ? ' crb-sum' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + (chiefSum ? chiefSummaryHtml(text, m.id) : (crb ? reportBodyHtml(text) : richText(text, false))) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
+    '<div class="linerow"><div class="bubble' + (crb ? ' crb' : '') + (chiefSum ? ' crb-sum' : '') + (m.kind === 'urgent' ? ' urgb' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + (chiefSum ? chiefSummaryHtml(text, m.id) : (crb ? reportBodyHtml(text) : richText(text, false))) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
     /* v1.4.27 — 🔊 이 보고 소리로 듣기/정지(초소형 · 보고·종합보고 말풍선에만) */
     ttsMsgBtnHtml(m) +
@@ -3832,7 +4141,7 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
     '</div></div>';
 }
 /* v1.4.8 — 채팅 상단 요약(상황 1줄 + 결재·분장 띠). 이 부분이 바뀌었을 때만 이 부분만 다시 그린다 */
-function chatLeadHtml() { return situationBannerHtml() + v14ChatStripHtml(); }
+function chatLeadHtml() { return urgentBannerHtml() + situationBannerHtml() + v14ChatStripHtml(); }
 /* v1.4.8 — 채팅 목록을 '키 + 지문 + HTML' 조각의 배열로 만든다(전체 innerHTML 대신 바뀐 말풍선만 패치하기 위해).
    key  = 말풍선마다 고유한 이름(날짜 구분선·읽음 구분선 포함)
    sig  = 그 말풍선을 다시 그려야 하는지 판단하는 지문(본문·수정시각·반응·안읽음·답장·첨부·묶음 여부) */
@@ -4169,6 +4478,8 @@ function composerHtml() {
     '<div class="mentionbar' + (ui.mbOpen ? ' on' : '') + '" id="mentionBar">' + mentionHtml() + '</div>' +
     /* v1.4.31 — 🎤 음성 입력 실시간 미리보기 바(#voiceLiveBox) — 입력줄 바로 위 · 듣는 중 실시간 자막 / ⏱ 자동 전송 대기 */
     '<div id="voiceLiveSlot">' + voiceLiveHtml(voiceLiveMode()) + '</div>' +
+    /* v1.4.39 — 🚨 긴급보고 모드 표시줄(토글 켜진 동안만 보인다) */
+    '<div class="urg-modebar" id="urgModeBar"></div>' +
     '<div class="inputrow"><button class="iconbtn at' + (ui.mbOpen ? ' on' : '') + '" data-act="mb-toggle" title="@직책 호출">@</button>' +
     '<button class="attach" data-act="attach" title="사진·파일 보내기">📎</button><div class="inputbox">' +
     '<textarea id="ta" rows="1" enterkeyhint="enter" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' +
@@ -4196,6 +4507,8 @@ function quickChipsHtml() {
   const on = quickChipsOn();
   return '<div class="qchips' + (on ? '' : ' off') + '" id="quickChips" role="group" aria-label="빠른 지시 칩">' +
     '<button type="button" class="qchip tg" data-act="quick-chips-toggle" title="' + (on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기') + '" aria-expanded="' + (on ? 'true' : 'false') + '">⚡</button>' +
+    /* v1.4.39 — 🚨 긴급보고 전송 토글(항상 보임 · 한 번 보내면 자동 해제) */
+    urgentChipHtml() +
     /* v1.4.27 — 🔊 음성 답변 ON/OFF 토글(운전 중 양방향 음성 대화) */
     ttsChipHtml() +
     QUICK_CHIPS.map(t => '<button type="button" class="qchip" data-act="quick-chip" data-text="' + esc(t) + '" title="누르면 입력칸에 넣고, 같은 칩을 한 번 더 누르면 바로 보냅니다">' + esc(t) + '</button>').join('') +
@@ -4822,6 +5135,7 @@ function renderComposer(clear) {
     if (ta) ta.placeholder = composerPlaceholder();
   }
   autosizeTa();
+  try { syncUrgentToggle(); } catch (e) { }
 }
 function appendMention(who) {
   const ta = $('#ta'); if (!ta) return;
@@ -4861,7 +5175,9 @@ function commitSend(text) {
   if (pend.length) {
     ui.pend = [];
     try { syncAttBar(); } catch (e) { }
-    sendPendingAtts(pend, text);
+    const urgAtt = !!ui.urgentSend;   /* v1.4.39 — 첨부와 함께 보내는 긴급보고 */
+    if (urgAtt) { ui.urgentSend = false; try { syncUrgentToggle(); } catch (e) { } }
+    sendPendingAtts(pend, text, urgAtt);
     return;
   }
   if (!String(text || '').trim()) return;
@@ -4873,12 +5189,15 @@ function sendText(text) {
   const rep = ui.reply ? { id: ui.reply.id, author: ui.reply.author, preview: ui.reply.preview } : null;
   ui.reply = null;
   syncReplyBar();
+  /* v1.4.39 — 🚨 긴급보고 모드면 이번 한 번만 kind:'urgent' 로 보내고 자동 해제 */
+  const urgentNow = !!ui.urgentSend;
+  if (urgentNow) { ui.urgentSend = false; try { syncUrgentToggle(); } catch (e) { } }
   if (relayReady()) {
     /* 서버가 진짜 기록 — 기기에는 '전송 중' 표시만 잠깐 둔다 */
-    pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, temp: true, replyTo: rep });
+    pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, temp: true, replyTo: rep, kind: urgentNow ? 'urgent' : 'order' });
     ui.keepScroll = true;
     repaintChat(true);
-    relaySendOrder(text, 'order', null, rep)
+    relaySendOrder(text, urgentNow ? 'urgent' : 'order', null, rep)
       .then(() => relayPull(true))
       /* v1.3.7 — 내가 글을 보내면 그 지점까지 읽은 것으로 옮긴다(다음에 켰을 때 그 뒤부터 구분선) */
       .then(() => { try { markSentRead(); } catch (e) { } })
@@ -4888,7 +5207,7 @@ function sendText(text) {
     save();
     return;
   }
-  pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, replyTo: rep });
+  pushMsg(room.id, { id: uid('m'), from: 'me', room: room.id, ts: nowMs(), text, replyTo: rep, kind: urgentNow ? 'urgent' : 'order' });
   addSys(room.id, '서버 미연결 — 이 기기에만 기록했습니다');
   ui.markAfter = 0; ui.markFirst = 0; ui.markFresh = false;
   ui.keepScroll = true; repaintChat(true);
@@ -6975,6 +7294,12 @@ function ctOpenTargetNow(raw) {
       }, 240);
       return true;
     }
+    /* v1.4.39 — 🚨 긴급보고알림(앱 상단 알림 · 브라우저 알림 탭) → 지휘본부 + 긴급 시트 */
+    if (target === 'urgent' || target === 'urgent-open') {
+      if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); }
+      setTimeout(function () { try { openUrgentSheet(); } catch (e) { } }, 240);
+      return true;
+    }
     if (ui.tab !== 'chat') { ui.tab = 'chat'; render(); }
     if (target === 'reply') {
       let rep = null;
@@ -7714,6 +8039,12 @@ async function boot() {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { });
     }
+    /* v1.4.39 — 🚨 서비스워커 알림 클릭 → 긴급보고 시트 열기 */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (ev) {
+        try { if (ev.data && ev.data.type === 'ct-urgent-open') urgentOpenFromExternal(); } catch (e) { }
+      });
+    }
   } catch (e) { }
   let sealed = '';
   try { sealed = Store.read(); } catch (e) { sealed = ''; }
@@ -7756,6 +8087,7 @@ function relay() {
   if (r.dcrev == null) r.dcrev = '';      /* v1.4.1 — 일일 체크 판 번호 */
   if (r.rbrev == null) r.rbrev = '';      /* v1.4.13 — 📊 실적표 판 번호 */
   if (r.rmev == null) r.rmev = '';        /* v1.4.15 — 📈 수익·작업속도 요약 판 번호 */
+  if (r.urev == null) r.urev = '';        /* v1.4.39 — 🚨 긴급보고알림 판 번호 */
   if (r.more == null) r.more = false;     /* v1.4.15 — 증분 응답이 꽉 차 아직 받을 글이 더 남았음 */
   if (r.fullAt == null) r.fullAt = 0;
   if (typeof r.chg !== 'number') r.chg = 0;      /* v1.8.0 — 수정·삭제 알림 위치 */
@@ -7989,6 +8321,8 @@ async function relayPull(force, full) {
     try { if (typeof v1413ApplyPoll === 'function' && v1413ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     /* v1.4.15 — 📈 오늘 수익·작업속도 통합 요약 */
     try { if (typeof v1415ApplyPoll === 'function' && v1415ApplyPoll(d)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
+    /* v1.4.39 — 🚨 긴급보고알림: 미해결 건수·목록(바뀔 때만) + 브라우저 알림 */
+    try { if (applyUrgentPoll(d, doFull)) { r.boardChanged = true; dirtyAny = true; } } catch (e) { }
     if (doFull) r.fullAt = nowMs();
     r.ok = true; r.err = ''; r.fail = 0; r.lastAt = nowMs(); r.busy = false; r.busyAt = 0;
     if (dirtyAny) save();
@@ -8018,6 +8352,8 @@ function relayPollPath(limit, full) {
     if (r.rmev) q += '&rmev=' + encodeURIComponent(r.rmev);
     /* v1.8.0 — 받아 둔 글의 수정·삭제 위치(다음에 물을 때부터 이 위치 이후 변화만 받는다) */
     if (r.chg) q += '&chg=' + encodeURIComponent(r.chg);
+    /* v1.4.39 — 🚨 긴급보고알림 판(바뀔 때만 목록을 받는다) */
+    if (r.urev) q += '&urev=' + encodeURIComponent(r.urev);
   }
   return q;
 }
@@ -8342,12 +8678,14 @@ function relayMsgHtml(m, first) {
   if (m && (m.kind === 'approval' || m.kind === 'approval-result')) {
     try { return approvalCardHtml(m); } catch (e) { }
   }
-  const chips = m.kind === 'chief' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">종합보고</span>'
+  /* v1.4.39 — 🚨 긴급보고 말풍선은 빨간 배지로 눈에 띄게 */
+  const urgentChip = m.kind === 'urgent' ? '<span class="chip urg" style="padding:1px 7px;font-size:9.5px">🚨 긴급</span>' : '';
+  const chips = urgentChip + (m.kind === 'chief' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">종합보고</span>'
     : m.kind === 'report' ? '<span class="chip ok" style="padding:1px 7px;font-size:9.5px">보고</span>'
     : m.kind === 'question' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">질문</span>'
       : m.kind === 'delegate' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">임무분장</span>'
         : m.kind === 'notice' ? '<span class="chip warn" style="padding:1px 7px;font-size:9.5px">공지</span>'
-          : '';
+          : '');
   const st = staffByRelayId(m.memberId);
   const k = kindInfo(st ? st.kind : 'etc');
   if (isMine(m)) return meBubbleHtml(m.text, m.at, m.unreadCount, false, m);
@@ -9538,7 +9876,7 @@ async function attPrepareRaw(file) {
 }
 
 /* ---- 올리기 ---- */
-async function sendAttachment(file, caption) {
+async function sendAttachment(file, caption, urgent) {
   if (!relayReady()) throw new Error('서버에 연결되지 않았습니다');
   const mime = String(file.type || '');
   const isImg = /^image\//i.test(mime) && !/tiff/i.test(mime);
@@ -9554,7 +9892,7 @@ async function sendAttachment(file, caption) {
   toast(isImg ? '사진 올리는 중…' : '파일 올리는 중…');
   let ok = false;
   try {
-    const body = { name: prep.name, mime: prep.mime, data: prep.b64, text: caption || '', w: prep.w, h: prep.h, kind: 'order' };
+    const body = { name: prep.name, mime: prep.mime, data: prep.b64, text: caption || '', w: prep.w, h: prep.h, kind: urgent ? 'urgent' : 'order' };
     const rep = ui.reply;
     if (rep && rep.id != null && rep.id !== '') body.replyToId = rep.id;
     const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/upload', body, masterHeaders());
@@ -9636,11 +9974,11 @@ function handlePickedFiles(files) {
     const ta = $('#ta'); if (ta) { try { ta.focus(); } catch (e) { } }
   }
 }
-async function sendPendingAtts(items, caption) {
+async function sendPendingAtts(items, caption, urgent) {
   let first = true;
   try {
     for (const it of items) {
-      try { await sendAttachment(it.file, first ? (caption || '') : ''); } catch (e) { }
+      try { await sendAttachment(it.file, first ? (caption || '') : '', !!urgent && first); } catch (e) { }
       first = false;
     }
   } finally {
@@ -12174,7 +12512,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.26 — 보이는 항목 일괄 완료 · 미완료 임무 📢 강조 알림 */
   'daily-batch-done', 'daily-nudge',
   /* v1.4.38 — 일일 체크 큰 숫자 타일 → 그 상태 목록 시트(지시 #75951) · 시트 안 구분 필터·상태 전환 */
-  'daily-stat', 'sts-group', 'sts-status'];
+  'daily-stat', 'sts-group', 'sts-status',
+  /* v1.4.39 — 🚨 긴급보고알림: 배지·배너 열기 · [✓ 해결] · 원문 보기 · 긴급 전송 토글 · 알림 권한 */
+  'urgent-open', 'urgent-resolve', 'urgent-jump', 'urgent-toggle', 'urgent-notify-perm'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -12183,6 +12523,12 @@ function v141OnAct(e) {
   const id = el.getAttribute('data-id') || '';
   ui.lastAct = Date.now();
   switch (act) {
+    /* v1.4.39 — 🚨 긴급보고알림 */
+    case 'urgent-open': { openUrgentSheet(); break; }
+    case 'urgent-resolve': { urgentResolve(el.getAttribute('data-mid') || ''); break; }
+    case 'urgent-jump': { urgentJumpToMsg(el.getAttribute('data-mid') || ''); break; }
+    case 'urgent-toggle': { toggleUrgentSend(); break; }
+    case 'urgent-notify-perm': { requestUrgentPermission(); break; }
     /* v1.4.38 — 일일 체크 상단 큰 숫자 타일(전체·완료·진행·미완료) → 그 상태 항목 목록 시트 */
     case 'daily-stat': {
       openChiefStatusSheet(el.getAttribute('data-status') || 'all', '', 'all');

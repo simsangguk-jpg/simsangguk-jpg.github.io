@@ -2,7 +2,7 @@
    - 화면은 네트워크 우선, 실패할 때만 캐시(오프라인에서도 잠금 화면은 열린다).
    - 대화·키는 이 SW와 무관하다(모두 기기 안 암호문). 캐시에는 HTML·아이콘만 둔다.
 */
-const CACHE = 'command-talk-v51';
+const CACHE = 'command-talk-v52';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-64.png'];
 
@@ -47,5 +47,24 @@ self.addEventListener('fetch', (e) => {
         status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
       });
     }
+  })());
+});
+
+/* v1.4.39 — 🚨 긴급보고알림: 브라우저(안드로이드 크롬 포함) 알림 클릭 → 앱의 긴급보고 시트 열기 */
+self.addEventListener('notificationclick', (e) => {
+  try { e.notification.close(); } catch (err) { }
+  e.waitUntil((async () => {
+    try {
+      const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (let i = 0; i < all.length; i++) {
+        const c = all[i];
+        if (c.url && c.url.indexOf('/command-talk') >= 0) {
+          try { await c.focus(); } catch (err) { }
+          try { c.postMessage({ type: 'ct-urgent-open' }); } catch (err) { }
+          return;
+        }
+      }
+      try { await self.clients.openWindow('./?urgent=1'); } catch (err) { }
+    } catch (err) { }
   })());
 });
