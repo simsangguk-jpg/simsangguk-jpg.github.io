@@ -74,24 +74,34 @@
 <div style="padding-bottom:2.2em;color:#777;font-size:13.5px;line-height:1.8;">이 글에는 네이버 크리에이터샵 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다. 본문의 포스터와 스틸 등 작품 이미지의 저작권은 쿠팡플레이에 있습니다.</div>
 </div>
 <div id="sg74-shorts" class="sg-shorts-box" style="margin:26px 0 22px 0;padding:0;background:#fff;border:1px solid #e2e6ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
-<div class="sg74-stage" onclick="window.sg74Play&&window.sg74Play(this)" style="position:relative;width:100%;cursor:pointer;">
+<div class="sg74-stage" style="position:relative;width:100%;cursor:pointer;">
 <img src="https://simsangguk-jpg.github.io/tistory-assets/sg74-shorts-card.jpg" alt="가족계획 시즌2 쇼츠 바로 재생" style="width:100%;height:auto;display:block;">
 </div>
 <div style="padding:12px 16px;background:#f8f9fb;border-top:1px solid #e8ecf2;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
-<button type="button" onclick="window.sg74Play&&window.sg74Play(this)" style="padding:10px 18px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:13.5px;cursor:pointer;">🎬 블로그에서 바로 재생</button>
+<button type="button" class="sg74-play-btn" style="padding:10px 18px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:13.5px;cursor:pointer;">🎬 블로그에서 바로 재생</button>
 <a href="https://www.youtube.com/shorts/ed4hMQmt75M" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#ff0000;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:13.5px;">▶ 유튜브 쇼츠 바로 보기</a>
 </div>
 </div>
 <script>
 (function(){
-  window.sg74Play=function(el){
+  function play(){
     var box=document.getElementById("sg74-shorts");
     if(!box) return;
     var st=box.querySelector(".sg74-stage");
     if(!st || st.getAttribute("data-playing")) return;
     st.setAttribute("data-playing","1");
     st.innerHTML='<div style="background:#000;display:flex;justify-content:center;"><iframe width="100%" height="560" src="https://www.youtube.com/embed/ed4hMQmt75M?autoplay=1&playsinline=1&rel=0" title="YouTube Shorts" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;max-width:420px;border:0;"></iframe></div>';
-  };
+  }
+  window.sg74Play=play;
+  function bind(){
+    var box=document.getElementById("sg74-shorts");
+    if(!box) return;
+    var st=box.querySelector(".sg74-stage");
+    if(st) st.addEventListener("click", play);
+    var bs=box.querySelectorAll("button");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click", play);
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", bind); } else { bind(); }
 })();
 </script>
 
