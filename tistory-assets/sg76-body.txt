@@ -38,14 +38,14 @@
 <div style="padding-bottom:2.2em;">아쉬운 점도 있습니다. 김정선·강영훈 부부의 이혼 선언과 강해라의 흔들림까지 한 회차에 담다 보니, 미란과 은설의 대면은 회차 맨 끝에 짧게 놓입니다. 두 사람의 질문 앞에서 다음 회차를 기다리는 부담이 가장 큰 구간입니다.</div>
 <h2>욕망의 덫 명대사 모음 — 포스터 카피부터 83회 엔딩까지</h2>
 <div style="padding-bottom:2.2em;">이 드라마의 대사는 길게 설명하지 않습니다. 짧게 던지고, 그 한 문장이 다음 회차의 방향을 바꿉니다. 82~83회에서 다시 떠올려 볼 만한 말을 포스터 카피와 함께 모았습니다.</div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“가져야 할 인생이라면, 무슨 수를 써서라도.”</mark><small>— 티저 포스터 카피 — 주미란의 욕망을 한 줄로 압축한 문장</small></div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“한 여자의 뒤틀린 욕망이 뒤바꾼 운명.”</mark><small>— 메인 포스터 카피</small></div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“정 못 믿겠으면 저를 믿으시라.”</mark><small>— 82회 — 고은설, 차석진과 최준환을 한 팀으로 묶으며</small></div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“우리 엄마 휴대폰이 왜 여기에 있지?”</mark><small>— 82회 — 고은설, 미란의 금고에서 휴대전화를 발견하고</small></div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“대놓고 간을 봐?”</mark><small>— 82회 — 주미란, 차석진의 속내를 떠보며</small></div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“우리 이혼해. 당신이 지금까지 주미란이랑 한 짓을 모르고 있던 거 아니다.”</mark><small>— 83회 — 김정선, 강영훈에게</small></div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“알아서 꺼질래? 아님 횡령죄로 내 후배가 한 번 돼볼래? 내일까지 대답하라.”</mark><small>— 83회 — 고은설, 강해라에게 최후통첩</small></div>
-<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“하나만 물어보겠습니다. 우리 엄마 죽던 날, 대행님 어디 계셨습니까?”</mark><small>— 83회 엔딩 — 고은설이 주미란에게 던진 첫 질문</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“가져야 할 인생이라면, 무슨 수를 써서라도.”</mark><small>티저 포스터 카피 — 주미란의 욕망을 한 줄로 압축한 문장</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“한 여자의 뒤틀린 욕망이 뒤바꾼 운명.”</mark><small>메인 포스터 카피</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“정 못 믿겠으면 저를 믿으시라.”</mark><small>82회 — 고은설, 차석진과 최준환을 한 팀으로 묶으며</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“우리 엄마 휴대폰이 왜 여기에 있지?”</mark><small>82회 — 고은설, 미란의 금고에서 휴대전화를 발견하고</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“대놓고 간을 봐?”</mark><small>82회 — 주미란, 차석진의 속내를 떠보며</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“우리 이혼해. 당신이 지금까지 주미란이랑 한 짓을 모르고 있던 거 아니다.”</mark><small>83회 — 김정선, 강영훈에게</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“알아서 꺼질래? 아님 횡령죄로 내 후배가 한 번 돼볼래? 내일까지 대답하라.”</mark><small>83회 — 고은설, 강해라에게 최후통첩</small></div>
+<div class="sg-quote"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">“하나만 물어보겠습니다. 우리 엄마 죽던 날, 대행님 어디 계셨습니까?”</mark><small>83회 엔딩 — 고은설이 주미란에게 던진 첫 질문</small></div>
 <div style="padding-bottom:2.2em;">대사 원문은 KBS가 공개한 회차 클립과 방송사 캡처를 인용한 언론 보도(티브이리포트·MHN스포츠·위키트리·bnt뉴스·셀럽미디어)를 교차 확인해 옮겼습니다. 보도에 따라 “어디 계셨냐”와 “어디 계셨느냐”처럼 어미 표기가 조금씩 다르지만, 의미와 화자는 동일합니다.</div>
 <h2>제작진과 원작 — 구지원·이은진 각본, 이대경·정광수 연출</h2>
 <div style="padding-bottom:2.2em;">〈욕망의 덫〉은 웹툰이나 소설을 원작으로 하지 않은 오리지널 각본 드라마입니다. 〈인어 아가씨〉, 〈아내의 유혹〉 같은 장르 문법을 잘 아는 구지원 작가가 첫 각본을 쓰고, 23회부터 이은진 작가가 크레딧에 함께 올랐습니다(공식 홈페이지 크레딧 기준). 연출은 이대경·정광수 감독이 맡았고, 제작사는 스튜디오봄·밤부네트워크·하이라인컴퍼니입니다.</div>
