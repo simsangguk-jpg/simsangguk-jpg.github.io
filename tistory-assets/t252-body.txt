@@ -1,0 +1,107 @@
+<div style="padding-bottom:2.2em;">12월 23일 저녁, 크리스마스가 이틀 앞으로 다가온 달력을 보면서 스마트워치 가격표를 열었습니다. 손목에 차는 시계 하나를 선물하려고 보는데, 같은 매장 진열대에 놓인 여섯 개의 숫자가 31만 원부터 118만 원까지 벌어져 있습니다. 8월에 나온 갤럭시 워치9 40mm는 49만 9천 원짜리가 41만 원대, 지난해 나온 워치8 클래식은 37만 원대, 애플워치 울트라는 118만 원대입니다.</div>
+
+<div style="padding-bottom:2.2em;">2026년 12월 23일 저녁에 확인한 자료는 애플 한국 뉴스룸과 기술 사양 페이지, 삼성전자 뉴스룸의 갤럭시 워치9·울트라2 공개 자료(7월 22일), 다나와·에누리·쿠팡 가격 비교와 바닥가·한입·로우차트 가격 기록, KT 다이렉트샵·LG U+ 공식 대리점 요금 안내, 삼성 멤버스·삼성 US 커뮤니티·미코의 실사용 게시글, 한국금융경제신문·디지털데일리·온집넷·COS-item 보도입니다. 오늘 살 수 있는 2026년 신제품 세 가지씩을 같은 표에 놓고, 기기값과 2년 요금을 끝까지 계산해 봤습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스마트워치는 기기값만 보고 고르면 안 됩니다. 받을 사람의 폰이 아이폰인지 안드로이드인지, 그리고 LTE 요금을 2년 내느냐에 따라 최종 금액이 20만~40만 원씩 갈립니다.</mark></div>
+
+<h2>8월에 나온 워치9이 41만 원대 — 지금 살 수 있는 6종 가격표</h2>
+
+<div style="padding-bottom:2.2em;">삼성전자는 2026년 7월 22일 갤럭시 언팩에서 워치9과 워치 울트라2를 공개하고 8월 7일 국내 출시했습니다. 출고가는 워치9 40mm 블루투스 499,000원, 44mm 블루투스 539,000원, 40mm LTE 529,100원, 44mm LTE 569,800원, 울트라2 47mm LTE 969,100원입니다. 지난해 워치8(40mm 419,000원·44mm 459,000원)보다 8만 원가량 올랐습니다. 그런데 출시 4개월 만인 12월 23일, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">워치9 40mm 블루투스는 다나와 최저 419,000원(크림)까지 내려와 출고가보다 16% 싸졌습니다.</mark> 44mm 블루투스는 477,180원(그라파이트, 12월 19일 갱신)이고, 쿠팡에서는 40mm 469,000원·44mm 505,000원에 팔고 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">애플은 9월 18일 SE 3(369,000원부터), 시리즈 12(599,000원부터), 울트라4(1,249,000원)를 국내 출시했습니다. 공식 가격은 그대로인데 온라인 최저가는 내려와 있습니다. 애플워치 SE 3 40mm GPS는 쿠팡 318,990원(12월 14일 최저 269,000원), 시리즈 12 42mm GPS는 519,900원(최저 519,810원), 울트라4 49mm LTE는 1,189,970원(최저 1,149,080원)입니다. 지난해 모델인 울트라3는 정가 1,249,000원에서 25% 내린 936,750원(11번가)에 재고가 나오고, 갤럭시 워치8 클래식 46mm는 출시가 569,000원에서 34% 내린 375,960원(에누리·다나와)입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 · 출시</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">출고가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 23일 실구매가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">배터리 · 화면 · 무게</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">호환</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치9 40mm BT</b><br>2026.8.7</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>499,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>419,000원~435,160원</b><br>다나와 · 쿠팡 469,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">390mAh · 3,000nit<br>31.5g · 5ATM+IP68</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">Android 13 이상</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치9 44mm BT</b><br>2026.8.7</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>539,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>477,180원</b><br>다나와(12/19) · 쿠팡 505,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">445mAh · 3,000nit<br>34.0g · 5ATM+IP68</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">Android 13 이상</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치8 클래식 46mm BT</b><br>2025.7</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>569,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>375,960원</b><br>에누리·다나와 · 쿠팡 486,490원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">445mAh · 40h(30h)<br>63.5g · 회전 베젤</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">Android 13 이상</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치 울트라2 47mm LTE</b><br>2026.8.7</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>969,100원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>885,620원</b><br>쿠팡 · 최저 853,010원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">800mAh · 5,000nit<br>61.5g · 10ATM+IP69K</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">Android 13 이상<br>LTE 전용</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 SE 3 40mm GPS</b><br>2026.9.18</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>369,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>318,990원</b><br>쿠팡 · 최저 269,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">18h(32h) · 1,000nit<br>26.3g · 5ATM · S10</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">아이폰 11 이상<br>iOS 27 이상</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 시리즈 12 42mm GPS</b><br>2026.9.18</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>599,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>519,900원</b><br>쿠팡 · 최저 519,810원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">24h(38h) · 2,000nit<br>32.2g · S11</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">아이폰 11 이상<br>iOS 27 이상</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 울트라4 49mm LTE</b><br>2026.9.18</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,249,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,189,970원</b><br>쿠팡 · 최저 1,149,080원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">50h(84h) · 3,000nit<br>63.0g · 100m 방수</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">아이폰 11 이상<br>iOS 27 이상</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 울트라3 49mm LTE</b><br>2025.9 (구형)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,249,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>936,750원</b><br>11번가 · 정가 -25%</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">42h(72h) · 3,000nit<br>61.6g · 100m 방수</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">아이폰 11 이상<br>iOS 27 이상</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t252-lineup-20261223.jpg" alt="연말 스마트워치 6종과 구형 2종 비교표: 갤럭시 워치9 40mm 499,000원(419,000원~435,160원), 워치9 44mm 539,000원(477,180원), 워치8 클래식 46mm 569,000원(375,960원), 워치 울트라2 969,100원(885,620원), 애플워치 SE 3 369,000원(318,990원), 시리즈 12 599,000원(519,900원), 울트라4 1,249,000원(1,189,970원), 울트라3 1,249,000원(936,750원)" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표 아래를 보면 같은 모델인데도 판매처에 따라 값이 꽤 벌어집니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">갤럭시 워치8 클래식 46mm는 에누리·다나와 최저 375,960원과 쿠팡 486,490원 사이에 110,530원 차이가 납니다.</mark> 워치9 40mm도 다나와 419,000원과 쿠팡 469,000원이 5만 원 차이입니다. 카드 즉시할인·쿠폰을 빼고 난 뒤의 최종 결제 금액을 비교해야 하니, 검색창에 모델명을 넣고 두세 곳의 결제 화면까지 열어 보는 것이 안전합니다.</div>
+
+<h2>LTE 모델은 2년에 26만~29만 원이 더 붙습니다</h2>
+
+<div style="padding-bottom:2.2em;">스마트워치 가격표에는 블루투스 모델과 LTE 모델이 섞여 있습니다. 둘의 차이는 기기값만이 아닙니다. LTE 모델은 통신사 워치 요금제에 따로 가입해야 합니다. 2026년 12월 4일 기준 공식 안내로는 KT 데이터투게더 Watch 월 11,000원, LG U+ LTE Wearable 월 11,000원, SKT LTE Watch(공유II) 월 12,100원입니다. 24개월로 계산하면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">KT·LG U+ 264,000원, SKT 290,400원</mark>이 기기값 위에 추가됩니다.</div>
+
+<div style="padding-bottom:2.2em;">선택약정을 적용하면 LG U+는 월 8,250원(24개월 198,000원), SKT는 월 9,075원(24개월 217,800원)까지 내려갑니다. 통신사마다 할인 조건이 다르니 가입 전에 확인해야 하는데, LG U+ 공식 대리점 안내에서는 휴대폰 요금제를 95,000원 이상 쓰면 워치 월정액 11,000원을 면제해 주는 조건도 있습니다. 휴대폰을 늘 들고 다니는 사람이라면 같은 2년 동안 LTE 모델에 26만~40만 원을 더 쓰는 셈이라, 산책·러닝 때 폰을 두고 나가는 일이 잦은지부터 따져 보는 게 먼저입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">기기값 (12/23)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">LTE 요금 24개월</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">2년 총액</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 SE 3 40mm GPS</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">318,990원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">0원 (GPS)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>318,990원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치8 클래식 46mm BT</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">375,960원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">0원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>375,960원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치9 40mm BT</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">419,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">0원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>419,000원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치9 44mm BT</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">477,180원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">0원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>477,180원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 시리즈 12 42mm GPS</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">519,900원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">0원 (GPS)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>519,900원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치9 40mm LTE</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">529,100원 (출고가)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">264,000원 (월 11,000원)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>793,100원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 시리즈 12 42mm Cellular</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">749,000원 (쿠팡 740,000원)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">264,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,013,000원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>갤럭시 워치 울트라2 47mm LTE</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">885,620원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">264,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,149,620원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>애플워치 울트라4 49mm LTE</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,189,970원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">264,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,453,970원</b></td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t252-total-20261223.jpg" alt="스마트워치 2년 총액 비교: 애플워치 SE 3 40mm GPS 318,990원, 갤럭시 워치8 클래식 375,960원, 워치9 40mm BT 419,000원, 워치9 44mm BT 477,180원, 애플워치 시리즈 12 42mm GPS 519,900원, 워치9 40mm LTE 793,100원, 시리즈 12 42mm Cellular 1,013,000원, 워치 울트라2 1,149,620원, 애플워치 울트라4 1,453,970원" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">같은 모델 안에서도 차이가 큽니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">애플워치 시리즈 12는 GPS(519,900원)와 Cellular(740,000원)의 기기값 차이가 220,100원이고, 2년 요금 264,000원을 더하면 484,100원 차이입니다.</mark> 갤럭시 워치9도 40mm 블루투스(419,000원)와 40mm LTE(529,100원 + 264,000원 = 793,100원)가 374,100원 차이입니다. 44mm LTE는 569,800원 + 264,000원 = 833,800원이고, 애플워치 SE 3 Cellular는 439,000원 + 264,000원 = 703,000원입니다. 통신사 선택약정이나 LG U+의 휴대폰 요금제 연계 면제를 쓰면 LTE 요금이 6만~7만 원 줄어듭니다.</div>
+
+<h2>써 본 사람들이 먼저 말하는 워치9의 배터리와 충전기</h2>
+
+<div style="padding-bottom:2.2em;">스펙표에 잘 안 나오는 부분은 실사용 커뮤니티에 먼저 올라옵니다. 갤럭시 워치9은 8월 출시 직후부터 배터리 소모 불만이 이어졌습니다. 삼성 멤버스에는 8월 19일 "워치9 40mm 블루투스, 아침 8시 100%인데 저녁 8시에 꺼지네요"라는 글이 올라왔고, "워치7은 퇴근하면 50~60%였는데 15~20% 남는다"는 댓글이 붙었습니다. 12월 7일에는 44mm LTE 사용자가 "하루에 4~5번 충전한다"고 적었고, 삼성 US 커뮤니티에서도 "24시간이 안 간다"는 글이 여러 건 올라왔습니다.</div>
+
+<div style="padding-bottom:2.2em;">원인은 공식 용량표에서 어느 정도 보입니다. 삼성전자 공식 발표 기준 워치9 40mm는 325mAh에서 390mAh로 20% 늘었지만, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">44mm는 워치8의 435mAh에서 445mAh로 10mAh, 2.3% 늘어난 게 전부입니다.</mark> 삼성 부품을 스냅드래곤 웨어 엘리트로 바꾸면서 최적화 논란이 있었고, 초기화·백업 복원이나 업데이트 뒤에 배터리가 좋아졌다는 후기도 있습니다. 11월 27일 미코에서는 "AOD를 켜고 쓰면 출근부터 집까지 못 버틴다"는 글과 "업데이트 이후 나아졌다"는 글이 함께 나왔습니다. AOD를 끄거나 밝기·상시 센서를 조절하면 체감 시간이 늘어납니다.</div>
+
+<div style="padding-bottom:2.2em;">충전기 호환도 확인해야 합니다. 미코 사용자는 워치9로 바꾼 뒤 갖고 있던 3in1 충전기와 서드파티 충전기에서 "호환되지 않는 충전기" 안내가 떴다고 전했습니다. 갤럭시 워치 울트라2도 일부 충전기에서 같은 증상이 보고됩니다. 기존에 무선충전 패드를 쓰고 있다면 정품·인증 제품인지 먼저 확인하고, 수면 측정을 위해 아침에 짧게 충전할 계획이라면 급속 충전 규격을 비교해 보세요. 애플워치 울트라4는 15분 충전으로 최대 18시간(수면 추적 기준 5분 충전 10시간)을 쓸 수 있고, 시리즈 12는 15분 충전으로 최대 12시간입니다.</div>
+
+<div style="padding-bottom:2.2em;">애플워치 쪽 배터리도 모델마다 다릅니다. 공식 사양 기준 SE 3는 최대 18시간(저전력 32시간), 시리즈 12는 24시간(38시간), 울트라4는 50시간(84시간), 지난해 울트라3는 42시간(72시간)입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">하루 이상 충전 없이 쓰려면 울트라 시리즈가 답이고, 시리즈 12·SE 3는 매일 밤 충전 습관이 필요합니다.</mark> 갤럭시 워치9은 40mm가 44mm보다 체감 개선이 크다는 후기가 많고, 울트라2는 800mAh·최대 60시간(AOD)·저전력 80시간으로 공식 표기됩니다.</div>
+
+<h2>폰이 아이폰이면 애플, 안드로이드 13 이상이면 갤럭시</h2>
+
+<div style="padding-bottom:2.2em;">스마트워치는 폰과 짝을 이뤄야 합니다. 애플워치 SE 3·시리즈 12·울트라4는 iOS 27 이상이 설치된 아이폰 11 이후 모델(또는 iPhone SE 2세대 이후)과만 호환됩니다. 갤럭시 워치9·울트라2·워치8 클래식은 Android 13 이상, 메모리 1.5GB 이상의 구글 모바일 서비스 지원 단말이어야 하고 아이폰에는 연결되지 않습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">선물할 때는 받는 사람의 폰이 아이폰인지 안드로이드인지부터 확인해야 합니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">크기와 무게도 갈립니다. 워치9은 40mm 31.5g·44mm 34.0g로 가볍고, 워치8 클래식 46mm는 63.5g, 울트라2 47mm는 61.5g, 애플워치 울트라4 49mm는 63.0g입니다. 손목이 가는 사람이 46~49mm를 차면 부딪히고 무겁게 느껴질 수 있어, 손목 둘레를 한번 재 보고 고르는 게 좋습니다. 방수·방진은 워치9 5ATM+IP68, 워치8 클래식 5ATM+IP68, 울트라2 10ATM+IP69K(수심 40m 다이빙 EN13319), 애플워치 울트라4 100m 방수(레크리에이션 다이빙 40m), SE 3·시리즈 12 5ATM(수영 가능)입니다.</div>
+
+<div style="padding-bottom:2.2em;">화면 밝기는 야외에서 차이를 만듭니다. 워치9·워치8 클래식 3,000니트, 울트라2 5,000니트, 애플워치 SE 3 1,000니트, 시리즈 12 2,000니트, 울트라4 3,000니트입니다. 칩은 워치9·울트라2가 스냅드래곤 웨어 엘리트, 워치8 클래식이 엑시노스 W1000, 애플워치 시리즈 12·울트라4가 S11, SE 3가 S10입니다. 워치8 클래식은 2025년 모델이지만 64GB 저장공간과 회전 베젤이 남아 있어, 37만 원대 가격이면 여전히 매력이 있습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t252-check-20261223.jpg" alt="스마트워치 구매 전 확인 5가지: 갤럭시 워치9 배터리 실사용 불만, 워치9 충전기 호환, 아이폰·안드로이드 호환, LTE 요금 2년 20만~29만 원, 무게·방수·배터리 비교" style="width:100%;height:auto;" /></div>
+
+<h2>연말 선물, 30만 원·50만 원·90만 원대 — 누구에게 무엇을</h2>
+
+<div style="padding-bottom:2.2em;">예산을 30만 원대로 잡았다면 애플워치 SE 3 40mm GPS(쿠팡 318,990원)가 첫 후보입니다. 18시간 배터리와 1,000니트 화면이 아쉽지만 아이폰을 쓰는 아이·부모님께 입문용으로 주기 좋습니다. 안드로이드라면 갤럭시 워치8 클래식 46mm(375,960원)가 계산이 좋습니다. 46mm로 큰 편이지만 회전 베젤·445mAh·40시간 배터리·3,000니트 화면에 64GB 저장공간까지 있어, 지난해 모델이라도 새것처럼 쓸 수 있습니다. 가장 최신 안드로이드 모델을 찾는다면 워치9 40mm 블루투스(419,000원~)가 31.5g로 가벼워 남녀 모두 부담이 적습니다.</div>
+
+<div style="padding-bottom:2.2em;">50만 원대에는 애플워치 시리즈 12 42mm GPS(519,900원)와 갤럭시 워치9 44mm 블루투스(477,180원)가 있습니다. 시리즈 12는 2026년 애플의 최신 라인업이면서 24시간 배터리·2,000니트 화면·S11 칩·Ceramic Shield 2를 갖췄고, 쿠팡 최저가가 519,810원까지 내려왔습니다. 손목이 굵거나 화면이 큰 시계를 원할 때는 44mm 워치9(34.0g)나 46mm 시리즈 12 GPS(660,000원)를 보면 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">90만 원 이상을 쓸 수 있다면 운동·아웃도어 목적이 분명할 때가 대부분입니다. 안드로이드는 갤럭시 워치 울트라2(885,620원)가 800mAh·5,000니트·10ATM+IP69K로 압도적이고, 아이폰은 애플워치 울트라4(1,189,970원)가 50시간 배터리·최대 45시간 장시간 운동 추적·100m 방수를 제공합니다. 울트라를 쓰고 싶은데 예산이 빠듯하다면 구형 울트라3(936,750원)도 42시간 배터리·S10 칩·3,000니트로 충분합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">다만 울트라3는 재고 정리 상품이니 판매처와 A/S 조건을 확인하고, 배터리 8시간 차이와 S11 칩이 중요하면 울트라4를 고르세요.</mark></div>
+
+<div style="padding-bottom:2.2em;">한 가지만 더 보태면, LTE 모델은 폰 없이 러닝·산책을 자주 하는 사람에게만 값어치가 있습니다. 그렇지 않으면 같은 예산으로 블루투스 모델을 고르고 남은 돈을 더 높은 등급이나 액세서리에 쓰는 편이 낫습니다. 예를 들어 갤럭시 워치9 40mm LTE(793,100원)는 블루투스 40mm(419,000원)의 두 배 가까운데, 2년 요금 264,000원이 그 차이의 대부분입니다. 44mm LTE(833,800원)도 마찬가지입니다.</div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">정리하면 — 아이폰 최신 최저가는 시리즈 12 42mm GPS(519,900원), 아이폰 입문은 SE 3 40mm GPS(318,990원), 아이폰 운동용은 울트라4(1,189,970원) 또는 울트라3(936,750원)입니다. 안드로이드 최신은 워치9 40mm(419,000원), 가성비 회전 베젤은 워치8 클래식(375,960원), 아웃도어는 울트라2(885,620원)입니다. LTE를 쓸지 정한 뒤, 같은 모델명으로 두세 판매처의 최종 결제 금액을 비교하고 주문하세요.</mark></div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 크리스마스 전날 마지막 세일과 1월 초 신제품 발표를 앞두고, 보상판매·카드 할인까지 더한 연말 가전·IT 구매 조건을 정리해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">여러분은 이번 연말 스마트워치로 갤럭시 워치9(41만 9천 원~)과 워치8 클래식(37만 5,960원) 가운데 어느 쪽을 고르시겠어요? 아니면 아이폰이라 애플워치 쪽인가요? 댓글로 알려 주시면 다음 비교에 반영하겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 스마트워치와 보호필름·충전기·스트랩 등 함께 쓰는 액세서리는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 23일 저녁에 확인한 애플 한국 뉴스룸·기술 사양·구입 페이지, 삼성전자 뉴스룸(2026년 7월 22일 공개·8월 6일 출시 자료), 다나와·에누리·쿠팡·바닥가·한입·로우차트 가격 기록(12월 23일 갱신), KT 다이렉트샵·LG U+ 공식 대리점 요금 안내, 삼성 멤버스(8월 19일·12월 7일)·삼성 US 커뮤니티·미코(9월 23일·11월 27일) 실사용 게시글, 한국금융경제신문(7월 23일)·디지털데일리(7월 22일)·온집넷(12월 8일)·COS-item(12월 4일) 보도를 기준으로 직접 정리했습니다. 가격·재고·행사 조건은 시점과 판매처에 따라 달라질 수 있으니 실제 주문 전에 같은 구성·모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
