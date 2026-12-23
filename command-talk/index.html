@@ -1478,6 +1478,16 @@ table.mdt.mdt-flow{width:100%;table-layout:auto}
 table.mdt tbody tr:nth-child(even) td{background:rgba(255,255,255,.022)}
 table.mdt tbody tr.sum td{background:rgba(254,229,0,.09);color:#FFEE8A;font-weight:900}
 table.mdt tbody tr.sum td:first-child{color:#FFE98A}
+/* v1.4.41 — 노란 내 말풍선(.msg.me .bubble) 안 마크다운 표 고대비(WCAG AA 이상)
+   다크 말풍선용 밝은 글씨(#CFEFFF·#DDE1E6)를 노란 배경에서 그대로 쓰면 대비 1.0~1.1 로 안 읽히던 버그.
+   · 노란 말풍선: 글씨 #111827 · 헤더 배경 rgba(0,0,0,.08) · 테두리 rgba(0,0,0,.18)
+   · 🚨 긴급 말풍선(.urgb, 어두운 빨강)은 기존 다크 표 색을 그대로 유지한다(:not(.urgb)) */
+.msg.me .bubble:not(.urgb) table.mdt{background:rgba(0,0,0,.045);border-color:rgba(0,0,0,.18)}
+.msg.me .bubble:not(.urgb) table.mdt th{background:rgba(0,0,0,.08);color:#111827;border-color:rgba(0,0,0,.22)}
+.msg.me .bubble:not(.urgb) table.mdt td{color:#111827;border-color:rgba(0,0,0,.18)}
+.msg.me .bubble:not(.urgb) table.mdt tbody tr:nth-child(even) td{background:rgba(0,0,0,.035)}
+.msg.me .bubble:not(.urgb) table.mdt tbody tr.sum td{background:rgba(0,0,0,.10);color:#111827}
+.msg.me .bubble:not(.urgb) table.mdt tbody tr.sum td:first-child{color:#111827}
 .cr-tbl{display:block;margin:3px 0 2px}
 /* ---------- 실적표 1줄 1건 (이모지 + 제목 + 시각, 줄바꿈·겹침 없이) ---------- */
 .rvitem{align-items:center;flex-wrap:nowrap;white-space:nowrap;padding:3px 0;line-height:1.35}
