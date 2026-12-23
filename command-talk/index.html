@@ -11678,7 +11678,7 @@ function dailyCatOfTitle(t, m) {
   if (/티스토리|소통의\s*공간|만남의\s*광장|함께하는\s*공간/.test(s)) return 'tistory';
   if (/네이버|소통의\s*살림|알뜰한\s*살림|자격증\s*합격노트/.test(s)) return 'naver';
   if (/릴스|인스타|reels?|feelyour202[67]/i.test(s)) return 'insta';
-  if (/쇼츠|유튜브|youtube|영상|심쿵짤|feelyour88|미쁠|세라|certpassnote/i.test(s)) return 'youtube';
+  if (/쇼츠|유튜브|youtube|영상|심쿵짤|feelyour88|미쁠|세라|우리아이\s*공부열공/i.test(s)) return 'youtube';
   return 'etc';
 }
 function dailyCatOfTask(t, m) {
