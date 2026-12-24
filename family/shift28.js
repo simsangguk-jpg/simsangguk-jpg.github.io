@@ -598,6 +598,12 @@
     }
   }
 
+  /* 이미 열린 화면에서 주소의 #shift·쿼리만 바뀐 경우(같은 문서 이동, 뒤로가기)도 잡는다 */
+  try {
+    global.addEventListener('hashchange', function () { initDeepLink(); if (pendingOpen) { try { openShift(); } catch (e) { } } });
+    global.addEventListener('popstate', function () { initDeepLink(); if (pendingOpen) { try { openShift(); } catch (e) { } } });
+  } catch (e) { }
+
   function isShiftViewOn() {
     try {
       var v = DOC_.getElementById('view-sched');
