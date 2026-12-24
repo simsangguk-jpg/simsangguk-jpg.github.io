@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko">
-<!-- 우리가족포털 V26 (2026-12-13) · 홈 '🧭 뭐할까?' 주변 장소 찾기 + 우주 다크 고대비 -->
+<html lang="ko" data-fam-theme="sky">
+<!-- 우리가족포털 V31 (2026-12-24) · ☀️ 맑은 하늘 가족 테마(기본) — 설정에서 🌌 우주 다크 전환 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
@@ -8,6 +8,9 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>우리가족포털</title>
 <meta name="description" content="우리 가족 전용 공간">
+<script>/* V31 · 기본 테마 = ☀️ 맑은 하늘 가족 / 설정에서 🌌 우주 다크로 전환 (기기에 저장) */
+(function(){try{var t=localStorage.getItem('fam_theme_v1');document.documentElement.setAttribute('data-fam-theme',t==='dark'?'dark':'sky');}catch(e){document.documentElement.setAttribute('data-fam-theme','sky');}})();
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -498,138 +501,97 @@ body.pg-lock{overflow:hidden}
 </head>
 <body>
 
-<!-- ===== ☁️ 하늘·구름 배경 (순수 CSS · 이미지 0) ===== -->
-<div class="sky" aria-hidden="true">
-  <i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><i class="cl c4"></i><i class="cl c5"></i>
+<!-- ===== ☀️ V31 맑은 하늘 가족 배경 레이어 (하늘 사진 + 구름 + 날아다니는 네 식구) ===== -->
+<div id="famSkyFX" aria-hidden="true">
+  <div class="fx-bg"></div>
+  <div class="fx-sun"></div>
+  <div class="fx-clouds">
+    <i class="fx-cloud fc1"></i><i class="fx-cloud fc2"></i><i class="fx-cloud fc3"></i>
+    <i class="fx-cloud fc4"></i><i class="fx-cloud fc5"></i><i class="fx-cloud fc6"></i>
+  </div>
 </div>
-<style id="skyTheme">
-:root{
-  --bg:#EAF6FF; --bg-2:#DFF1FD;
-  --card:rgba(255,255,255,.88); --card-2:rgba(255,255,255,.7);
-  --ink:#1D3442; --ink2:#3C5769; --muted:#7C96A8;
-  --line:#E2EEF6; --line-2:rgba(255,255,255,.92);
-  --mint:#2E86BC; --mint-d:#2470A2; --mint-l:#E6F4FC; --mint-l2:#F2FAFF;
-  --sky:#4E9BD3; --sun:#F2C26B; --coral:#E8756A;
-  --radius:22px;
-  --sh-1:0 10px 26px -18px rgba(56,116,156,.55), 0 1px 0 rgba(255,255,255,.9) inset;
-  --sh-2:0 18px 40px -26px rgba(46,105,145,.6);
-}
-html{background:#EAF6FF}
-body{
-  background:
-    radial-gradient(110% 60% at 8% -8%, #FFFFFF 0%, rgba(255,255,255,0) 58%),
-    radial-gradient(90% 55% at 92% 2%, #D9F0FF 0%, rgba(217,240,255,0) 62%),
-    linear-gradient(180deg,#CFE9FA 0%, #E4F4FF 26%, #F2FAFF 56%, #FFF8F2 100%) fixed !important;
-  background-attachment:fixed !important;
-  color:var(--ink);
-}
-body::after{
-  content:'';position:fixed;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,231,170,.55), rgba(255,231,170,0) 70%);
-  pointer-events:none;z-index:0;
-}
-.app,.auth,.boot{position:relative;z-index:1}
-/* ---- 뭉게구름 (CSS 만) ---- */
-.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.sky .cl{position:absolute;display:block;background:linear-gradient(180deg,#FFFFFF 42%,#EFF9FF 100%);border-radius:999px;opacity:.98;
-  filter:drop-shadow(0 16px 24px rgba(108,163,203,.3));animation:skyDrift linear infinite}
-.sky .cl::before,.sky .cl::after{content:'';position:absolute;background:linear-gradient(180deg,#FFFFFF 45%,#F2FAFF 100%);border-radius:50%}
-.sky .cl::before{width:58%;height:158%;left:6%;top:-82%}
-.sky .cl::after{width:40%;height:118%;right:8%;top:-56%}
-.sky .c1{width:132px;height:40px;top:8%;left:-180px;animation-duration:96s;transform:scale(1)}
-.sky .c2{width:186px;height:52px;top:26%;left:-240px;animation-duration:132s;animation-delay:-38s;opacity:.78}
-.sky .c3{width:96px;height:30px;top:46%;left:-140px;animation-duration:84s;animation-delay:-52s;opacity:.85}
-.sky .c4{width:220px;height:60px;top:66%;left:-280px;animation-duration:158s;animation-delay:-18s;opacity:.62}
-.sky .c5{width:150px;height:44px;top:84%;left:-200px;animation-duration:112s;animation-delay:-74s;opacity:.74}
-@keyframes skyDrift{from{margin-left:0}to{margin-left:calc(100vw + 320px)}}
-@media (prefers-reduced-motion: reduce){.sky .cl{animation:none;margin-left:40vw}}
-/* ---- 로그인·부팅 ---- */
-.boot{background:linear-gradient(170deg,rgba(238,249,255,.92),rgba(255,250,245,.92)) !important;backdrop-filter:blur(6px)}
-.auth{background:linear-gradient(175deg,rgba(232,246,255,.68) 0%,rgba(245,251,255,.78) 45%,rgba(255,250,244,.85) 100%) !important}
-.auth-card{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);border-radius:26px;
-  box-shadow:0 22px 48px -28px rgba(46,105,145,.6), 0 1px 0 #fff inset;backdrop-filter:blur(10px)}
-.auth-logo{box-shadow:0 10px 26px -14px rgba(78,155,211,.7);border-color:#EAF5FD}
-.auth-sub{background:#E6F4FC;color:#2470A2}
-.tabs2{background:rgba(233,244,251,.9)}
-.tabs2 button.on{color:#2470A2;box-shadow:0 2px 10px -4px rgba(56,116,156,.45)}
-.install-chip{background:#EDF7FE;color:#2A72A4;border-color:#D6EBF9}
-/* ---- 상단 바 ---- */
-.appbar{
-  background:radial-gradient(130% 160% at 100% 0, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 55%),
-             linear-gradient(128deg,#3E8EC6 0%,#5AA9DA 52%,#8ACDF0 100%) !important;
-  box-shadow:0 14px 30px -20px rgba(38,96,140,.75), inset 0 -1px 0 rgba(255,255,255,.3) !important;
-  border-radius:0 0 26px 26px !important;
-  text-shadow:0 1px 2px rgba(25,70,105,.28);
-}
-.appbar-name .who,.appbar-name .when{text-shadow:0 1px 2px rgba(25,70,105,.3)}
-.appbar-logo{border-color:rgba(255,255,255,.75);box-shadow:0 6px 16px rgba(20,70,110,.3)}
-.icon-btn{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4)}
-.v10-sub button{background:rgba(255,255,255,.88);border-color:rgba(255,255,255,.92);color:#2C6A97;text-shadow:none;font-weight:800}
-.v10-sub button.on{background:linear-gradient(180deg,#3E8CC7,#2E7CB4);color:#fff;box-shadow:0 8px 18px -12px rgba(20,70,110,.9);text-shadow:none}
-/* ---- 카드: 구름 위에 뜬 느낌 ---- */
-.card{
-  background:rgba(255,255,255,.88) !important;
-  border:1px solid rgba(255,255,255,.95) !important;
-  border-radius:22px !important;
-  box-shadow:0 14px 30px -22px rgba(56,116,156,.65), 0 1px 0 rgba(255,255,255,.95) inset !important;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-}
-.v10-hero{
-  background:linear-gradient(168deg,rgba(255,255,255,.96) 0%,rgba(238,249,255,.94) 58%,rgba(255,250,243,.94) 100%) !important;
-  border:1px solid rgba(255,255,255,.95) !important;
-  box-shadow:0 20px 44px -30px rgba(46,105,145,.6), 0 1px 0 #fff inset !important;
-}
-.v10-hero::after{background:radial-gradient(circle, rgba(122,193,232,.22), rgba(122,193,232,0) 70%) !important}
-.v10-hero-ov{color:#5FA3CC !important}
-.v10-hero-greet em{color:#2470A2 !important}
-.v10-hero .wx-chip{background:rgba(255,255,255,.85);border:1px solid #E6F2FA;color:#2B4C60}
-.v10-hero .wx-chip .t{color:#1D3442}
-.v10-hero .syncbar{color:#7C96A8}
-.v10-sec{color:#7FA3BA}
-.v10-sec::after{background:linear-gradient(90deg,#DCEAF4,transparent)}
-/* ---- 버튼·칩 ---- */
-.btn:not(.soft):not(.ghost):not(.coral){
-  background:linear-gradient(180deg,#63AEDF,#3E8CC7) !important;color:#fff !important;
-  box-shadow:0 10px 20px -12px rgba(46,110,160,.9), inset 0 1px 0 rgba(255,255,255,.4) !important;
-}
-.btn.soft{background:#E7F4FD !important;color:#2470A2 !important;box-shadow:none}
-.btn.ghost{background:#F3F8FC !important;color:#3C5769 !important;border:1px solid #E3EEF6 !important}
-.chip-btn{background:#E7F4FD;color:#2470A2}
-.seg button.on,.life-nav button.on{background:linear-gradient(180deg,#5AA9DA,#3E8CC7);color:#fff}
-.life-nav button{background:#EFF6FB;color:#6F8CA0}
-.hub-btn{background:rgba(255,255,255,.8);border-color:#E4F0F8}
-.field{background:#F8FCFF;border-color:#E1EDF6}
-.field:focus{border-color:#6FB6E6;background:#fff;box-shadow:0 0 0 3px rgba(111,182,230,.16)}
-/* ---- 하단 독 ---- */
-.tabbar{
-  background:rgba(255,255,255,.9) !important;
-  border-top:1px solid rgba(206,231,246,.9) !important;
-  backdrop-filter:blur(20px) saturate(160%) !important;-webkit-backdrop-filter:blur(20px) saturate(160%) !important;
-  box-shadow:0 -12px 28px -22px rgba(46,105,145,.6) !important;
-}
-.tabbar button{color:#8FA9BC !important}
-.tabbar button.on{color:#2470A2 !important;background:linear-gradient(180deg,rgba(90,169,218,.18),rgba(90,169,218,.04)) !important}
-.tabbar .badge-dot{background:#E8756A;border-color:#fff}
-/* ---- 채팅 ---- */
-.msg.me .bubble{background:linear-gradient(180deg,#5AA9DA,#3C87C0) !important;box-shadow:0 8px 18px -12px rgba(46,110,160,.9) !important}
-.bubble{background:#EFF7FD}
-.chat-day{background:#EAF4FB;color:#6F8CA0}
-.chat-foot{background:linear-gradient(rgba(234,246,255,0),rgba(240,250,255,.97) 34%) !important}
-.chat-composer textarea{border-color:#E1EDF6;background:#FBFDFF}
-.chat-composer .csend{background:linear-gradient(180deg,#63AEDF,#3E8CC7) !important;box-shadow:0 8px 18px -12px rgba(46,110,160,.9) !important}
-/* ---- 채팅 ---- */@media (max-width:420px){
-  .card{padding:15px !important}
-  .sky .c4,.sky .c5{display:none}
-}
-</style>
+<div id="famSkyFam" aria-hidden="true">
+  <div class="fx-fly f-sg">
+    <svg class="fx-kid" viewBox="0 0 120 104" aria-hidden="true"><title>상국 아빠</title>
+      <g class="fx-wing wl"><path d="M34 52 C18 40 12 24 22 22 C32 20 40 38 42 50 Z"/></g>
+      <g class="fx-wing wr"><path d="M92 52 C108 40 114 24 104 22 C94 20 86 38 84 50 Z"/></g>
+      <path class="fx-body" d="M32 88 C16 88 10 74 20 64 C12 50 24 36 38 40 C42 26 64 20 76 30 C90 22 108 34 102 50 C116 54 114 84 98 88 Z"/>
+      <path class="fx-scarf" d="M40 78 Q64 92 88 78 L88 89 Q64 103 40 89 Z"/>
+      <circle class="fx-eye" cx="65" cy="58" r="4.6"/>
+      <circle class="fx-eye" cx="89" cy="58" r="4.6"/>
+      <circle class="fx-glint" cx="66.6" cy="56.2" r="1.5"/>
+      <circle class="fx-glint" cx="90.6" cy="56.2" r="1.5"/>
+      <path class="fx-smile" d="M71 68 Q77 74 83 68"/>
+      <ellipse class="fx-cheek" cx="55" cy="66" rx="5" ry="3.2"/>
+      <ellipse class="fx-cheek" cx="99" cy="66" rx="5" ry="3.2"/>
+    </svg>
+    <b class="fx-tag">상국 아빠</b>
+    <span class="fx-extra">✈️</span>
+  </div>
+  <div class="fx-fly f-sh">
+    <svg class="fx-kid" viewBox="0 0 120 104" aria-hidden="true"><title>수향 엄마</title>
+      <g class="fx-wing wl"><path d="M34 52 C18 40 12 24 22 22 C32 20 40 38 42 50 Z"/></g>
+      <g class="fx-wing wr"><path d="M92 52 C108 40 114 24 104 22 C94 20 86 38 84 50 Z"/></g>
+      <path class="fx-body" d="M32 88 C16 88 10 74 20 64 C12 50 24 36 38 40 C42 26 64 20 76 30 C90 22 108 34 102 50 C116 54 114 84 98 88 Z"/>
+      <path class="fx-scarf" d="M40 78 Q64 92 88 78 L88 89 Q64 103 40 89 Z"/>
+      <circle class="fx-eye" cx="65" cy="58" r="4.6"/>
+      <circle class="fx-eye" cx="89" cy="58" r="4.6"/>
+      <circle class="fx-glint" cx="66.6" cy="56.2" r="1.5"/>
+      <circle class="fx-glint" cx="90.6" cy="56.2" r="1.5"/>
+      <path class="fx-smile" d="M71 68 Q77 74 83 68"/>
+      <ellipse class="fx-cheek" cx="55" cy="66" rx="5" ry="3.2"/>
+      <ellipse class="fx-cheek" cx="99" cy="66" rx="5" ry="3.2"/>
+    </svg>
+    <b class="fx-tag">수향 엄마</b>
+    <span class="fx-extra">🎈</span>
+  </div>
+  <div class="fx-fly f-js">
+    <svg class="fx-kid" viewBox="0 0 120 104" aria-hidden="true"><title>지섭</title>
+      <g class="fx-wing wl"><path d="M34 52 C18 40 12 24 22 22 C32 20 40 38 42 50 Z"/></g>
+      <g class="fx-wing wr"><path d="M92 52 C108 40 114 24 104 22 C94 20 86 38 84 50 Z"/></g>
+      <path class="fx-body" d="M32 88 C16 88 10 74 20 64 C12 50 24 36 38 40 C42 26 64 20 76 30 C90 22 108 34 102 50 C116 54 114 84 98 88 Z"/>
+      <path class="fx-scarf" d="M40 78 Q64 92 88 78 L88 89 Q64 103 40 89 Z"/>
+      <circle class="fx-eye" cx="65" cy="58" r="4.6"/>
+      <circle class="fx-eye" cx="89" cy="58" r="4.6"/>
+      <circle class="fx-glint" cx="66.6" cy="56.2" r="1.5"/>
+      <circle class="fx-glint" cx="90.6" cy="56.2" r="1.5"/>
+      <path class="fx-smile" d="M71 68 Q77 74 83 68"/>
+      <ellipse class="fx-cheek" cx="55" cy="66" rx="5" ry="3.2"/>
+      <ellipse class="fx-cheek" cx="99" cy="66" rx="5" ry="3.2"/>
+    </svg>
+    <b class="fx-tag">지섭</b>
+    <span class="fx-extra">🪁</span>
+  </div>
+  <div class="fx-fly f-jy">
+    <svg class="fx-kid" viewBox="0 0 120 104" aria-hidden="true"><title>지율</title>
+      <g class="fx-wing wl"><path d="M34 52 C18 40 12 24 22 22 C32 20 40 38 42 50 Z"/></g>
+      <g class="fx-wing wr"><path d="M92 52 C108 40 114 24 104 22 C94 20 86 38 84 50 Z"/></g>
+      <path class="fx-body" d="M32 88 C16 88 10 74 20 64 C12 50 24 36 38 40 C42 26 64 20 76 30 C90 22 108 34 102 50 C116 54 114 84 98 88 Z"/>
+      <path class="fx-scarf" d="M40 78 Q64 92 88 78 L88 89 Q64 103 40 89 Z"/>
+      <circle class="fx-eye" cx="65" cy="58" r="4.6"/>
+      <circle class="fx-eye" cx="89" cy="58" r="4.6"/>
+      <circle class="fx-glint" cx="66.6" cy="56.2" r="1.5"/>
+      <circle class="fx-glint" cx="90.6" cy="56.2" r="1.5"/>
+      <path class="fx-smile" d="M71 68 Q77 74 83 68"/>
+      <ellipse class="fx-cheek" cx="55" cy="66" rx="5" ry="3.2"/>
+      <ellipse class="fx-cheek" cx="99" cy="66" rx="5" ry="3.2"/>
+    </svg>
+    <b class="fx-tag">지율</b>
+    <span class="fx-extra">⭐</span>
+  </div>
+  <i class="fx-heart h1">❤️</i><i class="fx-heart h2">💙</i><i class="fx-heart h3">✨</i><i class="fx-heart h4">💛</i>
+</div>
+
 <!-- V22 · 고급 UI(색은 그대로, 만듦새만) — 위 <style> 뒤에 와서 이긴다 -->
 <link rel="stylesheet" href="./v22_pro.css?v=2">
 <!-- V23 · 우주·스페이스X·달·별·테슬라 로봇 테마 (딥 스페이스) — 맨 마지막에 와서 이긴다 -->
 <link rel="stylesheet" href="./v23_space.css?v=26">
 <!-- V25 · 홈 슬림 대시보드 · 위치 허브 · 마음/테스트 허브 (테마 위에 얹는 레이아웃만) -->
 <link rel="stylesheet" href="./v25_home.css?v=26">
-<link rel="stylesheet" href="./v26c_fix.css?v=26p">
-<link rel="stylesheet" href="./v28_sangguk.css?v=28b">
+<link rel="stylesheet" href="./v26c_fix.css?v=31">
+<link rel="stylesheet" href="./v28_sangguk.css?v=31">
+<!-- V31 · ☀️ 맑은 하늘 가족 테마 (기본) — data-fam-theme="dark" 면 규칙이 전부 꺼진다 -->
+<link rel="stylesheet" href="./v31_sky.css?v=31">
 <div class="saving-bar" id="savingBar"></div>
 
 <!-- ============ 부팅 ============ -->
@@ -3175,12 +3137,26 @@ function recoSheet() {
   };
 }
 
+/* V31 · 화면 테마 (☀️ 맑은 하늘 가족 ↔ 🌌 우주 다크) — 기기 localStorage 에만 저장 */
+var LS_THEME = 'fam_theme_v1';
+function currentTheme() {
+  try { return document.documentElement.getAttribute('data-fam-theme') === 'dark' ? 'dark' : 'sky'; } catch (e) { return 'sky'; }
+}
+function applyTheme(t) {
+  var v = (t === 'dark') ? 'dark' : 'sky';
+  document.documentElement.setAttribute('data-fam-theme', v);
+  try { localStorage.setItem(LS_THEME, v); } catch (e) {}
+  var mv = document.querySelector('meta[name="theme-color"]');
+  if (mv) mv.setAttribute('content', v === 'dark' ? '#0a0b0e' : '#5AA9DA');
+}
+
 function settingsSheet() {
   var fam = memberList().map(function (m) { return m.emoji + ' ' + m.name; }).join(' · ');
   openSheet(
     '<h3>⚙️ 내 설정</h3>' +
     '<div class="sdesc">' + esc(ME.emoji || roleEmoji(ME.role)) + ' <b>' + esc(ME.name) + '</b> · ' + esc(ME.role || '가족') + '</div>' +
     '<div class="sheet-item"><span class="ico">👨‍👩‍👧‍👦</span>우리 가족<span class="val">' + esc(fam || '–') + '</span></div>' +
+    '<button type="button" class="sheet-item" id="shTheme"><span class="ico">🎨</span>화면 테마<span class="val" id="shThemeVal">' + (currentTheme() === 'dark' ? '🌌 우주 다크' : '☀️ 맑은 하늘 가족') + '</span></button>' +
     '<button type="button" class="sheet-item" id="shSync"><span class="ico">🔄</span>지금 동기화<span class="val" id="shSyncVal">' + (lastSync ? ago(lastSync) : '대기') + '</span></button>' +
     '<button type="button" class="sheet-item" id="shCode"><span class="ico">🔑</span>가족 초대코드 바꾸기</button>' +
     '<button type="button" class="sheet-item" id="shInstall"><span class="ico">📲</span>홈 화면에 앱으로 설치</button>' +
@@ -3192,6 +3168,12 @@ function settingsSheet() {
     closeSheet();
     if (window.FAMNAV && window.FAMNAV.go) window.FAMNAV.go('house', 'admin');
     else switchView('house');
+  };
+  $('shTheme').onclick = function () {
+    var next = currentTheme() === 'dark' ? 'sky' : 'dark';
+    applyTheme(next);
+    $('shThemeVal').textContent = next === 'dark' ? '🌌 우주 다크' : '☀️ 맑은 하늘 가족';
+    toast(next === 'dark' ? '🌌 우주 다크 테마로 바꿨어요' : '☀️ 맑은 하늘 가족 테마로 바꿨어요');
   };
   $('shSync').onclick = function () {
     $('shSyncVal').textContent = '확인 중…';

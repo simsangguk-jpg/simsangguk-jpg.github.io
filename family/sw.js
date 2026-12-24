@@ -1,5 +1,6 @@
-/* 우리가족포털 Service Worker · V30 (2026-12-24 · 아빠 근무표 직링크 ?view=shift·#shift 자동 열기)
-   - V29: 아빠 근무표(상국포털과 동일 28일 주기)·공유 버튼
+/* 우리가족포털 Service Worker · V31 (2026-12-24 · ☀️ 맑은 하늘 가족 테마 — 하늘·구름·날아다니는 네 식구)
+   - V31: ☀️ 맑은 하늘 가족 테마(기본) + 설정에서 🌌 우주 다크 전환 · sky-bg.webp
+   - V30: 아빠 근무표 직링크 / V29: 아빠 근무표(상국포털과 동일 28일 주기)·공유 버튼
    - V28b: 상벌점 카드 전환 버그 수정 + 다크·골드 통일
    - V24: 상벌점 단일 장부(v23sb)·부모 전용 이중 잠금·용돈 계산식·기기 자동 백업
    - V23: 우주·스페이스X 테마 / V22: 주변 맛집·놀거리 + 고급 UI (누적)
@@ -8,7 +9,7 @@
    - 화면(HTML)은 네트워크 우선: 새로 배포한 내용이 앱에서도 바로 뜨도록
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시
 */
-const SW_VERSION = 'family-portal-v30-2026-12-24';
+const SW_VERSION = 'family-portal-v31-2026-12-24';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 const PRECACHE = [
   './',
@@ -36,6 +37,8 @@ const PRECACHE = [
   './v25_home.css',
   './v26c_fix.css',
   './v28_sangguk.css',
+  './v31_sky.css',
+  './sky-bg.webp',
   './space-bg.jpg',
   './family_feed.json',
   './manifest.webmanifest',
