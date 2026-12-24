@@ -114,6 +114,11 @@
     var top = (pin[0] || ids[0]);
     return cut((pin.length ? '📌 ' : '') + (nt[top] ? nt[top].text : ''), 44);
   }
+  /* V29 · 아빠(상국) 교대근무표 한 줄 요약 — 계산은 shift28.js(FAMSHIFT) 한 곳에서만 */
+  function sumShift() {
+    try { if (global.FAMSHIFT && global.FAMSHIFT.homeSummary) return global.FAMSHIFT.homeSummary(); } catch (e) { }
+    return '상국포털과 같은 근무표 보기';
+  }
   function sumCal() {
     var cal = (d() && (d().v4 || {}).cal) || {};
     var today = todayYmd();
@@ -313,6 +318,7 @@
       /* ③ 일정 · 기록 */
       box.appendChild(section('일정 · 기록'));
       var l3 = list();
+      l3.appendChild(makeRow('shift', '🗓️', '아빠 근무표', S.sumShift, { 'data-go': 'sched|shift' }));
       l3.appendChild(makeRow('cal', '📅', '가족 일정', S.sumCal, { 'data-go': 'sched|cal' }));
       l3.appendChild(makeRow('dday', '🎂', '디데이 · 기념일', S.sumDday, { 'data-go': 'sched|dday' }));
       l3.appendChild(makeRow('sb', '🏅', '상벌점 · 다음 달 용돈', S.sumSb, { 'data-go': 'sched|sb' }));
@@ -351,6 +357,7 @@
     setText('v25S-chat', S.sumChat());
     setText('v25S-notice', S.sumNotice());
     setText('v25S-mind', S.sumMind());
+    setText('v25S-shift', S.sumShift());
     setText('v25S-cal', S.sumCal());
     setText('v25S-dday', S.sumDday());
     setText('v25S-sb', S.sumSb());
@@ -666,6 +673,7 @@
     S.sumLoc = sumLoc; S.sumWeather = sumWeather; S.sumEta = sumEta; S.sumChat = sumChat;
     S.sumNotice = sumNotice; S.sumMind = sumMind; S.sumCal = sumCal; S.sumDday = sumDday;
     S.sumSb = sumSb; S.sumMoney = sumMoney; S.sumCheer = sumCheer; S.sumPraise = sumPraise;
+    S.sumShift = sumShift;
     S.sumPhotos = sumPhotos; S.sumNews = sumNews; S.sumFb = sumFb;
     arrange();
     return true;

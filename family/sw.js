@@ -1,4 +1,5 @@
-/* 우리가족포털 Service Worker · V26a (2026-12-13 · '뭐할까?' 명칭 통일 + 결과 시트 우주 다크 고대비 + ?q= 딥링크)
+/* 우리가족포털 Service Worker · V29 (2026-12-24 · 아빠 근무표(상국포털과 동일 28일 주기)·공유 버튼)
+   - V28b: 상벌점 카드 전환 버그 수정 + 다크·골드 통일
    - V24: 상벌점 단일 장부(v23sb)·부모 전용 이중 잠금·용돈 계산식·기기 자동 백업
    - V23: 우주·스페이스X 테마 / V22: 주변 맛집·놀거리 + 고급 UI (누적)
    - /family/ 범위만 담당한다(상국포털 본체 캐시와 섞이지 않게 별도 캐시 이름 사용)
@@ -6,7 +7,7 @@
    - 화면(HTML)은 네트워크 우선: 새로 배포한 내용이 앱에서도 바로 뜨도록
    - 그 밖의 정적 파일은 네트워크 우선, 실패 시 캐시
 */
-const SW_VERSION = 'family-portal-v28b-2026-12-21';
+const SW_VERSION = 'family-portal-v29-2026-12-24';
 const OFFLINE_HTML = new URL('index.html', self.registration.scope).href;
 const PRECACHE = [
   './',
@@ -27,6 +28,7 @@ const PRECACHE = [
   './v22_around.js',
   './v23_sb.js',
   './v25_home.js',
+  './shift28.js',
   './v10.css',
   './v22_pro.css',
   './v23_space.css',

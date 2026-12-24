@@ -469,7 +469,7 @@
     var note = $('v9ShiftNote');
     if (note) {
       var n2 = shiftCfg().anchor
-        ? ('빨강=근무 · 주황=출근 · 파랑=등교' + (vacation ? ' · 방학 중' : ''))
+        ? ('빨강=근무 · 주황=엄마 출근 · 파랑=등교' + (vacation ? ' · 방학 중' : ''))
         : '근무표 1일차(기준일)를 정하면 근무·휴식이 표시돼요 — 오른쪽 위 설정';
       if (note.textContent !== n2) note.textContent = n2;
     }
