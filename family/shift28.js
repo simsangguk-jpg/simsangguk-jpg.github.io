@@ -20,6 +20,12 @@
        - Android 앱(work/FamilyPortalApp v1.2.5+) window.FamilyShare.shareText
        - 일반 브라우저 navigator.share
        - sms: 링크는 앱의 shouldOverrideUrlLoading 이 문자 앱으로 넘긴다
+   · 직링크(2026-12-24 V30): https://simsangguk-jpg.github.io/family/?view=shift
+       (?view=shift · ?tab=shift · #shift) 로 들어오면 로그인을 거쳐 1회 자동으로
+       '일정 > 근무·등교 > 아빠 근무표(#famShiftCard)'를 열고 맨 위로 스크롤한다.
+       - sessionStorage 1회성 깃발 → 로그인 화면을 거친 뒤에도 이어진다
+       - 연 뒤에는 깃발·주소를 정리해 탭을 옮기거나 새로고침해도 다시 튀지 않는다
+       - Android 앱(v1.2.6+)은 window.FAMSHIFT.open() 을 부른다
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -215,6 +221,7 @@
     monthRanges(y, mi).forEach(function (r) { L.push('· ' + r); });
     L.push('');
     L.push('※ 개인 일정은 제외한 근무표입니다.');
+    L.push('바로 보기: ' + DEEP_URL);
     return L.join('\n');
   }
 
@@ -540,6 +547,114 @@
     (DOC_.head || DOC_.documentElement).appendChild(s);
   }
 
+  /* ---------------------------------------------------------------- 직링크(딥링크)
+     ?view=shift · ?tab=shift · #shift 로 들어오면 로그인을 거쳐 1회 자동으로
+     '일정 > 근무·등교 > 아빠 근무표(#famShiftCard)'를 열고 맨 위로 스크롤한다.
+     sessionStorage 깃발로 로그인 화면을 거친 뒤에도 이어지고, 연 뒤에는 지운다. */
+  var DEEP_KEY = 'fam_shift_open_v1';
+  var DEEP_URL = 'https://simsangguk-jpg.github.io/family/?view=shift';
+  var pendingOpen = false;
+
+  function deepUrlHit() {
+    try {
+      var loc = global.location || {};
+      var sp = new URLSearchParams(loc.search || '');
+      var v = String(sp.get('view') || sp.get('tab') || '').toLowerCase();
+      if (v === 'shift') return true;
+      var h = String(loc.hash || '').replace(/^#/, '').toLowerCase();
+      if (h === 'shift') return true;
+    } catch (e) { }
+    return false;
+  }
+  function writeDeepFlag() { try { sessionStorage.setItem(DEEP_KEY, '1'); } catch (e) { } }
+  function readDeepFlag() { try { return sessionStorage.getItem(DEEP_KEY) === '1'; } catch (e) { return false; } }
+  function clearDeepFlag() { try { sessionStorage.removeItem(DEEP_KEY); } catch (e) { } }
+
+  /* 주소창에서 view=shift · tab=shift · #shift 만 지운다(다른 쿼리는 보존) */
+  function stripDeepUrl() {
+    try {
+      var h = global.history, loc = global.location;
+      if (!h || !h.replaceState) return;
+      var sp = new URLSearchParams(loc.search || '');
+      var changed = false;
+      if (String(sp.get('view') || '').toLowerCase() === 'shift') { sp.delete('view'); changed = true; }
+      if (String(sp.get('tab') || '').toLowerCase() === 'shift') { sp.delete('tab'); changed = true; }
+      var frag = String(loc.hash || '');
+      if (frag.replace(/^#/, '').toLowerCase() === 'shift') { frag = ''; changed = true; }
+      if (!changed) return;
+      var qs = sp.toString();
+      h.replaceState(null, '', loc.pathname + (qs ? '?' + qs : '') + frag);
+    } catch (e) { }
+  }
+
+  function initDeepLink() {
+    if (deepUrlHit()) {
+      pendingOpen = true;
+      writeDeepFlag();
+      stripDeepUrl();
+    } else if (readDeepFlag()) {
+      /* 로그인 전 새로고침 등으로 주소는 정리됐어도 깃발이 남아 있으면 이어 간다 */
+      pendingOpen = true;
+    }
+  }
+
+  function isShiftViewOn() {
+    try {
+      var v = DOC_.getElementById('view-sched');
+      if (!v || v.classList.contains('hidden')) return false;
+      var p = DOC_.getElementById('pane-sched-shift');
+      if (!p || !p.classList.contains('on')) return false;
+      return !!DOC_.getElementById('famShiftCard');
+    } catch (e) { return false; }
+  }
+
+  function paintShiftPaneOnly() {
+    var pane = DOC_.getElementById('pane-sched-shift');
+    if (!pane || !pane.parentNode) return;
+    Array.prototype.forEach.call(pane.parentNode.children, function (ch) {
+      if (ch.classList && ch.classList.contains('pane')) ch.classList.toggle('on', ch === pane);
+    });
+  }
+
+  function scrollShiftTop() {
+    function top() {
+      try { global.scrollTo({ top: 0, left: 0, behavior: 'auto' }); }
+      catch (e) { try { global.scrollTo(0, 0); } catch (e2) { } }
+    }
+    top();
+    setTimeout(top, 80);
+    setTimeout(top, 260);
+  }
+
+  /* '일정 > 근무·등교 > 아빠 근무표'로 이동한다. 로그인 전·화면 준비 전이면 false */
+  function openShift() {
+    if (!ensureCard()) return false;
+    var nav = global.FAMNAV;
+    var ok = false;
+    if (nav && typeof nav.go === 'function') {
+      try {
+        if (nav.tab && nav.tab() === 'sched' && nav.item && nav.item() === 'shift' && isShiftViewOn()) ok = true;
+      } catch (e) { }
+      if (!ok) {
+        try { nav.go('sched', 'shift'); } catch (e2) { }
+        ok = isShiftViewOn();
+      }
+      /* v10 내비게이션이 아직 준비 전이면 다음 tick 에 다시 시도한다 */
+      if (!ok) return false;
+    } else {
+      try { if (global.FAM && global.FAM.view) global.FAM.view('sched'); } catch (e3) { }
+      paintShiftPaneOnly();
+      ok = isShiftViewOn();
+      if (!ok) return false;
+    }
+    ensureCard();
+    render(true);
+    scrollShiftTop();
+    pendingOpen = false;
+    clearDeepFlag();
+    return true;
+  }
+
   /* ---------------------------------------------------------------- 시작 */
   function tick() {
     if (!booted) {
@@ -550,8 +665,10 @@
       DOC_.addEventListener('click', onDocClick, false);
     }
     try { ensureCard(); } catch (e) { }
+    if (pendingOpen) { try { openShift(); } catch (e) { } }
   }
 
+  initDeepLink();
   setInterval(tick, 800);
   if (DOC_.readyState === 'loading') DOC_.addEventListener('DOMContentLoaded', tick); else tick();
   setInterval(function () { try { if (booted) render(false); } catch (e) { } }, 30000);
@@ -572,6 +689,8 @@
     shareText: shareText,
     homeSummary: homeSummary,
     openShare: openShareSheet,
+    open: openShift,
+    deepLink: DEEP_URL,
     render: function () { render(true); },
     view: function (y, m) { if (y) { viewY = y; viewM = m; render(true); } return [viewY, viewM]; },
     refresh: tick
