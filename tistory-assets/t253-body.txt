@@ -1,0 +1,117 @@
+<div style="padding-bottom:2.2em;">12월 24일 아침, 구글 트렌드 IT 검색어 목록에 '유기 발광 다이오드'가 올라와 있었습니다. 간밤에 삼성디스플레이가 내년 1월 CES 2027에서 최대 5,200니트 TV용 QD-OLED를 처음 공개한다고 밝힌 영향입니다. 같은 시간 가격비교 사이트의 65인치 OLED TV 표를 열면 전혀 다른 숫자가 눈에 들어옵니다. 2025년형 LG 올레드 C5가 187만 5,250원, 2026년형 G6가 347만 2,990원입니다. 새 패널 소식과 연말 재고 할인이 같은 주에 겹쳤습니다.</div>
+
+<div style="padding-bottom:2.2em;">2026년 12월 24일 오전에 확인한 자료는 LG전자·삼성전자 공식 제품 페이지와 한국에너지공단 효율관리제도, 다나와·에누리·쿠팡·가격 기록 사이트(바닥가·가전나우·TekCheck)의 표시가, 연합뉴스·삼성디스플레이 뉴스룸(12월 23일), FlatpanelsHD·RTINGS·TechRadar·Tom's Guide·hifi.de·choose.tv·VLSI Korea Research의 측정 리뷰, 클리앙 실사용 게시글입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">지금 65인치 OLED TV는 187만 5,250원부터 347만 2,990원까지 160만 원 가까이 벌어져 있고, 같은 'C5' 'C6' 'G5' 안에서도 모델 코드에 따라 최대 120만 원 차이가 납니다.</mark> 1월 CES를 기다릴지 오늘 살지 판단할 수 있게 가격·밝기·소리·설치비·보증을 한 표로 놓았습니다.</div>
+
+<h2>187만 원부터 347만 원까지 — 65인치 OLED TV 7종, 오늘 값</h2>
+
+<div style="padding-bottom:2.2em;">지금 살 수 있는 65인치 4K OLED TV 일곱 모델을 같은 기준(스탠드형, 카드 즉시할인·쿠폰을 빼지 않은 화면 표시가)으로 모았습니다. 2025년형 재고는 LG C5·G5, 삼성 S95F이고, 2026년형은 LG B6·C6·G6, 삼성 S95H입니다. 2025년형 플래그십 삼성 S95F(KQ65SF95AFXKR)는 12월 24일 다나와·에누리 모두 일시품절로 표시되고 가전나우에 3,800,000원이 남아 있습니다. 12월 15일 VLSI Korea Research 정리에서도 S95F는 일시품절이라 실구매가가 확인되지 않았는데, 아흐레가 지난 오늘도 품절이 이어집니다.</div>
+
+<div style="padding-bottom:2.2em;">가장 눈에 띄는 건 2025년형 LG C5의 1,875,250원입니다. 출시가 4,800,000원에서 61% 내려갔고, 다나와 스탠드형 최저가 목록에 150개 판매처가 이 가격대에 걸려 있습니다. 2026년형 가운데 가장 싼 LG B6(OLED65B6ENA)는 2,132,850원, 새 프로세서와 밝기 부스터가 들어간 C6(OLED65C6ENA)는 2,563,780원입니다. 2026년형 플래그십끼리 맞대면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LG G6 3,473,290원과 삼성 S95H 2,933,710원으로 53만 9,580원 차이</mark>입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 · 출시</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">출시가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 24일 최저가 (스탠드)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">패널 · 밝기 · 주사율</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">스피커 · 전력 · 등급</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo C5</b><br>OLED65C5FNA · 2025.4</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4,800,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,875,250원</b><br>다나와·쿠팡 · -61%</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">WOLED evo · 알파9 Gen8<br>144Hz VRR · HDMI 3개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">20W 2.0ch · 452W<br>4등급</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 B6</b><br>OLED65B6ENA · 2026.7</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,990,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,132,850원</b><br>에누리 · -29%</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">WOLED · 알파8 Gen3<br>144Hz VRR · HDMI 4개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">20W 2.0ch<br>4등급 · 연 51,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo C6</b><br>OLED65C6ENA · 2026.7</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,090,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,563,780원</b><br>에누리 · -17%</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">WOLED · 밝기 부스터 · 알파11 Gen3<br>165Hz VRR · HDMI 4개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">20W 2.0ch(ENA) · 494W<br>4등급 · 연 53,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo G5</b><br>OLED65G5KNA · 2025.3</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5,300,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,892,370원</b><br>에누리·다나와 · -45%</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">WOLED 4층 탠덤 · 2,296니트<br>165Hz VRR · HDMI 4개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60W 4.2ch · 452W<br>4등급 · 연 59,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 올레드 S95H</b><br>KQ65SH95AFXKR · 2026.4</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4,990,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,933,710원</b><br>에누리·다나와 · -41%</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">QD-OLED · 2,704~2,739니트<br>165Hz VRR · 무광</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">70W · 630W<br>4등급 · 연 59,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo G6</b><br>OLED65G6KNA · 2026.3</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5,188,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,473,290원</b><br>에누리·다나와 · -33%</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">WOLED 2세대 탠덤 · 2,416~3,004니트<br>165Hz VRR · HDMI 4개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60W 4.2ch · 451W<br>4등급 · 연 58,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 올레드 S95F</b><br>KQ65SF95AFXKR · 2025.3</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4,790,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>일시품절</b><br>12/24 다나와·에누리 · 가전나우 3,800,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">QD-OLED · 2,132~2,138니트<br>165Hz VRR · 무광</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">70W 4.2.2ch · 650W<br>4등급 · 연 67,000원</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t253-lineup-20261224.jpg" alt="65인치 OLED TV 7종 비교표: LG C5 4,800,000원에서 1,875,250원, LG B6 2,990,000원에서 2,132,850원, LG C6 3,090,000원에서 2,563,780원, LG G5 5,300,000원에서 2,892,370원, 삼성 S95H 4,990,000원에서 2,933,710원, LG G6 5,188,000원에서 3,473,290원, 삼성 S95F 4,790,000원 일시품절" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표의 밝기는 해외 측정 매체가 HDR 10% 흰 창에서 잰 피크값입니다. 2025년형은 LG G5 2,296니트(Tom's Guide), 삼성 S95F 2,132~2,138니트(TechRadar·Tom's Guide)였고, 2026년형은 LG G6가 2,416~3,004니트(hifi.de·RTINGS·FlatpanelsHD·TechRadar), 삼성 S95H가 2,704~2,739니트(FlatpanelsHD·TechRadar·Tom's Guide)로 나옵니다. 측정실마다 조건이 달라 같은 모델도 500니트 넘게 차이가 나니 한 숫자만으로 순위를 정하기는 어렵습니다. 다만 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">삼성 QD-OLED는 색역(Rec.2020)이 넓고 LG WOLED는 2% 크기의 작은 하이라이트가 더 밝다는 방향은 여러 매체에서 같았습니다</mark>(FlatpanelsHD·TechRadar·VLSI Korea Research). G6는 풀화이트 HDR 밝기도 441~471니트로 G5(356니트)보다 크게 올랐습니다.</div>
+
+<h2>같은 C5·C6·G5인데 43만~120만 원 차이 — 모델 코드부터 보세요</h2>
+
+<div style="padding-bottom:2.2em;">같은 2025년형 C5인데 OLED65C5FNA(2025년 4월)는 1,875,250원, OLED65C5ENA(2025년 5월)는 2,404,550원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">52만 9,300원 차이</mark>가 납니다. LG전자 공식 스펙 페이지를 대조하면 두 모델 모두 20W 2.0ch 스피커, 144Hz VRR, 4등급, 정격 452W, 일반소비전력 170.3W로 적혀 있습니다. 판매처별 재고·행사 조건이 만든 차이로 보이지만, 주문 화면에서 모델 코드를 확인하지 않으면 같은 TV를 53만 원 더 주고 살 수 있다는 뜻입니다.</div>
+
+<div style="padding-bottom:2.2em;">2026년형 C6도 갈립니다. OLED65C6ENA는 20W 2.0ch·2,563,780원, OLED65C6SNA는 40W 2.2ch·2,993,370원입니다. LG전자 '26년 LG 올레드 한눈에 비교하기' 표에도 C 시리즈 출력이 "40W / 2.2ch * 모델별 상이"로 적혀 있고, C6ENA 상세 스펙표는 20W 2.0ch입니다. 반대로 G6·G5는 60W 4.2ch, 삼성 S95H·S95F는 70W입니다. 거실에서 저음을 따로 챙기고 싶다면 모델명 끝 세 글자(FNA·ENA·SNA)를 먼저 보세요.</div>
+
+<div style="padding-bottom:2.2em;">쿠팡에는 오늘 "LG 65인치 4K 올레드 OLED65G5 핫딜특가"라는 상품이 1,690,000원에 올라 있습니다. 30일 추적 최고가 3,189,000원에서 47% 내려온 값이라 눈이 갑니다. 그런데 국내 정식 모델 코드는 OLED65G5KNA이고, 에누리·다나와 최저가는 2,892,370원입니다. 180만 원대에 보이는 OLED65G5WUA는 LG 미국 공식 모델 코드(벽걸이형)로, 국내에서 사면 A/S가 유상일 수 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">모델 코드가 없는 '특가' 매물은 해외 모델·리퍼·구성 누락을 먼저 확인하고, 정품 국내 코드 최저가와 비교한 뒤 눌러야 합니다.</mark></div>
+
+<h2>5년 총액 — 전기료는 8만 원 차, 소리와 설치는 23만~27만 원 차</h2>
+
+<div style="padding-bottom:2.2em;">한국에너지공단 효율관리제도에 등록된 연간 에너지비용은 G5 59,000원, G6 58,000원, C6 53,000원, B6 51,000원, S95H 59,000원, S95F 67,000원입니다. 5년으로 곱해도 255,000~335,000원이라 모델 사이 차이는 8만 원 안팎입니다. C5는 공식 조회값이 확인되지 않아, 같은 4등급·정격 452W·일반소비전력 170.3W이고 전력값이 거의 같은 G5(169.1W, 연 59,000원)와 비슷한 수준으로 추정했습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 (스탠드형)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">TV 구매가 (12/24)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">5년 전기료</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">TV만 5년 총액</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">사운드바 포함 (20W 모델만)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo C5</b><br>OLED65C5FNA</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,875,250원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">295,000원 (추정)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,170,250원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,403,220원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 B6</b><br>OLED65B6ENA</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,132,850원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">255,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,387,850원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,620,820원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo C6</b><br>OLED65C6ENA</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,563,780원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">265,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,828,780원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,061,750원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo G5</b><br>OLED65G5KNA</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,892,370원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">295,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,187,370원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60W 4.2ch</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 올레드 S95H</b><br>KQ65SH95AFXKR</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,933,710원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">295,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,228,710원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">70W 스피커</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 올레드 evo G6</b><br>OLED65G6KNA</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,473,290원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">290,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,763,290원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60W 4.2ch</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 올레드 S95F</b><br>KQ65SF95AFXKR</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,800,000원<br>(가전나우 · 품절)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">335,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>4,135,000원</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">70W 4.2.2ch</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t253-total-20261224.jpg" alt="65인치 OLED TV 5년 총액 비교: LG C5 2,403,220원, LG B6 2,620,820원, LG C6 3,061,750원, LG G5 3,187,370원, 삼성 S95H 3,228,710원, LG G6 3,763,290원, 삼성 S95F 4,135,000원" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표를 보면 순위가 조금 바뀝니다. TV 값만 보면 C6(2,563,780원)가 G5(2,892,370원)보다 32만 원쯤 싸지만, 20W 2.0ch 스피커라 사운드바(LG S30A 2.1채널 140W, 12월 24일 최저 232,970원)를 더하면 5년 총액이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3,061,750원 대 3,187,370원으로 12만 원 차이까지 줄어듭니다.</mark> 반대로 G5·G6·S95H·S95F는 60~70W 스피커가 들어 있어 사운드바 없이도 총액이 그대로입니다. 소리를 크게 신경 쓰지 않는다면 C6·B6·C5도 충분하고, 영화를 자주 본다면 사운드바 값까지 합쳐 비교하는 편이 정확합니다.</div>
+
+<div style="padding-bottom:2.2em;">벽걸이로 다는 집은 설치비를 따로 봐야 합니다. LG전자 안내 기준 TV LINK(무타공) 기본형 설치가 270,000원이고, 사전답사에서 내력벽 50,000원·가벽 140,000원의 전기시공비가 붙을 수 있습니다. 설치가 불가능하면 출장료 20,000원만 내고 끝납니다. 스탠드형과 벽걸이형의 가격 차이는 G5KNA 2,892,370원 대 2,960,000원(67,630원), S95H 2,933,710원 대 3,016,420원(82,710원)입니다. G6KNA는 스탠드 3,473,290원, 벽걸이 3,477,900원, 밀착 벽걸이 3,654,190원입니다.</div>
+
+<div style="padding-bottom:2.2em;">참고로 LG전자 공식몰의 G6KNA는 판매가 4,990,000원, 결제일 할인 최대혜택가 4,490,000원으로 적혀 있습니다. 온라인 최저가 3,473,290원과 100만 원 가까이 차이가 나니, 공식몰의 설치·배송·구독 혜택이 그 값을 하는지 따져 보는 게 좋습니다. LG전자 가전 구독은 올레드·QNED TV까지 가능하고, 계약 기간에는 제품 문제 시 무상 A/S가 붙습니다.</div>
+
+<h2>1월 CES 2027에 5,200니트 QD-OLED — 기다릴 만한가요</h2>
+
+<div style="padding-bottom:2.2em;">삼성디스플레이는 12월 23일 보도자료에서 CES 2027에 TV용 QD-OLED 가운데 가장 밝은 최대 5,200니트 제품을 처음 공개한다고 밝혔습니다. 2026년형 4,500니트보다 약 16% 밝아진 수치이고, 청색 OLED 층과 퀀텀닷 층 사이 간격을 줄이는 '나노갭' 기술로 발광 효율을 20%까지 높였다고 합니다. 83형 QD-OLED도 새로 나와 라인업이 55·65·77·83형 4종으로 늘고, 1월부터 양산해 이 패널을 쓴 TV는 상반기 중 출시될 전망입니다(연합뉴스·삼성디스플레이 뉴스룸).</div>
+
+<div style="padding-bottom:2.2em;">이 소식이 오늘 구매에 주는 의미는 두 가지입니다. 첫째, 지금 최신 모델로 부르는 2026년형 G6·S95H는 실제 측정 HDR 10% 피크가 2,400~2,700니트 수준으로 이미 작년보다 20~30% 밝아졌습니다(FlatpanelsHD·TechRadar·Tom's Guide). 2027년형은 여기서 한 번 더 올라가지만, 신제품은 출시가(2026년형 출시가는 G6 5,188,000원, S95H 4,990,000원)에서 시작해 연말까지 30~40% 내려옵니다. 지금 G6 3,473,290원은 그 출시가에서 33% 내려온 값입니다. 둘째, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1월 CES 발표 뒤 2026년형 재고는 더 내려갈 수 있지만, S95F처럼 품절로 매물이 사라질 수도 있습니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">스펙에서 하나 더 보세요. 2026년형 G6는 돌비 비전은 지원하지만 돌비 비전 2와 HDMI 2.2는 아직 지원하지 않습니다(FlatpanelsHD). HDMI 2.1 포트 4개·최대 165Hz VRR·G-Sync 호환은 G5·G6·S95H 모두 같습니다. 콘솔 게임보다 OTT·방송 비중이 높다면 HDR 형식이 체감 차이를 만듭니다. 삼성 S95F·S95H는 돌비 비전 대신 HDR10+만 지원합니다(choose.tv·VLSI Korea Research). 넷플릭스·디즈니+의 돌비 비전 콘텐츠를 주로 본다면 LG, 유튜브·아마존의 HDR10+를 본다면 삼성이 맞습니다.</div>
+
+<h2>써 본 사람들이 먼저 말하는 ABL·번인·반사</h2>
+
+<div style="padding-bottom:2.2em;">스펙표의 밝기 숫자보다 실사용에서 먼저 체감되는 건 자동 밝기 제한(ABL)입니다. 클리앙에서 LG G5 55인치를 모니터 겸 TV로 쓴 사용자는 "웹페이지 같은 흰 화면을 보면 강제로 밝기가 어두워지고 영상에서 다시 밝아진다, 해제도 안 된다"고 적었습니다. OLED 단점을 정리한 글에서도 "번인보다 ABL이 더 불편하다"는 의견이 여러 번 나왔습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">낮에 뉴스 자막·주식 창·PC 화면을 오래 띄우는 집이라면 OLED를 모니터 대용으로 쓰기 전에 이 점부터 감안해야 합니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">2026년형은 이 불만을 어느 정도 덜었습니다. FlatpanelsHD는 G6의 풀화이트 HDR 밝기가 471니트로 G5(356니트)보다 크게 올라 "ABL에 덜 의존한다"고 평했고, RTINGS는 비비드 모드에서 2% 창 4,377니트·10% 창 2,457니트를 기록했습니다. choose.tv는 S95H의 평균 SDR 밝기를 약 750니트로 쟀지만, 화면 전체가 흰 테스트 패턴에서는 약 400니트까지 떨어진다고 적었습니다. 밝은 장면이 오래 이어지는 스포츠·뉴스에서 차이가 납니다.</div>
+
+<div style="padding-bottom:2.2em;">번인은 보증과 함께 봐야 합니다. LG전자 공식 기준 TV 본체는 1년, OLED 패널은 2년 무상입니다. LED·LCD와 달리 5,000시간 제한은 적용하지 않지만, 2년이 지나면 패널 수리는 유상이고 연차별 부담 비율이 올라갑니다. 클리앙의 7년 OLED 4대 사용기는 2017년 C7이 7년차에 하단 번인을 겪었다고 했고, 다른 사용자는 4년차에 패널 교체에 약 30만 원을 냈다고 전했습니다. 지난해 G5 사용자는 "번인이 걱정돼 구독으로 6년 무상 A/S 조건을 400만 원 정도에 들었다"고 적었습니다. 해외 직구·중고·리퍼 제품은 기간과 관계없이 유상이니, 싼 매물일수록 보증 조건을 먼저 확인하세요.</div>
+
+<div style="padding-bottom:2.2em;">반사는 방 위치에 따라 갈립니다. LG G6는 반사율 0.3%(FlatpanelsHD)·0.2%(hifi.de)의 새 저반사 코팅을 적용해 G5보다 확실히 나아졌지만 완전 무광은 아닙니다. 삼성 S95F·S95H는 무광(매트) QD-OLED라 조명·창문 반사를 부드럽게 퍼뜨리는 대신, 낮에 형광등·햇빛이 강하면 검은색이 회색으로 뜨고 붉은빛이 도는 '체리 틴트'가 보인다고 합니다(choose.tv·RTINGS). 거실 창이 TV 정면에 있는 집이라면 무광 삼성, 밤 시청과 정확한 색이 중심이라면 LG가 유리합니다.</div>
+
+<div style="padding-bottom:2.2em;">작은 아쉬움도 있습니다. FlatpanelsHD는 G6가 낮은 비트레이트의 어두운 장면에서 여전히 약한 플리커가 보인다고 적었고, C5·C6ENA·B6는 20W 스피커라 큰 화면에 비해 소리가 작다는 평이 많습니다. 이 두 가지는 화질 설정(노이즈 제거·밝기)과 사운드바로 보완할 수 있습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t253-check-20261224.jpg" alt="65인치 OLED TV 구매 전 확인 5가지: 모델 코드(C5FNA 187만 vs C5ENA 240만, C6ENA 20W vs C6SNA 40W), 벽걸이 설치비 LG TV LINK 270,000원, 20W 모델은 사운드바 232,970원, 보증 본체 1년·패널 2년, CES 2027 5,200니트 QD-OLED" style="width:100%;height:auto;" /></div>
+
+<h2>오늘 기준 — 예산별로 어느 모델이 계산이 맞나</h2>
+
+<div style="padding-bottom:2.2em;">150만~200만 원대를 본다면 LG C5(OLED65C5FNA) 1,875,250원이 사실상 유일한 선택입니다. 2025년형이지만 알파9 Gen8, 144Hz VRR, 돌비 비전, 20W 2.0ch을 갖췄고 61% 내려온 재고입니다. 모델 코드(FNA)와 배송·A/S 조건만 확인하면 계산이 좋습니다. 사운드바 S30A(232,970원)까지 더해도 210만 원대입니다.</div>
+
+<div style="padding-bottom:2.2em;">200만~260만 원대라면 2026년형 LG B6(2,132,850원)와 C6 ENA(2,563,780원)가 후보입니다. B6는 밝기 부스터와 알파11 Gen3가 빠진 보급형이고, C6 ENA는 새 프로세서·밝기 부스터·165Hz가 들어갑니다. 2026년 제품을 원하면 C6 ENA가 낫지만 스피커가 20W 2.0ch라 사운드바를 함께 보세요. 스피커까지 40W 2.2ch로 원하면 C6SNA(2,993,370원)입니다.</div>
+
+<div style="padding-bottom:2.2em;">290만 원대는 LG G5(2,892,370원)와 삼성 S95H(2,933,710원)가 4만 원 차이로 붙어 있습니다. 밝기 측정은 G5 2,296니트 대 S95H 2,704~2,739니트로 S95H가 20%가량 높고, 색역은 S95H(QD-OLED)가 넓으며, 소리는 G5 60W 4.2ch·S95H 70W로 비슷합니다. 반대로 G5는 돌비 비전, 4층 탠덤 WOLED, 출시가 대비 45% 할인이라는 카드가 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">돌비 비전과 저반사 코팅을 보면 G5, 낮 거실의 밝기와 무광 반사를 보면 S95H입니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">350만 원대 이상이라면 LG G6(3,473,290원)가 2% 창 3,106~3,300니트, 풀화이트 441~471니트, 반사율 0.2~0.3%로 측정된 2026년형 최상급입니다. 다만 S95H보다 53만 9,580원 비쌉니다. 이 차이가 작은 하이라이트 밝기와 저반사에 값어치가 있는지는 거실 조명을 보고 정하시면 됩니다. 삼성 S95F는 12월 24일 품절이니 남은 매물(가전나우 3,800,000원, 중고 230만 원대)은 정품·보증·패널 상태를 먼저 확인하세요.</div>
+
+<div style="padding-bottom:2.2em;">1월 CES를 기다릴 이유도 분명합니다. 5,200니트 QD-OLED와 83형 신제품이 1월에 공개되고, 상반기 출시까지 4~6개월이 걸립니다. 2026년형은 2025년형보다 밝기가 크게 올라 올해 사서 오래 써도 충분한 수준입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">지금 살 이유는 2025년형 재고 할인(C5 61%↓, G5 45%↓)이고, 기다릴 이유는 2027년형 발표 뒤 2026년형 추가 인하입니다. 주문이 급하지 않다면 1월 첫째 주 CES 발표만 확인하고 결정해도 늦지 않습니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 CES 2027에 공개되는 사운드바·로봇청소기 신제품과 연초 가전 세일 조건을 정리해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">여러분은 65인치 OLED TV를 고른다면 187만 원 LG C5, 293만 원 삼성 S95H, 347만 원 LG G6 중 어디로 가시겠어요? 아니면 1월 CES 발표를 기다리시나요? 댓글로 알려 주시면 다음 비교에 반영하겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 OLED TV와 사운드바·벽걸이 브래킷·HDMI 케이블 등 함께 쓰는 액세서리는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 24일 오전에 확인한 LG전자·삼성전자 공식 제품 페이지와 보증·설치 안내, 한국에너지공단 효율관리제도, 다나와·에누리·쿠팡·바닥가·가전나우·TekCheck의 스탠드형 표시가, 연합뉴스(2026년 12월 23일)·삼성디스플레이 뉴스룸(12월 23일), FlatpanelsHD·RTINGS·TechRadar·Tom's Guide·hifi.de·choose.tv·VLSI Korea Research의 측정 리뷰, 클리앙 실사용 게시글을 기준으로 직접 정리했습니다. 가격·재고·행사 조건은 시점과 판매처에 따라 달라질 수 있으니 실제 주문 전에 같은 모델 코드·구성으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
