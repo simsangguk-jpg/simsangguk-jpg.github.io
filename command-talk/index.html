@@ -12344,7 +12344,12 @@ function looksStructuredReport(text) {
   if (hasH) return true;
   return (hasNum || hasKr) && hasBadge;
 }
-function useReportRenderer(m, text) { return isChiefMsg(m) || looksStructuredReport(text) || (typeof isChiefSummaryText === 'function' && isChiefSummaryText(text)); }
+function useReportRenderer(m, text) {
+  if (isChiefMsg(m) || looksStructuredReport(text) || (typeof isChiefSummaryText === 'function' && isChiefSummaryText(text))) return true;
+  /* v1.4.45 — kind report·urgent 도 통일 보고 양식(짧으면 공문서 그대로 · 길면 결론 먼저 BLUF) */
+  const rk = String((m && m.kind) || '');
+  return (rk === 'report' || rk === 'urgent') && String(text || '').trim().length >= 24;
+}
 function reportInline(raw) {
   const s = String(raw == null ? '' : raw);
   /* v1.4.19 — **굵게** 는 별표 기호 없이 금색 굵은 글씨로
