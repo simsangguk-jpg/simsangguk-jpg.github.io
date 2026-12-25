@@ -1,0 +1,114 @@
+<div style="padding-bottom:2.2em;">12월 25일 성탄절 아침, 네이버 데이터랩 쇼핑인사이트 디지털·가전 인기검색어 46위에 '모니터'가 전주보다 12계단 올라와 있습니다. 바로 위 22위에는 '모니터받침대'가 있고, 겨울 가전인 온풍기(14위)·전기히터(31위)와 나란히 이름을 올렸습니다. 방학을 맞은 자녀 PC 자리를 바꾸거나, 연말 보너스로 책상 위 화면을 한 번에 끝내려는 검색이 몰린 것으로 보입니다. 그런데 올해 27인치 4K OLED 모니터 가격은 1년 만에 반값 가까이 내려왔습니다.</div>
+
+<div style="padding-bottom:2.2em;">2026년 12월 25일에 확인한 자료는 알파스캔(AOC)·MSI·델(Alienware)·삼성전자·ASUS의 공식 제품 페이지와 사양 시트, 다나와·에누리·쿠팡의 표시가, RTINGS·TFTCentral·KitGuru·PC Gamer·TechSpot·Tom's Hardware·Tweakers·LCDG의 실측 리뷰, 다나와 구매 후기입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">오늘 살 수 있는 27인치 4K 240Hz OLED 7종은 849,000원부터 1,590,000원까지 74만 1천 원 차이가 나는데, 패널은 모두 같은 삼성디스플레이 QD-OLED입니다.</mark> 값이 갈리는 곳은 DP 2.1 대역폭, USB-C 충전 출력, KVM, 공장 보정, 번인 보증입니다.</div>
+
+<h2>85만 원부터 159만 원까지 — 12월 25일 7종, 오늘 값</h2>
+
+<div style="padding-bottom:2.2em;">국내에서 팔리는 27인치 4K 240Hz OLED 모니터 7종을 골랐습니다. 모두 26.5인치 삼성디스플레이 QD-OLED 패널(3840×2160, 240Hz, 0.03ms GTG, 명암비 150만:1, 밝기 250nit SDR, HDR 피크 1,000nit)을 씁니다. 가격은 12월 25일 다나와·에누리·쿠팡에 찍힌 카드 즉시할인 전 화면 표시가이고, ASUS만 다나와 최저가(12월 18일 갱신, 8몰)를 썼습니다. 무게와 소비전력, 단자, 보증은 각 제조사 공식 사양을 따랐습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 · 모델명</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">단자 (DP · USB-C PD)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">무게 · 소비전력</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 25일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">보증 · 특징</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>알파스캔 에이건 AGON 276UZD</b><br>AG276UZD · 2025.10</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">DP 2.1 UHBR20 · HDMI 2.1×2<br>USB-C 65W · KVM · 스피커 5W×2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6.85kg<br>94W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>849,000원</b><br>알파스캔·쿠팡 최저</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">번인 포함 3년 무상<br>공장 캘리브레이션</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>MSI MAG 272UP QD-OLED X24</b><br>3CD7 · 2025.12</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">DP 1.4a · HDMI 2.1×2<br>USB-C 15W · KVM 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">8kg<br>130W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>881,020원</b><br>쿠팡·에누리 최저</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">번인 포함 3년<br>정가 1,299,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>DELL 에일리언웨어 AW2725Q</b><br>AW2725Q · 2025.04</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">DP 1.4 · HDMI 2.1<br>USB-C 없음 · eARC</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6.79kg<br>스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>939,510원</b><br>쿠팡 최저 · 델 949,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">QD-OLED 3년(번인 포함)<br>Dolby Vision</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 오디세이 OLED G8 G81SF</b><br>LS27FG812 · 2025.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">DP 1.4 · HDMI 2.1×2<br>USB-C 없음 · 스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6.9kg<br>53W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>983,210원</b><br>에누리 최저 · 카드 974,776원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">보증 내 번인 커버<br>매트(Glare Free) 패널</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 오디세이 OLED G8 G80SH</b><br>LS27HG802S · 2026.05</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">DP 2.1 UHBR20 · HDMI 2.1×2<br>USB-C 98W · USB 허브</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6.5kg<br>43W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,534,710원</b><br>에누리 최저 · 카드 1,532,692원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">보증 내 번인 커버<br>HDR10+ Gaming</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>MSI MPG 272URX QD-OLED</b><br>3CD7 · 2025.08</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">DP 2.1a UHBR20 · HDMI 2.1×2<br>USB-C 98W · KVM</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">8.1kg<br>5층 탠덤 패널</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,586,890원</b><br>쿠팡 최저 · 에누리 1,599,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">번인 포함 3년<br>델타E&lt;2 보정</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>ASUS ROG Swift PG27UCDM</b><br>PG27UCDM · 2025.01</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">DP 2.1a UHBR20 · HDMI 2.1×2<br>USB-C 90W · KVM</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">7.62kg<br>80W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,590,000원</b><br>다나와 최저(12/18, 8몰)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">번인 포함 3년<br>Dolby Vision · 450nit</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t255-lineup-20261225.jpg" alt="27인치 4K 240Hz OLED 모니터 7종 비교: 알파스캔 AGON 276UZD 849,000원, MSI MAG 272UP 881,020원, 델 에일리언웨어 AW2725Q 939,510원, 삼성 오디세이 OLED G8 G81SF 983,210원, 삼성 G80SH 1,534,710원, MSI MPG 272URX 1,586,890원, ASUS ROG Swift PG27UCDM 1,590,000원" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">값이 가장 낮은 건 알파스캔 에이건 AGON 276UZD(849,000원)이고, MSI MAG 272UP QD-OLED X24(881,020원)가 3만 2천 원 차이로 붙습니다. 지난해 3월 출시가 1,690,000원이던 삼성 오디세이 OLED G8 G81SF(LS27FG812)는 983,210원으로 내려와 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">출시가보다 41.8% 싸졌습니다.</mark> MSI MAG 272UP도 에누리 표시 정가 1,299,000원에서 881,020원으로 32% 내렸습니다. 2025년 초만 해도 150만 원을 넘던 27인치 4K OLED가 1년 만에 85만 원대까지 내려앉은 셈입니다. 가격 비교 사이트 카이도키의 집계에서도 OLED 27형 4K 구분은 30일 만에 23.1% 내렸습니다.</div>
+
+<div style="padding-bottom:2.2em;">가격표를 읽을 때 조심할 모델이 하나 있습니다. ASUS ROG Swift OLED PG27UCDM은 같은 날에도 판매처 차이가 가장 큽니다. 다나와 최저가는 1,590,000원(8몰)이지만 에누리 최저가는 2,082,240원(G마켓)이고, 하이마트와 쿠팡에서 1,459,000원에 팔다가 품절된 기록이 있습니다(로우차트 10월 24일, 하이마트 품절). 이 모델은 '최저가'보다 재고가 있는 판매처의 실제 결제가를 먼저 확인하는 편이 안전합니다.</div>
+
+<div style="padding-bottom:2.2em;">3년 전기료 차이도 계산해 봤습니다. 삼성 공식 사양의 G80SH는 43W, 에누리 스펙 표의 MAG 272UP은 130W입니다. 하루 6시간, 3년(1,095일), kWh당 160원으로 계산하면 43W는 45,200원, 130W는 136,600원으로 약 9만 1천 원 차이입니다. 74만 원 차이에 비하면 전기료는 작은 변수이고, 실제로 확인할 것은 한 케이블로 영상과 충전을 함께 보낼 수 있느냐입니다.</div>
+
+<h2>DP 2.1·USB-C·KVM — 74만 원 차이는 패널 밖에서 갈립니다</h2>
+
+<div style="padding-bottom:2.2em;">7종의 단자를 한 표로 놓았습니다. 같은 패널인데도 DP 버전, USB-C 충전 출력, KVM·USB 허브, HDR 형식, 스피커 유무가 회사마다 다르게 들어갑니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">DP</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">USB-C 충전</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">KVM · USB 허브</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">HDR · 스피커</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">보증</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>AGON 276UZD</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.1 UHBR20</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">65W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">KVM · USB-A 2 · PIP/PBP</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">True Black 400<br>스피커 5W×2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3년 무상<br>(번인 포함)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>MAG 272UP X24</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1.4a</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">15W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 · PIP/PBP</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">True Black 400<br>스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3년<br>(번인 포함)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>AW2725Q</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1.4</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 · eARC</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">Dolby Vision<br>스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">QD-OLED 3년<br>(번인 포함)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>G81SF</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1.4</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 · USB-A 2 · PIP</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">HDR10+<br>스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">보증 내<br>번인 커버</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>G80SH</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.1 UHBR20</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">98W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">KVM 없음 · USB-A 2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">HDR10+<br>스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">보증 내<br>번인 커버</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>MPG 272URX</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.1a UHBR20</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">98W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">KVM · USB-A 2 · PIP/PBP</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">True Black 400<br>스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3년<br>(번인 포함)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>PG27UCDM</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.1a UHBR20</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">90W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">KVM · USB-A 3 · PIP/PBP</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">Dolby Vision<br>스피커 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3년<br>(번인 포함)</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t255-port-20261225.jpg" alt="27인치 4K OLED 모니터 7종 가격과 단자 비교: AGON 276UZD 849,000원 DP 2.1·USB-C 65W·KVM, MAG 272UP 881,020원 DP 1.4·USB-C 15W, AW2725Q 939,510원 Dolby Vision, G81SF 983,210원 매트, G80SH 1,534,710원 DP 2.1·98W, MPG 272URX 1,586,890원 DP 2.1a·98W, PG27UCDM 1,590,000원 DP 2.1a·90W·Dolby Vision" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">DisplayPort 2.1을 '무압축 4K 240Hz'로 쓰려면 세 가지가 모두 맞아야 합니다. 모니터 단자(DP 2.1 UHBR20, 80Gbps), 그래픽카드(RTX 50 시리즈의 DP 2.1b), DP80 인증 케이블입니다. 문서상 10비트 4K 240Hz RGB 신호에는 68.6Gbps가 필요하고, DP 1.4a(32.4Gbps)와 HDMI 2.1(48Gbps)은 DSC 압축으로 보냅니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">DP 2.1이 있어도 일반 케이블을 쓰면 RTX 50이 링크를 UHBR10(40Gbps)으로 조용히 낮추고 DSC를 켭니다.</mark> TechSpot이 RTX 5090과 DP 2.1 모니터로 실측해 확인한 동작입니다. DP80 케이블은 보통 1m로 짧아서, 책상 뒤로 돌리기엔 모자랄 수 있습니다(3m까지는 액티브 DP80LL).</div>
+
+<div style="padding-bottom:2.2em;">DSC 자체가 문제는 아닙니다. TFTCentral은 여러 고급 모니터 시험에서 DSC로 인한 화질·지연 문제를 본 적이 없다고 적었고, 일반 사용자는 압축 여부를 눈으로 구분하기 어렵습니다. 다만 DSC를 켜면 DSR·DLDSR 같은 기능을 쓸 수 없고, 모니터 메뉴에서 압축을 끄면 일반 케이블에서는 4:2:2로 내려앉습니다. RTX 4070·4080·4090을 쓰는 집이라면 DP 2.1 값까지 낼 이유가 줄어듭니다. RTX 40 시리즈는 DP 1.4a까지만 지원하기 때문입니다. AMD 라데온 RX 9070 시리즈는 DP 2.1a로 표기되지만 카드별 링크 속도(UHBR20 여부)를 확인해야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">HDMI 2.1 두 개는 콘솔용입니다. PS5와 Xbox Series X는 4K 120Hz까지 내주고, 240Hz는 PC에서만 씁니다(모니터의 HDMI 2.1도 DSC로 4K 240Hz를 받지만 콘솔 쪽 출력이 120Hz에서 막힙니다). 27인치 4K에서 240Hz가 체감되는 건 최신 3A 게임보다 발로란트·카운터스트라이크2·오버워치처럼 프레임이 잘 나오는 게임입니다. 240Hz를 뽑으려면 그래픽카드도 그만큼의 프레임을 그려 줘야 합니다.</div>
+
+<h2>USB-C 98W·90W·65W·15W — 노트북 한 케이블로 쓰려면</h2>
+
+<div style="padding-bottom:2.2em;">노트북 거치대 겸용으로 쓸 거라면 USB-C 충전 출력이 가격을 가릅니다. 7종 가운데 98W는 G80SH와 MPG 272URX, 90W는 PG27UCDM, 65W는 AGON 276UZD, 15W는 MAG 272UP입니다. G81SF와 AW2725Q는 USB-C 포트가 아예 없습니다.</div>
+
+<div style="padding-bottom:2.2em;">15W(5V/3A)는 영상 신호는 보내지만 노트북 충전은 사실상 안 됩니다. 14인치 얇은 노트북은 65W, 16인치 크리에이터·게이밍 노트북은 100~140W를 요구합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">USB-C 하나로 영상과 충전을 같이 보내려면 최소 65W, 16인치라면 90~98W 모델을 고르셔야 합니다.</mark> USB-C로도 4K 240Hz를 받을 수 있습니다(MSI는 MPG 272URX의 Type-C에서 3840×2160 240Hz를 표기하고, AGON·PG27UCDM도 USB-C에 DP Alt 모드를 넣었습니다). 140W 노트북이라면 98W로도 배터리가 조금씩 줄 수 있다는 점은 감안하세요.</div>
+
+<div style="padding-bottom:2.2em;">키보드·마우스를 두 대 PC에 나눠 쓰는 KVM은 AGON 276UZD, MPG 272URX, PG27UCDM에 있습니다. 삼성 G80SH는 USB-C 98W와 USB-A 2개가 있지만 KVM은 없습니다. 내장 스피커는 AGON 276UZD(5W×2)뿐이고, 나머지 6종은 헤드폰 출력만 있습니다. 콘솔을 물려 소리까지 한 번에 해결하려면 사운드바나 헤드폰이 따로 필요합니다. AW2725Q의 eARC는 사운드바를 물려 Dolby Atmos를 넘겨주는 단자입니다.</div>
+
+<h2>써 본 리뷰가 먼저 짚는 단점 — 밝은 방의 검정, VRR 깜빡임, 보정</h2>
+
+<div style="padding-bottom:2.2em;">QD-OLED 공통의 약점은 밝은 방에서 검정이 뜨는 것입니다. RTINGS는 G81SF·AW2725Q·PG27UCDM 리뷰에서 "환한 방에서 어두운 색이 들뜨고 옅어진다"를 공통 단점으로 적었습니다. 편광층이 없는 QD-OLED 구조 때문입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">낮에 커튼을 걷고 쓰는 책상이라면 밤에만 쓰는 방보다 체감 차이가 큽니다.</mark> 반사 처리는 좋아서 창문이나 조명이 그대로 비치지는 않지만, 강한 글레어는 밝기로 이기지 못합니다.</div>
+
+<div style="padding-bottom:2.2em;">삼성 G81SF는 7종 중 유일하게 매트(Glare Free) 코팅입니다. 반사를 줄인 대신 Tweakers는 단색 화면에서 코팅이 '노이즈'처럼 보이고 주변광이 있을 때 대비가 내려간다고 적었습니다. 앤티리플렉션 계열의 나머지 6종은 유리처럼 매끈해 검정이 더 깊은 대신, AGON 276UZD 후기처럼 지문 자국이 잘 지워지지 않는다는 불평이 다나와 후기에 올라 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">프레임이 출렁일 때 화면 밝기가 흔들리는 VRR 플리커도 공통입니다. RTINGS는 PG27UCDM에서 "눈에 띄는 VRR 플리커가 있고 안티플리커 기능이 이를 없애지 못한다"고 적었고, AW2725Q·G81SF에도 같은 단점을 달았습니다. TFTCentral의 테스트에서도 프레임이 크게 출렁일 때 깜빡임이 나타났고, ASUS의 OLED Anti Flicker는 범위를 줄여 일부만 완화했습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">게임 안에서 프레임 상한을 잡거나 VRR을 끄면 줄어듭니다.</mark> G81SF에는 VRR 컨트롤 기능이 따로 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">공장 보정은 가격에 따라 다릅니다. KitGuru 실측에서 MAG 272UP은 기본 색온도가 5,827K로 따뜻하고 감마가 2.34로 높아, 수동 조정(적 94·녹 99·청 100)이 필요했습니다. PC Gamer는 MPG 272URX가 QD-OLED 특유의 약간 지나치게 진한 색과 따뜻한 온도를 보인다고 적었고, sRGB 모드는 커버리지가 약 80%로 좁아 작업용으로는 프로파일링이 낫다고 했습니다. AGON 276UZD·PG27UCDM·G80SH는 공장 보정(델타E&lt;2)을 내세웁니다. 사진·영상 편집용이라면 보정 리포트와 sRGB 모드를 확인하세요.</div>
+
+<div style="padding-bottom:2.2em;">화면 설정 메뉴(OSD)와 HDR은 AGON 276UZD가 아쉽다는 평가가 있습니다. LCDG는 HDR이 다소 얌전하고 OSD가 오래됐다고 적었으며, 윈도우 HDR 보정 도구를 한 번 돌리라고 권했습니다. 픽셀 새로고침은 4시간마다 약 10분이고, 전원 어댑터는 외장(19.5V 11.8A)입니다(알파스캔 사양·다나와 후기). 삼성 G81SF·G80SH도 외장 어댑터 모델입니다.</div>
+
+<div style="padding-bottom:2.2em;">번인 보증은 MSI(3년, 번인 포함)·ASUS(3년)·알파스캔(3년, 번인 포함)·델(QD-OLED 패널 최대 3년, 번인 포함)이 공통으로 내세웁니다. 삼성은 공식 스펙에 "보증기간 내 번인 커버(상업용·오용 제외)"로 적고 있으며, 미국은 3년·유럽은 2년으로 지역 차이가 있습니다(Tweakers). <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">보증이 있어도 작업표시줄처럼 같은 자리에 오래 남는 화면은 숨김 처리하고 다크 모드를 쓰는 편이 안전합니다.</mark> ASUS의 Neo Proximity Sensor(자리를 비우면 검은 화면), MSI OLED Care 2.0(작업표시줄·로고 감지), 삼성 로고 감지가 같은 역할입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t255-check-20261225.jpg" alt="27인치 4K OLED 모니터 구매 전 확인 5가지: DP 2.1은 GPU·DP80 케이블까지 필요, USB-C 충전 98W·90W·65W·15W·없음, 밝은 방 검정과 250nit 전체 흰 화면, 번인 포함 3년 보증과 관리 기능, 27인치 166ppi와 32인치 138ppi" style="width:100%;height:auto;" /></div>
+
+<h2>오늘 기준 — 예산·용도별로 어느 모델이 계산이 맞나</h2>
+
+<div style="padding-bottom:2.2em;">가장 싸게 4K 240Hz OLED를 시작하려면 AGON 276UZD(849,000원)와 MAG 272UP(881,020원)이 맞붙습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3만 2천 원 차이라면 AGON 276UZD가 계산이 맞습니다.</mark> DP 2.1 UHBR20, USB-C 65W, KVM, 5W×2 스피커, 공장 보정 리포트, 번인 포함 3년 무상이 모두 들어갑니다. 데스크톱 PC와 콘솔만 쓰고 색 조정은 직접 할 수 있다면 MAG 272UP이면 충분합니다. 같은 패널·같은 밝기·3년 번인 보증에, 역대 최저가(846,120원, 로우차트)까지 기록했던 모델입니다.</div>
+
+<div style="padding-bottom:2.2em;">95만 원대에서는 DELL 에일리언웨어 AW2725Q(939,510원)의 Dolby Vision과 eARC가 눈에 띕니다. Xbox Series X|S에서 Dolby Vision으로 게임을 돌리거나 사운드바를 물려 쓸 거라면 이 모델이 7종 중 유일합니다. 삼성 G81SF(983,210원)는 매트 코팅으로 낮 시간 반사가 가장 적고 HDR10+ Gaming을 지원합니다. 둘 다 USB-C가 없으니 노트북 전원까지 한 케이블로 끝내는 용도와는 거리가 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">예산이 150만 원대라면 G80SH(1,534,710원), MPG 272URX(1,586,890원), PG27UCDM(1,590,000원)이 후보입니다. G80SH는 2026년 5월 모델로 DP 2.1 UHBR20·USB-C 98W·HDR10+ Gaming·43W(7종 중 가장 낮은 표기 소비전력)·6.5kg을 갖췄고 KVM은 없습니다. MPG 272URX는 5층 탠덤 패널·98W·KVM·USB 허브·델타E&lt;2 보정·3년 번인 보증으로 빈틈이 가장 적습니다. PG27UCDM은 Dolby Vision, 90W, KVM, USB-A 3개, Neo Proximity Sensor, 25% 창 450nit로 콘텐츠 감상과 편의 기능이 가장 많습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">다만 PG27UCDM은 판매처별 가격이 50만 원 가까이 벌어지므로, 재고 있는 1,590,000원 전후의 판매처를 확인한 뒤 결정하셔야 합니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">한 가지 더. 패널 세대 표기가 회사마다 다릅니다. MSI는 MPG 272URX를 '5층 탠덤 OLED', ASUS는 PG27UCDM을 '4세대 QD-OLED'로 부르지만, PC Gamer는 "모두 같은 27인치 4K QD-OLED 패널을 쓰면서 일부만 4세대로 부른다"고 정리했습니다. 27인치 4K는 픽셀 밀도(166ppi)가 높아 밝기 이점이 크지 않다고 봤습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">세대 이름보다 단자·보정·보증을 보는 편이 실제 체감에 가깝습니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">책상 깊이가 80cm 이상이고 영화 감상이 중심이라면 32인치 4K 240Hz OLED도 비교해 보세요. LG 울트라기어 32GX870B는 LG 공식몰에서 최대혜택가 1,449,900원으로, 27인치 150만 원대 모델과 비슷한 가격입니다. 대신 32인치는 138ppi로 27인치(166ppi)보다 글자가 20%가량 성깁니다. 1월 CES에서 새 QD-OLED 패널(True Black 500) 모델이 나오더라도, 지난해 27인치 4K OLED의 출시가가 169만 원이었던 전례를 보면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">85~100만 원 예산을 지금 쓰고 싶다면 기다릴 값어치가 크지 않습니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 CES 이후 32인치 4K OLED와 5세대 QD-OLED 모니터 가격이 어떻게 움직이는지, 같은 방식으로 정리해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">여러분은 85만 원대에 DP 2.1·USB-C까지 넣은 국내 브랜드와, 150만 원대에 Dolby Vision·KVM을 얹은 모델 중 어느 쪽을 고르시겠어요? 쓰고 있는 그래픽카드 모델과 책상 깊이를 댓글로 알려 주시면 다음 비교에 반영하겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 27인치 4K OLED 모니터와 모니터암·DP 2.1 케이블·모니터받침대는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 25일에 확인한 알파스캔(AOC)·MSI·델·삼성전자·ASUS 공식 제품 페이지와 사양 시트, 다나와·에누리·쿠팡의 표시가, RTINGS·TFTCentral·KitGuru·PC Gamer·TechSpot·Tom's Hardware·Tweakers·LCDG의 실측 리뷰, 다나와 구매 후기를 기준으로 직접 정리했습니다. 전기료는 공개 산식(소비전력 × 하루 사용시간 × 1,095일 × 160원/kWh)으로 계산한 값입니다. 가격·재고·행사 조건은 시점과 판매처에 따라 달라질 수 있으니 실제 주문 전에 같은 모델명·구성으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
