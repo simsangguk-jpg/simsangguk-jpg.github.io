@@ -2132,6 +2132,21 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .urg-item .urg-resolve:active{transform:translateY(2px);box-shadow:0 1px 0 #8C6A00}
 .urg-item .urg-badge{flex:0 0 auto;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:#C81E1E;color:#fff}
 .urg-empty{padding:26px 10px;text-align:center;color:#9C8E8E;font-size:13px;font-weight:700;line-height:1.6}
+/* ===== v1.4.46 — ✅ 긴급 목록 전체 조치완료(일괄) 버튼 · 인라인 확인창 ===== */
+.urg-bulk{display:flex;align-items:center;gap:8px;padding:0 2px 9px;flex-wrap:wrap}
+.urg-bulk button.urg-all{flex:1 1 100%;width:100%;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;border:1px solid #7CFFA1;background:linear-gradient(180deg,#34D399,#059669);color:#052E1B;font-size:13px;font-weight:900;letter-spacing:-.2px;box-shadow:0 3px 0 #046C4E;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;white-space:nowrap}
+.urg-bulk button.urg-all:active{transform:translateY(2px);box-shadow:0 1px 0 #046C4E}
+.urg-confirm{margin:0 0 10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,214,10,.55);background:linear-gradient(180deg,#2A2110,#1C160A);color:#FFE58A;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.urg-confirm .uc-t{font-size:13px;font-weight:900;line-height:1.5;color:#FFF3C4;word-break:keep-all}
+.urg-confirm .uc-t b{color:#FFD60A}
+.urg-confirm .uc-d{font-size:11.5px;color:#C9B98E;line-height:1.5;margin-top:3px;word-break:keep-all}
+.urg-confirm .uc-b{display:flex;gap:7px;margin-top:9px}
+.urg-confirm .uc-b button{flex:1 1 0;min-width:0;min-height:40px;border-radius:11px;font-size:12.5px;font-weight:900;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;white-space:nowrap}
+.urg-confirm .uc-no{background:#261A1C;border:1px solid #4B2E30;color:#D9B8B8}
+.urg-confirm .uc-no:active{transform:translateY(1px)}
+.urg-confirm .uc-yes{flex:1.5 1 0;background:linear-gradient(180deg,#FFD60A,#E0A800);border:1px solid #FFE58A;color:#2B1A00;box-shadow:0 3px 0 #8C6A00}
+.urg-confirm .uc-yes:active{transform:translateY(2px);box-shadow:0 1px 0 #8C6A00}
+.urg-confirm .uc-yes:disabled{opacity:.6}
 .chip.urg{background:#C81E1E;color:#fff;border:0;font-weight:900}
 .bubble.urgb{border-color:#FF6B6B!important;box-shadow:0 0 0 1px rgba(255,107,107,.35),0 0 14px rgba(255,60,60,.22)!important}
 .msg.me .bubble.urgb{background:#3A1416!important}
@@ -3421,11 +3436,24 @@ function urgentSheetInnerHtml() {
   const hint = p.nativeAvail
     ? '새 긴급보고가 오면 앱이 소리·진동·상단 배너로 즉시 알립니다. [✓ 해결]을 누르면 목록에서 내려갑니다.'
     : '새 긴급보고가 도착하면 브라우저 알림으로 즉시 알려 줍니다. [✓ 해결]을 누르면 목록에서 내려갑니다.';
+  const bulkN = Math.max(n, items.length);
+  let bulk = '';
+  if (bulkN > 0 && ui.urgentAllConfirm) {
+    bulk = '<div class="urg-confirm" role="alertdialog" aria-label="전체 조치완료 확인">' +
+      '<div class="uc-t">미해결 긴급보고 <b>' + bulkN + '건</b>을 모두 조치완료 처리할까요?</div>' +
+      '<div class="uc-d">목록에서 모두 내려가고 미해결 배지가 0건이 됩니다. 되돌릴 수 없습니다.</div>' +
+      '<div class="uc-b"><button type="button" class="uc-no" data-act="urgent-resolve-all-cancel">취소</button>' +
+      '<button type="button" class="uc-yes" data-act="urgent-resolve-all-yes">예, 전체 조치완료</button></div></div>';
+  } else if (bulkN > 0) {
+    bulk = '<div class="urg-bulk"><button type="button" class="urg-all" data-act="urgent-resolve-all">✅ 전체 조치완료 (' + bulkN + '건)</button></div>';
+  }
   return '<div class="urg-top"><span class="urg-count">🚨 미해결 <b>' + n + '</b>건</span>' + urgentPermBtnHtml() + '</div>' +
+    bulk +
     '<div class="urg-hint">' + esc(hint) + '</div>' +
     (items.length ? items.map(urgentSheetItemHtml).join('') : '<div class="urg-empty">현재 미해결 긴급보고가 없습니다.<br>휴대폰 인증·로그인 대기·승인 필요로 막히면 부대원이 이곳으로 바로 보고합니다.</div>');
 }
 function openUrgentSheet() {
+  ui.urgentAllConfirm = false;   /* v1.4.46 — 시트를 열 때마다 일괄 확인창은 접힌 상태로 */
   try {
     Sheet.open({ title: '🚨 긴급보고알림', cls: 'urgsheet', body: urgentSheetInnerHtml() });
   } catch (e) { }
@@ -3570,6 +3598,7 @@ async function urgentResolve(id) {
     if (Array.isArray(d.items)) { u.items = d.items; u.count = d.items.length; }
     else { u.items = (u.items || []).filter(x => String(x.id) !== key); u.count = u.items.length; }
     if (d.rev) { u.rev = d.rev; relay().urev = d.rev; }
+    if (!u.count) ui.urgentAllConfirm = false;   /* v1.4.46 — 남은 건이 없으면 일괄 확인창도 닫는다 */
     try { save(); } catch (e) { }
     refreshUrgentSheetOpen();
     try { renderTop(); } catch (e) { }
@@ -3577,6 +3606,38 @@ async function urgentResolve(id) {
     toast('✓ 긴급보고 해결 처리 — 남은 미해결 ' + u.count + '건');
   } catch (e) {
     toast('해결 처리 실패: ' + (e.message || ''));
+    try { refreshUrgent(false).then(() => { refreshUrgentSheetOpen(); renderTop(); }); } catch (e2) { }
+  }
+}
+/* v1.4.46 — ✅ 전체 조치완료 (긴급 목록 일괄 해제 · 지휘관) */
+function urgentResolveAllAsk() {
+  if (urgentCountOf() < 1 && !urgentItems().length) { toast('미해결 긴급보고가 없습니다'); return; }
+  ui.urgentAllConfirm = true;
+  refreshUrgentSheetOpen();
+}
+function urgentResolveAllCancel() {
+  ui.urgentAllConfirm = false;
+  refreshUrgentSheetOpen();
+}
+async function urgentResolveAll() {
+  if (!relayReady()) { toast('서버에 연결되면 일괄 조치완료할 수 있습니다'); return; }
+  const before = urgentCountOf();
+  try {
+    const d = await relayJson('POST', '/api/room/' + encodeURIComponent(relay().roomId) + '/urgent/resolve-all', {}, masterHeaders());
+    if (!d || !d.ok) throw new Error((d && (d.hint || d.error)) || '일괄 조치완료 실패');
+    const u = urgentStateObj();
+    if (Array.isArray(d.items)) { u.items = d.items; u.count = d.items.length; }
+    else { u.items = []; u.count = 0; }
+    if (d.rev) { u.rev = d.rev; relay().urev = d.rev; }
+    ui.urgentAllConfirm = false;
+    try { save(); } catch (e) { }
+    refreshUrgentSheetOpen();
+    try { renderTop(); } catch (e) { }
+    try { if (ui.tab === 'chat') patchChat({}); } catch (e) { }
+    toast('✅ 전체 조치완료 — ' + (Number(d.resolvedCount) || before) + '건 해제 · 남은 미해결 ' + u.count + '건');
+  } catch (e) {
+    ui.urgentAllConfirm = false;
+    toast('일괄 조치완료 실패: ' + (e.message || ''));
     try { refreshUrgent(false).then(() => { refreshUrgentSheetOpen(); renderTop(); }); } catch (e2) { }
   }
 }
@@ -13126,7 +13187,9 @@ const V141_ACTS = ['board-view', 'dir-folder', 'daily-toggle', 'daily-done', 'da
   /* v1.4.38 — 일일 체크 큰 숫자 타일 → 그 상태 목록 시트(지시 #75951) · 시트 안 구분 필터·상태 전환 */
   'daily-stat', 'sts-group', 'sts-status',
   /* v1.4.39 — 🚨 긴급보고알림: 배지·배너 열기 · [✓ 해결] · 원문 보기 · 긴급 전송 토글 · 알림 권한 */
-  'urgent-open', 'urgent-resolve', 'urgent-jump', 'urgent-toggle', 'urgent-notify-perm'];
+  'urgent-open', 'urgent-resolve', 'urgent-jump', 'urgent-toggle', 'urgent-notify-perm',
+  /* v1.4.46 — ✅ 긴급 목록 전체 조치완료(일괄) · 인라인 확인창 */
+  'urgent-resolve-all', 'urgent-resolve-all-cancel', 'urgent-resolve-all-yes'];
 function v141OnAct(e) {
   const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el) return;
@@ -13138,6 +13201,9 @@ function v141OnAct(e) {
     /* v1.4.39 — 🚨 긴급보고알림 */
     case 'urgent-open': { openUrgentSheet(); break; }
     case 'urgent-resolve': { urgentResolve(el.getAttribute('data-mid') || ''); break; }
+    case 'urgent-resolve-all': { urgentResolveAllAsk(); break; }
+    case 'urgent-resolve-all-cancel': { urgentResolveAllCancel(); break; }
+    case 'urgent-resolve-all-yes': { urgentResolveAll(); break; }
     case 'urgent-jump': { urgentJumpToMsg(el.getAttribute('data-mid') || ''); break; }
     case 'urgent-toggle': { toggleUrgentSend(); break; }
     case 'urgent-notify-perm': { requestUrgentPermission(); break; }
