@@ -1,0 +1,137 @@
+<div style="padding-bottom:2.2em;">12월 마지막 주말, 이사를 앞둔 집들이 많습니다. 12월 25일 네이버 데이터랩 쇼핑인사이트 디지털·가전 인기검색어에서 '냉장고'는 5위였습니다. 가습기(1위)나 무선청소기(10위)처럼 계절에 따라 오르내리지 않고, 그래도 늘 열 번째 안에 남는 품목입니다.</div>
+
+<div style="padding-bottom:2.2em;">그런데 12월 26일 4도어 냉장고 9종을 값순으로 세워 보면 1,562,370원부터 3,624,980원까지, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">차이가 2,062,610원(2.3배)</mark>입니다. 용량 1L당 값으로 바꾸면 1,726원과 5,482원으로 3.2배가 벌어집니다. 이 차이가 어디서 오는지 따라가 보니, 용량보다 모델명 끝 글자(1등급이냐 2등급이냐), 깊이 918mm냐 709mm냐, 화면과 자동제빙이 붙었느냐에서 갈렸습니다.</div>
+
+<div style="padding-bottom:2.2em;">확인한 자료는 LG전자·삼성전자 공식 제품 페이지와 키친핏 Max 설치 안내, 다나와·에누리·11번가·G마켓·TekCheck·가전제품비교의 12월 25~26일 표시가, 전자신문·한겨레·머니투데이 보도, 다나와·에누리 구매 후기와 노써치 정리입니다. 전기료는 월 소비전력량(에너지 라벨)에 kWh당 260원을 곱해 120개월을 단순 계산한 비교용 값입니다.</div>
+
+<h2>12월 26일 4도어 냉장고 9종 — 156만 원부터 362만 원까지</h2>
+
+<div style="padding-bottom:2.2em;">'12/26 최저가'는 다나와·에누리·TekCheck·가전제품비교에 잡힌 최저 표시가(카드·쿠폰 즉시할인 전, 배송비 포함)이고, 옆에 잡힌 판매처를 함께 적었습니다. 같은 모델도 판매처마다 값이 달라서입니다. 월 전력은 제조사 에너지 라벨과 다나와 표기 기준입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 · 모델명</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 26일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">용량 · 등급</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">월 전력 · 깊이</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">한 줄</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 AI 905L</b><br>RM70F90R2ZD · 2025.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,562,370원</b><br>G마켓 · 옥션</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">905L (539+366)<br>2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">57.9kWh<br>922mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">L당 1,726원<br>탈취·홈바 없음</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 디오스 AI 오브제 870L</b><br>T876MEE012 · 2026.04</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>1,736,260원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">870L (503+367)<br>2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">56.8kWh<br>918mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">매직스페이스 없음<br>30일 최저가</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 AI 키친핏 Max 640L</b><br>RM70F63R2A · 2025.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,150,000원</b><br>다나와 최저</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">640L (399+241)<br>2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">40.3kWh<br>683mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">자동제빙·정수 없음<br>125kg</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 디오스 AI 오브제 870L</b><br>T876MEE1H1 · 매직스페이스 · 2026.04</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,181,070원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">870L (503+367)<br>1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">43.7kWh<br>918mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">히든버튼 매직스페이스<br>UV청정+ · 146kg</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 디오스 AI Fit &amp; Max 컨버터블 628L</b><br>D646MEE021 · 2026.07</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,673,510원</b><br>다나와 최저</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">628L (390+238)<br>1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">30.1kWh<br>709mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">변온 드로어 · 35dB<br>149kg</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 디오스 AI Fit &amp; Max 650L</b><br>G646GBB021 · 2026.06</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,797,340원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">650L (391+259)<br>1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">32.4kWh<br>709mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">냉동 259L · 37dB<br>137kg</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 AI 하이브리드 894L</b><br>RM80F91M1XJ · 2025.04</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,199,000원</b><br>G마켓</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">894L (528+366)<br>1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">44.1kWh<br>930mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">오토 오픈 도어<br>하이브리드 쿨링 · 165kg</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 AI 패밀리허브 키친핏 Max 602L</b><br>RM90H64P2W · 2026.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,300,000원</b><br>다나와(팀버씨앤씨)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">602L (367+235)<br>2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">38.3kWh<br>683mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">22.5cm 화면 · 자동제빙<br>오토 도어 · 142kg</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 디오스 AI 더블매직스페이스 871L</b><br>M876GBB231 · 2025.06</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,624,980원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">871L (504+367)<br>1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">43.0kWh<br>918mm</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">더블매직 · 이지 아이스<br>171kg</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t258-lineup-20261226.jpg" alt="냉장고 4도어 9종 12월 26일 최저가 비교: 삼성 비스포크 AI 905L RM70F90R2ZD 1,562,370원, LG 디오스 AI 오브제 870L T876MEE012 1,736,260원, 삼성 키친핏 Max 640L RM70F63R2A 2,150,000원, LG 오브제 870L T876MEE1H1 2,181,070원, LG Fit &amp; Max 컨버터블 628L D646MEE021 2,673,510원, LG Fit &amp; Max 650L G646GBB021 2,797,340원, 삼성 하이브리드 894L RM80F91M1XJ 3,199,000원, 삼성 패밀리허브 키친핏 Max 602L RM90H64P2W 3,300,000원, LG 더블매직스페이스 871L M876GBB231 3,624,980원" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표를 가로로 훑으면 먼저 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">같은 냉장고인데 판매처에 따라 20만 원 가까이 벌어지는 곳</mark>이 눈에 들어옵니다. 삼성 905L은 G마켓·옥션 1,562,370원인데 쿠팡은 1,749,000원, 11번가는 1,618,580원이고, 매장·종합몰은 1,667,620원~1,787,330원입니다. LG 870L T876MEE1H1은 11번가 2,181,070원, 에누리 수도권 무료 2,197,430원, G마켓 전국무료 2,203,020원, LG 공식몰 2,360,000원(앱 전용 2,240,000원)입니다. 키친핏 Max 640L도 다나와 최저 2,150,000원과 네이버 스토어 2,499,000원이 349,000원 차이 납니다.</div>
+
+<div style="padding-bottom:2.2em;">왜 이렇게 값이 붙었는지는 시장 숫자를 보면 짐작이 갑니다. 전자신문이 11월 8일 닐슨IQ(NIQ) 자료로 보도한 2026년 상반기 국내 가전·IT 시장에서 냉장고 매출은 전년 동기 대비 13.1%, 판매량은 17.1% 늘었습니다(김치냉장고 7.9%·판매량 13.9%). 판매량이 더 많이 늘었다는 건 평균판매가격이 내려갔다는 뜻입니다. 머니투데이 9월 18일 기사에서는 2025년 글로벌 냉장고 시장에서 중국 업체 합산 점유율이 판매량 기준 41.7%로 삼성(8.0%)·LG(6.7%)를 합친 14.7%의 세 배 가까이 됐습니다. 한겨레 3월 19일 기사에 따르면 TCL은 4도어 냉장고를 국내 사전예약가 110만 원에 내놨고, 한국 제품의 20~30% 수준입니다.</div>
+
+<div style="padding-bottom:2.2em;">삼성·LG의 대응은 화면과 AI 쪽입니다. 전자신문 3월 19일 보도에서 2026년형 비스포크 AI 패밀리허브는 출고가가 프리스탠딩 584만 원, 키친핏 464만 원이었습니다. 그런데 12월 26일 다나와 최저가는 3,300,000원(팀버씨앤씨)으로, 9개월 만에 출고가에서 134만 원 이상 내려와 있습니다. 같은 신문 10월 15일 기사에서도 비스포크 AI 4도어 902L(정가 256만 원대)이 쿠폰·적립을 얹으면 190만 원대까지 내려갔습니다.</div>
+
+<h2>같은 870L, 같은 크기 — 1등급은 45만 원 비싸고 전기료로 뽑는 데 11년</h2>
+
+<div style="padding-bottom:2.2em;">9종 중 가장 눈에 띄는 쌍은 LG 870L 두 형제입니다. T876MEE012(2등급·1,736,260원)와 T876MEE1H1(1등급·2,181,070원)은 2026년 4월 같은 달에 나왔고, 가로 914mm·높이 1,787mm·깊이 918mm, 냉장 503L·냉동 367L, 인버터 리니어 컴프레서까지 겉으로는 같습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">다른 건 에너지 등급(2등급 56.8kWh vs 1등급 43.7kWh)과 매직스페이스 유무</mark>뿐입니다.</div>
+
+<div style="padding-bottom:2.2em;">월 소비전력 차이 13.1kWh에 kWh당 260원을 곱하면 한 달 3,406원, 1년 40,872원, 10년 408,720원입니다. 몸값 차이 444,810원을 전기료로 다 메우는 데 10.9년이 걸립니다. 10년 총액은 2등급 3,508,420원, 1등급 3,544,510원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">10년을 써도 1등급이 36,090원 더 듭니다.</mark> 1등급을 고르는 이유는 전기료가 아니라, 1H1에만 붙는 히든버튼 매직스페이스(음료·간식을 문 안쪽 작은 문으로 꺼내는 칸)와 UV청정 탈취필터+라고 보는 게 맞습니다.</div>
+
+<div style="padding-bottom:2.2em;">같은 870L 라인에는 세 번째 모델도 있습니다. 에누리 기준 노크온(두드리면 안이 보이는 기능)을 단 T876MEE412(865L)는 최저 2,620,000원, 카드 결제 시 2,436,600원에 2등급·56.3kWh입니다. 모델명 끝 글자만 바뀌어도 2등급·1등급·노크온이 서로 다른 조합으로 붙으니, 주문 전에 모델명 전체를 확인해야 합니다. 참고로 1H1은 최근 30일 최저가가 1,910,000원이었고, 지금은 평균(2,200,572원) 수준입니다.</div>
+
+<div style="padding-bottom:2.2em;">9종 모두 같은 산식(월 소비전력량 × 260원 × 120개월)으로 10년 전기료와 총액을 계산하면 아래 표와 같습니다. 가장 적게 쓰는 Fit &amp; Max 컨버터블 628L(30.1kWh)의 10년 전기료가 939,120원, 가장 많이 쓰는 905L(57.9kWh)이 1,806,480원으로 차이가 867,360원입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">본체값 차이 2,062,610원에 비하면 전기료 차이는 절반도 안 됩니다.</mark></div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">본체 12/26 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">월 kWh</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">10년 전기료</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">10년 총액</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 905L RM70F90R2ZD</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,562,370원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">57.9</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,806,480원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,368,850원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 키친핏 Max 640L RM70F63R2A</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,150,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">40.3</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,257,360원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,407,360원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 870L T876MEE012 (2등급)</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,736,260원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">56.8</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,772,160원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,508,420원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 870L T876MEE1H1 (1등급)</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,181,070원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">43.7</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,363,440원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,544,510원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG Fit &amp; Max 628L D646MEE021</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,673,510원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">30.1</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">939,120원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,612,630원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG Fit &amp; Max 650L G646GBB021</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,797,340원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">32.4</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,010,880원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,808,220원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 패밀리허브 602L RM90H64P2W</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,300,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">38.3</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,194,960원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>4,494,960원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 하이브리드 894L RM80F91M1XJ</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,199,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">44.1</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,375,920원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>4,574,920원</b></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 더블매직스페이스 871L M876GBB231</b></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,624,980원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">43.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,341,600원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>4,966,580원</b></td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t258-total-20261226.jpg" alt="냉장고 9종 12월 26일 최저가 막대와 본체값 더하기 10년 전기료 총액 비교: 삼성 905L 3,368,850원, 삼성 키친핏 640L 3,407,360원, LG 870L 2등급 3,508,420원, LG 870L 1등급 3,544,510원, LG Fit &amp; Max 628L 3,612,630원, LG Fit &amp; Max 650L 3,808,220원, 삼성 패밀리허브 602L 4,494,960원, 삼성 하이브리드 894L 4,574,920원, LG 더블매직스페이스 871L 4,966,580원. 870L 1등급과 2등급 차이 444,810원, 전기료로 회수 10.9년, 602L 패밀리허브가 640L 키친핏보다 1,150,000원 비쌈" style="width:100%;height:auto;" /></div>
+
+<h2>905L 1,562,370원 — 지금 1L당 가장 싼 냉장고</h2>
+
+<div style="padding-bottom:2.2em;">삼성 비스포크 AI 905L(RM70F90R2ZD)은 9종 중 몸값도, 10년 총액(3,368,850원)도 가장 낮습니다. 905L(냉장 539·냉동 366)에 1L당 1,726원으로, 두 번째로 싼 LG 870L T876MEE012(1,996원)보다 15% 쌉니다. 크기는 912×1,830×922mm, 무게 130kg, 2025년 3월 출시 모델입니다.</div>
+
+<div style="padding-bottom:2.2em;">다만 지금이 이 모델의 바닥은 아닙니다. 지금사와 에누리 가격 기록을 보면 12월 11일 최저 1,449,970원까지 내려갔다가 12월 26일 1,562,370원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">112,400원 올라온 상태</mark>입니다. 최근 30일 중간값(1,561,130원)과는 비슷합니다. 급하지 않다면 1,450,000원 선이 다시 나올 때까지 기다려 볼 여지가 있고, 당장 필요하면 G마켓·옥션가로 주문하면 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">아쉬운 점은 분명합니다. 9종 가운데 월 소비전력이 가장 많은 2등급(57.9kWh)이고, 탈취·제균 필터와 홈바, 도어 디스플레이, 자동제빙(트레이 얼음)이 없는 기본 구성입니다. 삼성이 AI 절약 모드로 최대 25%까지 절전을 안내하지만(전자신문 3월 19일), 1등급으로 올라가는 건 아닙니다. 노써치의 단순 환산 연 전기요금은 93,000원 수준입니다.</div>
+
+<div style="padding-bottom:2.2em;">바로 위 등급을 보면 삼성 비스포크 AI 하이브리드 894L(RM80F91M1XJ)이 3,199,000원에 1등급·44.1kWh·930mm·165kg입니다. 컴프레서에 펠티어 소자를 더한 하이브리드 쿨링, 오토 오픈 도어(문을 살짝 누르면 열리는 기능)가 붙습니다. 905L보다 본체가 1,636,630원 비싸지만 전기료는 10년 430,560원 적어, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">10년 총액 차이는 1,206,070원</mark>입니다. 12월 9일 최저가는 3,100,000원이었습니다. 2026년형 H(901L, RM70H91RMA)는 가전제품비교 집계 3,120,430원으로 올라와 있습니다.</div>
+
+<h2>깊이 918mm와 709mm — 4도어는 용량보다 깊이가 먼저입니다</h2>
+
+<div style="padding-bottom:2.2em;">표준 4도어 냉장고의 깊이는 LG 918mm, 삼성 922~930mm입니다. 싱크대 상판 깊이가 보통 600mm 안팎이니 주방 앞으로 30cm 넘게 튀어나옵니다. 반면 키친핏 Max는 683mm(후면핸들 포함 697mm), LG Fit &amp; Max는 709mm로 가구장 깊이 700mm 안팎에 맞춰 나옵니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">같은 4도어인데 207~233mm가 차이</mark>나고, 이게 주방 통로 폭을 그대로 가져갑니다.</div>
+
+<div style="padding-bottom:2.2em;">키친핏 계열 4종만 모아 보면 LG Fit &amp; Max 컨버터블 드로어 628L(D646MEE021) 2,673,510원(1등급·30.1kWh·709mm·149kg·35dB)과 Fit &amp; Max 650L(G646GBB021) 2,797,340원(1등급·32.4kWh·709mm·137kg·37dB)은 123,830원 차이에 22L가 갈립니다. 628L은 냉동칸을 냉장·냉동으로 바꿔 쓰는 변온 드로어가 있고 월 전력이 2.3kWh 적으며(10년 71,760원), 650L은 냉동실이 238L에서 259L로 21L 넓습니다. 냉장실 용량은 390L와 391L로 사실상 같습니다.</div>
+
+<div style="padding-bottom:2.2em;">삼성 쪽은 키친핏 Max 640L(RM70F63R2A)이 2,150,000원(2등급·40.3kWh·683mm·125kg)으로 가장 쌉니다. 냉장 399L·냉동 241L이고, 자동제빙과 정수 기능은 없습니다. 여기서 화면과 자동제빙을 붙인 모델이 3,300,000원의 패밀리허브 602L(RM90H64P2W)입니다. 무게는 125kg(640L)부터 171kg(더블매직스페이스 871L)까지 46kg 차이입니다.</div>
+
+<div style="padding-bottom:2.2em;">설치 치수는 삼성 공식파트너 안내의 키친핏 Max 기준으로 외형 912×1853×683mm, 가구장 안쪽 최소 폭 916mm, 높이 1,900mm 이상, 깊이 700mm 이상(장 안에 콘센트가 있으면 720mm 이상)입니다. 양옆 간격은 각 4mm이고, 도어를 끝까지 열면 가로 1,157mm와 가구장 앞 700mm가 필요합니다. 프리스탠딩은 제품 발열 때문에 옆 벽과 통풍 간격을 더 둬야 하고, 아파트 냉장고장처럼 폭이 맞춰진 자리에는 깊이가 맞아도 폭이 안 들어가는 경우가 있어요.</div>
+
+<h2>602L 패밀리허브 330만 원 vs 640L 키친핏 215만 원 — 38L 적고 115만 원 비쌉니다</h2>
+
+<div style="padding-bottom:2.2em;">삼성 비스포크 AI 패밀리허브 키친핏 Max 602L(RM90H64P2W)은 22.5cm 화면(패밀리허브), 냉장고 안 카메라로 식재료를 인식하는 AI 비전 인사이드, 구글 제미나이를 결합한 AI 푸드매니저, 자동 물통형 빅 아이스메이커, 오토 오픈 도어, AI 하이브리드 쿨링, UV 청정까지 얹은 2026년 3월 모델입니다. 냉장 367L·냉동 235L, 142kg, 912×1853×683mm입니다.</div>
+
+<div style="padding-bottom:2.2em;">값은 12월 23일 갱신된 다나와 최저 3,300,000원(팀버씨앤씨)이고, 11번가 3,640,120원, G마켓·옥션 3,690,000원, 삼성스토어 4,640,000원입니다. 같은 깊이(683mm)의 640L 키친핏 Max(RM70F63R2A, 2,150,000원)보다 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">용량이 38L 적은데 1,150,000원이 비쌉니다.</mark> 1L당 값은 5,482원과 3,359원입니다. 화면·카메라·자동제빙·오토 도어를 쓰지 않는 집이라면 이 115만 원을 낼 이유가 적습니다.</div>
+
+<div style="padding-bottom:2.2em;">9종 중 가장 비싼 LG 디오스 AI 더블매직스페이스 871L(M876GBB231, 3,624,980원)은 양쪽 문에 작은 문을 두 개 단 모델입니다. 냉장 504L·냉동 367L, 1등급·43.0kWh, 914×1,860×918mm, 171kg, 이지 아이스메이커가 들어가고 LG 공식몰 값은 4,550,000원입니다. 거실·주방 인테리어를 보고 고르는 쪽에 가깝습니다.</div>
+
+<h2>후기가 먼저 짚는 단점</h2>
+
+<div style="padding-bottom:2.2em;">삼성 905L 라인은 에누리 구매 평점이 4.8점(376건)으로 높지만, 후기에서 반복되는 지적은 부가 기능이 없다는 점입니다. 홈바·탈취·제균·도어 디스플레이가 빠진 대신 용량과 가격에 집중한 모델이라, 냄새가 신경 쓰이면 커피 찌꺼기나 별도 탈취제를 두는 식으로 보완해야 합니다. 설치 후기에서는 현관문과 간섭돼 문을 분리해 반입한 사례, 전면이 싱크대보다 30cm 넘게 나와 통로가 좁아졌다는 말, 자석 메모가 잘 안 붙는다는 말도 나옵니다.</div>
+
+<div style="padding-bottom:2.2em;">LG 870L 후기는 다나와 701건·4.9점, 에누리 500건·4.8점으로 좋은 편이지만, 항목별로 보면 아쉬움이 있습니다. 얼음통이 작아 얼음틀을 따로 쓰게 되고, 계란 트레이가 없고, 냄새 제거가 약해 보인다는 말이 있고, 중간 선반이 제대로 고정되지 않아 구매 직후 AS를 신청했다는 후기도 있습니다. 1·2점 낮은 평가는 대부분 설치 일정 변경이나 설치 중 흠집, 가격 변동 같은 제품 밖 문제였고, 냉장 온도 문제로 AS에 15일 넘게 걸렸다는 사례도 한 건 있었습니다. 메탈 외관에 지문이 남는다는 언급도 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">키친핏 640L은 자동제빙과 정수가 빠진 순수 냉장·냉동 모델입니다. 얼음을 자주 쓰거나 정수를 원하면 상위 패밀리허브 라인을 봐야 합니다. 깊이가 683mm로 얕은 만큼 가로·세로가 긴 업소용 밀폐용기나 큰 박스는 규격을 확인해야 하고, 4인 이상 가구에서 김치·냉동식품을 한 번에 쟁여 두는 메인 냉장고로는 640L도 빠듯할 수 있습니다. 공통으로 배송·설치 품질이 평점을 가르니, 폐가전 무상 수거 여부와 사다리차 비용을 주문 전에 확인하는 게 좋습니다.</div>
+
+<h2>오늘 값 기준 — 이런 집에 맞는 모델</h2>
+
+<div style="padding-bottom:2.2em;">용량과 가격이 먼저라면 삼성 비스포크 AI 905L(1,562,370원)입니다. 9종 중 1L당 값이 가장 낮고 10년 총액도 3,368,850원으로 가장 적습니다. 다만 탈취·홈바가 없고 12월 11일 최저가(1,449,970원)보다 112,400원 올라 있으니 급하지 않으면 가격을 한 번 더 보세요.</div>
+
+<div style="padding-bottom:2.2em;">LG 870L을 본다면 매직스페이스가 필요한지부터 정하세요. 필요 없으면 T876MEE012(1,736,260원), 히든버튼 매직스페이스와 1등급을 원하면 T876MEE1H1(2,181,070원)입니다. 다만 1등급 몸값 444,810원은 전기료로 10.9년이 걸립니다. 주방 가구장에 라인을 맞추려면 키친핏 계열이 먼저이고, 그중 값이 가장 낮은 건 삼성 키친핏 Max 640L(2,150,000원), 1등급과 변온 드로어까지 원하면 LG Fit &amp; Max 컨버터블 628L(2,673,510원), 냉동실이 넓은 650L를 원하면 G646GBB021(2,797,340원)입니다. 화면과 자동제빙이 필요하면 패밀리허브 602L(3,300,000원), 큰 용량과 1등급·오토 도어를 원하면 하이브리드 894L(3,199,000원)입니다.</div>
+
+<div style="padding-bottom:2.2em;">예산을 더 낮추는 방법도 있습니다. 같은 시장에서 삼성 비스포크 양문형 852L(RS84DB5002CW)은 1,299,000원, LG 디오스 AI 오브제 양문형 832L(S836MEE022)은 1,315,710원, 매직스페이스를 단 832L(S836MRQ112)은 1,809,000원입니다. 4도어보다 30만~50만 원 싸지만 문을 옆으로 열어 냉기가 빠지는 구조이고, 2등급입니다. TCL 814L 4도어(P810CDG)는 쿠팡에서 1,199,000원대에 올라와 있지만(12월 초 확인가), A/S와 설치 치수는 판매처에서 따로 확인해야 합니다. 참고로 가전제품비교에 등록된 냉장고 40종의 값은 하이얼 소형 155L 270,700원부터 밀레 상냉장 하냉동 321L(KFN 4375 DD) 6,220,800원까지입니다.</div>
+
+<div style="padding-bottom:2.2em;padding-top:1.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t258-check-20261226.jpg" alt="냉장고 구매 전 줄자로 잴 것 5가지: 표준 4도어 깊이 918~930mm와 키친핏 683~709mm 차이, 키친핏 Max 가구장 안쪽 폭 916mm·높이 1,900mm 이상·깊이 700mm 이상(콘센트 시 720mm), 도어 열면 가로 1,157mm, 무게 125~171kg과 현관·엘리베이터 폭, 에너지 라벨 30.1~57.9kWh로 10년 전기료 939,120~1,806,480원, 모델명 T876MEE012·T876MEE1H1·T876MEE412와 판매처 차이" style="width:100%;height:auto;" /></div>
+
+<h2>주문 전에 줄자로 잴 것 다섯 가지</h2>
+
+<div style="padding-bottom:2.2em;">첫째, 깊이입니다. 표준 4도어는 918~930mm, 키친핏 계열은 683~709mm입니다. 지금 쓰는 냉장고 뒷면에서 벽까지의 여유, 문을 열었을 때 반대편 벽이나 아일랜드 식탁까지의 거리를 재 보세요. 키친핏 Max는 도어를 끝까지 열면 가로 1,157mm와 앞쪽 700mm가 필요합니다.</div>
+
+<div style="padding-bottom:2.2em;">둘째, 가구장 치수입니다. 키친핏 Max는 외형 912×1853×683mm, 가구장 안쪽 최소 폭 916mm, 높이 1,900mm 이상, 깊이 700mm 이상(장 안 콘센트가 있으면 720mm 이상)입니다. 셋째, 무게와 반입 동선입니다. 125~171kg이라 현관문·엘리베이터·복도 꺾이는 폭이 제품 폭(912~914mm)보다 좁으면 사다리차가 필요하고 추가비가 붙습니다.</div>
+
+<div style="padding-bottom:2.2em;">넷째, 에너지 라벨의 kWh/월입니다. 9종은 30.1kWh부터 57.9kWh까지 27.8kWh 차이가 나고, 260원/kWh 기준 10년 전기료는 939,120원에서 1,806,480원까지, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">차이만 867,360원</mark>입니다. 다섯째, 모델명 끝 글자와 판매처입니다. LG 870L은 012(2등급·매직스페이스 없음), 1H1(1등급·매직스페이스), 412(노크온·2등급)로 갈리고, 같은 날 판매처 값도 20만 원까지 벌어집니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 CES를 앞두고 공개된 2027년형 냉장고·세탁건조기 신제품과 2026년형 재고 할인을 같은 방식으로 정리해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">집 주방 냉장고 자리의 가로·세로·깊이가 각각 몇 mm인지, 지금 쓰는 냉장고는 몇 L인지 알려 주시면 다음 비교에 반영하겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 냉장고와 탈취제·밀폐용기 같은 함께 쓰는 물건은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 25~26일에 확인한 LG전자·삼성전자 공식 제품 페이지와 키친핏 Max 설치 안내, 다나와·에누리·11번가·G마켓·TekCheck·가전제품비교·지금사의 표시가, 전자신문·한겨레·머니투데이 보도, 다나와·에누리 구매 후기와 노써치 정리를 기준으로 정리했습니다. 전기료는 에너지 라벨의 월 소비전력량에 kWh당 260원을 곱한 비교용 단순 계산이라 실제 청구서(누진·계절·사용 습관)와 다릅니다. 판매처 표기가 엇갈리는 모델은 본문에 함께 적었으니, 실제 주문 전에 같은 모델명·구성으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
