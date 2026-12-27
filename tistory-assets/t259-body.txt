@@ -1,0 +1,126 @@
+<div style="padding-bottom:2.2em;">12월 마지막 주말은 이사·입주 견적을 마무리하는 집이 많습니다. 그때마다 마지막까지 남는 고민이 세탁건조기입니다. 세탁기 한 대와 건조기 한 대를 따로 사면 자리는 두 배, 값도 두 배지만 빨래를 옮겨야 하고, 한 통에 다 넣은 콤보는 높이가 1m 안쪽이라 대신 건조 용량이 확 줄어듭니다. 2026년 12월 27일, 콤보 5종과 워시타워·원바디 5종을 같은 날 최저가로 세워 봤습니다.</div>
+
+<div style="padding-bottom:2.2em;">값은 2,057,910원부터 4,166,990원까지로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">차이가 2,109,080원, 2.02배</mark>입니다. 그런데 싼 게 무조건 이기는 것도, 비싼 게 무조건 좋은 것도 아닙니다. 같은 25kg 세탁끼리 놓으면 삼성 콤보 WD80H25BHW(2,599,960원·건조 18kg)가 삼성 원바디 WF2522HDEEE(2,409,350원·건조 22kg)보다 190,610원 비싸고 건조는 4kg 적습니다. 반대로 LG 25kg끼리는 워시콤보 FC2521EQ6C(3,897,970원·건조 21kg)가 워시타워 WA2525TAP6Z(4,166,990원·건조 25kg)보다 269,020원 쌉니다.</div>
+
+<div style="padding-bottom:2.2em;">확인한 자료는 LG전자·삼성전자 공식 제품 페이지와 설치 안내, 다나와·에누리·11번가·옥션·G마켓·테크체크의 12월 27일 표시가, 한국소비자원의 일체형 세탁건조기 시험 결과(2025년 2월 공개), 한국에너지공단 효율등급 신고값, 클리앙·네이버 블로그의 실사용 후기입니다. 가격은 카드·쿠폰 즉시할인 전 표시가이고, 전기료는 kWh당 260원을 곱해 월 20회·120개월을 단순 계산한 비교용 숫자입니다.</div>
+
+<h2>12월 27일 세탁건조기 10종 — 205만 원부터 416만 원까지</h2>
+
+<div style="padding-bottom:2.2em;">'12/27 최저가'는 다나와·에누리에 잡힌 최저 표시가(배송비 포함)이고, 옆에 대표 판매처를 적었습니다. 같은 모델도 판매처마다 값이 달라서입니다. 표의 '등급'은 세탁기 1등급·건조기 등급을 각각 적었고, 타워형 건조기의 3등급은 2026년 10월 1일 기준이 강화되면서 생긴 숫자입니다(뒤에서 따로 설명합니다).</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 · 모델명</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 27일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">구분 · 세탁/건조</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">크기(가로×높이×깊이)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">등급 · 한 줄</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 AI 콤보 25/18</b><br>WD80H25BHW · 화이트 · 2026.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,599,960원</b><br>옥션 · G마켓</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">콤보<br>25kg / 18kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">686×1,110×875mm<br>144kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급<br>쾌속 89분 · 스팀살균 · 자동세제</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 AI 콤보 25/18</b><br>WD80H25BHY · 그레이지 · 2026.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,631,450원</b><br>옥션</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">콤보<br>25kg / 18kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">686×1,110×875mm<br>144kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급<br>도어 열림 1,430mm · 세제스캔</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 트롬 오브제 워시콤보 25/15</b><br>FH25VA · 모던스테인리스 · 2024.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,887,180원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">콤보<br>25kg / 15kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">700×990×830mm<br>건조 정격 570W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급<br>15kg 건조 · 자동세제 · 6모션</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 트롬 오브제 워시콤보 25/21</b><br>FC2521EQ6C · 네이처베이지 · 2026.11</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>3,897,970원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">콤보<br>25kg / 21kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">700×990×885mm<br>116kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급<br>쾌속 79분 · 오토오픈도어</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 트롬 오브제 워시콤보 25/21</b><br>FC2521SX6C · 스틸블랙 · 2026.07</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>4,042,580원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">콤보<br>25kg / 21kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">700×990×885mm<br>116kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급<br>쾌속 64분 · 트루스팀 · 도어 1,450mm</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 트롬 워시타워 23/20</b><br>W2320WANR · 릴리화이트 · 2026.05</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,057,910원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">타워형<br>23kg / 20kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">700×1,890×830mm<br>161.6kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">세탁 1 / 건조 3<br>도어 1,406mm · UP가전</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 트롬 워시타워 24/20</b><br>W2420WDR · 화이트 · 2026.03</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,410,100원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">타워형<br>24kg / 20kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">700×1,890×830mm<br>스팀살균</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">세탁 1 / 건조 3<br>트루스팀 · 20kg 건조</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>LG 트롬 AI 오브제 워시타워 25/25</b><br>WA2525TAP6Z · 토프/아몬드 · 2026.06</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>4,166,990원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">타워형<br>25kg / 25kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">700×1,890×830mm<br>164kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1·1등급(재고별 3)<br>트루스팀 · 자동세제 · 7인치 화면</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 AI 원바디 25/22</b><br>WF2522HDEEE · 그레이지 · 2025.08</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,409,350원</b><br>일반구매 최저</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">타워형<br>25kg / 22kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">686×1,890×875mm<br>건조 2,400W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">세탁 1 / 건조 3<br>자동세제 · 자동문열림 · 공간제습</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>삼성 비스포크 그랑데 AI 원바디 24/20</b><br>WF2420HCVVC · 블랙캐비어 · 2023.04</td><td style="border:1px solid #dfe4ec;padding:9px 8px;"><b>2,089,910원</b><br>11번가</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">타워형<br>24kg / 20kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">686×1,890×872mm<br>176kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">세탁 1 / 건조 3(구 라벨 1)<br>건조 2,400W · 자동문열림 없음</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t259-lineup-20261227.jpg" alt="세탁건조기 10종 12월 27일 최저가 비교: 삼성 비스포크 AI 콤보 WD80H25BHW 2,599,960원, WD80H25BHY 2,631,450원, LG 워시콤보 FH25VA 2,887,180원, FC2521EQ6C 3,897,970원, FC2521SX6C 4,042,580원, LG 워시타워 W2320WANR 2,057,910원, W2420WDR 2,410,100원, WA2525TAP6Z 4,166,990원, 삼성 비스포크 AI 원바디 WF2522HDEEE 2,409,350원, WF2420HCVVC 2,089,910원 — 세탁/건조 용량과 크기, 높이 990~1,110mm vs 1,890mm" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표에서 먼저 눈에 들어오는 건 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">가장 싼 모델이 콤보가 아니라 타워형</mark>이라는 점입니다. 10종 중 최저가는 LG 워시타워 W2320WANR 2,057,910원이고, 콤보 중 가장 싼 삼성 WD80H25BHW는 2,599,960원으로 542,050원 비쌉니다. 콤보 중간값은 LG FC2521EQ6C 3,897,970원, 최고가는 FC2521SX6C 4,042,580원입니다. 타워형은 2,057,910원부터 4,166,990원까지 210만 원 넘게 벌어져, 같은 '워시타워'라는 이름 안에서도 모델과 연식에 따라 값이 크게 갈립니다.</div>
+
+<div style="padding-bottom:2.2em;">판매처 차이도 큽니다. LG 워시타워 W2320WANR은 '일반구매' 최저 2,057,910원과 '공식인증' 2,963,910원이 906,000원 차이 났고, 삼성 원바디 WF2522HDEEE도 일반구매 2,409,350원과 공식인증 2,739,000원이 329,650원 차이입니다. 원바디 WF2420HCVVC는 다나와 최저 2,089,910원(11번가)인데 쿠팡은 12월 26일 2,113,890원으로 23,980원 높았습니다. 주문 직전에 같은 모델명·구성으로 판매처 값을 다시 확인하시길 권합니다.</div>
+
+<h2>같은 25kg인데 콤보가 19만 원 비싸고 건조는 4kg 적다</h2>
+
+<div style="padding-bottom:2.2em;">세탁 용량 25kg인 모델만 모아 보면 그림이 더 선명해집니다. 삼성 콤보 WD80H25BHW는 25kg 세탁에 건조 18kg, 2,599,960원입니다. 삼성 원바디 WF2522HDEEE는 25kg 세탁에 건조 22kg, 2,409,350원입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">세탁 용량은 같은데 콤보가 190,610원 비싸고, 건조는 4kg 적습니다.</mark> 콤보는 세탁통 하나에서 세탁을 마친 뒤 같은 통에서 건조를 이어 하기 때문에, 세탁 25kg을 꽉 채우면 건조 가능한 양이 18kg(72%)으로 줄어듭니다.</div>
+
+<div style="padding-bottom:2.2em;">LG 25kg끼리는 반대입니다. 워시콤보 FC2521EQ6C(25/21kg·3,897,970원)와 워시타워 WA2525TAP6Z(25/25kg·4,166,990원)를 놓으면 워시타워가 269,020원 비쌉니다. 대신 건조 용량이 21kg과 25kg으로 4kg 더 크고, 세탁과 건조를 동시에 돌릴 수 있고, 듀얼 트루스팀과 자동세제 플러스가 붙습니다. 같은 돈을 더 내고 건조 4kg과 동시 진행을 사는 셈입니다.</div>
+
+<div style="padding-bottom:2.2em;">본체값을 건조 용량 1kg으로 나눠 보면 구조가 보입니다. LG 워시타워 W2320WANR이 1kg당 102,896원, 삼성 원바디 WF2420HCVVC가 104,496원, WF2522HDEEE가 109,516원입니다. 콤보는 삼성 WD80H25BHW 144,442원, LG FH25VA 192,479원, LG FC2521SX6C 192,504원입니다. 콤보는 빨래를 옮기지 않아도 되는 편의와 낮은 높이에 값을 지불하는 구조이고, 건조량이 많은 집이라면 타워형의 kg당 단가가 훨씬 낮습니다.</div>
+
+<div style="padding-bottom:2.2em;padding-top:1.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t259-total-20261227.jpg" alt="세탁건조기 10종 12월 27일 최저가 막대와 본체값 더하기 10년 전기료 총액 비교: LG 워시타워 W2320WANR 2,057,910원, 삼성 원바디 WF2420HCVVC 2,089,910원, 삼성 원바디 WF2522HDEEE 2,409,350원, LG 워시타워 W2420WDR 2,410,100원, 삼성 콤보 WD80H25BHW 2,599,960원, WD80H25BHY 2,631,450원, LG 워시콤보 FH25VA 2,887,180원, FC2521EQ6C 3,897,970원, FC2521SX6C 4,042,580원, LG 워시타워 WA2525TAP6Z 4,166,990원, 10년 총액 3,314,896~5,717,006원" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">10년 총액(본체값 + 월 20회·260원/kWh·120개월 전기료)으로 줄을 다시 세우면 상위권이 330만 원대에서 만납니다. LG 워시타워 W2320WANR 3,314,896원, 삼성 콤보 WD80H25BHW 3,323,800원, 삼성 원바디 WF2420HCVVC 3,331,920원입니다. 반면 LG FC2521EQ6C는 4,791,538원, LG 워시타워 WA2525TAP6Z는 5,717,006원으로 470만~570만 원대입니다. 전기료 차이보다 본체값 차이가 총액을 거의 결정합니다.</div>
+
+<h2>높이 990 vs 1,890mm — 바닥 면적은 같은데 천장이 갈립니다</h2>
+
+<div style="padding-bottom:2.2em;">콤보와 타워형을 고르는 진짜 기준은 가로·세로 폭이 아니라 높이입니다. 콤보는 삼성 686×875mm, LG 700×885mm 한 통이고, 타워형도 삼성 686×875mm, LG 700×830mm로 바닥에 놓이는 면적이 거의 같습니다. 갈리는 건 높이입니다. 콤보는 990mm(FH25VA)·1,110mm(삼성), 타워형은 1,890mm입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">780~900mm 차이</mark>가 천장 높이와 상부장 유무에서 당락을 가릅니다.</div>
+
+<div style="padding-bottom:2.2em;">LG 워시타워는 제품 1,890mm에 상부 여유 110mm를 더해 2,000mm가 필요하고, 삼성 원바디는 위쪽 여유 150mm로 2,040mm가 필요합니다. 다용도실 천장이나 위쪽 선반 아래까지가 2,000mm가 안 되면 일반 워시타워·원바디는 들어가지 않습니다. 삼성 AI 콤보는 공간 높이 1,120mm 이상이면 되고, 상부 수납장을 그대로 쓸 수 있습니다. 반대로 빨래를 꺼낼 때 허리를 덜 숙여도 되는 건 타워형입니다.</div>
+
+<div style="padding-bottom:2.2em;padding-top:1.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t259-check-20261227.jpg" alt="세탁건조기 구매 전 줄자로 잴 것 5가지: 콤보 높이 990~1,110mm와 타워 1,890mm(상부 여유 110~150mm, 천장 2,000~2,040mm), 문 열림 1,406~1,455mm(LG 콤보 1,450mm, 삼성 콤보 1,430mm, LG 워시타워 1,406mm, 삼성 원바디 1,455mm), 삼성 콤보 양옆 20mm·뒤 25mm, LG 워시타워 상부 110mm, 급수·배수 3m 이내·220V 단독 콘센트, 무게 116~176kg 반입 동선" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">문을 열었을 때 앞뒤로 필요한 길이는 1,406~1,455mm로, 콤보가 더 짧지 않습니다. LG 워시타워 W2320WANR 1,406mm, WA2525TAP6Z 1,410mm, 삼성 원바디 1,455mm, 삼성 콤보 1,430mm, LG 워시콤보 FC2521 1,450mm입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">한 통 콤보가 문 열림 공간을 더 적게 쓰리라는 직관과 달리, LG 콤보 FC2521은 LG 워시타워보다 44mm 더 필요합니다.</mark> 세탁실 문·벽·배관과 부딪히지 않는지 줄자로 재 보세요.</div>
+
+<div style="padding-bottom:2.2em;">옆·뒤 간격과 무게도 다릅니다. 삼성 AI 콤보 단품 설치 도면은 양옆 벽과 각 20mm, 뒤쪽 벽과 25mm, 전면 하단 200mm를 비우고 진입로 700mm를 확보하라고 합니다. LG 워시타워는 위 110mm, 좌우 20mm 이상, 측면 수도꼭지 끝에서 100mm 추가, 전면 도어 열 공간을 요구합니다. 삼성 원바디는 옆 간격 50mm로 콤보(20mm)보다 넓습니다. 무게는 LG 워시콤보 FC2521이 116kg, 삼성 콤보가 144kg, LG 워시타워 W2320WANR 161.6kg·WA2525TAP6Z 164kg, 삼성 원바디 WF2420HCVVC가 176kg입니다. 폭 686~700mm 제품이라 현관·복도·엘리베이터·계단에서 가장 좁은 폭이 700mm 안팎이면 반입이 막힐 수 있습니다.</div>
+
+<h2>세탁 끝나야 건조 시작 — 콤보는 2시간 반, 이불은 4시간</h2>
+
+<div style="padding-bottom:2.2em;">콤보는 한 통이라 세탁이 끝나야 건조가 시작됩니다. 제조사가 내세우는 쾌속 시간은 3kg 소량 기준입니다. LG FC2521SX6C 64분, FC2521EQ6C 79분, 삼성 콤보 89분입니다. 빨래를 가득 채우면 이야기가 달라집니다. 한국소비자원이 2025년 2월 공개한 시험(3.6kg 표준 시험포·표준코스 40℃)에서 삼성 일체형 WD25DB8995BB는 원스탑 2시간 30분(세탁 38분 + 건조 1시간 37분), LG FH25EAE는 2시간 40분(세탁 48분 + 건조 1시간 59분)이 걸렸습니다.</div>
+
+<div style="padding-bottom:2.2em;">실사용 후기는 더 깁니다. 2024년 비교 테스트에서 3kg은 삼성 콤보 2시간 41분·LG 워시타워 2시간 39분, 5kg은 3시간 5분·3시간 11분으로 전체 시간은 비슷했습니다. 다만 콤보는 세탁에서 건조로 넘어가는 전환 2분 30초가 붙고, 타워형은 세탁이 끝난 빨래를 위 건조기로 옮기는 5분이 붙습니다. 이불은 콤보 4시간 안팎, 겨울 이불은 5시간까지 늘었다는 기록이 있고, 2024년형 삼성 콤보에서 이불 코스가 9시간 넘게 걸렸다는 클리앙 후기도 있습니다. 용량이 25kg으로 커진 2026년형에서도 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">가득 채운 빨래는 2시간 30분~3시간, 이불은 4시간 이상</mark>을 잡아야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">타워형은 세탁통과 건조통이 따로라 세탁과 건조를 동시에 돌릴 수 있고, 건조기 쪽에 '건조 준비(예열)' 기능으로 세탁이 끝날 무렵 미리 데워 시간을 줄입니다. LG 워시타워 W2320WANR의 건조기는 20kg, WA2525TAP6Z는 25kg입니다. 다만 세탁이 끝난 빨래를 꺼내 위로 옮기는 일은 매번 사람이 해야 하고, 외출 전에 돌려놓으면 건조가 끝난 빨래가 통 안에 그대로 남아 있습니다.</div>
+
+<h2>전기요금 — 건조기 1회 518~567원, 콤보 원스탑 302~372원, 10년 차이 36만~53만 원</h2>
+
+<div style="padding-bottom:2.2em;">세탁건조기 라벨에서 봐야 할 숫자는 등급이 아니라 1회 소비전력량(Wh)입니다. 타워형 건조기의 한국에너지공단 신고값은 LG RD20WXNW·RD20WXD(20kg) 2,014.4Wh, 삼성 DV20CB8700BV(20kg) 1,990.4Wh, 삼성 DV22DB8790BE(22kg) 2,179.6Wh, LG RA25AJFB(25kg) 2,484Wh입니다. 260원/kWh로 계산하면 1회 518~646원, 월 20회면 10,350~12,917원입니다.</div>
+
+<div style="padding-bottom:2.2em;">콤보는 소비자원 시험값이 2024~25년형 기준 1,160Wh(삼성 WD25DB8995BB)·1,432Wh(LG FH25EAE)로, 260원/kWh로 1회 302~372원, 월 20회 6,032~7,446원입니다. 다만 콤보 시험은 3.6kg 빨래, 건조기 신고값은 표준 건조용량(20~25kg) 만재 기준이라 시험 조건이 달라서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">두 숫자를 그대로 줄 세우면 안 됩니다.</mark> 같은 조건이 아니어도 한 달 차이는 3,028~4,318원, 1년 36,342~51,817원, 10년 363,418~518,170원입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">구분</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">1회 소비전력량</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">1회 요금(260원/kWh)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">월 20회</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">10년(120개월)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 건조기 RD20WXNW·RD20WXD (20kg)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,014.4Wh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">524원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">10,475원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,256,986원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 건조기 DV22DB8790BE (22kg)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,179.6Wh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">567원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">11,334원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,360,070원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 건조기 RA25AJFB (25kg)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,484Wh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">646원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">12,917원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,550,016원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">콤보 원스탑 삼성 WD25DB8995BB (3.6kg 시험)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,160Wh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">302원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6,032원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">723,840원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">콤보 원스탑 LG FH25EAE (3.6kg 시험)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,432Wh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">372원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">7,446원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">893,568원</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;">여기서 꼭 짚어야 할 게 2026년 10월 1일 건조기 등급 기준 강화입니다. 삼성은 공식 페이지에 "10월 1일부로 건조기 에너지소비효율 등급 기준이 강화돼 자사 건조기 등급이 3등급으로 변경됐고, 제조일자에 따라 1등급 라벨과 3등급 라벨 제품이 섞여 배송될 수 있지만 성능은 같다"고 안내합니다. LG 워시타워 25/25kg의 건조기 RA25AJFB도 에너지공단 신고값이 2,484Wh로 새 기준 3등급(구 기준 1등급)입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">매장에 붙은 '1등급'과 '3등급' 라벨이 같은 제품일 수 있다는 뜻</mark>이라, 등급 숫자보다 모델명으로 1회 소비전력량을 확인하는 편이 정확합니다.</div>
+
+<div style="padding-bottom:2.2em;">본체값 차이를 전기료로 메우는 데 걸리는 시간을 계산하면 이렇습니다. 가장 싼 워시타워(2,057,910원)와 가장 싼 콤보(2,599,960원)의 차이 542,050원을, LG 콤보 시험값(1,432Wh)과 LG 건조기 신고값(2,014.4Wh) 차이인 연 36,342원으로 나누면 14.9년이 걸립니다. 삼성 콤보(1,160Wh)와 삼성 20kg 건조기(1,990.4Wh) 차이인 연 51,817원으로 나누면 10.5년입니다. 전기요금만 보고 콤보와 타워를 고르기 어렵다는 결론입니다.</div>
+
+<h2>물·배수·전원 — 새집이라면 도면부터 펴세요</h2>
+
+<div style="padding-bottom:2.2em;">세탁건조기는 물을 쓰고 뜨거운 공기를 내뿜는 제품이라 수도·배수·전원이 한자리에 모여야 합니다. 삼성 설치 안내는 급수부와 배수부 모두 제품에서 3m 이내를 권장합니다. 넘으면 수압이 약해지거나 건조 중 오동작이 생길 수 있습니다. 세탁실 바닥에 턱이 있는 경우 삼성 콤보는 앞쪽 수평 조절 다리부터 뒷벽까지 795mm가 있어야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">전원은 220V 단독 콘센트입니다. 콤보 2종의 정격은 세탁 2,100~2,200W·건조 1,000~1,050W, LG 워시타워는 세탁 2,100~2,200W·건조 950~1,400W를 합쳐 최대 3,050~3,600W, 삼성 원바디는 건조만 2,400W입니다. 멀티탭에 다른 기기를 물리면 차단기가 내려갈 수 있습니다. 건조 방식은 모두 히트펌프(콘덴서)라 외부 배기관 공사가 필요 없고, 콘덴서 자동세척이 붙은 모델은 관리 부담이 적습니다. 다만 LG 워시콤보 일부는 상단 필터, LG 워시타워·삼성 콤보는 정면·내부 필터 구조라 먼지를 비우는 위치와 주기가 다릅니다.</div>
+
+<h2>단점과 비추천 — 콤보가 답 아닌 집, 타워가 답 아닌 집</h2>
+
+<div style="padding-bottom:2.2em;">콤보의 단점은 솔직하게 적습니다. 첫째, 세탁과 건조를 동시에 못 합니다. 빨래가 많은 날에는 세탁이 끝나야 건조가 시작되고, 다음 빨래는 그 뒤에 줄을 서야 합니다. 둘째, 건조 용량이 세탁보다 4~10kg 적습니다. 25kg 세탁기에 15~21kg 건조입니다. 셋째, 한 통 구조라 먼지 필터·건조 통의 냄새 관리에 신경 써야 하고, 2024년형에서 옷에 먼지가 달라붙는다는 후기와 이불 코스가 너무 길다는 후기가 클리앙에 올라왔습니다. 넷째, 세탁통·건조 히트펌프 중 하나가 고장 나면 둘 다 멈춥니다. 이런 집은 콤보를 피하는 편이 낫습니다: 4인 이상 가족, 이불 빨래가 잦은 집, 하루에 한 번 이상 세탁기를 돌리는 집.</div>
+
+<div style="padding-bottom:2.2em;">타워형의 단점은 높이입니다. 1,890mm에 상부 여유 110~150mm를 더하면 천장이 2,000~2,020mm는 돼야 들어갑니다. 상부 수납장이나 낮은 다용도실 천장이 있으면 설치가 막힙니다. 무게도 161.6~176kg으로 콤보(116~144kg)보다 20~60kg 무겁고, 세탁이 끝나면 빨래를 위 건조기로 옮겨야 합니다. 또 건조기 등급이 3등급(신 기준)으로 표기된 모델이 많아 전기료가 조금 더 들 수 있습니다. 천장이 낮거나 1~2인 가구, 맞벌이로 외출 전에 돌려놓고 마른 빨래까지 받고 싶은 집은 타워형이 과할 수 있습니다.</div>
+
+<h2>그래서 뭘 사야 하나 — 조건별 정리</h2>
+
+<div style="padding-bottom:2.2em;">천장 2,000mm가 안 되고, 상부장을 그대로 쓰고 싶고, 빨래를 옮기는 게 제일 싫다면 삼성 비스포크 AI 콤보 WD80H25BHW(2,599,960원·25/18kg·1,110mm)가 10종 중 가장 실속입니다. 성능과 세탁량이 부족하면 LG FC2521EQ6C(3,897,970원·25/21kg·쾌속 79분)나 FC2521SX6C(4,042,580원·쾌속 64분·트루스팀)로 올리면 됩니다. 다만 콤보는 25kg 세탁에 건조 18kg이라 세탁과 건조를 한 번에 25kg씩 하려면 답이 아닙니다.</div>
+
+<div style="padding-bottom:2.2em;">천장에 여유가 있고 빨래가 많다면 2,057,910원 LG 워시타워 W2320WANR(23/20kg)이 10종 중 가장 싸고 10년 총액도 가장 낮습니다. 삼성으로 가려면 WF2522HDEEE(2,409,350원·25/22kg·자동세제·자동문열림·공간제습)가 콤보 WD80H25BHW보다 190,610원 싸면서 건조는 4kg 더 많습니다. 건조 25kg과 25kg 세탁을 모두 원하면 WA2525TAP6Z(4,166,990원)가 유일하지만, 10년 총액 5,717,006원으로 가장 비쌉니다. 세탁기·건조기·워시타워·원바디를 모두 합쳐 25kg 동일 용량이 필요하지 않다면, 용량과 가격의 균형은 23~25kg / 20~22kg 모델에서 나옵니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 CES를 앞두고 공개된 2027년형 세탁건조기 신제품과 2026년형 재고 할인을 같은 방식으로 정리해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰는 세탁기가 몇 kg이고, 세탁실 천장 높이와 문 열림 공간이 각각 몇 mm인지 알려 주시면 다음 비교의 설치 표에 반영하겠습니다.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 세탁건조기와 세탁실 정리용품은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 27일 오전에 확인한 LG전자·삼성전자 공식 제품 페이지와 설치 안내, 다나와·에누리·11번가·옥션·G마켓·테크체크의 표시가, 한국소비자원 일체형 세탁건조기 시험 결과(2025년 2월), 한국에너지공단 효율관리제도 신고값, 클리앙·네이버 블로그 실사용 후기를 기준으로 정리했습니다. 전기료는 1회 소비전력량에 kWh당 260원을 곱해 월 20회·120개월을 단순 계산한 비교용 값이라 실제 청구서(누진·계절·사용 습관)와 다릅니다. 판매처 표기가 엇갈리는 모델은 본문에 함께 적었으니, 실제 주문 전에 같은 모델명·구성·색상으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
