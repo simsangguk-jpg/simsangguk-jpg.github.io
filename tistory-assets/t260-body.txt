@@ -1,0 +1,162 @@
+<div style="padding-bottom:2.2em;">연말 이사·입주를 앞둔 집이면 주방에서 가장 마지막까지 고민이 남는 게 인덕션입니다. 가스레인지 자리를 그대로 쓰면 될 것 같지만, 막상 견적을 받아 보면 상판을 다시 뚫어야 하는지, 220V 콘센트와 차단기를 새로 깔아야 하는지, 3,400W짜리 세 화구가 정말 동시에 돌아가는지에서 다들 한 번씩 멈춥니다. 2026년 12월 27일, 빌트인 인덕션 3구 10종을 같은 날 최저가로 나란히 세워 봤습니다.</div>
+
+<div style="padding-bottom:2.2em;">값은 295,200원부터 1,323,040원까지로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">차이가 1,027,840원, 4.48배</mark>입니다. 그런데 가장 싼 모델도 가장 비싼 모델도 전체 소비전력은 똑같이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3,400W(삼성 CC80F63X1Z만 3,300W)</mark>이고, 타공은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">10종 모두 560×480mm</mark>입니다. 화구 수와 뚫는 구멍이 같은데 4.48배 차이가 나는 이유는 상판 재질, 프리존과 화구 크기, 끓음감지·LCD·앱 같은 기능, 그리고 브랜드에 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">확인한 자료는 삼성전자·LG전자·쿠쿠·쿠첸·린나이·경동나비엔 공식 제품 페이지와 설치 안내, 다나와·에누리·11번가·G마켓·쿠팡·오늘의집·테크체크·가전제품비교의 12월 27일 표시가, 한국소비자원의 인덕션 냄비 품질비교(2026년 11월 24일), 한국에너지공단 효율등급 신고값, 한국전력 2026년 4분기 주택용 요금표, 클리앙·네이버 블로그의 실사용 후기입니다. 가격은 카드·쿠폰 즉시할인 전 표시가(배송비 포함)이고, 전기료는 신고값과 요금표로 계산한 비교용 숫자입니다.</div>
+
+<h2>12월 27일 빌트인 인덕션 3구 10종 — 29만 원부터 132만 원까지</h2>
+
+<div style="padding-bottom:2.2em;">'12/27 최저가'는 다나와·에누리·테크체크·가전제품비교에 잡힌 최저 표시가이고, 옆에 대표 판매처를 적었습니다. 같은 모델도 판매처마다 값이 달라서입니다. '등급'은 에너지소비효율 등급으로, 2025년 7월 1일부터 전기레인지에도 1~5등급이 붙습니다(뒤에서 따로 설명합니다).</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 · 모델명</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 27일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">방식 · 화구</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">크기(가로×깊이×높이)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">등급 · 한 줄</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">경동나비엔 나비엔매직 ERI-4103AF</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">295,200원 (오늘의집)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 플렉스존</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">594×510×60mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급/3등급 표기 엇갈림 · 정가 499,000원 · 국내생산</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">쿠첸 IH FLEX 올파워 CIR-EW33KD2B1</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">395,100원 (쿠팡 방문설치)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 프리존</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">595×520×53mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · 화구 3개 모두 3,400W · 터치+다이얼</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">린나이 4 Cell 쿼드쿠킹 IHST3320M</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">429,000원 (쿠팡)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 4분할 플렉스존</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">591×506×49mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · 설치 깊이 75mm · SCHOTT</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 디오스 하이브리드 BEY3SRBLE</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">597,970원 (11번가)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">하이브리드 · 인덕션 2 + 열선 1</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">575×515×54mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3등급 · 3,300W 대버너 · ThinQ</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 비스포크 인덕션 3구 NZ63DG403CFK</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">650,360원 (G마켓)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 싱글</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">600×520×48mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · 프레임리스 · SCHOTT</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 디오스 인덕션 3구 BEI3QEBLOE</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">676,350원 (G마켓)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 싱글</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">575×515×59mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · 쿼드인버터 · UP가전</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 비스포크 인덕션 3구 CC80F63X1Z</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">735,870원 (11번가)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 싱글</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">600×520×48mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · 3,300W · LCD · 스마트싱스</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 비스포크 인덕션 플렉스 NZ63DB657CFH</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,013,680원 (11번가)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 플렉스존</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">600×520×48mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · 33.5dB · 끓음감지 · LCD</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 디오스 오브제컬렉션 BEI3AMB4E</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,048,890원 (11번가)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 싱글</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">575×515×59mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · 미라듀어 · 끓음감지 · 쿼드인버터</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 비스포크 AI 인덕션 3구 CC80H63URHS</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,323,040원 (SSG·신세계몰·이마트몰)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">인덕션 3구 · 싱글</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">600×520×48mm · 타공 560×480</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1등급 · LCD · 밀키트스캔쿡 · 끓음감지</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t260-lineup-20261227.jpg" alt="2026년 12월 27일 빌트인 인덕션 3구 10종 라인업 — 경동나비엔 ERI-4103AF 295,200원부터 삼성 비스포크 AI CC80H63URHS 1,323,040원까지, 10종 모두 타공 560×480mm, 9종 3,400W·1종 3,300W" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표만 보면 29만 원짜리와 132만 원짜리가 뭐가 그렇게 다른지 감이 잘 안 옵니다. 그래서 세 가지 기준으로 쪼개 봤습니다. 상판 구멍과 아래 깊이, 화구 출력을 나눠 쓰는 방식, 그리고 콘센트·차단기와 전기요금입니다.</div>
+
+<h2>타공 560×480mm는 10종이 다 같다 — 다른 건 깊이 40~75mm와 상판</h2>
+
+<div style="padding-bottom:2.2em;">10종 모두 싱크대 상판에 뚫는 구멍은 560×480mm입니다. 삼성은 ±1mm, 린나이는 +2/-0mm에 모서리 R10 이하로 안내합니다. 기존 가스레인지 자리의 구멍이 560×480mm면 상판을 새로 자르지 않고 그대로 갈아 끼울 수 있다는 뜻입니다. 국내 60cm 3구 빌트인 인덕션 62종 중 54종이 560×480mm라는 집계(인덕션픽, 2026년 12월 확인)와도 맞습니다.</div>
+
+<div style="padding-bottom:2.2em;">갈리는 건 상판 아래로 들어가는 깊이와 본체 높이입니다. 삼성 CC80H63URHS는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">40±1mm</mark>, NZ63DB657CFH는 43±1mm이고, LG BEI3AMB4E·BEI3QEBLOE·BEY3SRBLE는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">설치 깊이 65mm</mark>를 확보하라고 안내합니다(제품 매입 깊이는 50~55mm). 린나이 IHST3320M은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">75mm 이상</mark>이 필요합니다. 본체 높이도 삼성 48mm, 린나이 49mm, 쿠첸 53mm, LG 54~59mm, 경동나비엔 60mm, 쿠쿠·쿠첸 57mm 안팎으로 조금씩 다릅니다.</div>
+
+<div style="padding-bottom:2.2em;">하부장에 식기세척기나 오븐이 바로 붙어 있는 집은 이 깊이에서 걸립니다. LG는 설치장에 목대가 있으면 목대 제거 90,000원, 높이를 줄여야 하면 오븐 내림 130,000원이 붙는다고 단가표에 적어 두었습니다. 본체 폭은 LG 575mm, 린나이 591mm, 경동나비엔 594mm, 쿠첸 595mm, 삼성 600mm이고, 깊이는 506~520mm입니다. 조리대 앞뒤 여유와 뒤쪽 벽 간격까지 재야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">상판 재질도 값에 섞여 있습니다. 삼성 NZ63DG403CFK와 린나이 IHST3320M, 경동나비엔 ERI-4103AF는 독일 SCHOTT 세라믹 글라스, 삼성 CC80F63X1Z와 NZ63DB657CFH는 NEG 세라믹 글라스, LG BEI3AMB4E는 미라듀어 글라스, LG BEI3QEBLOE는 일반 세라믹 글라스입니다. 미라듀어는 생활 긁힘에 강하다고 LG가 안내하는 프리미엄 상판인데, 같은 LG 3구 안에서도 이 상판과 끓음감지 유무가 372,540원 차이를 만들었습니다(뒤에서 다시 짚습니다).</div>
+
+<h2>3,400W는 세 화구의 합계 — 터보 한 화구가 전체를 쓴다</h2>
+
+<div style="padding-bottom:2.2em;">상세페이지에 적힌 '대 3,400W / 중 2,600W / 소 1,500W' 같은 숫자는 화구 하나를 혼자 쓸 때의 최대출력입니다. 2026년 12월 15일 다나와에서 3구 인덕션 24개의 화구별 최대출력을 다 더해 보니 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">5,650~9,300W(중간값 7,650W)</mark>였지만, 제품 전체 소비전력은 모두 3,400W였습니다. 세 화구를 동시에 최대로 쓸 수 없다는 뜻입니다.</div>
+
+<div style="padding-bottom:2.2em;">LG 공식 안내도 같습니다. "2개 이상 화구 동시 동작 시 제품 최대 출력 범위(3,400W) 내에서 화구별 출력을 자동으로 조정합니다. 터보 모드 사용 시 다른 화구 사용 불가함." 그래서 대화구에 물을 올려 터보로 끓이는 동안에는 다른 화구에 냄비를 올려도 출력이 낮게 잡히거나 꺼집니다. 찌개·볶음·국을 동시에 센 불로 올리는 집이라면 '3구니까 3배 빠르다'가 아니라는 점을 알고 골라야 합니다. 반대로 그 구조 덕에 3구라도 집 전체 전기가 3배로 늘지는 않습니다.</div>
+
+<div style="padding-bottom:2.2em;">화구 크기도 모델마다 다릅니다. 삼성 CC80H63URHS는 180·152·210mm, CC80F63X1Z는 180·152·210mm에 기본출력 1,800·1,200·2,200W·최대 2,500·1,500·3,300W, NZ63DB657CFH는 210×365mm 플렉스존(앞뒤 2,000W씩, 펼치면 3,300W)에 오른쪽 210mm 2,200W·최대 3,400W입니다. LG BEI3AMB4E·BEI3QEBLOE는 21·18·15cm에 2,000·1,400·1,100W, 터보 3,400·2,200·2,200W, 린나이는 4분할 쿼드쿠킹존에 2,400·2,200·2,200W·부스트 3,400W입니다. 큰 프라이팬과 찜통을 자주 쓴다면 21cm 이상 대화구나 플렉스존이 있는 모델이 낫습니다.</div>
+
+<div style="padding-bottom:2.2em;">물 끓이는 속도는 화구 출력만으로 정해지지 않습니다. 한국소비자원이 2026년 11월 24일 20cm 스테인리스 냄비 10개로 시험했을 때 15℃ 물 500mL는 평균 85초, 1,500mL는 평균 218초에 100℃가 됐습니다. 시험에 쓴 레인지는 3,400W 화구를 가장 센 불로 켠 것이고, KS 표준냄비(1,500mL 244초)보다 빨랐습니다. 같은 3,400W라도 냄비 바닥과 인덕션의 궁합이 시간을 가릅니다.</div>
+
+<h2>16A 전용 콘센트 — 가스레인지 자리는 대부분 공사가 필요하다</h2>
+
+<div style="padding-bottom:2.2em;">전원 규격이 공개된 8종(삼성 4·LG 3·린나이)은 모두 220V·16A 접지 전용 콘센트에 꽂는 플러그형입니다. 콘센트 한 개 용량은 16A×220V=3,520W이고, 3,400W는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">220V로 15.45A</mark>입니다. 한계에 딱 붙어 있어 멀티탭이나 다른 가전과 같은 콘센트에 꽂으면 안 됩니다. LG·쿠첸·쿠쿠·린나이 설명서도 모두 같은 콘센트에 다른 가전을 연결하지 말라고 적습니다.</div>
+
+<div style="padding-bottom:2.2em;">기존 가스레인지 자리에 220V 전용 콘센트와 회로가 없는 집이 많습니다. 15A 콘센트만 있으면 16A로 바꿔야 하고(삼성 기준 10,000원), 콘센트가 아예 없으면 전용 회로를 새로 끌어야 합니다. 한국전기설비규정은 정격소비전력 3kW 이상 전기기계기구에 전용 개폐기를 두도록 하고 있습니다([K]231.6). 삼성 설명서의 차단기별 최대 출력 표는 아래와 같습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">차단기 용량</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">최대 출력</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">이번 10종에서 확인되는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">16A</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,400W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">플러그형 3구 인덕션 9종의 정격(3,400W)이 여기에 꼭 맞습니다</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">20A</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4,000W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">국내 3구 플러그형에는 여유분. 직결식 프리미엄 모델이 쓰는 구간입니다</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">32A</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6,600W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">직결(풀파워) 5,900~7,400W급 제품의 전용 누전차단기 기준</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">40A</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">7,650W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">후드일체형 등 고출력 모델의 전용 차단기 기준(삼성 40A 이상 권장)</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;">이번 10종은 모두 3,400W 플러그형이라 집에 16A 전용 회로만 있으면 별도 증설 없이 꽂습니다. 다만 10년 넘은 아파트는 세대 메인 차단기 용량이 5kW 안팎에 머무는 경우가 많아, 주방에 전용 회로를 새로 넣기 전에 관리사무소에 메인 차단기 용량부터 확인하는 게 순서입니다. 계약전력 자체를 늘려야 하면 한국전력에 증설을 신청해야 하고, 보통 30만~50만 원에 승인까지 5~14일이 걸립니다.</div>
+
+<div style="padding-bottom:2.2em;">설치기사가 안내하는 추가 단가도 미리 알아 두면 견적이 덜 놀랍니다. 삼성 3구 이상 기준으로 전용 차단기 28,000원, 메인 차단기 30A 20,000원·40A 40,000원, 개별 차단기 20,000원, 콘센트 신설 15,000원, 전용선 노출 배선 10m 이하 100,000원(초과 m당 5,000원)·매립 10m 이하 350,000원(초과 400,000원)입니다. LG 기준으로는 가스오븐레인지 철거 50,000원, 고용량 멀티탭 조립형 44,000원(완성형은 무료), 전기레인지 직결 전기공사 70,000원이 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">싱크대 상판 타공비는 재질에서 갈립니다. 인조대리석 부분 타공은 무료, 전체 타공은 100,000원이고, 천연대리석·엔지니어드스톤은 부분 100,000원·전체 300,000원입니다. 기존 구멍이 새 제품보다 크면 메움 자재(삼성 100,000원·LG 125,000원), 가스 배관을 막으면 도시가스 막음 10,000원이 붙습니다. 스톤 상판 전체 타공(30만)+40A 메인 차단기(4만)+노출 전용선(10만)+전용 차단기(2.8만)를 더하면 468,000원이고, 인조대리석 부분 타공(0)+전용 차단기(2.8만)+가스 막음(1만)이면 38,000원입니다. 같은 3구 인덕션이라도 집 상판과 배선 상태에 따라 40만 원 이상 차이가 납니다.</div>
+
+<h2>전기요금 — 1등급 162Wh/kg와 163Wh/kg, 월 57kWh와 66kWh</h2>
+
+<div style="padding-bottom:2.2em;">전기레인지는 2025년 7월 1일부터 등급제로 바뀌었습니다. 기준은 물 1kg을 15℃에서 90℃까지 올린 뒤 20분간 유지하는 데 쓴 전력량(Wh/kg)이고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1등급 173Wh/kg 이하, 2등급 181 이하, 3등급 189 이하, 5등급 205 이하</mark>입니다. 그 전에는 등급 없이 최저소비효율 기준 충족 여부만 봤기 때문에, 오래된 비교 글의 등급을 그대로 믿으면 안 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">한국에너지공단에 신고된 값은 모델마다 다릅니다. LG BEI3AMB4E는 1등급 162Wh/kg에 연간소비전력량 685.2kWh(월 57kWh), 삼성 NZ63DB657CFH는 1등급 163Wh/kg에 연간 786.2kWh(월 66kWh)입니다. 기존에 한 달 300kWh를 쓰던 집에 이 인덕션을 더하면 추가 요금이 각각 월 14,680원과 17,010원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">월 2,330원, 10년 279,600원</mark> 차이입니다. 반대로 1등급(162Wh/kg)과 3등급(175Wh/kg)의 효율 차이는 8% 정도라, 월 1만 5,000원짜리 전기요금이면 1,200원 차이에 그칩니다. 등급보다 화구 수와 사용 시간이 요금을 더 크게 좌우합니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">구분</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">신고값</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">월 사용량</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">300kWh 집 월 추가 요금</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG BEI3AMB4E · 1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">162Wh/kg · 연 685.2kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">57kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">14,680원 (10년 1,761,600원)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 NZ63DB657CFH · 1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">163Wh/kg · 연 786.2kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">66kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">17,010원 (10년 2,041,200원)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,400W 최대 화력 1시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3.4kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">하루 1시간이면 102kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1시간 877원(2구간) · 102kWh면 26,280원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,000W 강불 1시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.0kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60kWh</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">15,460원(400kWh 넘는 집 21,730원)</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;">한전 주택용(저압) 2026년 4분기 요금에 기후환경요금 9원, 연료비조정요금 5원, 부가세·전력산업기반기금 12.7%를 더하면 1kWh를 더 쓸 때 실제로 붙는 돈은 200kWh 이하 151원, 201~400kWh 258원, 400kWh 초과 362원입니다. 라벨의 3,400W는 세 화구를 한꺼번에 최대로 켠 상한이라, 평소 조리는 큰 화구 기본출력 2,000W 아래에서 도는 시간이 많습니다. 3,400W를 하루 한 시간씩 30일 내내 켜면 월 102kWh·2구간 26,280원이지만, 2,000W로 하루 한 시간이면 월 60kWh·15,460원입니다.</div>
+
+<div style="padding-bottom:2.2em;">한 가지 더. 라벨에 적힌 '연간에너지비용'은 시험 소비전력량에 연 936회, kWh당 384원을 곱한 비교용 숫자입니다. 우리 집 고지서 금액이 아니니, 두 모델을 견줄 때는 Wh/kg과 연간소비전력량을 보고, 우리 집 추가 요금은 기존 사용량에 151·258·362원을 얹어 계산하는 게 맞습니다.</div>
+
+<h2>비싼 값은 어디로 가나 — 상판·끓음감지·LCD·앱</h2>
+
+<div style="padding-bottom:2.2em;">가장 헷갈리는 건 같은 브랜드 안에서의 차이입니다. LG 3구 두 모델을 나란히 놓으면 이렇습니다. BEI3QEBLOE 676,350원, BEI3AMB4E 1,048,890원으로 372,540원 차이인데 크기(575×515×59mm), 무게(10.1kg), 소비전력(3,400W), 등급(1등급)이 모두 같습니다. 다른 건 상판(세라믹 vs 미라듀어)과 끓음감지 유무, 그리고 공식몰 정가입니다. 미라듀어 글라스와 끓음감지에 37만 원을 더 낼지가 갈림길입니다.</div>
+
+<div style="padding-bottom:2.2em;">삼성 3구끼리 보면 CC80F63X1Z 735,870원과 CC80H63URHS 1,323,040원이 587,170원 차이입니다. 둘 다 600×520×48mm, 11kg대, 1등급, LCD에 스마트싱스·밀키트스캔쿡이 붙은 신형 계열입니다. CC80F63X1Z는 3,300W·2025년 8월, CC80H63URHS는 3,400W·2026년 4월 모델로, 끓음감지·자동맞춤요리·용기 인식이 더해지고 화구 최대출력이 3,300W에서 3,400W로 올라간 값입니다. 1,013,680원 NZ63DB657CFH는 여기에 210×365mm 플렉스존과 33.5dB 저소음, AI 끓음감지를 붙인 2024년 모델입니다.</div>
+
+<div style="padding-bottom:2.2em;">반대로 중간 가격대는 '상판과 안전 기능'에서 갈립니다. 650,360원 삼성 NZ63DG403CFK는 3,400W·1등급·SCHOTT 세라믹·프레임리스에 스마트싱스까지 있는데 끓음감지와 LCD는 없습니다. 735,870원 CC80F63X1Z는 3,300W로 100W 낮은 대신 LCD와 밀키트스캔쿡이 붙습니다. 735,870−650,360=85,510원 차이에서 무엇을 고를지가 문제입니다. 676,350원 LG BEI3QEBLOE는 쿼드인버터·자동용기감지·ThinQ·UP가전이 강점이고 끓음알림은 없습니다.</div>
+
+<div style="padding-bottom:2.2em;">30만~40만 원대는 어떤 차이가 있을까요. 295,200원 경동나비엔 ERI-4103AF는 3,400W·플렉스존(3,000W)·SCHOTT 세라믹·국내생산(신화셀렉스)에 정가 499,000원입니다. 다만 같은 모델인데 다나와·에누리 스펙에는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">에너지등급 3등급</mark>, 오늘의집 판매 페이지 고시에는 1등급으로 적혀 있습니다. 2025년 7월 등급제 전환 뒤 제조일자에 따라 라벨이 갈릴 수 있으니, 주문 전 한국에너지공단 효율등급제품검색에서 모델명 ERI-4103AF로 확인하는 게 안전합니다. 395,100원 쿠첸 CIR-EW33KD2B1은 화구 3개가 모두 3,400W, 프리존 3,400W에 터치와 탈부착 다이얼을 같이 넣었고, 429,000원 린나이 IHST3320M은 4분할 쿼드쿠킹존과 SCHOTT 세라믹, 1등급입니다(제조는 중국 MIDEA).</div>
+
+<div style="padding-bottom:2.2em;">597,970원 LG BEY3SRBLE는 이번 10종 중 유일한 하이브리드입니다. 인덕션 2구에 열선(라디언트) 1구를 얹은 구조라, 자석이 붙지 않는 뚝배기·스테인리스 냄비도 열선 쪽에서 쓸 수 있습니다. 대신 열선 화구는 상판이 뜨거워지고 잔열이 남고, 16A·3,300W에 3등급입니다. "인덕션은 좋은데 집에 인덕션용이 아닌 냄비가 많다"면 이 선택지가 맞고, 그게 아니라면 같은 돈으로 1등급 인덕션 3구를 사는 편이 낫습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t260-total-20261227.jpg" alt="빌트인 인덕션 3구 10종 12월 27일 최저가 막대와 한국에너지공단 신고 전기요금(1등급 162Wh/kg 57kWh·163Wh/kg 66kWh), 같은 3,400W·타공 560×480에서 4.48배 차이가 나는 이유, 1kWh 추가 요금 151·258·362원" style="width:100%;height:auto;" /></div>
+
+<h2>단점과 비추천 — 인덕션이 안 맞는 집, 하이브리드가 맞는 집</h2>
+
+<div style="padding-bottom:2.2em;">인덕션의 단점은 솔직하게 적습니다. 첫째, 용기를 가립니다. 바닥에 자석이 붙는 인덕션용 냄비·프라이팬만 열이 납니다. 집에 오래된 냄비가 많으면 그것만큼 못 쓰는 용기가 생깁니다. 둘째, 소음입니다. 삼성은 작동 중 팬 소음을 평균 31.2dB, 고주파음은 전작 대비 60% 줄였다고 하고, 쿠쿠 CIR-KS302FB는 32.9dB, 삼성 NZ63DB657CFH는 33.5dB로 신고돼 있습니다. 실사용 후기는 "생각보다 조용하다"와 "팬 도는 소리가 들린다"가 갈립니다. 냄비 바닥에 홈이 있으면 웅웅 소리가 나기도 합니다(쿠쿠 후기).</div>
+
+<div style="padding-bottom:2.2em;">셋째, 약불에서 꺼졌다 켜졌다 합니다. 클리앙 사용기는 "약불에서 마늘을 볶으려면 온도를 낮추면 켜졌다 꺼졌다 해서 조리가 안 된다"고 적었습니다. 가스레인지처럼 불꽃 세기를 눈으로 보고 줄이는 감각이 없어 처음에는 불 조절이 어렵습니다. 넷째, 프라이팬이 미끄러지고, 얇은 코팅팬은 가운데가 볼록해지는 배꼽 현상이 생기기 쉽습니다. 보호 매트를 쓰는 집도 있지만, 냄비를 내려놓을 때는 가스레인지보다 조심해야 합니다. 다섯째, 냄비가 꺼진 줄 모르고 다시 올려놓으면 저절로 켜지는 실수가 생길 수 있습니다. 타이머와 잠금 기능을 쓰는 게 안전합니다.</div>
+
+<div style="padding-bottom:2.2em;">모델별 아쉬운 점도 있습니다. 삼성 비스포크 화이트 계열(CC80F63X1Z·NZ63DB657CFH)은 흰 상판이라 얼룩이 잘 보인다는 구매평이 있습니다. 스마트싱스·ThinQ는 상태 확인은 되지만 밖에서 화력을 바꾸는 원격 조작은 되지 않아 아쉽다는 평이 있습니다. 쿠첸 CIR-EW33KD2B1은 탈부착 마그네틱 다이얼을 제공하지만, 터치가 편해 다이얼을 빼고 쓰는 사람이 많습니다. LG BEY3SRBLE·경동나비엔 ERI-4103AF는 3등급이고, 경동나비엔은 판매처에 따라 등급 표기가 엇갈립니다. 쿠쿠 CIR-KS302FB(하이마트 1,390,000원)는 이번 10종에 넣지 않았지만 2026년 9월 출시 14.5kg·32.9dB·29cm 대화구·오토포커싱 모델로, 130만 원대에서 따로 비교할 만합니다.</div>
+
+<div style="padding-bottom:2.2em;">이런 집은 인덕션을 피하는 편이 낫습니다. 가스 불맛과 센 불 볶음을 중요하게 여기는 집, 큰 곰솥으로 오래 끓이는 요리가 많은 집, 자석이 붙지 않는 냄비·오래된 무쇠를 주로 쓰는 집입니다. 반대로 맞벌이로 외출 전에 타이머를 걸어 두고 싶은 집, 아이가 있어 화재·화상 위험을 줄이고 싶은 집, 청소가 쉬운 평평한 상판을 원하는 집에는 인덕션이 확실히 유리합니다.</div>
+
+<h2>사기 전 확인 — 타공·전원·설치비·출력</h2>
+
+<div style="padding-bottom:2.2em;">주문 버튼을 누르기 전에 재고 확인할 것은 다섯 가지입니다. ① 타공 560×480mm와 상판 아래 깊이 40~75mm, ② 16A 접지 전용 콘센트(15.45A·멀티탭 금지), ③ 차단기 용량과 전용선·계약전력, ④ 상판 재질별 타공비와 가스 막음·메움 자재, ⑤ 화구 출력을 나눠 쓰는 구조와 인덕션용 용기. 아래 도표에 제조사 설치 안내와 단가를 한 장으로 정리했습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t260-check-20261227.jpg" alt="빌트인 인덕션 3구 사기 전 확인 5가지 — 타공 560×480mm·설치 깊이 40~75mm, 16A 접지 전용 콘센트 15.45A, 차단기 16A 3,400W·32A 6,600W, 상판 타공비 38,000원~468,000원, 화구 출력 나눠 쓰기와 물 1.5L 218초" style="width:100%;height:auto;" /></div>
+
+<h2>그래서 뭘 사야 하나 — 예산별 정리</h2>
+
+<div style="padding-bottom:2.2em;">30만 원대에서 값만 보면 경동나비엔 ERI-4103AF(295,200원)가 압도적입니다. 3,400W·플렉스존·SCHOTT 세라믹·국내생산에 정가 499,000원이니 가성비는 10종 중 최고입니다. 다만 등급 표기가 3등급과 1등급으로 엇갈리니, 효율 라벨을 꼭 확인하시고 A/S와 설치 조건을 판매처에 물어보세요.</div>
+
+<div style="padding-bottom:2.2em;">40만 원대에서 1등급을 고르려면 린나이 IHST3320M(429,000원)이나 쿠첸 CIR-EW33KD2B1(395,100원)입니다. 둘 다 3,400W·1등급·프리존에 타공 560×480mm입니다. 린나이는 4분할 쿼드쿠킹존과 SCHOTT 세라믹, 설치 깊이 75mm, 쿠첸은 화구 3개 모두 3,400W와 터치+다이얼, 2분할 프리존입니다. 깊이 75mm가 빠듯한 하부장이면 쿠첸이, 상판 브랜드와 화구 분할이 중요하면 린나이가 낫습니다.</div>
+
+<div style="padding-bottom:2.2em;">60만~70만 원대는 상판과 편의 기능이 갈립니다. SCHOTT 세라믹과 프레임리스 디자인, 스마트싱스를 원하면 삼성 NZ63DG403CFK(650,360원)가 3,400W·1등급입니다. LCD와 밀키트스캔쿡, 3,300W를 감수하고 화이트 상판을 원하면 CC80F63X1Z(735,870원)입니다. LG BEI3QEBLOE(676,350원)는 쿼드인버터·자동용기감지·UP가전이 강점이지만 끓음알림이 없습니다. 하이브리드가 필요하면 LG BEY3SRBLE(597,970원)뿐입니다.</div>
+
+<div style="padding-bottom:2.2em;">100만 원대는 기능이 더해집니다. 플렉스존에 AI 끓음감지·LCD·33.5dB 저소음을 원하면 삼성 NZ63DB657CFH(1,013,680원), 미라듀어 글라스와 끓음감지·쿼드인버터를 원하면 LG BEI3AMB4E(1,048,890원)입니다. 130만 원대 삼성 CC80H63URHS(1,323,040원)는 2026년 4월 신형으로 3,400W·LCD·밀키트스캔쿡·자동맞춤요리·용기 인식까지 붙은 최신 모델입니다. 가장 싼 모델과 1,027,840원 차이지만, 전기요금 차이는 10년 279,600원 수준이니 본체값 차이는 전기료가 아니라 기능과 상판 값으로 봐야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 내년 1월 신제품과 2026년형 재고 할인을 같은 방식으로 정리해 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰는 가스레인지 자리의 타공 크기와 콘센트·차단기 사진을 알려 주시면, 다음 비교의 설치 표에 맞춰 설치비를 계산해 드리겠습니다. 인덕션을 이미 쓰고 있다면 어떤 모델인지도 함께 적어 주세요.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 인덕션과 주방 정리용품은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 인덕션 설치 후기, AI 가전 활용법처럼 검색해도 잘 안 나오는 얘기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 27일에 확인한 삼성전자·LG전자·쿠쿠·쿠첸·린나이·경동나비엔 공식 제품 페이지와 설치 안내, 다나와·에누리·11번가·G마켓·쿠팡·오늘의집·테크체크·가전제품비교의 표시가, 한국소비자원 인덕션 냄비 품질비교(2026-11-24), 한국에너지공단 효율등급 신고값, 한국전력 2026년 4분기 주택용 요금표, 클리앙·네이버 블로그 실사용 후기를 기준으로 정리했습니다. 가격은 카드·쿠폰 즉시할인 전 표시가이고, 전기료는 누진·계절·사용 습관에 따라 실제 청구서와 다릅니다. 판매처 표기가 엇갈리는 모델(경동나비엔 ERI-4103AF 등급 등)은 본문에 함께 적었으니, 실제 주문 전에 같은 모델명·구성으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
