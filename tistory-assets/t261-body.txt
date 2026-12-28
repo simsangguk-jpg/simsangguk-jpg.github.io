@@ -1,0 +1,116 @@
+<div style="padding-bottom:2.2em;">연말에 지하철이나 비행기에서 귀를 막아 두고 싶어서 헤드폰을 찾다 보면, 30만 원짜리와 246만 원짜리가 같은 화면에 나란히 있어서 한참 멈추게 됩니다. 이름은 다 노이즈캔슬링 헤드폰인데, 어떤 모델은 ANC를 켜고 20시간을 듣고 어떤 모델은 60시간을 듣습니다. 무게도 241g부터 386g까지 차이 납니다. 2026년 12월 28일, 노이즈캔슬링 헤드폰 10종을 같은 날 최저가로 세워 봤습니다.</div>
+
+<div style="padding-bottom:2.2em;">값은 309,000원부터 2,462,690원까지로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">차이가 2,153,690원, 7.97배</mark>입니다. 그런데 가장 비싼 뱅앤올룹슨 Beoplay H100도 무선 코덱은 AAC와 SBC뿐이고, 반대로 375,690원 소니 WH-1000XM5는 LDAC를 씁니다. 무게는 보스 QC 헤드폰 2세대 241g과 에어팟 맥스 386g이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">145g 차이</mark>, ANC 켠 재생 시간은 에어팟 맥스 20시간과 젠하이저 모멘텀 4 60시간이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3배 차이</mark>입니다.</div>
+
+<div style="padding-bottom:2.2em;">확인한 자료는 소니코리아·보스코리아·젠하이저·애플·뱅앤올룹슨 공식 제품 페이지와 기술 사양, 다나와·에누리·쿠팡·11번가의 12월 28일 표시가, 딜트리버·바닥가·로우차트·핫덕이 모은 12월 최저가 기록, TechRadar·Tom's Guide·Notebookcheck 등의 리뷰, 클리앙·네이버 구매 후기입니다. 가격은 카드·쿠폰 즉시할인 전 표시가(배송비 포함)이고, 무게와 재생 시간은 각 제조사 공식 사양입니다.</div>
+
+<h2>12월 28일 노이즈캔슬링 헤드폰 10종 — 309,000원부터 2,462,690원까지</h2>
+
+<div style="padding-bottom:2.2em;">'12/28 최저가'는 다나와·에누리·쿠팡에 잡힌 최저 표시가이고, 옆에 대표 판매처를 적었습니다. 'ANC 재생'은 노이즈캔슬링을 켠 상태의 공식 최대 재생 시간입니다. 같은 모델도 색상과 판매처에 따라 값이 달라서, 주문 전에는 꼭 같은 색상·구성으로 다시 확인하세요.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델 · 모델명</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 28일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">무게 · ANC 재생</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">코덱 · 한 줄</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">보스 QC 울트라 헤드폰 (1세대)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">309,000원 (쿠팡)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">252g · 24시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">aptX Adaptive · 샌드스톤만 · 정가 499,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">보스 QC 헤드폰 2세대</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">325,000원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">241g · 24시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">AAC 중심 · 10종 중 가장 가벼움 · 정가 359,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">젠하이저 모멘텀 4 (M4AEBT)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">351,800원 (쿠팡)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">293g · 60시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">aptX Adaptive · 42mm · 정가 479,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">소니 WH-1000XM5</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">375,690원 (쿠팡)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">250g · 30시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">LDAC · 마이크 8개 · 접이식 아님 · 정가 519,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">보스 QC 울트라 헤드폰 2세대</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">439,000원 (다나와)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">260g · 30시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">aptX Adaptive · ANC 0~10단계 · USB-C 무손실</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">소니 WH-1000XM6</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">467,990원 (에누리·11번가)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">254g · 30시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">LDAC·LC3 · QN3 · 마이크 12개 · 접이식</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">젠하이저 모멘텀 5 (M5AEBT)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">546,840원 (쿠팡)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">290g · 57시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">aptX Lossless · 마이크 8개 · 교체형 배터리</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">애플 에어팟 맥스 USB-C</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">559,000원 (다나와)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">386g · 20시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">H1 · AAC만 · USB-C 24bit/48kHz 무손실</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">애플 에어팟 맥스 2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">574,480원 (다나와)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">386g · 20시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">H2 · ANC 1.5배 · 실시간 번역 · 정가 849,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">뱅앤올룹슨 Beoplay H100</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,462,690원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">375g · 32시간</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">티타늄 40mm · IP53 · AAC/SBC만 · 모듈 교체</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;padding-top:1.4em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t261-lineup-20261228.jpg" alt="2026년 12월 28일 노이즈캔슬링 헤드폰 10종 라인업 — 보스 QC 울트라 1세대 309,000원부터 뱅앤올룹슨 Beoplay H100 2,462,690원까지, 무게 241~386g, ANC 재생 20~60시간" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">표만 보면 30만 원짜리와 246만 원짜리가 뭐가 그렇게 다른지 감이 잘 안 옵니다. 그래서 세 가지로 나눠 봤습니다. 첫째는 무게와 배터리, 둘째는 코덱과 휴대폰 생태계, 셋째는 ANC 성능과 내구성·보증입니다. 이 세 가지가 7.97배 차이의 대부분을 설명합니다.</div>
+
+<h2>246만 원 B&amp;O도 무선은 AAC·SBC — 코덱부터 확인하세요</h2>
+
+<div style="padding-bottom:2.2em;">헤드폰에서 '고음질 무선 코덱'은 휴대폰과 헤드폰이 블루투스로 음원을 주고받는 길을 말합니다. 소니의 LDAC는 최대 990kbps로 보내고, 젠하이저 모멘텀 5와 보스 QC 울트라 계열은 aptX Adaptive, 모멘텀 5는 aptX Lossless까지 지원합니다. 문제는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">아이폰에서는 이 코덱을 쓸 수 없고 AAC로 연결된다</mark>는 점입니다. 안드로이드 기기에서만 LDAC·aptX가 살아납니다.</div>
+
+<div style="padding-bottom:2.2em;">가장 의외인 건 뱅앤올룹슨 Beoplay H100입니다. 2024년 출시 때는 LDAC 등 무선 하이레즈 코덱을 업데이트로 넣겠다고 예고했는데, 2025년 10월에 그 약속을 조용히 뺐습니다. 지금 공식 사양에 적힌 무선 코덱은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">SBC와 AAC뿐</mark>입니다. 대신 USB-C 케이블로 꽂으면 24bit/96kHz까지 유선으로 재생합니다. 246만 원짜리 헤드폰을 사고도 무선에서는 30만 원대 소니 XM5(375,690원)의 LDAC보다 전송 규격이 낮다는 뜻입니다.</div>
+
+<div style="padding-bottom:2.2em;">애플 에어팟 맥스 두 모델도 블루투스에서는 AAC·SBC만 씁니다. 대신 USB-C로 직접 연결하면 24bit/48kHz 무손실 오디오가 됩니다. 보스 QC 헤드폰 2세대(325,000원)도 에누리 사양표에 AAC·SSC로 적혀 있어 LDAC·aptX 계열은 없습니다. 반면 30만~40만 원대인 보스 QC 울트라 1세대(aptX Adaptive)와 소니 XM5(LDAC)는 안드로이드에서 고음질 무선이 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">그래서 아이폰을 쓰신다면 LDAC·aptX에 돈을 더 낼 이유가 거의 없고, 안드로이드폰이라면 같은 값에 LDAC·aptX가 있는 모델을 고르는 게 남는 장사입니다. 소니 XM6는 LDAC로 연결하면 재생 시간이 30시간에서 26시간으로 줄어든다고 소니가 표기하니, 배터리 시간을 계산할 때도 이 4시간을 빼고 보셔야 합니다.</div>
+
+<h2>무게 145g, 배터리 37시간 차이 — 386g 에어팟 맥스와 241g 보스</h2>
+
+<div style="padding-bottom:2.2em;">무게부터 보면 이렇습니다. 보스 QC 헤드폰 2세대 241g, 소니 XM5 250g, 보스 QC 울트라 1세대 252g, 소니 XM6 254g, 보스 QC 울트라 2세대 260g, 젠하이저 모멘텀 5 290g, 모멘텀 4 293g, 뱅앤올룹슨 H100 375g, 애플 에어팟 맥스 386g 순입니다. 가장 가벼운 모델과 무거운 모델이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">145g 차이</mark>이고, 이건 보통 헤드폰 반 개 무게입니다.</div>
+
+<div style="padding-bottom:2.2em;">에어팟 맥스가 무거운 이유는 이어컵을 알루미늄으로 만들었기 때문입니다. 해외 반년 사용 리뷰에서는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">5시간 넘게 연속으로 쓰면 목과 정수리에 부담이 오기 시작한다</mark>고 적었습니다. 국내 초기 리뷰에서도 30분쯤 지나면 압박감이 느껴진다는 평이 있었습니다. 반대로 소니 XM6는 254g에 헤어밴드가 전작보다 넓어져 재택근무 날 8시간 착용에도 머리가 아프지 않았다는 사용기가 있습니다. 다만 4시간 이상 쓰면 귀·턱·정수리가 아프다는 후기도 함께 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">배터리는 차이가 더 큽니다. ANC 켠 기준으로 에어팟 맥스 두 모델 20시간, 보스 QC 울트라 1세대·QC 헤드폰 2세대 24시간, 소니 XM5·XM6와 보스 QC 울트라 2세대 30시간, 뱅앤올룹슨 H100 32시간, 젠하이저 모멘텀 5 57시간, 모멘텀 4 60시간입니다. 하루 3시간씩 쓴다면 에어팟 맥스는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">6.7일에 한 번</mark>, 모멘텀 5는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">19일에 한 번</mark> 충전하는 셈입니다. 장거리 비행을 자주 하신다면 이 차이가 체감됩니다.</div>
+
+<div style="padding-bottom:2.2em;">급속 충전도 모델마다 다릅니다. 에어팟 맥스는 5분 충전으로 약 1.5시간, 소니 XM6는 3분 충전으로 최대 3시간, 모멘텀 5는 10분 충전으로 최대 7시간, H100은 5분 충전으로 최대 5시간입니다. 아침에 배터리가 비어 있을 때 세수하는 동안 꽂아 두고 나가는 식으로 급할 때만 쓰는 용도입니다.</div>
+
+<h2>15,480원 차이 — 에어팟 맥스 USB-C 559,000원과 맥스 2 574,480원</h2>
+
+<div style="padding-bottom:2.2em;">애플 헤드폰은 지금 세 가지가 팔립니다. 라이트닝 모델, 2024년 USB-C 모델, 2026년 3월에 나온 에어팟 맥스 2입니다. 12월 28일 최저가는 USB-C 모델 559,000원, 맥스 2는 574,480원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">차이가 15,480원</mark>입니다. 애플 공식가는 각각 769,000원과 849,000원인데, 맥스 2가 274,520원 할인된 값이 올라와 있는 겁니다.</div>
+
+<div style="padding-bottom:2.2em;">맥스 2는 H1 칩을 H2로 바꾸고 ANC를 전 세대 대비 최대 1.5배로 올렸습니다. 적응형 오디오, 대화 인지, 음성 분리, 카메라 리모컨, 스튜디오급 녹음, USB-C 초저지연 오디오가 새로 붙었고, iOS 26.4 이상과 Apple Intelligence가 켜진 아이폰에서 실시간 번역이 베타로 됩니다(한국어 포함). 무게 386.2g, ANC 켠 재생 20시간, 스마트 케이스 구조는 USB-C 모델과 같은데, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">15,480원 더 내고 구형 H1을 살 이유는 없습니다</mark>.</div>
+
+<div style="padding-bottom:2.2em;">다만 에어팟 맥스 2도 20시간 배터리와 386g 무게는 그대로입니다. 해외 6개월 리뷰가 측정한 ANC 평균 차단량은 32dB로, 같은 방식으로 잰 소니 XM5 36dB, 보스 QC 울트라 35dB보다 3~4dB 낮았습니다. 실시간 번역도 베타이고, 아이폰·아이패드·맥이 아닌 기기에서는 위 기능이 대부분 빠집니다. 애플 기기를 이미 여러 대 쓰시는 분에게 더 잘 맞습니다.</div>
+
+<h2>같은 브랜드 안에서 — 소니 92,300원, 보스 130,000원, 젠하이저 195,040원</h2>
+
+<div style="padding-bottom:2.2em;">소니는 XM5(375,690원)와 XM6(467,990원)가 92,300원 차이입니다. XM6는 QN3 프로세서에 마이크를 8개에서 12개로 늘렸고, 접이식이 돌아왔으며, LDAC·LC3, 254g, 30시간 재생입니다. XM5는 접히지 않아 케이스가 커서 백팩 공간을 많이 차지했다는 사용기가 많습니다. 다만 XM6는 해외 커뮤니티에 힌지가 플라스틱 하우징에서 분리됐다는 파손 보고가 나왔고, 국내 무상 보증은 1년입니다. 영수증과 정품 등록을 꼭 챙기시고, 케이스에 넣을 때만 접어서 쓰는 게 안전합니다.</div>
+
+<div style="padding-bottom:2.2em;">보스는 세 모델이 겹칩니다. QC 울트라 1세대 309,000원(정가 499,000원), QC 헤드폰 2세대 325,000원(정가 359,000원), QC 울트라 2세대 439,000원(정가 519,000원)입니다. 1세대와 2세대는 130,000원 차이인데, 2세대는 무게 260g(1세대 252g), 재생 24시간에서 30시간, ANC를 0~10단계로 직접 조절하는 기능, 차세대 ActiveSense, 시네마 모드, USB-C 무손실(16bit/48kHz)이 더해졌습니다. 309,000원짜리 1세대는 쿠팡 기준 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">샌드스톤 색상만 남은 재고 정리</mark>라서 색상을 가리지 않는다면 이번 달 가장 싼 선택지입니다.</div>
+
+<div style="padding-bottom:2.2em;">젠하이저는 모멘텀 4(351,800원)와 모멘텀 5(546,840원)가 195,040원 차이입니다. 모멘텀 4는 2022년 모델로 ANC 켜고 60시간을 가지만, 모멘텀 5는 2026년 6월 신형으로 마이크를 8개로 늘리고 aptX Lossless와 돌비 애트모스를 넣었으며, 700mAh 배터리를 직접 교체할 수 있게 했습니다. 재생 시간은 57시간으로 3시간 짧아졌습니다. 모멘텀 4는 12월 7일 쿠팡에서 280,600원까지 내려갔던 모델이라, 지금 값 351,800원은 그때보다 71,200원 오른 가격입니다.</div>
+
+<div style="padding-bottom:2.2em;">뱅앤올룹슨 Beoplay H100은 2024년 출시 당시 2,190,000원이었는데 지금 공식가는 2,600,000원으로 올랐습니다. 12월 28일 최저 표시가는 2,462,690원(에누리)이고 카드 할인 시 2,422,500원까지 내려갑니다. 이 값에 들어 있는 건 40mm 티타늄 드라이버, 알루미늄과 램스킨 가죽, 강화유리 터치 패드, 마이크 10개, IP53 방수·방진, 이어패드·헤드밴드·배터리를 교체하는 모듈 구조, 3년 보증(Beocare 가입 시 5년)입니다. 성능표만 보면 375,690원 소니 XM5의 6.6배 값을 하지는 않습니다.</div>
+
+<h2>ANC 성능과 단점 — 숫자와 후기가 갈립니다</h2>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t261-total-20261228.jpg" alt="노이즈캔슬링 헤드폰 10종 12월 28일 최저가 막대와 에어팟 맥스 USB-C·맥스 2 15,480원 차이, 소니 XM5·XM6 92,300원 차이, 배터리 20시간·57시간, 무게 241g·386g, B&amp;O H100 AAC/SBC" style="width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">ANC 성능은 브랜드마다 강조점이 다릅니다. 해외 리뷰(What Hi-Fi, Tom's Guide)는 순수 차단 강도에서 보스 QC 울트라가 가장 조용하다고 평가하면서, 소니는 소음을 더 자연스럽게 지우고 이압이 적다고 적었습니다. 같은 6개월 리뷰 매체의 측정에서는 소니 XM5 36dB, 보스 QC 울트라 35dB, 에어팟 맥스 32dB 순이었습니다. 측정 환경과 주파수에 따라 숫자가 달라지니, 절대 수치보다는 '보스는 강하게 막고, 소니는 이압이 적고, 애플은 아이폰 연동이 좋다' 정도로 기억하시면 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">통화와 연결도 같이 보셔야 합니다. 소니 XM6는 마이크 12개와 AI 빔포밍으로 통화용 마이크 6개를 씁니다. 애플 에어팟 맥스 2는 H2의 음성 분리로 통화 중 배경 소음을 줄이고, 뱅앤올룹슨 H100은 마이크 10개, 젠하이저 모멘텀 5는 8개, XM5는 8개입니다. 다나와 DPG가 정리한 해외 Rtings 평가에서는 소니 XM6와 보스 QC 울트라 2세대, 앤커 Q45가 통화용 마이크 품질이 상대적으로 좋은 편으로 꼽혔습니다. 숫자만으로 통화 품질이 정해지는 건 아니지만, 화상회의가 잦다면 마이크 수와 통화용 마이크 개수를 함께 보세요.</div>
+
+<div style="padding-bottom:2.2em;">멀티포인트와 유선 단자도 모델마다 다릅니다. 소니 XM5·XM6, 보스 QC 울트라 1·2세대와 QC 헤드폰 2세대, 젠하이저 모멘텀 4·5, 뱅앤올룹슨 H100은 모두 두 기기 동시 연결(멀티포인트 2대)을 지원합니다. 에어팟 맥스는 일반 멀티포인트가 아니라 애플 기기끼리 자동으로 넘어가는 방식이라, 아이폰과 윈도우 노트북을 같이 쓰면 기기 전환을 직접 해야 할 수 있습니다. 유선은 XM5·XM6, 보스 QC 울트라 계열, 젠하이저 모멘텀 계열이 3.5mm 단자를 갖고, 에어팟 맥스는 USB-C 무손실만 되며 3.5mm는 없습니다. 보스 QC 울트라 2세대는 USB-C 무손실과 3.5mm를 둘 다 지원합니다.</div>
+
+<div style="padding-bottom:2.2em;">실사용 단점도 솔직하게 적습니다. 에어팟 맥스는 386g 무게와 20시간 배터리, 본체를 거의 덮지 않는 스마트 케이스가 계속 지적됩니다. 소니 XM6는 힌지 파손 보고와 1년 보증, 4시간 이상 쓰면 귀·머리가 아프다는 후기, 이어패드 주름이 있습니다. 보스 QC 울트라 1세대는 버스에서 덜컹거릴 때 퍽퍽 소리가 난다는 후기가 있고, 색상이 샌드스톤으로 한정됩니다. 젠하이저 모멘텀 5는 해외 리뷰에서 기본 튜닝이 먹먹하고 ANC가 최상위권보다 약하다는 평을 받았으며, 이어컵이 접히지 않고 이어패드 안쪽 소재가 가루 날림이 생길 수 있다는 사용기도 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">이런 분에게는 비추천합니다. 무거운 헤드폰을 싫어하시면 에어팟 맥스(386g)와 H100(375g)은 피하세요. 배터리를 자주 충전하기 싫으면 20시간짜리 에어팟 맥스 대신 57~60시간 모멘텀 4·5가 낫습니다. 무선 고음질이 꼭 필요하면 H100은 무선 코덱이 AAC·SBC뿐이니 유선 USB-C로 쓸 각오가 있어야 합니다. 운동이나 비 오는 날에도 쓰고 싶으면 방수·방진 인증(IP53)이 있는 H100 외에는 모두 비·땀에 취약합니다. 발열이 많은 분은 30만 원대 보스 QC 울트라 1세대나 소니 XM5로도 충분합니다.</div>
+
+<h2>사기 전 확인 — 무게·배터리·코덱·착용감·가격 타이밍</h2>
+
+<div style="padding-bottom:2.2em;">주문 버튼을 누르기 전에 확인할 것은 다섯 가지입니다. ① 무게(241~386g, 145g 차이), ② ANC 켠 배터리(20~60시간)와 급속 충전, ③ 코덱(아이폰은 AAC 고정), ④ 착용감·내구성·보증(소니 1년, 보스 2년, B&amp;O 3년·Beocare 5년), ⑤ 가격 타이밍과 재고(12월 최저 기록·색상 한정). 아래 도표에 10종 수치와 12월 최저 기록을 한 장으로 정리했습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t261-check-20261228.jpg" alt="노이즈캔슬링 헤드폰 사기 전 확인 5가지 — 무게 386g·254g, ANC 배터리 20~60시간, 아이폰은 AAC, 힌지·이어패드·보증, 12월 최저 기록과 재고" style="width:100%;height:auto;" /></div>
+
+<h2>그래서 뭘 사야 하나 — 예산별 정리</h2>
+
+<div style="padding-bottom:2.2em;">30만 원대에서 값만 보면 보스 QC 울트라 1세대(309,000원)가 압도적입니다. 정가 499,000원에서 190,000원 내려온 재고 정리이고, 252g·24시간·aptX Adaptive·접이식에 ANC 강도 조절까지 있습니다. 다만 색상이 샌드스톤뿐이니 색을 가리지 않을 때만 고르세요. 색상과 최신 모델을 원하면 보스 QC 헤드폰 2세대(325,000원, 241g, 24시간)가 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">35만~38만 원대는 젠하이저 모멘텀 4(351,800원)와 소니 WH-1000XM5(375,690원)입니다. 모멘텀 4는 ANC 켜고 60시간을 가지만 2022년 모델이고, 12월 7일 280,600원까지 내려갔던 이력이 있어 지금은 조금 비싼 편입니다. 소니 XM5는 LDAC·마이크 8개·250g에 접이식이 아니라는 점만 받아들이면 지금도 충분히 좋습니다.</div>
+
+<div style="padding-bottom:2.2em;">44만~47만 원대는 보스 QC 울트라 2세대(439,000원)와 소니 WH-1000XM6(467,990원)입니다. 둘 차이는 28,990원. 안드로이드폰에서 LDAC·접이식·마이크 12개·254g을 원하면 XM6, 착용감·강한 차단·시네마 모드·USB-C 무손실·2년 A/S를 원하면 QC 울트라 2세대가 맞습니다. 12월 최저 기록은 XM6 424,560원(11/24)이었으니, 급하지 않으면 다음 특가를 기다리는 것도 방법입니다.</div>
+
+<div style="padding-bottom:2.2em;">55만~58만 원대는 애플 사용자면 에어팟 맥스 2(574,480원), 배터리와 가벼운 무게를 우선하면 젠하이저 모멘텀 5(546,840원)입니다. 에어팟 맥스 USB-C(559,000원)는 맥스 2와 15,480원 차이라 굳이 고를 이유가 없습니다. 246만 원 뱅앤올룹슨 H100은 성능이 아니라 소재·디자인·수리 가능성·IP53에 값을 내는 모델입니다. ANC 최강이나 고음질 무선을 원한다면 이 돈으로는 40만 원대 모델이 더 실속 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 가격 기록을 보면 같은 모델도 며칠 사이에 많이 움직였습니다. 딜트리버 기록으로 소니 XM6는 11월 24일 424,560원이 최저였고, 지금은 467,990원입니다. 젠하이저 모멘텀 5는 12월 4일 518,010원까지 내려갔다가 546,840원으로 올랐고, 모멘텀 4는 12월 7일 280,600원에서 351,800원이 됐습니다. 반대로 보스 QC 울트라 2세대는 12월 4일 449,100원 다음 12월 20일 이후 439,000원으로 내려왔고, QC 울트라 1세대는 12월 27~28일 쿠팡 핫딜로 309,000원이 나왔습니다. 뱅앤올룹슨 H100은 12월 20일 카드 할인 기준 2,151,200원까지 내려간 기록이 있습니다. 급하지 않다면 원하는 모델의 30일 가격 그래프를 보고, 최근 최저가보다 5%~10% 높을 때 다음 특가를 기다리는 편이 낫습니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 신제품 발표와 연말 재고 할인을 같은 기준으로 다시 정리하겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰는 휴대폰 기종과 주로 듣는 환경(지하철·비행기·재택·통화)을 댓글로 알려 주시면, 10종 중 두세 개로 좁혀 드리겠습니다. 지금 쓰는 헤드폰이 있다면 모델명도 함께 적어 주세요.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 헤드폰과 케이스·이어패드 정리용품은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 헤드폰 코드·통화 품질처럼 검색해도 잘 안 나오는 얘기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 28일에 확인한 소니코리아·보스코리아·젠하이저·애플·뱅앤올룹슨 공식 제품 페이지와 기술 사양, 다나와·에누리·쿠팡·11번가의 표시가, 딜트리버·바닥가·로우차트·핫덕의 12월 최저가 기록, TechRadar·Tom's Guide·Notebookcheck·What Hi-Fi 리뷰, 클리앙·네이버 구매 후기를 기준으로 정리했습니다. 가격은 카드·쿠폰 즉시할인 전 표시가이고, ANC 성능과 착용감은 사용 환경과 개인차에 따라 다릅니다. 판매처·색상별 가격이 다르니 실제 주문 전에 같은 모델명·색상으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
