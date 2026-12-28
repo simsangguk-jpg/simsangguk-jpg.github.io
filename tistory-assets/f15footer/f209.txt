@@ -1,0 +1,39 @@
+<div class="sg-footer-wrap" style="margin:28px 0 18px 0;font-family:inherit;">
+<div class="sg-shorts-box" id="sgf-shorts-209" data-yt="agw_E1xzBDY" style="margin:22px 0;padding:0;background:#fff;border:1px solid #e2e6ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<div class="sg-shorts-stage" style="position:relative;width:100%;cursor:pointer;"><img src="https://i.ytimg.com/vi/agw_E1xzBDY/hq720.jpg" alt="유튜브 쇼츠 바로 재생" style="width:100%;height:auto;display:block;"><div style="position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 55%,rgba(0,0,0,0) 100%);color:#fff;display:flex;align-items:center;gap:12px;"><span style="width:46px;height:46px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;flex:0 0 46px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="color:#fff;font-size:20px;line-height:1;margin-left:3px;">▶</span></span><span style="display:block;min-width:0;"><span style="display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.6);">이 자리에서 바로 재생</span><span style="display:block;font-size:12.5px;color:#e5e7eb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">소통의 공간 · 소니 워크맨 699만 원, 360만 원 더 내는 이유가 스펙표에 없습니다</span></span></div></div>
+<div style="padding:12px 16px;background:#f8f9fb;border-top:1px solid #e8ecf2;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;"><button type="button" class="sg-play-btn" style="padding:10px 18px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:13.5px;cursor:pointer;">🎬 블로그에서 바로 재생</button><a href="https://www.youtube.com/shorts/agw_E1xzBDY" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#ff0000;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:13.5px;">▶ 유튜브 쇼츠 바로 보기</a></div></div>
+<script>
+(function(){
+  function sgfPlay(box){
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    var id=box.getAttribute("data-yt");
+    if(!st || !id || st.getAttribute("data-playing")) return;
+    st.setAttribute("data-playing","1");
+    st.innerHTML='<div style="background:#000;display:flex;justify-content:center;"><iframe width="100%" height="560" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="YouTube Shorts" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;max-width:420px;border:0;"></iframe></div>';
+  }
+  function sgfBind(){
+    var box=document.getElementById("sgf-shorts-209");
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    if(st) st.addEventListener("click",function(){ sgfPlay(box); });
+    var bs=box.querySelectorAll("button.sg-play-btn");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ sgfPlay(box); });
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", sgfBind); } else { sgfBind(); }
+})();
+</script>
+
+<div style="margin:26px 0 18px 0;">
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#111;">📌 함께 보면 좋은 글</div>
+<table class="sg-related-table" style="width:100%;border-collapse:collapse;border:1px solid #e1e5ec;background:#fff;border-radius:10px;overflow:hidden;">
+<thead><tr style="background:#f3f5f8;text-align:left;">
+<th style="padding:10px 8px;border-bottom:1px solid #e1e5ec;width:96px;font-size:13px;color:#333;">이미지</th>
+<th style="padding:10px 10px;border-bottom:1px solid #e1e5ec;font-size:13px;color:#333;">제목 · 핵심 내용 · 바로가기</th>
+</tr></thead><tbody>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/203" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/94eun_dJMcaiTiNiP.jpg" alt="삼성 AI 안경 65만 원, 안경 쓰는 사람은 도수 렌즈 값부터 따져야 합니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/203" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">삼성 AI 안경 65만 원, 안경 쓰는 사람은 도수 렌즈 값부터 따져야 합니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">삼성 AI 안경 65만 원, 안경 쓰는 사람은 도수 렌즈 값부터 따져야 합니다오늘 아침 젠틀몬스터 공식 스토어를 열어 봤습니다. 인텔리전트 아이웨어 전체보기 16종이 전부 &#x27;프리오더 품절&#x27;로 떠 있었습니다....</div><a href="https://feelyour15.tistory.com/203" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/211" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/nkata_dJMcaaAZlas.jpg" alt="엡손 EH-LS7000 379만 원, 그 패널은 풀HD였습니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/211" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">엡손 EH-LS7000 379만 원, 그 패널은 풀HD였습니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">거실 소파에 앉아 정면 벽까지 줄자로 재 봤다. 3미터 조금 넘게 나온다. 이 거리에서 100인치 화면을 띄우려면 화면 폭이 2.2미터는 되어야 하고, 그 크기를 이 거리에서 맞출 수 있는 프로젝터는 생각보...</div><a href="https://feelyour15.tistory.com/211" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/191" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/bwOsTh_dJMcaaAS3dv.jpg" alt="RTX 스파크 미니PC 749만 원 총정리: 64GB 통합 메모리·1,200억 파라미터 로컬 AI, 맥 미니 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/191" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">RTX 스파크 미니PC 749만 원 총정리: 64GB 통합 메모리·1,200억 파라미터 로컬 AI, 맥 미니 M6 다섯 대와 같은 값 (11월 20일 사전예약·실구매가·단점 6가지)</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">안녕하세요, &#x27;소통의 공간&#x27;에 놀러 오신 여러분. 미쁠입니다 😊어제(11월 19일) 오전부터 쿠팡과 컴퓨존 검색창에 ‘RTX 스파크’가 올라오기 시작했습니다. 엔비디아가 만든 20코어 CPU에 6,144개 ...</div><a href="https://feelyour15.tistory.com/191" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+</tbody></table></div>
+<blockquote class="sg-quote-box" style="margin:24px 0 8px 0;padding:16px 18px;background:#fffbf0;border-left:4px solid #f59e0b;border-radius:8px;"><div style="font-weight:700;font-size:13px;color:#b45309;margin-bottom:6px;">💡 오늘의 명언</div><div style="font-size:15px;color:#1f2937;line-height:1.65;font-weight:500;">“최고의 가치는 유행이 아니라 오랜 시간 변치 않는 본질에서 나온다.”<br><span style="font-size:13px;color:#6b7280;">— 코코 샤넬</span></div></blockquote>
+</div>

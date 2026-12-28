@@ -1,0 +1,39 @@
+<div class="sg-footer-wrap" style="margin:28px 0 18px 0;font-family:inherit;">
+<div class="sg-shorts-box" id="sgf-shorts-224" data-yt="o2DJbA_Tg-4" style="margin:22px 0;padding:0;background:#fff;border:1px solid #e2e6ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<div class="sg-shorts-stage" style="position:relative;width:100%;cursor:pointer;"><img src="https://i.ytimg.com/vi/o2DJbA_Tg-4/hq720.jpg" alt="유튜브 쇼츠 바로 재생" style="width:100%;height:auto;display:block;"><div style="position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 55%,rgba(0,0,0,0) 100%);color:#fff;display:flex;align-items:center;gap:12px;"><span style="width:46px;height:46px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;flex:0 0 46px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="color:#fff;font-size:20px;line-height:1;margin-left:3px;">▶</span></span><span style="display:block;min-width:0;"><span style="display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.6);">이 자리에서 바로 재생</span><span style="display:block;font-size:12.5px;color:#e5e7eb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">소통의 공간 · 스탠바이미 2 Max 179만 원과 27형 두 대, 12월 8일 실구매가로 비교했습니다</span></span></div></div>
+<div style="padding:12px 16px;background:#f8f9fb;border-top:1px solid #e8ecf2;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;"><button type="button" class="sg-play-btn" style="padding:10px 18px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:13.5px;cursor:pointer;">🎬 블로그에서 바로 재생</button><a href="https://www.youtube.com/shorts/o2DJbA_Tg-4" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#ff0000;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:13.5px;">▶ 유튜브 쇼츠 바로 보기</a></div></div>
+<script>
+(function(){
+  function sgfPlay(box){
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    var id=box.getAttribute("data-yt");
+    if(!st || !id || st.getAttribute("data-playing")) return;
+    st.setAttribute("data-playing","1");
+    st.innerHTML='<div style="background:#000;display:flex;justify-content:center;"><iframe width="100%" height="560" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="YouTube Shorts" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;max-width:420px;border:0;"></iframe></div>';
+  }
+  function sgfBind(){
+    var box=document.getElementById("sgf-shorts-224");
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    if(st) st.addEventListener("click",function(){ sgfPlay(box); });
+    var bs=box.querySelectorAll("button.sg-play-btn");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ sgfPlay(box); });
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", sgfBind); } else { sgfBind(); }
+})();
+</script>
+
+<div style="margin:26px 0 18px 0;">
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#111;">📌 함께 보면 좋은 글</div>
+<table class="sg-related-table" style="width:100%;border-collapse:collapse;border:1px solid #e1e5ec;background:#fff;border-radius:10px;overflow:hidden;">
+<thead><tr style="background:#f3f5f8;text-align:left;">
+<th style="padding:10px 8px;border-bottom:1px solid #e1e5ec;width:96px;font-size:13px;color:#333;">이미지</th>
+<th style="padding:10px 10px;border-bottom:1px solid #e1e5ec;font-size:13px;color:#333;">제목 · 핵심 내용 · 바로가기</th>
+</tr></thead><tbody>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/223" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/jb-hero-20261207.jpg" alt="SKT 48 요금제가 6개월 15,000원인데, 1년 쓰면 27,500원이 됩니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/223" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">SKT 48 요금제가 6개월 15,000원인데, 1년 쓰면 27,500원이 됩니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">SKT 다이렉트5G 48 요금제가 첫 달 48,000원 N pay 환급과 6개월 33,000원 프로모션으로 6개월 체감 월 15,000원이 됩니다. 1년으로 늘리면 27,500원, 알뜰폰 125GB와의 교차점은 15.6개월입니다....</div><a href="https://feelyour15.tistory.com/223" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/222" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/tb-hero-20261207.jpg" alt="189만 원 탭 S12 울트라 대신 117만 원 탭 S10+를 고르게 되는 12월 — 결제액을 나란히 놓았습 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/222" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">189만 원 탭 S12 울트라 대신 117만 원 탭 S10+를 고르게 되는 12월 — 결제액을 나란히 놓았습니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">12월 삼성닷컴에서 탭 S12 울트라 256GB에는 즉시 할인이 없고, 탭 S10+ 256GB에만 22만 원이 빠집니다. 같은 12GB·256GB에서 결제액이 58만 7,721원 벌어집니다....</div><a href="https://feelyour15.tistory.com/222" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/221" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/nb-hero-20261206.jpg" alt="311만 원이 289만 원이 되는 12월 — 갤럭시 북6 프로 7% 카드할인과 맥북 프로 M6, 같은 사양으 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/221" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">311만 원이 289만 원이 되는 12월 — 갤럭시 북6 프로 7% 카드할인과 맥북 프로 M6, 같은 사양으로 맞춘 실구매액</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">12월 들어 노트북을 알아보는 분들이 부쩍 늘었습니다. 결제 화면까지 열었다가 손을 멈추는 지점은 대개 같습니다. 상품 페이지에는 311만 원이라고 적혀 있는데, 카드 할인 문구가 붙은 뒤로 최종 결제액이...</div><a href="https://feelyour15.tistory.com/221" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+</tbody></table></div>
+<blockquote class="sg-quote-box" style="margin:24px 0 8px 0;padding:16px 18px;background:#fffbf0;border-left:4px solid #f59e0b;border-radius:8px;"><div style="font-weight:700;font-size:13px;color:#b45309;margin-bottom:6px;">💡 오늘의 명언</div><div style="font-size:15px;color:#1f2937;line-height:1.65;font-weight:500;">“가격은 당신이 지불하는 것이고, 가치는 당신이 얻는 것이다.”<br><span style="font-size:13px;color:#6b7280;">— 워런 버핏</span></div></blockquote>
+</div>

@@ -1,0 +1,39 @@
+<div class="sg-footer-wrap" style="margin:28px 0 18px 0;font-family:inherit;">
+<div class="sg-shorts-box" id="sgf-shorts-213" data-yt="ywRtgjOgvNQ" style="margin:22px 0;padding:0;background:#fff;border:1px solid #e2e6ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<div class="sg-shorts-stage" style="position:relative;width:100%;cursor:pointer;"><img src="https://i.ytimg.com/vi/ywRtgjOgvNQ/hq720.jpg" alt="유튜브 쇼츠 바로 재생" style="width:100%;height:auto;display:block;"><div style="position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 55%,rgba(0,0,0,0) 100%);color:#fff;display:flex;align-items:center;gap:12px;"><span style="width:46px;height:46px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;flex:0 0 46px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="color:#fff;font-size:20px;line-height:1;margin-left:3px;">▶</span></span><span style="display:block;min-width:0;"><span style="display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.6);">이 자리에서 바로 재생</span><span style="display:block;font-size:12.5px;color:#e5e7eb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">소통의 공간 · 12월 1일부터 5G 단독모드, 내 폰에서 켜지는지 확인할 세 가지</span></span></div></div>
+<div style="padding:12px 16px;background:#f8f9fb;border-top:1px solid #e8ecf2;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;"><button type="button" class="sg-play-btn" style="padding:10px 18px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:13.5px;cursor:pointer;">🎬 블로그에서 바로 재생</button><a href="https://www.youtube.com/shorts/ywRtgjOgvNQ" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#ff0000;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:13.5px;">▶ 유튜브 쇼츠 바로 보기</a></div></div>
+<script>
+(function(){
+  function sgfPlay(box){
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    var id=box.getAttribute("data-yt");
+    if(!st || !id || st.getAttribute("data-playing")) return;
+    st.setAttribute("data-playing","1");
+    st.innerHTML='<div style="background:#000;display:flex;justify-content:center;"><iframe width="100%" height="560" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="YouTube Shorts" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;max-width:420px;border:0;"></iframe></div>';
+  }
+  function sgfBind(){
+    var box=document.getElementById("sgf-shorts-213");
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    if(st) st.addEventListener("click",function(){ sgfPlay(box); });
+    var bs=box.querySelectorAll("button.sg-play-btn");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ sgfPlay(box); });
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", sgfBind); } else { sgfBind(); }
+})();
+</script>
+
+<div style="margin:26px 0 18px 0;">
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#111;">📌 함께 보면 좋은 글</div>
+<table class="sg-related-table" style="width:100%;border-collapse:collapse;border:1px solid #e1e5ec;background:#fff;border-radius:10px;overflow:hidden;">
+<thead><tr style="background:#f3f5f8;text-align:left;">
+<th style="padding:10px 8px;border-bottom:1px solid #e1e5ec;width:96px;font-size:13px;color:#333;">이미지</th>
+<th style="padding:10px 10px;border-bottom:1px solid #e1e5ec;font-size:13px;color:#333;">제목 · 핵심 내용 · 바로가기</th>
+</tr></thead><tbody>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/212" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/oYhP0_dJMcaaU9YIU.jpg" alt="선택약정 25%와 공시지원금, 아이폰 18 프로에서 66만 6,000원 차이가 났습니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/212" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">선택약정 25%와 공시지원금, 아이폰 18 프로에서 66만 6,000원 차이가 났습니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">11월 29일 오후, 국가데이터처가 3분기 가계동향조사를 내놓았습니다. 가구당 월평균 정보통신비가 18만 1,000원입니다. 이 조사를 시작한 2019년 이후 가장 높은 숫자입니다. 직전 분기 16만 5,0...</div><a href="https://feelyour15.tistory.com/212" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/199" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/dlp8SE_dJMcafWy5pZ.jpg" alt="갤럭시 A18 LTE 42만 5,700원, 1년 만에 10만 원 오른 값에 빠진 것 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/199" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">갤럭시 A18 LTE 42만 5,700원, 1년 만에 10만 원 오른 값에 빠진 것</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">11월 넷째 주, 아이 폰을 바꾸러 매장에 갔다는 이야기를 들었습니다. 진열대 앞에서 계산을 못 하고 한참 서 있었다고 합니다. 작년 이맘때 31만 9천 원이던 삼성 보급형 폰이 42만 원대에 붙어 있었기 ...</div><a href="https://feelyour15.tistory.com/199" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/205" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/Yfslb_dJMcaagFKrv.jpg" alt="폰 보험 2년, 아이폰 18 프로와 갤럭시 S26 울트라로 계산해 봤습니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/205" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">폰 보험 2년, 아이폰 18 프로와 갤럭시 S26 울트라로 계산해 봤습니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">신형 폰을 개통하고 집에 돌아오면 대개 두 가지가 남습니다. 색이 생각과 다르다는 것, 그리고 &amp;quot;보험은 들었어?&amp;quot;라는 질문입니다. 그런데 이 질문에 붙는 금액이 회사마다 모양이 다릅니다. ...</div><a href="https://feelyour15.tistory.com/205" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+</tbody></table></div>
+<blockquote class="sg-quote-box" style="margin:24px 0 8px 0;padding:16px 18px;background:#fffbf0;border-left:4px solid #f59e0b;border-radius:8px;"><div style="font-weight:700;font-size:13px;color:#b45309;margin-bottom:6px;">💡 오늘의 명언</div><div style="font-size:15px;color:#1f2937;line-height:1.65;font-weight:500;">“최고의 성능을 쫓기 전에 내 삶에 필요한 크기를 먼저 물어라.”<br><span style="font-size:13px;color:#6b7280;">— 미스 반 데어 로에</span></div></blockquote>
+</div>

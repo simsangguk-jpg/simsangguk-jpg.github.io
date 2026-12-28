@@ -1,0 +1,39 @@
+<div class="sg-footer-wrap" style="margin:28px 0 18px 0;font-family:inherit;">
+<div class="sg-shorts-box" id="sgf-shorts-219" data-yt="xIJd5Yp67b4" style="margin:22px 0;padding:0;background:#fff;border:1px solid #e2e6ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<div class="sg-shorts-stage" style="position:relative;width:100%;cursor:pointer;"><img src="https://i.ytimg.com/vi/xIJd5Yp67b4/hq720.jpg" alt="유튜브 쇼츠 바로 재생" style="width:100%;height:auto;display:block;"><div style="position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 55%,rgba(0,0,0,0) 100%);color:#fff;display:flex;align-items:center;gap:12px;"><span style="width:46px;height:46px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;flex:0 0 46px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="color:#fff;font-size:20px;line-height:1;margin-left:3px;">▶</span></span><span style="display:block;min-width:0;"><span style="display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.6);">이 자리에서 바로 재생</span><span style="display:block;font-size:12.5px;color:#e5e7eb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">소통의 공간 · 하이마트 모바일 대전 &#x27;갤럭시 S26 0원&#x27;, 요금제 그대로 쓰면 24개월 262만 원</span></span></div></div>
+<div style="padding:12px 16px;background:#f8f9fb;border-top:1px solid #e8ecf2;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;"><button type="button" class="sg-play-btn" style="padding:10px 18px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:13.5px;cursor:pointer;">🎬 블로그에서 바로 재생</button><a href="https://www.youtube.com/shorts/xIJd5Yp67b4" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#ff0000;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:13.5px;">▶ 유튜브 쇼츠 바로 보기</a></div></div>
+<script>
+(function(){
+  function sgfPlay(box){
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    var id=box.getAttribute("data-yt");
+    if(!st || !id || st.getAttribute("data-playing")) return;
+    st.setAttribute("data-playing","1");
+    st.innerHTML='<div style="background:#000;display:flex;justify-content:center;"><iframe width="100%" height="560" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="YouTube Shorts" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;max-width:420px;border:0;"></iframe></div>';
+  }
+  function sgfBind(){
+    var box=document.getElementById("sgf-shorts-219");
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    if(st) st.addEventListener("click",function(){ sgfPlay(box); });
+    var bs=box.querySelectorAll("button.sg-play-btn");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ sgfPlay(box); });
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", sgfBind); } else { sgfBind(); }
+})();
+</script>
+
+<div style="margin:26px 0 18px 0;">
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#111;">📌 함께 보면 좋은 글</div>
+<table class="sg-related-table" style="width:100%;border-collapse:collapse;border:1px solid #e1e5ec;background:#fff;border-radius:10px;overflow:hidden;">
+<thead><tr style="background:#f3f5f8;text-align:left;">
+<th style="padding:10px 8px;border-bottom:1px solid #e1e5ec;width:96px;font-size:13px;color:#333;">이미지</th>
+<th style="padding:10px 10px;border-bottom:1px solid #e1e5ec;font-size:13px;color:#333;">제목 · 핵심 내용 · 바로가기</th>
+</tr></thead><tbody>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/218" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/chojeok-hero-20261203.jpg" alt="통신사가 먼저 알려주는 &#x27;더 싼 요금제&#x27;, 내 차례는 언제이고 1년에 얼마가 남을까 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/218" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">통신사가 먼저 알려주는 &#x27;더 싼 요금제&#x27;, 내 차례는 언제이고 1년에 얼마가 남을까</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">12월 초에 통신사 앱을 열었다가 요금제 이름만 보고 닫은 적이 있습니다. &#x27;베이직80&#x27;이라는 글자는 1년째 그대로인데, 정작 한 달 데이터는 30GB도 쓰지 않았습니다. 이런 사람에게 오늘부터 달라지는...</div><a href="https://feelyour15.tistory.com/218" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/214" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/FCNC6_dJMcahtrtRB.jpg" alt="12월 가전 세일 첫날, 워시콤보 380만 원이 싼지 따져봤습니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/214" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">12월 가전 세일 첫날, 워시콤보 380만 원이 싼지 따져봤습니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">12월 첫날 아침, 이사 날짜를 잡아 둔 집이라면 오늘부터가 진짜 승부입니다. 롯데하이마트가 오늘(12월 1일)부터 한 달 동안 &#x27;연말 총결산 세일&#x27;을 시작했습니다. 보도자료에 크게 적힌 숫자는 세 개였습니다...</div><a href="https://feelyour15.tistory.com/214" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/212" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/oYhP0_dJMcaaU9YIU.jpg" alt="선택약정 25%와 공시지원금, 아이폰 18 프로에서 66만 6,000원 차이가 났습니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/212" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">선택약정 25%와 공시지원금, 아이폰 18 프로에서 66만 6,000원 차이가 났습니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">11월 29일 오후, 국가데이터처가 3분기 가계동향조사를 내놓았습니다. 가구당 월평균 정보통신비가 18만 1,000원입니다. 이 조사를 시작한 2019년 이후 가장 높은 숫자입니다. 직전 분기 16만 5,0...</div><a href="https://feelyour15.tistory.com/212" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+</tbody></table></div>
+<blockquote class="sg-quote-box" style="margin:24px 0 8px 0;padding:16px 18px;background:#fffbf0;border-left:4px solid #f59e0b;border-radius:8px;"><div style="font-weight:700;font-size:13px;color:#b45309;margin-bottom:6px;">💡 오늘의 명언</div><div style="font-size:15px;color:#1f2937;line-height:1.65;font-weight:500;">“사물의 가격은 그것을 사는 데 든 돈이 아니라, 그것을 사는 데 들인 삶의 양이다.”<br><span style="font-size:13px;color:#6b7280;">— 헨리 데이비드 소로</span></div></blockquote>
+</div>

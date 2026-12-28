@@ -1,0 +1,39 @@
+<div class="sg-footer-wrap" style="margin:28px 0 18px 0;font-family:inherit;">
+<div class="sg-shorts-box" id="sgf-shorts-193" data-yt="Uypwyh8QjSk" style="margin:22px 0;padding:0;background:#fff;border:1px solid #e2e6ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<div class="sg-shorts-stage" style="position:relative;width:100%;cursor:pointer;"><img src="https://i.ytimg.com/vi/Uypwyh8QjSk/hq720.jpg" alt="유튜브 쇼츠 바로 재생" style="width:100%;height:auto;display:block;"><div style="position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 55%,rgba(0,0,0,0) 100%);color:#fff;display:flex;align-items:center;gap:12px;"><span style="width:46px;height:46px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;flex:0 0 46px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="color:#fff;font-size:20px;line-height:1;margin-left:3px;">▶</span></span><span style="display:block;min-width:0;"><span style="display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.6);">이 자리에서 바로 재생</span><span style="display:block;font-size:12.5px;color:#e5e7eb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">소통의 공간 · 김치냉장고 490L 4도어, 15만 원 더 비싼 쪽이 김치통 23L 덜 담습니다 (11</span></span></div></div>
+<div style="padding:12px 16px;background:#f8f9fb;border-top:1px solid #e8ecf2;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;"><button type="button" class="sg-play-btn" style="padding:10px 18px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:13.5px;cursor:pointer;">🎬 블로그에서 바로 재생</button><a href="https://www.youtube.com/shorts/Uypwyh8QjSk" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#ff0000;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:13.5px;">▶ 유튜브 쇼츠 바로 보기</a></div></div>
+<script>
+(function(){
+  function sgfPlay(box){
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    var id=box.getAttribute("data-yt");
+    if(!st || !id || st.getAttribute("data-playing")) return;
+    st.setAttribute("data-playing","1");
+    st.innerHTML='<div style="background:#000;display:flex;justify-content:center;"><iframe width="100%" height="560" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="YouTube Shorts" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;max-width:420px;border:0;"></iframe></div>';
+  }
+  function sgfBind(){
+    var box=document.getElementById("sgf-shorts-193");
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    if(st) st.addEventListener("click",function(){ sgfPlay(box); });
+    var bs=box.querySelectorAll("button.sg-play-btn");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ sgfPlay(box); });
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", sgfBind); } else { sgfBind(); }
+})();
+</script>
+
+<div style="margin:26px 0 18px 0;">
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#111;">📌 함께 보면 좋은 글</div>
+<table class="sg-related-table" style="width:100%;border-collapse:collapse;border:1px solid #e1e5ec;background:#fff;border-radius:10px;overflow:hidden;">
+<thead><tr style="background:#f3f5f8;text-align:left;">
+<th style="padding:10px 8px;border-bottom:1px solid #e1e5ec;width:96px;font-size:13px;color:#333;">이미지</th>
+<th style="padding:10px 10px;border-bottom:1px solid #e1e5ec;font-size:13px;color:#333;">제목 · 핵심 내용 · 바로가기</th>
+</tr></thead><tbody>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/214" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/FCNC6_dJMcahtrtRB.jpg" alt="12월 가전 세일 첫날, 워시콤보 380만 원이 싼지 따져봤습니다 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/214" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">12월 가전 세일 첫날, 워시콤보 380만 원이 싼지 따져봤습니다</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">12월 첫날 아침, 이사 날짜를 잡아 둔 집이라면 오늘부터가 진짜 승부입니다. 롯데하이마트가 오늘(12월 1일)부터 한 달 동안 &#x27;연말 총결산 세일&#x27;을 시작했습니다. 보도자료에 크게 적힌 숫자는 세 개였습니...</div><a href="https://feelyour15.tistory.com/214" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/208" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/c02lIE_dJMcagVrZ6o.png" alt="건조기 등급, 10월 1일부터 기준이 달라졌습니다 — 1등급과 3등급이 같은 성능인 이유 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/208" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">건조기 등급, 10월 1일부터 기준이 달라졌습니다 — 1등급과 3등급이 같은 성능인 이유</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">12월 첫 전기요금 고지서를 펴 놓고 계산기를 두드려 본 적이 있습니다. 지난겨울보다 8천 원쯤 늘어난 숫자를 두고, 온수 매트 탓인지 건조기 탓인지 한참을 따져 봤습니다. 결론은 늘 애매했습니다. 그런데 ...</div><a href="https://feelyour15.tistory.com/208" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/195" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/bXB3tK_dJMcagugGUa.jpg" alt="로봇청소기 200만 원, 우리 집 싱크대에 들어갈까 — 삼성·LG·로보락 설치 조건과 실제 시공 후기 (11 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/195" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">로봇청소기 200만 원, 우리 집 싱크대에 들어갈까 — 삼성·LG·로보락 설치 조건과 실제 시공 후기 (11월 21일 기준)</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">로봇청소기를 결제하기 전에 줄자를 꺼내는 분들이 늘었습니다. 값이 200만 원을 넘어가는데, 정작 발목을 잡는 건 흡입력이 아니라 우리 집에 들어갈 자리가 있느냐이기 때문입니다.오늘(11월 21일) 세 회사...</div><a href="https://feelyour15.tistory.com/195" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+</tbody></table></div>
+<blockquote class="sg-quote-box" style="margin:24px 0 8px 0;padding:16px 18px;background:#fffbf0;border-left:4px solid #f59e0b;border-radius:8px;"><div style="font-weight:700;font-size:13px;color:#b45309;margin-bottom:6px;">💡 오늘의 명언</div><div style="font-size:15px;color:#1f2937;line-height:1.65;font-weight:500;">“작은 비용의 누수를 조심하라. 작은 구멍이 큰 배를 가라앉힌다.”<br><span style="font-size:13px;color:#6b7280;">— 벤자민 프랭클린</span></div></blockquote>
+</div>
