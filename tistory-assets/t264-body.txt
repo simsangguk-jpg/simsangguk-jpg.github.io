@@ -1,0 +1,116 @@
+<div style="padding-bottom:2.2em;">12월 29일 저녁에 에누리에 '사운드바'만 찍어서 값순으로 세워 봤더니 194,850원짜리부터 1,794,820원짜리까지 한 화면에 올라왔습니다. 같은 TV 사운드바인데 9.21배 차이입니다. 그런데 가격표만 보고 고르면 딱 세 군데에서 발목이 잡힙니다. 채널 이름의 마지막 숫자, 상자 안에 리어 스피커가 들어 있는지, HDMI가 4K 120Hz를 넘기느냐입니다.</div>
+
+<div style="padding-bottom:2.2em;">그래서 오늘은 12월 29일 기준으로 국내 정품으로 팔리는 TV 사운드바 10종을 세워 봤습니다. 값은 에누리·다나와·쿠팡·11번가에 올라온 최저 표시가(배송비 포함, 카드·쿠폰 즉시할인 전)이고, 사양은 삼성전자·LG전자·JBL 공식 스펙표를 봤습니다. 단점은 RTINGS·What Hi-Fi·Les Numériques·T3·Trusted Reviews 리뷰와 국내 사용 후기를 대조했습니다.</div>
+
+<div style="padding-bottom:2.2em;">먼저 짚을 것은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">377,040원 LG S60TR은 리어 스피커가 들어 있는 5.1채널인데도 돌비 애트모스가 안 된다</mark>는 점입니다. 채널이 5.1이면 마지막 숫자가 0, 즉 하늘(높이) 채널이 없습니다. 반대로 리어와 높이 채널을 다 갖춘 모델 중 가장 싼 쪽은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">649,000원 LG S70TR</mark>입니다.</div>
+
+<h2>12월 29일 사운드바 10종 — 194,850원부터 1,794,820원까지</h2>
+
+<div style="padding-bottom:2.2em;">표의 '채널'은 A.B.C 표기 그대로 적었습니다. A는 앞·옆·뒤로 소리를 내는 채널, B는 서브우퍼(1이면 있음), C는 천장을 향한 높이 채널입니다. '구성'은 상자에 들어 있는 그대로라, '바 단품'은 우퍼 상자가 따로 없다는 뜻입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 29일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">채널 · 출력</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">상자 구성</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">애트모스 · DTS</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">HDMI</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">JBL Cinema SB510 MK2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">194,850원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3.1ch · 200W (RMS 100W)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 단품 · 우퍼 내장</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 (Dolby Audio만)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">ARC · 출력 1 · 입력 없음</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG S40T</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">281,940원 (에누리·다나와)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.1ch · 300W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 + 무선 우퍼</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 (DD·DTS DS)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">ARC · 출력 1 · 입력 없음</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG S60TR</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">377,040원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5.1ch · 440W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 + 우퍼 + 리어 2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 (DD·DTS DS)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">ARC · 출력 1 · 입력 없음</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">JBL BAR 300 MK2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">399,600원 (에누리, 다나와 399,000)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5.0ch · 450W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 단품 · 우퍼 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가상 애트모스 · DTS Virtual:X</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">eARC · 입력 1 · 출력 1 (4K60)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 HW-Q600H</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">630,000원 (에누리, 다나와 624,640)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3.1.2ch · 스피커 9개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 + 무선 우퍼 (리어 없음)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">애트모스 O · DTS 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">eARC · 입력 1 · 출력 1 (4K60)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG S70TR</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">649,000원 (쿠팡, 에누리 659,360)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5.1.1ch · 500W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 + 우퍼 + 리어 2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">애트모스 · DTS:X</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">eARC · 입력 1 (4K120) · 출력 1</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">JBL BAR 1000 MK2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,062,720원 (에누리·다나와, BC카드 1,009,580)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">7.1.4ch · 960W (RMS 480W)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 + 우퍼 + 리어 2 (배터리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">애트모스 · DTS:X</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">eARC · 입력 3 · 출력 1 (4K60)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 HW-QS90H</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,108,290원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">7.1.2ch · 스피커 13개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 단품 · 우퍼·리어 내장</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">애트모스 · DTS:X</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">eARC · 입력 1 · 출력 1 (4K60)</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG S95AR</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,133,570원 (에누리·다나와)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">9.1.5ch · 810W · 스피커 17개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 + 우퍼 + 리어 2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">애트모스 · DTS:X</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">eARC · 입력 1 (4K120·8비트) · 출력 1</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 HW-Q990H</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,794,820원 (에누리, 카드 1,758,120)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">11.1.4ch · 756W · 스피커 23개</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바 + 우퍼 + 리어 2</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">애트모스 · DTS:X</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">HDMI 2.1 eARC · 입력 2 (4K120) · 출력 1</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t264-lineup-20261229.jpg" alt="2026년 12월 29일 사운드바 10종 최저가 비교표 — JBL Cinema SB510 MK2 194,850원부터 삼성 HW-Q990H 1,794,820원까지, 채널·구성·애트모스·HDMI" style="max-width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">가장 싼 JBL Cinema SB510 MK2 194,850원과 가장 비싼 삼성 HW-Q990H 1,794,820원의 차이는 1,599,970원입니다. 10종 가운데 돌비 애트모스를 지원하는 모델은 7종이고, SB510 MK2·S40T·S60TR 3종은 돌비 디지털(또는 돌비 오디오)까지만 디코딩합니다. 리어 스피커가 상자에 들어 있는 모델은 S60TR·S70TR·BAR 1000 MK2·S95AR·Q990H 5종입니다.</div>
+
+<h2>채널의 마지막 숫자가 0이면 돌비 애트모스가 안 됩니다</h2>
+
+<div style="padding-bottom:2.2em;">5.1.1·3.1.2·7.1.4·9.1.5·11.1.4에서 마지막 숫자가 하늘을 향한 높이 채널입니다. 377,040원 LG S60TR은 리어 스피커 2개와 우퍼까지 들어 있지만 5.1채널, 마지막 숫자가 0이라 위로 쏘는 스피커가 없습니다. 그래서 돌비 애트모스와 DTS:X도 지원하지 않습니다. 194,850원 SB510 MK2와 281,940원 S40T도 마찬가지입니다.</div>
+
+<div style="padding-bottom:2.2em;">반대로 399,600원 JBL BAR 300 MK2는 5.0채널인데 '가상 애트모스'가 됩니다. 위쪽 스피커 없이 MultiBeam 3.0으로 소리를 여러 방향으로 쏘아 흉내 내는 방식입니다. What Hi-Fi와 Trusted Reviews는 이 가격대에서 놀라울 정도로 공간감이 좋다고 평가했지만, 두 리뷰 모두 "소리가 진짜 머리 위에서 오는 느낌은 아니다"라고 못 박았습니다. 상향 스피커가 실제로 달린 가장 싼 모델은 630,000원 삼성 HW-Q600H(3.1.2, 상향 2개)입니다.</div>
+
+<h2>377,040원과 649,000원 — 271,960원 차이에 리어와 애트모스가 들어 있습니다</h2>
+
+<div style="padding-bottom:2.2em;">가격표를 10만 원 단위로 끊어 보면 갈림길이 뚜렷합니다. 20만~30만 원대는 본체에 우퍼를 넣거나 우퍼 하나만 딸린 2.1~3.1채널이고, 37만~40만 원대에서 리어 스피커가 처음 등장합니다. 그런데 그 첫 리어가 S60TR(5.1)이고 애트모스가 아닙니다. 애트모스에 리어까지 원하면 649,000원 LG S70TR로 올라가야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">S70TR은 5.1.1채널 500W로 리어 2개와 상향 스피커 1개가 들어 있고, 돌비 애트모스·DTS:X, eARC, HDMI 입력 1개(4K 120Hz·VRR·ALLM 패스스루)까지 지원합니다. 같은 값대의 삼성 HW-Q600H(630,000원)보다 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">19,000원 비싼 값에 리어 스피커를 얻는 셈</mark>입니다. 대신 2024년 4월 출시 모델이라 상향 채널이 1개뿐이고, 리어 스피커끼리 유선으로 이어야 하며 리어 각각에 콘센트가 필요합니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t264-ladder-20261229.jpg" alt="사운드바 10종 가격 사다리 194,850원~1,794,820원 — 같은 가격대에서 채널·리어·HDMI가 갈리는 지점과 구간별 설명" style="max-width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">194,850원 JBL SB510 MK2는 3.1채널 200W에 센터 채널이 따로 있어 대사가 또렷하고, 우퍼를 본체에 넣어 바닥에 상자를 놓지 않아도 됩니다. 다만 최대 200W(RMS 100W)라 대형 평수 거실을 채우지는 못하고, 앱도 없고 외부 우퍼·서브 단자도 없습니다. HDMI 입력이 없어 셋톱·콘솔은 TV에 꽂아야 합니다. 리뷰들(기즈모, Audio Review)은 "TV 스피커보다 대사가 확실히 잘 들리고, 우퍼 상자 없이 저음을 얻는 방법"으로 정리했습니다.</div>
+
+<div style="padding-bottom:2.2em;">281,940원 LG S40T는 2.1채널 300W로 무선 우퍼가 따로 있고, 폭 720mm라 55형 TV 아래에도 들어갑니다. 2024년 4월 모델이고 Wi-Fi가 없어 스트리밍 앱은 못 씁니다(블루투스만). 해외 리뷰는 우퍼가 60Hz 부근에서 멈춰 액션 장면의 초저음은 약하고, 최대 음량에서 왜곡이 들린다고 적었습니다. 377,040원 S60TR은 5.1채널 440W로 진짜 5.1 서라운드가 되지만, 디스플레이가 없고 3색 LED와 음성 안내로만 상태를 알려 주며, 돌비 애트모스가 없다는 점은 위에서 짚었습니다.</div>
+
+<h2>100만 원을 넘으면 갈리는 것 — HDMI와 스피커 개수</h2>
+
+<div style="padding-bottom:2.2em;">1,062,720원 JBL BAR 1000 MK2는 7.1.4채널 960W입니다. 가장 눈에 띄는 건 리어 스피커 2개가 배터리 내장(최대 10시간)이라 콘센트 없이 소파 뒤에 둘 수 있고, 사운드바 양 끝에 붙여 두면 충전된다는 점입니다. HDMI 입력이 3개라 콘솔·셋톱·블루레이를 바에 몰아 꽂을 수 있습니다. 다만 세 입력 모두 4K 60Hz까지이고(RTINGS가 PS5·Xbox로 확인), 우퍼가 325×400×325mm로 커서 저음이 과합니다. Les Numériques는 기본 설정에서 우퍼를 절반으로 줄이게 된다고 적었고, RTINGS는 애트모스 수직감이 아쉽다고 봤습니다.</div>
+
+<div style="padding-bottom:2.2em;">1,108,290원 삼성 HW-QS90H는 정반대 선택입니다. 7.1.2채널 스피커 13개를 바 하나에 넣고, 우퍼 4개를 본체 안에 넣은 올인원입니다. 상자에서 꺼내 TV 앞에 놓으면 끝이고, 폭 1,245mm·6.7kg이라 65형 이상 TV에 어울립니다. 대신 진짜 뒤에서 오는 소리는 없고(T3·What Hi-Fi 공통 지적), HDMI 입력은 4K 60Hz까지입니다.</div>
+
+<div style="padding-bottom:2.2em;">1,133,570원 LG S95AR은 LG 공식 9.1.5채널 810W에 스피커 17개입니다. 그런데 RTINGS는 센터 채널이 애트모스 콘텐츠를 재생하지 않는다며 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">채널 수를 9.1.4로 내려 잡았습니다</mark>. HDMI는 4K 120Hz·VRR을 넘기지만 HDMI 2.1 대역폭이 아니어서 10비트 4K 120Hz는 안 되고, 우퍼 깊이가 403mm라 놓을 자리를 재야 합니다. 다나와 사용 후기에는 한국어 음성 안내가 안 된다는 지적과 함께 출력·A/S 관련 불만 글도 한 건 올라와 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">1,794,820원 삼성 HW-Q990H는 11.1.4채널에 스피커 23개, 756W입니다. HDMI 2.1 입력이 2개라 4K 120Hz·VRR·ALLM을 그대로 넘기고, Q심포니로 삼성 TV 스피커까지 함께 울립니다. 대신 바·우퍼·리어 두 개, 박스 4개에 콘센트 4개가 필요하고 깊이가 138mm입니다. What Hi-Fi와 RTINGS는 지난해 Q990F와 거의 같은 수준이라며, Q990F를 이미 쓰면 바꿀 이유가 없다고 적었습니다. T3는 서브우퍼·리어가 간헐적으로 끊겨 ID 리셋으로 다시 붙여야 한 사례를 남겼습니다.</div>
+
+<div style="padding-bottom:2.2em;">표에 넣지는 않았지만 같은 120만 원대에 소니 BRAVIA Theatre Bar 9(HT-A9000)이 1,228,800원(쿠팡, 12월 29일 14시 54분 기준)에 있습니다. 7.0.2채널·스피커 13개·405W로 4K 120Hz 패스스루가 되지만, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">서브우퍼와 리어 스피커가 기본 구성에 없어</mark> SA-SW7·SA-RS5를 따로 사야 합니다. 120만 원을 내고 저음 상자와 리어는 별도라는 점을 모르고 사면 뒤탈이 납니다.</div>
+
+<h2>사기 전에 재볼 것 다섯 가지 — 리어 전원, HDMI, TV 궁합</h2>
+
+<div style="padding-bottom:2.2em;">리어 스피커는 박스에 있느냐도 중요하지만, 어디에 두고 전원을 어떻게 넣느냐가 더 자주 발목을 잡습니다. JBL BAR 1000 MK2만 리어가 배터리이고, S60TR·S70TR·S95AR·Q990H는 리어 각각에 콘센트가 필요합니다. LG S60TR·S70TR은 리어끼리 유선으로 이어야 합니다. 소파 뒤 벽에 콘센트가 없으면 멀티탭이 거실을 가로지르게 되고, 리어를 놓을 자리가 없으면 100만 원대 모델도 똑같이 곤란합니다.</div>
+
+<div style="padding-bottom:2.2em;">HDMI는 ARC(구형)와 eARC, HDMI 입력 수, 4K 120Hz 패스스루 세 가지를 봐야 합니다. SB510 MK2·S40T·S60TR은 ARC에 입력이 없습니다. 4K 120Hz를 넘기는 모델은 649,000원 LG S70TR, LG S95AR(8비트 한계), 삼성 Q990H(입력 2개)와 소니 HT-A9000뿐이고, JBL BAR 1000 MK2·삼성 QS90H·Q600H·JBL BAR 300 MK2는 4K 60Hz까지입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t264-check-20261229.jpg" alt="사운드바 사기 전 확인 5가지 — 채널 마지막 숫자, 리어 스피커 포함 여부, HDMI eARC·4K 120Hz, 리어 전원·배터리, TV 브랜드 궁합" style="max-width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">TV 브랜드 궁합도 값에 영향을 줍니다. 삼성 Q심포니는 호환 삼성 TV(2020년형 UT8000 이상, 2021년 UA7000 이상 … 2026년형 UH8000 이상, 2021~2026년 The Frame)와 함께 써야 하고, 무선 돌비 애트모스는 2022~2026년형 삼성 TV에서 됩니다. LG WOW 오케스트라는 2024~2025년형 LG OLED·QNED·NANO·UHD 일부 모델만 해당합니다. 타사 TV에 물려도 eARC 한 줄로 애트모스 감상은 되지만, 같은 브랜드 TV가 아니면 Q심포니·WOW 오케스트라는 못 씁니다.</div>
+
+<div style="padding-bottom:2.2em;">다만 이 기능이 항상 이득은 아닙니다. What Hi-Fi는 Q심포니를 켰을 때 TV에 따라 전체 음질이 오히려 내려가는 경우가 많다고 적었고, Expert Reviews는 삼성 TV의 무선 돌비 애트모스 전송이 무손실이 아니라며 유선 HDMI 쪽을 권했습니다. TV가 구형이거나 음향이 약한 모델이면 Q심포니·WOW 오케스트라는 꺼 두고 사운드바만 쓰는 편이 나을 수 있습니다.</div>
+
+<h2>출력(W)과 폭, 해외구매 — 숫자만 믿으면 안 되는 것들</h2>
+
+<div style="padding-bottom:2.2em;">가장 먼저 조심할 숫자가 출력(W)입니다. 281,940원 LG S40T의 300W는 좌우 50W씩과 우퍼 200W를 합친 표기이고, 제품에 적힌 소비전력은 사운드바 22W·우퍼 35W입니다. 1,062,720원 JBL BAR 1000 MK2의 960W는 최대 출력이고 RMS 기준으로는 480W, 194,850원 SB510 MK2의 200W도 1% THD 최대치로 RMS는 100W입니다. 삼성 Q600H·QS90H·Q990H는 공식 사양표에 총 출력 항목 자체가 없습니다. 제조사마다 기준이 달라서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">W 숫자로 줄 세우는 것은 의미가 없습니다</mark>.</div>
+
+<div style="padding-bottom:2.2em;">폭도 재 봐야 합니다. 65형 TV의 가로 폭은 대략 1,440mm, 55형은 1,230mm 안팎입니다. LG S95AR(1,250mm)와 삼성 QS90H(1,245mm)는 55형 TV보다 바가 넓고, LG S70TR(950mm)·SB510 MK2(950mm)·JBL BAR 300 MK2(940mm)는 55형 아래에도 들어갑니다. JBL BAR 1000 MK2는 리어를 붙이면 1,203mm까지 늘어나고, 리어를 떼면 854mm입니다. 바 높이 52~70mm 사이에서 TV 받침대 아래 틈이 몇 mm인지도 확인해야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">에누리에 함께 뜨는 '해외구매'도 값만 보면 함정입니다. JBL BAR 1000 MK2 해외구매 최저가는 1,562,730원으로 국내 정품 1,062,720원보다 500,010원 비쌉니다. LG S95AR 해외구매는 3,467,100원으로 국내 1,133,570원의 세 배가 넘습니다. JBL BAR 300 MK2 해외구매(395,920원)만 국내 정품(399,600원)보다 3,680원 쌉니다. 해외구매는 국내 A/S와 KC 인증, 전원 플러그를 따로 확인해야 하니 정품과 같은 줄에 놓고 고르지 마세요.</div>
+
+<h2>이런 분에게는 비추천합니다</h2>
+
+<div style="padding-bottom:2.2em;">상자에 '5.1채널'이라고 적혀 있다고 돌비 애트모스까지 되는 줄 알고 377,040원 S60TR을 고르시는 분은 먼저 멈춰 주세요. 리어가 있어도 높이 채널이 없어 머리 위 소리는 나지 않습니다. 반대로 399,600원 JBL BAR 300 MK2를 "애트모스 사운드바"로 기대하시는 분도 실망할 수 있습니다. 위쪽 스피커가 없는 가상 방식이라 천장을 타고 넘어가는 소리는 안 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">원룸·안방처럼 뒤에 스피커를 놓을 자리가 없거나 밤에 볼 때 이웃 눈치를 봐야 하는 집은 우퍼·리어가 있는 5.1.1·7.1.4가 오히려 독입니다. LG S70TR의 우퍼는 500W급이고, Q990H는 박스 4개에 콘센트 4개가 필요합니다. 가족이 잠든 뒤 영화를 본다면 야간 모드가 있는 모델(S40T·Q600H·Q990H 등)이나 우퍼 없는 올인원(BAR 300 MK2, QS90H)이 현실적입니다.</div>
+
+<div style="padding-bottom:2.2em;">콘솔로 4K 120Hz 게임을 하면서 사운드바에 콘솔을 직결하려는 분은 JBL BAR 1000 MK2(입력 3개지만 4K 60Hz)를 피하고, HDMI 2.1 입력이 있는 Q990H나 S70TR, 또는 콘솔을 TV에 꽂고 eARC로 소리만 보내는 쪽이 낫습니다. 소니 HT-A9000이나 LG S95AR처럼 HDMI 2.1 대역폭이 아예 아니거나 10비트가 안 되는 모델은 사양표의 '4K 120Hz' 문구만 보고 사면 안 됩니다.</div>
+
+<h2>그래서 뭘 사야 하나 — 집 환경별 정리</h2>
+
+<div style="padding-bottom:2.2em;">TV 스피커가 답답해서 대사만 또렷하게 듣고 싶고 예산이 20만 원대라면 JBL Cinema SB510 MK2(194,850원)가 가장 쌉니다. 우퍼 상자를 따로 두고 싶고 LG TV 리모컨 하나로 다 조작하고 싶으면 LG S40T(281,940원), 리어까지 넣어 진짜 5.1로 둘러싸이는 맛을 보고 싶으면 LG S60TR(377,040원)입니다. 단, 이 세 모델은 모두 애트모스가 아닙니다.</div>
+
+<div style="padding-bottom:2.2em;">애트모스와 리어를 둘 다 원하면서 예산을 65만 원 안으로 묶는다면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LG S70TR(649,000원)이 지금 값으로 가장 앞에 옵니다</mark>. 리어는 부담스럽고 높이 채널만 원하면 삼성 HW-Q600H(630,000원)가 19,000원 싸고, 우퍼·리어 상자를 아예 없애고 싶으면 JBL BAR 300 MK2(399,600원)나 삼성 QS90H(1,108,290원)가 올인원 계열입니다.</div>
+
+<div style="padding-bottom:2.2em;">100만 원 이상을 쓴다면, 리어를 콘센트 없이 뒤에 두고 HDMI 입력 3개를 쓰고 싶은 집은 JBL BAR 1000 MK2(1,062,720원), 박스 4개와 콘센트 4개를 감당할 수 있고 4K 120Hz 게임기까지 붙일 거면 삼성 Q990H(1,794,820원)입니다. LG S95AR(1,133,570원)은 Q990H보다 661,250원 싼 9채널대 모델이지만, RTINGS의 9.1.4 지적과 우퍼 깊이 403mm는 알고 사야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 29일 값은 카드·쿠폰 즉시할인 전 표시가입니다. 에누리 카드 특가만 봐도 Q990H 1,758,120원, JBL BAR 1000 MK2 1,009,580원, QS90H 1,113,290원(현대카드), S70TR 618,710원(삼성카드)까지 내려가니, 결제 전 카드 조건을 붙여 실제 결제액을 다시 비교하시는 편이 좋습니다. 가격은 하루 사이에도 바뀝니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 CES 이후 나오는 2026년형 사운드바 후속 모델과 설 연휴 전 가격을 같은 기준으로 다시 정리하겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰는 TV 모델명(삼성·LG·소니 여부)과 거실 폭, 뒤에 스피커를 놓을 자리가 있는지를 댓글로 알려 주시면 10종 중 두세 개로 좁혀 드리겠습니다. 콘솔을 사운드바에 꽂을 계획인지도 함께 적어 주세요.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 사운드바와 광케이블·HDMI 2.1 케이블·우퍼 방진 매트는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 거실 사운드바 구성이나 TV·콘솔 연결처럼 검색해도 잘 안 나오는 얘기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 29일에 확인한 삼성전자·LG전자·JBL·소니 공식 사양 페이지와 에누리·다나와·쿠팡·11번가·LG전자 공식몰·삼성닷컴의 표시가, RTINGS·What Hi-Fi·Les Numériques·T3·Trusted Reviews 리뷰를 기준으로 정리했습니다. 가격은 카드·쿠폰 즉시할인 전 표시가라 실제 결제액과 다를 수 있고, 판매처·재고별로 수시로 바뀌니 주문 전에 같은 모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
