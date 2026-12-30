@@ -1,0 +1,156 @@
+<div style="padding-bottom:2.2em;">12월 30일 저녁, 거실 습도계가 27%를 가리켰습니다. 난방을 켜 둔 지 두 시간 만입니다. 가습기 검색창에 '가열식'을 치면 3만 원대 미니부터 40만 원대 조지루시까지 한 화면에 섞여 나오는데, 이름은 다 가열식인데 하루 8시간 전기료가 한 달에 9,288원부터 55,418원까지 벌어집니다. 값 차이는 더 큽니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 30일 에누리에서 '가열식 가습기'로 올라온 제품 가운데 복합식 1종을 포함해 10종을 골라 세웠습니다. 값은 에누리 최저 표시가(무료배송, 카드·쿠폰 즉시할인 전)이고, 수조 용량·분무량·소비전력·소음은 에누리·다나와 상품정보 고시와 제조사 판매 페이지를 대조했습니다. 세척 구조와 단점은 판매처 구매자 후기, 그리고 한국소비자원이 2025년 10월에 가습기 13종을 시험한 '가습기 품질비교' 결과를 함께 봤습니다.</div>
+
+<div style="padding-bottom:2.2em;">먼저 눈에 들어오는 건 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">가장 싼 아이리스 SHM-260R1 30,650원과 가장 비싼 조지루시 STAN EE-FAH50K 365,580원이 334,930원(11.93배) 차이</mark>라는 점입니다. 그런데 정작 값이 42,880원 더 비싼 신형 STAN(480cc)이 322,700원 EE-TAH60K(600cc)보다 최대분무량이 120cc 적고, 월 전기료는 150W 케어팟 X50V가 9,288원, 895W 조지루시 EE-TAH60K가 55,418원으로 5.97배 벌어집니다. 값만 보고 고르면 이 세 군데에서 걸립니다.</div>
+
+<h2>12월 30일 가열식·복합식 가습기 10종 — 30,650원부터 365,580원까지</h2>
+
+<div style="padding-bottom:2.2em;">표의 '월 전기료'는 정격 소비전력으로 하루 8시간, 한 달 30일(240시간)을 계속 틀었다고 가정해 1kWh당 258원(2026년 4분기 주택용 저압 2구간)을 곱한 최대치입니다. 실제로는 설정 습도에 닿으면 가열이 줄거나 멈춰서 이보다 낮게 나옵니다. '최대분무량'은 가장 강한 단계, '연속 사용'은 가장 약한 단계 기준이 섞여 있어 두 숫자를 같이 봐야 합니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 30일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">방식 · 최대분무량</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">소비전력</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">월 전기료<br /><span style="font-weight:400;font-size:11px;">8시간×30일</span></th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">수조 · 세척</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">용량 · 연속 · 소음</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">아이리스 SHM-260R1<br /><span style="color:#666;font-size:12px;">2021.10 · 탁상형 · 11.2㎡</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">30,650원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 260cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">210W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">13,003원<br /><span style="color:#666;font-size:12px;">50.4kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">분리형 물통<br /><span style="color:#666;font-size:12px;">재질 표기 없음</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.4L · 9시간<br /><span style="color:#666;font-size:12px;">소음 표기 없음</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">대우 CLH-S301<br /><span style="color:#666;font-size:12px;">2026.11 · 리모컨 · 자동세척</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">55,700원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 400cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">300W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">18,576원<br /><span style="color:#666;font-size:12px;">72kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">분리형<br /><span style="color:#666;font-size:12px;">완벽세척·자동세척</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5.0L · 25시간<br /><span style="color:#666;font-size:12px;">45dB · 수면모드</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">오쿠 OCP-HP170<br /><span style="color:#666;font-size:12px;">2025.11 · 포트형 · 28.3㎡</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">59,900원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 283cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">600W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">37,152원<br /><span style="color:#666;font-size:12px;">144kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">스테인리스(SUS316)<br /><span style="color:#666;font-size:12px;">통세척·자동세척</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1.7L · 12시간<br /><span style="color:#666;font-size:12px;">42dB · 타이머</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">신일 SUH-AR3L<br /><span style="color:#666;font-size:12px;">2025.11 · 무드등 · 3단계</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">109,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 894cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">300W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">18,576원<br /><span style="color:#666;font-size:12px;">72kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">분리형<br /><span style="color:#666;font-size:12px;">완벽세척(자동 없음)</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3.0L · 8시간<br /><span style="color:#666;font-size:12px;">34dB · 무드등</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">쿠쿠 스팀100 CH-MS301FW<br /><span style="color:#666;font-size:12px;">2025.10 · 출시가 279,000원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">190,000원<br /><span style="color:#666;font-size:12px;">공식몰 최저가</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 500cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">600W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">37,152원<br /><span style="color:#666;font-size:12px;">144kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">스테인리스 분리형<br /><span style="color:#666;font-size:12px;">완벽세척·자동세척</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3.8L · 25시간<br /><span style="color:#666;font-size:12px;">18.3dB · 무드등</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">르젠 퓨어미스트 2세대 LZHD-H05<br /><span style="color:#666;font-size:12px;">2023.10 · 리모컨 · 3.51kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">198,000원<br /><span style="color:#666;font-size:12px;">현대카드 188,100원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 510cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">800W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">49,536원<br /><span style="color:#666;font-size:12px;">192kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">316 스테인리스 분리형<br /><span style="color:#666;font-size:12px;">완벽세척·자동세척</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4.0L · 24시간<br /><span style="color:#666;font-size:12px;">소음 표기 없음</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">위닉스 올바른 가열식 6.0 WLSE600-PWK<br /><span style="color:#666;font-size:12px;">2026.10 · UV살균 · 전도안전</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">233,020원<br /><span style="color:#666;font-size:12px;">현대카드 212,990원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 490cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">420W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">26,006원<br /><span style="color:#666;font-size:12px;">100.8kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">스테인리스 분리형<br /><span style="color:#666;font-size:12px;">자동세척·UV살균</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6.0L · 64시간<br /><span style="color:#666;font-size:12px;">33dB · 수면모드</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">케어팟 스텐 큐브 X50V<br /><span style="color:#666;font-size:12px;">복합식(저온가열) · 스탠드 포함</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">275,420원<br /><span style="color:#666;font-size:12px;">스탠드 미포함 281,520원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">복합식 · 440cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">150W<br /><span style="color:#666;font-size:12px;">초음파 가습 29W</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">9,288원<br /><span style="color:#666;font-size:12px;">초음파만 1,796원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">스테인리스 분리형<br /><span style="color:#666;font-size:12px;">완벽세척·70℃ 자동살균</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4.2L · 30시간<br /><span style="color:#666;font-size:12px;">22dB · 3.5kg</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">조지루시 EE-TAH60K<br /><span style="color:#666;font-size:12px;">2025.12 · 일체형 · 27㎡</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">322,700원<br /><span style="color:#666;font-size:12px;">공식몰 379,000원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 600cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">895W<br /><span style="color:#666;font-size:12px;">가습 시 최대 495W</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">55,418원<br /><span style="color:#666;font-size:12px;">495W면 30,650원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">일체형<br /><span style="color:#666;font-size:12px;">간편세척·자동세척</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4.0L · 20시간<br /><span style="color:#666;font-size:12px;">안전밸브 · 버튼잠금</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">조지루시 STAN EE-FAH50K<br /><span style="color:#666;font-size:12px;">2026.09 · 일체형 · 22㎡</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">365,580원<br /><span style="color:#666;font-size:12px;">공식몰 419,000원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식 · 480cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">680W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">42,106원<br /><span style="color:#666;font-size:12px;">163.2kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">일체형<br /><span style="color:#666;font-size:12px;">자동세척</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4.0L · 8시간<br /><span style="color:#666;font-size:12px;">25dB · 안심스팀</span></td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t266-lineup-20261230.jpg" alt="2026년 12월 30일 가열식·복합식 가습기 10종 최저가 비교표 — 아이리스 SHM-260R1 30,650원부터 조지루시 STAN EE-FAH50K 365,580원까지, 분무량·소비전력·월 전기료·수조·세척" style="max-width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">10종의 최대분무량은 260cc(아이리스)에서 894cc(신일 SUH-AR3L)까지 3.44배 차이입니다. 그런데 분무량이 가장 많은 신일 AR3L은 109,000원이고, 가장 비싼 365,580원 조지루시 STAN은 480cc로 중간입니다. 분무량 순서와 가격 순서가 따로 논다는 뜻이라, '비싼 게 더 세다'는 전제부터 버려야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">수조를 스테인리스라고 적은 모델은 오쿠(SUS316)·쿠쿠·르젠(316)·위닉스·케어팟 5종입니다. 아이리스·대우·신일 SUH-AR3L·조지루시는 12월 30일 조회한 에누리·다나와 상품정보에 수조 재질 표기가 없었습니다. 재질이 플라스틱이라고 단정할 수는 없지만, 스펙표에 적혀 있지 않으면 판매처 상세 페이지 상품정보 고시에서 직접 확인하시는 편이 안전합니다.</div>
+
+<h2>값보다 먼저 걸리는 것 — 월 전기료 9,288원과 55,418원</h2>
+
+<div style="padding-bottom:2.2em;">가열식 가습기는 물을 끓이는 기기라 전기를 많이 씁니다. 같은 하루 8시간·30일(240시간) 기준으로 210W 아이리스는 50.4kWh·13,003원, 300W 대우·신일 AR3L은 72kWh·18,576원, 420W 위닉스는 100.8kWh·26,006원, 600W 오쿠·쿠쿠는 144kWh·37,152원, 680W 조지루시 STAN은 163.2kWh·42,106원, 800W 르젠은 192kWh·49,536원, 895W 조지루시 EE-TAH60K는 214.8kWh·55,418원입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">가장 낮은 케어팟 X50V(150W) 9,288원과 가장 높은 조지루시 EE-TAH60K(895W) 55,418원의 차이는 한 달 46,130원</mark>입니다.</div>
+
+<div style="padding-bottom:2.2em;">여기서 숫자 하나를 더 봐야 합니다. 조지루시 EE-TAH60K의 KC 상품정보 고시에는 소비전력이 '895W / 가습 시 최대 495W'로 두 개가 적혀 있습니다. 895W는 예열이나 최대 순간값이고 실제로 가습할 때는 최대 495W라는 뜻입니다. 495W로 계산하면 월 118.8kWh·30,650원입니다. 케어팟 X50V도 고시가 '150W(복합식·스스로 살균) / 29W(초음파)'라서 히터를 끄고 초음파 가습만 쓰면 월 6.96kWh·1,796원까지 내려갑니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">정격 숫자 하나만 보고 두 제품의 전기료를 견주면 과대평가하거나 과소평가하게 됩니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">실제 고지서는 이보다 더 낮게 나오는 경우가 많습니다. 설정 습도에 도달하면 가열이 멈추거나 출력이 줄고, 침실처럼 좁은 방에서는 낮은 단계로 도는 시간이 깁니다. 그래도 같은 조건에서 틀었다면 소비전력 차이는 그대로 요금 차이가 됩니다. 누진 구간이 높은 집이라면 800W·895W 모델과 210W·300W 모델의 차이는 더 벌어집니다.</div>
+
+<div style="padding-bottom:2.2em;">한국소비자원이 2025년 10월에 가습기 13종을 시험해 산출한 연간 유지관리비(전기요금+필터 교체)를 보면 방식별 차이가 더 뚜렷합니다. 초음파식은 4,640~6,420원, 가열식은 72,750~91,070원, 자연기화식은 5,330~108,330원(공기청정 기능이 포함된 다이슨 제품 포함), 복합식은 15,780~189,290원(LG전자 제품 포함)이었습니다. 제품에 따라 최대 40배 이상 차이가 났습니다.</div>
+
+<h2>가열식 vs 초음파식 vs 자연기화식 — 뭘 고를지 가르는 세 가지</h2>
+
+<div style="padding-bottom:2.2em;">가열식은 물을 100℃ 가까이 끓여 수증기로 내보냅니다. 한국소비자원 시험에서 가열식 3종의 가습 증기 최대 온도는 99℃, 수조 내부 물은 100℃ 이상이었습니다. 끓여서 살균되니 통 안의 세균이 그대로 날아갈 걱정은 적지만, 물속 미네랄이 석회질(스케일)로 남아 세척이 필요하고 전기를 많이 씁니다.</div>
+
+<div style="padding-bottom:2.2em;">초음파식은 진동자로 물을 잘게 쪼개 뿌립니다. 12월 30일 기준 대우어플라이언스 DEH-X1000(4.0L·220cc·25W·50시간)과 한경희 HA-HD2800(4.0L·360cc·30W·133시간·31dB)이 모두 29,900원입니다. 월 전기료는 25W 1,548원, 30W 1,858원으로 가열식의 10분의 1 수준입니다. 대신 물속 미네랄과 세균이 미스트와 함께 실내로 날아갈 수 있어 물을 매일 갈고 수조·진동자를 자주 씻어야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">자연기화식은 젖은 필터에 바람을 통과시켜 증발시키는 방식입니다. 쿠쿠 CH-Q401EW(2026.10)는 100,000원에 4.0L·450cc·10W·32시간·21dB·자동건조를 갖췄고, 블랙앤데커 BXEH6250-A는 119,000원(4.0L·410cc·8W·29dB·자동건조)입니다. 10W면 월 전기료가 619원입니다. 세균이 날아가지는 않지만 분무량이 적고, 필터를 갈아야 하며 물을 오래 두면 냄새가 납니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">방식</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 30일 대표 모델 · 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">분무량</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">소비전력</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">월 전기료<br /><span style="font-weight:400;font-size:11px;">8시간×30일</span></th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">위생 관리 · 화상</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">가열식</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">조지루시 EE-TAH60K · 322,700원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">600cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">895W<br /><span style="color:#666;font-size:12px;">가습 시 495W</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">55,418원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">100℃ 끓임 · 스케일 세척<br /><span style="color:#666;font-size:12px;">증기 99℃, 화상 주의</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">복합식</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">케어팟 스텐 큐브 X50V · 275,420원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">440cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">150W<br /><span style="color:#666;font-size:12px;">초음파 29W</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">9,288원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">70℃ 자동살균(2~3시간)<br /><span style="color:#666;font-size:12px;">약 40℃ 미스트, 살균 중 75.5℃</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">초음파식</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">한경희 HA-HD2800 · 29,900원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">360cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">30W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,858원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">물때·세균 관리 잦음, 미네랄 분무<br /><span style="color:#666;font-size:12px;">차가운 미스트, 화상 없음</span></td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">자연기화식</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">쿠쿠 CH-Q401EW · 100,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">450cc</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">10W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">619원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">필터 교체·자동건조<br /><span style="color:#666;font-size:12px;">화상 없음</span></td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;">정리하면 기준은 셋입니다. 물을 끓여 위생을 잡고 따뜻한 수증기를 원하면 가열식, 전기료와 화상 걱정을 줄이면서 가열 살균도 챙기려면 복합식, 물 갈이와 세척을 매일 감당할 수 있고 3만 원대 가습기를 찾으면 초음파식, 세균이 날아가지 않는 방식과 조용함(21dB)을 우선하면 자연기화식입니다.</div>
+
+<h2>365,580원 조지루시 STAN이 322,700원 EE-TAH60K보다 분무량이 적습니다</h2>
+
+<div style="padding-bottom:2.2em;">조지루시 두 모델은 같은 브랜드라 더 헷갈립니다. 2025년 12월에 올라온 EE-TAH60K는 322,700원(공식몰 379,000원)에 4.0L·600cc·20시간·27㎡·정격 895W(가습 시 최대 495W)이고, 2026년 9월 신형 STAN EE-FAH50K는 365,580원(공식몰 419,000원)에 4.0L·480cc·연속 8시간·22㎡·680W·최저소음 25dB입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">42,880원 더 비싼 STAN의 최대분무량이 120cc 적습니다.</mark></div>
+
+<div style="padding-bottom:2.2em;">두 모델 모두 수조가 본체와 붙은 일체형이라 물을 버리고 본체째 씻거나 자동세척에 의지해야 합니다. EE-TAH60K 구매자 후기에는 "전력소비량이 높은 편", "물을 끓일 때 소음이 좀 있는 편", "내부 물통이 분리형이 아닌 게 불편"이라는 지적이 있고, 저소음 모드는 확실히 조용하다는 평이 많았습니다. STAN은 4.8점(172건)으로 후기가 쌓였는데, 습도 센서 오차를 항의하는 글이 눈에 띕니다. 목표 습도를 50%로 맞춰 잤는데 집에 따로 둔 습도계는 75%를 가리켰다는 내용이었습니다. 판매처가 이 글에 답변을 달지 않았으니 개별 사례일 수도 있지만, 주변에 별도 습도계를 두고 쓰는 편이 안전합니다.</div>
+
+<div style="padding-bottom:2.2em;">가습 증기의 온도도 다릅니다. 한국소비자원 시험이 아니라 케어팟 공식 설명서 기준이지만, X50V는 히터를 켜면 물을 데워 약 40℃ 안팎의 미스트를 내보내고, 가습이 끝난 뒤에는 수온을 75.5℃까지 올려 2~3시간 자동살균합니다. 100℃ 끓임 방식은 아니라는 점을 알고 사시는 게 좋습니다. 후기 가운데 "가열식인 줄 알았는데 초음파식이라 원했던 기능이 아니다"라는 4점 리뷰도 있었습니다.</div>
+
+<h2>3만~6만 원대 — 30,650원 아이리스부터 59,900원 오쿠까지</h2>
+
+<div style="padding-bottom:2.2em;">30,650원 아이리스 SHM-260R1은 210W·2.4L·260cc·9시간·11.2㎡로 이 표에서 가장 싸고 전기도 가장 적게 쓰는 가열식입니다. 타이머·리모컨·자동세척이 없고 물통 입구가 좁다는 후기(27건 중 3점 리뷰)가 있습니다. "저렴한 제품치고 만족", "막 쓰기 좋다"는 평이 많아 사무실 책상이나 작은 방 보조용으로는 충분합니다.</div>
+
+<div style="padding-bottom:2.2em;">55,700원 대우 CLH-S301은 이 표에서 가격 대비 구성이 가장 촘촘합니다. 5.0L·400cc·25시간·300W·자동세척·리모컨·타이머·수면모드·물부족알림이 들어갑니다. 아쉬운 건 최저소음이 45dB로 이 표에서 가장 시끄럽다는 점이고, 수조 재질이 스펙표에 적혀 있지 않습니다. 후기에는 "강으로 하면 거슬리지만 약으로 하면 괜찮다", "대용량이라 자주 안 채워도 된다"가 반복됩니다.</div>
+
+<div style="padding-bottom:2.2em;">59,900원 오쿠 OCP-HP170은 1.7L 포트형으로 SUS316 스테인리스 수조에 통세척이 됩니다. 283cc·12시간·28.3㎡·타이머 12시간이고 소음은 42dB입니다. 다만 600W라 월 전기료가 37,152원으로 대우(300W, 18,576원)의 두 배입니다. 1.7L는 283cc로 최대로 틀면 6시간 만에 바닥이라 밤새 쓰려면 낮은 단계로 두거나 중간에 한 번 채워야 합니다. 100℃까지 끓는 데 약 12분 걸린다는 후기가 있고, 끓은 직후에는 뚜껑이 뜨거워 바로 열 수 없다는 점도 적혀 있습니다.</div>
+
+<h2>10만~20만 원대 — 894cc 신일, 18.3dB 쿠쿠, 800W 르젠</h2>
+
+<div style="padding-bottom:2.2em;">109,000원 신일 SUH-AR3L은 최대분무량 894cc로 10종 중 가장 많고 소비전력은 300W입니다. 그런데 3.0L 물통에 894cc로 계속 내면 3시간 21분 만에 바닥입니다. 스펙표의 '연속 8시간'은 낮은 단계 기준으로 봐야 합니다. 자동세척이 없어 분리 세척(완벽세척)을 손으로 해야 하고, 후기 651건의 태그에는 '짧은 연속 사용 시간', '소음 심함', '불편한 물 보충'이 함께 붙어 있습니다. 평점은 4.2점입니다.</div>
+
+<div style="padding-bottom:2.2em;">190,000원 쿠쿠 스팀100 CH-MS301FW는 출시가 279,000원에서 31% 내려온 모델입니다. 3.8L·500cc·25시간·600W·스테인리스 분리형 수조·완벽세척·자동세척·상부급수·타이머·무드등·버튼잠금을 갖췄고 최저소음 18.3dB을 표기합니다. 다만 후기가 17건뿐이라 실사용 데이터가 적습니다. 그중에는 습도계가 따로 둔 계측기보다 10% 높게 나온다는 지적, 뚜껑 열기가 어렵고 뜨겁다는 지적, 물이 얼마 남았는지 보기 어렵다는 지적이 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">198,000원 르젠 퓨어미스트 2세대 LZHD-H05는 316 스테인리스 내솥 분리형에 4.0L·510cc·24시간·리모컨·습도 표시까지 있습니다. 문제는 정격 800W로 이 표에서 두 번째로 전기를 많이 쓴다는 점입니다(월 49,536원). 본체 무게도 3.51kg이라 물을 채워 들고 옮기면 7kg이 넘습니다. 후기 81건(4.5점)에는 가습량·저소음·분리 세척·리모컨이 장점으로 꼽힙니다.</div>
+
+<h2>23만~36만 원대 — 위닉스 6L·케어팟 150W·조지루시</h2>
+
+<div style="padding-bottom:2.2em;">233,020원 위닉스 올바른 가열식 6.0 WLSE600-PWK는 6.0L·490cc·420W·33dB에 UV살균·자동세척·분리형 스테인리스 수조, 무압력안전설계·전도안전·수면모드를 넣은 2026년 10월 신제품입니다. 국내 생산(KC 안전인증 PH070001-26001)이고, 6.0L에 490cc면 최대로 틀어도 12시간 15분, 스펙의 64시간은 가장 낮은 단계 기준입니다. 출시 두 달이라 에누리 후기는 아직 0건인 점은 감안하셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">275,420원 케어팟 스텐 큐브 X50V(스탠드 포함, 미포함 281,520원)는 이 표에서 유일한 복합식입니다. 4.2L·440cc·30시간·22dB·분리형 스테인리스 수조에 150W(초음파 가습만 쓰면 29W)라 월 전기료가 이 표에서 가장 낮은 9,288원입니다. 후기 76건(4.8점)에는 세척 편함과 자동살균이 장점으로, 분무구 물방울 맺힘·진동자 고정 불편·저수위 표시 없음·설명서가 외국어 먼저 표기됐다는 점이 단점으로 적혀 있습니다. 살균 중 수온이 75.5℃까지 오르니 뚜껑을 닫아 두고 아이 손이 닿지 않게 해야 합니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t266-ladder-20261230.jpg" alt="가열식 가습기 10종 가격 사다리 30,650원~365,580원 — 월 전기료 9,288원~55,418원, 같은 값에서 정격 전력·분무량·수조가 갈리는 지점" style="max-width:100%;height:auto;" /></div>
+
+<h2>수조 소재와 세척 — 자동세척이 있어도 주 1회는 손으로</h2>
+
+<div style="padding-bottom:2.2em;">가열식은 물을 계속 끓여서 스케일(석회질)이 쌓입니다. 스케일이 끼면 같은 전력으로도 분무량이 줄어듭니다. 316 스테인리스는 304보다 염분과 부식에 강하고, 조지루시·쿠쿠·르젠·위닉스·케어팟은 분리형이거나 일체형 중 하나인데 분리형은 통째로 씻을 수 있다는 차이가 있습니다. 이번 표에서 자동세척·자동건조가 표기된 모델은 오쿠·대우·쿠쿠·르젠·위닉스·케어팟·조지루시 두 모델이고, 신일 SUH-AR3L만 자동세척 없이 '완벽세척'으로 적혀 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">표 밖에서 눈에 띈 모델도 있습니다. 에어메이드 THE 위대한가습기 2.0 AMH-4502는 256,090원(4.5L·560cc·43㎡·28dB·스테인리스·자동세척+자동건조·리모컨·스마트폰 제어)이고, 신일 물멍 SUH-CV600ZA는 124,590원(3.5L·450cc·600W·14시간·30㎡·타이머·무드등)입니다. 10칸 표에 넣지 못했지만 같은 기준으로 비교한 11번째, 12번째 후보입니다.</div>
+
+<h2>화상과 소음 — 가열식 증기 99℃, 끓일 때 52~55dB</h2>
+
+<div style="padding-bottom:2.2em;">한국소비자원 시험에서 가열식 3종의 제품 표면 최대 온도는 55℃, 증기 토출부는 99℃였고 수조 내부 물은 100℃ 이상으로 올라갔습니다. 실제 가습기 위해사례 193건 중 64%가 화상이라는 통계도 소비자원 자료에 있습니다. 어린이·반려동물이 있으면 넘어져도 전원이 꺼지는 전도안전, 버튼잠금, 상부급수를 확인하고 손이 닿지 않는 곳에 두세요. 위닉스 WLSE600-PWK는 전도안전·무압력안전설계가, 조지루시 EE-TAH60K는 과압방지 안전밸브가 표기돼 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">소음도 가열식의 기본 부담입니다. 소비자원 시험에서 가열식 3종은 처음 물이 끓는 과정에서 52~55dB까지 올라갔다가 안정화되면 39~43dB 수준으로 내려갔습니다. 스펙의 최저소음 18.3dB(쿠쿠)·22dB(케어팟)·25dB(조지루시 STAN)는 저소음 모드 기준이고, 예열할 때는 그보다 훨씬 시끄럽습니다. 잘 때 쓰는 용도라면 취침 30분 전에 켜 둬서 끓는 소리가 끝난 뒤에 방에 들어가는 편이 낫습니다.</div>
+
+<h2>이런 분에게는 비추천합니다</h2>
+
+<div style="padding-bottom:2.2em;">아침에 물 채우는 게 귀찮거나, 한달 전기료를 1만 원 아래로 묶고 싶거나, 아기가 기어 다니는 집에서 증기 화상이 걱정된다면 가열식 자체가 맞지 않을 수 있습니다. 그 경우 초음파식(한경희 HA-HD2800 29,900원·30W)이나 자연기화식(쿠쿠 CH-Q401EW 100,000원·10W·21dB)을 먼저 보세요. 다만 초음파식은 물을 매일 갈고 수조를 자주 씻어야 한다는 조건이 붙습니다.</div>
+
+<div style="padding-bottom:2.2em;">방이나 거실을 비우는 넓이에 비해 가습량이 부족한 모델도 피해야 합니다. 11.2㎡·260cc 아이리스는 침실보다는 책상·사무실 보조용이고, 1.7L·283cc 오쿠는 밤새 쓰기에는 용량이 작습니다. 반대로 6.0L·64시간 위닉스처럼 물을 자주 안 갈아도 되는 모델은 물을 오래 두면 위생에 좋지 않아 2~3일 안에 새 물로 바꾸는 편이 좋습니다.</div>
+
+<div style="padding-bottom:2.2em;">'자동세척'만 믿고 몇 달 쓰는 것도 금물입니다. 자동세척은 물통·분무구를 헹궈 주는 기능이지 스케일을 완전히 없애 주지 않습니다. 한 달에 한 번은 구연산을 풀어 20분 정도 담갔다가 부드러운 수세미로 닦고 여러 번 헹구는 과정이 필요합니다. 받자마자 연마제를 닦아내고 첫 세척을 하는 것도 잊지 마세요.</div>
+
+<h2>그래서 뭘 사야 하나 — 집 환경별 정리</h2>
+
+<div style="padding-bottom:2.2em;">원룸·책상 옆 보조용이고 예산이 3만 원대라면 아이리스 SHM-260R1(30,650원)이 가장 쌉니다. 210W·2.4L·260cc·9시간으로 작은 방에 맞고, 월 전기료 13,003원은 가열식 10종 가운데 가장 낮습니다. 넓은 거실이 있고 5L 이상 대용량을 싸게 원하면 대우 CLH-S301(55,700원)은 사이즈부터 다르고, 소음 45dB를 감당할 수 있으면 이 가격대에서 가장 많은 기능을 담았습니다.</div>
+
+<div style="padding-bottom:2.2em;">침실에서 분무량과 조용함을 같이 원하고 예산이 20만 원 안쪽이라면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">쿠쿠 스팀100 CH-MS301FW(190,000원, 18.3dB·500cc·스테인리스 분리형)</mark>와 르젠 LZHD-H05(198,000원, 316 스테인리스·510cc·리모컨·800W)를 비교해 보세요. 조용함과 월 전기료(37,152원)를 보면 쿠쿠, 316·리모컨·가습량을 보면 르젠입니다. 분무량 하나만 최대로 보고 싶으면 신일 SUH-AR3L(109,000원, 894cc·300W)이 가장 쌉니다.</div>
+
+<div style="padding-bottom:2.2em;">대용량과 위생 기능(UV·자동세척·전도안전)을 원하면 위닉스 WLSE600-PWK(233,020원, 6.0L·420W·33dB), 전기료를 아끼면서 가열 살균까지 원하면 케어팟 스텐 큐브 X50V(275,420원, 150W·70℃ 자동살균·22dB)입니다. 케어팟은 100℃ 끓임이 아니고 스탠드 포함가라서, 순수 가열식의 끓임 방식이 꼭 필요하면 조지루시 쪽으로 가셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">브랜드 A/S와 분무량·면적을 같이 보는데 30만 원대를 쓸 수 있다면 조지루시 EE-TAH60K(322,700원, 600cc·27㎡·20시간)가 정격이 895W(가습 시 최대 495W)로 부담이 있지만 월 전기료는 30,650~55,418원 사이에서 움직입니다. 2026년 신형과 조용함(25dB)이 우선이면 STAN EE-FAH50K(365,580원)이지만, 42,880원을 더 내고 분무량은 120cc 줄어든다는 점은 알고 사셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t266-check-20261230.jpg" alt="가열식 가습기 사기 전 확인 5가지 — 정격 소비전력과 월 전기료, 최대분무량과 연속 사용 시간, 수조 소재와 세척, 화상과 소음, 초음파·기화식 대안" style="max-width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">12월 30일 값은 카드·쿠폰 즉시할인 전 표시가입니다. 에누리 카드 특가만 봐도 르젠 LZHD-H05 188,100원(현대카드), 위닉스 WLSE600-PWK 212,990원(현대카드), 조지루시 EE-TAH60K 335,730원(BC카드), 신일 물멍 118,370원(현대카드)까지 내려갑니다. 결제 전에 카드 조건을 붙여 실제 결제액을 다시 비교해 보시고, 가격은 하루 사이에도 바뀝니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 한파가 지나간 뒤 가습기 10종 가격과 필터·소모품 값을 같은 기준으로 다시 정리하겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰는 방 평수와 아이·반려동물 유무, 밤에 얼마나 조용해야 하는지를 댓글로 알려 주시면 10종 중 두세 개로 좁혀 드리겠습니다. 지금 쓰는 가습기 방식(가열식·초음파식·기화식)도 함께 적어 주세요.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 가열식·복합식 가습기와 구연산 세척제·물때 제거 용품은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 가습기 추천 기준이나 스케일·세척처럼 검색해도 잘 안 나오는 얘기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 30일에 확인한 에누리·다나와의 표시가와 상품정보 고시, 조지루시코리아·위닉스·쿠쿠·르젠·케어팟·신일·대우·오쿠·아이리스 판매 페이지, 한국소비자원 '가습기 13종 품질비교'(2025.10) 결과, 판매처 구매자 후기를 기준으로 정리했습니다. 가격은 카드·쿠폰 즉시할인 전 표시가라 실제 결제액과 다를 수 있고, 판매처·재고별로 수시로 바뀌니 주문 전에 같은 모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
