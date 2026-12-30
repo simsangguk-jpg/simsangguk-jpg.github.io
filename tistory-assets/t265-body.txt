@@ -1,0 +1,135 @@
+<div style="padding-bottom:2.2em;">12월 30일 아침에 에누리에 '무선청소기' 인기순위를 그대로 세워 봤습니다. 맨 위가 168,990원, 맨 아래가 1,562,030원입니다. 같은 무선청소기인데 9.24배 차이입니다. 그런데 값만 보고 고르면 거의 반드시 세 군데에서 걸립니다. 스테이션에 꽂아도 먼지를 안 비워 주는 모델, '최대 40분'이 흡입구를 뺀 수치라는 점, 본체 1.8kg이 완성 2.95kg이 된다는 점입니다.</div>
+
+<div style="padding-bottom:2.2em;">오늘은 12월 30일 기준으로 국내 정품 무선청소기 10종을 세워 봤습니다. 값은 에누리 최저 표시가(배송비 포함, 카드·쿠폰 즉시할인 전)이고, 사양은 LG전자·삼성전자·다이슨·로보락·샤크닌자·아이닉 공식 사양표를 봤습니다. 단점은 판매처 구매자 후기와 사용기, 매체 리뷰를 대조했습니다.</div>
+
+<div style="padding-bottom:2.2em;">먼저 짚을 것이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">349,000원 아이닉 i90 맥스제로 2.0이 이 표에서 먼지비움이 되는 가장 싼 모델</mark>이라는 점입니다. 반대로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">744,100원 삼성 제트 280W는 2026년형 280W 모델인데 스탠딩 거치대만 있고 먼지를 비워 주지 않습니다</mark>. 360,920원 LG 코드제로 A5도 충전 스탠드만 있습니다.</div>
+
+<h2>12월 30일 무선청소기 10종 — 168,990원부터 1,562,030원까지</h2>
+
+<div style="padding-bottom:2.2em;">표의 '먼지비움'은 스테이션이 본체 먼지통의 먼지를 빨아들여 봉투나 도크 먼지컵으로 옮겨 주는 기능입니다. '사용시간(최대)'은 제조사가 밝힌 가장 낮은 출력 기준이고, 터보·최고 출력에서의 시간은 따로 적었습니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 30일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">흡입력</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">스테이션 · 먼지비움</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">무게(완성)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">사용시간(최대)</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">충전 · 배터리</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">아이닉 i50 AI 디텍트 (단품)<br /><span style="color:#666;font-size:12px;">2024.12 · 0.6L · 물걸레 별매</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">168,990원 (에누리, 카드 160,550)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">200W</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 · 벽걸이 거치</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.7kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">65분 (최대 모드 17분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">6시간 · 1개 3,000mAh</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">다이슨 V8 플러피<br /><span style="color:#666;font-size:12px;">0.54L · 2단 파워 · 2년 보증</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">286,510원 (에누리, BC카드 286,470)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">115AW (부스트 모드)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 · 벽걸이 충전</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.5kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">40분 (에코, 모터 툴 18분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5시간 · 리튬이온 6셀</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">아이닉 i90 맥스제로 2.0<br /><span style="color:#666;font-size:12px;">2026.01 · 3L 봉투 · UV·레이저</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">349,000원 (에누리, 카드 331,550)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">210W (제조사 308AW·모터 675W)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">먼지비움 · 3L 봉투 · 툴 수납</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3.1kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">65분 (에코, 파워 20분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5시간 · 1개 3,000mAh</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">샤크 에보파워 시스템 STD+ CS150KRAE<br /><span style="color:#666;font-size:12px;">2024.02 · 먼지컵 도크</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">350,890원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">미표기 (정격 120W·14.4V)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">먼지비움 · 도크 약 15초</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1.9kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">13분 (스틱, 핸디 17분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3시간 30분 · 1개 1,900mAh</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 코드제로 A5 AS520WA<br /><span style="color:#666;font-size:12px;">2025.02 · 흡입 전용 · 본체 1.1kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">360,920원 (에누리, 공식인증 399,000)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">150W (KTL 터보)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 · 충전 스탠드만</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1.97kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">40분 (표준, 바닥 30분·터보 6분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4시간 · 1개 18.5V</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">로보락 H60 Hub Ultra<br /><span style="color:#666;font-size:12px;">2025.07 · 도크 848mm · 본체 1.8kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">443,340원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">210AW (MAX 모드)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">먼지비움 · 10초 · 3L 봉투</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.95kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">바닥 60분 (ECO, MAX 8분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3시간 30분 · 1개 2,800mAh</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 코드제로 A5 A520HC<br /><span style="color:#666;font-size:12px;">2026년형 · 컴팩트타워</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">506,560원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">150W (KTL 터보)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">먼지비움 · 35초 · 2.1L 봉투</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1.97kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">40분 (표준, 터보 6~7분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4시간 · 1개 18.5V</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 코드제로 A7 Core A720WA<br /><span style="color:#666;font-size:12px;">2025.03 · 올인원타워 · 흡입 전용</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">559,000원 (에누리, 카드 544,900)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">220W (KTL 터보)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">먼지비움 · 30초 · 2.5L 봉투</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.47kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60분 (저전력, 표준 30·터보 7분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4시간 · 1개 25.2V</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 제트 280W VS70H28GZC<br /><span style="color:#666;font-size:12px;">2026년형 · 0.8L 먼지통 · 핸디 1.42kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">744,100원 (에누리, 카드 730,780)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">280W (SLG 제트 모드)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">없음 · 스탠딩 충전 거치대</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.3kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60분 (핸디, 브러시 45분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3시간 30분 · 1개 2,200mAh</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 비스포크 제트 AI 400W VS90F40CSG<br /><span style="color:#666;font-size:12px;">2025.04 · 청정스테이션 · 고온 물걸레</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,562,030원 (에누리)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">400W (제트 모드)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">먼지비움 · 14초 · 1.2L 봉투 · UVC</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2.5kg</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">100분 (저전력, 제트 20분)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">5시간 (대용량) · 2개 3,970mAh</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t265-lineup-20261230.jpg" alt="2026년 12월 30일 무선청소기 10종 최저가 비교표 — 아이닉 i50 AI 디텍트 168,990원부터 삼성 비스포크 제트 AI 400W 1,562,030원까지, 흡입력·먼지비움·무게·사용시간" style="max-width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">가장 싼 아이닉 i50 AI 디텍트 168,990원과 가장 비싼 삼성 비스포크 제트 AI 400W 1,562,030원의 차이는 1,393,040원입니다. 10종 가운데 먼지통을 자동으로 비워 주는 모델은 아이닉 i90 맥스제로 2.0·샤크 에보파워 STD+·로보락 H60 Hub Ultra·LG A5 A520HC·LG A7 Core A720WA·삼성 비스포크 제트 AI 400W 6종입니다. 나머지 4종은 거치·충전만 하는 스탠드이거나 벽걸이 거치입니다.</div>
+
+<h2>스테이션이 있다고 먼지를 비워 주는 게 아닙니다</h2>
+
+<div style="padding-bottom:2.2em;">360,920원 LG 코드제로 A5(AS520WA)는 150W·1.97kg·최대 40분입니다. 본체와 배터리를 합치면 1.1kg이고, 연장관과 슬림 마루 흡입구까지 붙여야 1.97kg이 됩니다. 그런데 LG 공식 비교표에서 이 모델의 '간편 비움 시스템'은 미지원입니다. 거치대에 올려 두면 충전만 됩니다. 먼지통을 떼어 손으로 비워야 합니다. 물걸레 헤드도 기본 구성이 아니고, 연장관 길이 조절도 되지 않습니다. 구매자 후기에서 가장 자주 나오는 불만은 충전 단자 위치를 맞춰 꽂기 번거롭다는 점과, 먼지통이 넉넉하지 않다는 점입니다.</div>
+
+<div style="padding-bottom:2.2em;">744,100원 삼성 제트 280W(VS70H28GZC)도 마찬가지입니다. 2026년 3월에 나온 모델로 흡입력 280W, 완성 2.3kg(핸디 1.42kg), 0.8L 먼지통이 들어 있습니다. 그런데 구성품은 스탠딩 충전 거치대까지입니다. 삼성닷컴 사양과 LG·삼성 모델명 해설을 대조해 보면, 2026년형 제트 280W는 청정스테이션 대신 충전과 보관을 하는 거치대로 나옵니다. 먼지통을 손으로 비워야 하고, 바닥에 맞춰 흡입력을 스스로 바꾸는 AI 모드도 없습니다. 대신 스마트 모션 클리닝이 들어갑니다.</div>
+
+<div style="padding-bottom:2.2em;">같은 280W라도 삼성 비스포크 제트 AI Lite 280W(VS28D950ACB, 1,078,100원)는 청정스테이션이 먼지통을 비워 주고 AI 모드 2.0이 들어 있습니다. 제트 280W와 334,000원 차이입니다. 이 334,000원이 '거치대'와 '먼지 비워 주는 스테이션 + AI 모드'의 값입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스테이션이 붙었다는 말만 보고 사면 먼지를 직접 비우게 되는 경우가 이 두 모델</mark>입니다.</div>
+
+<div style="padding-bottom:2.2em;">자동 먼지비움 쪽에서 가장 싼 건 349,000원 아이닉 i90 맥스제로 2.0이고, 그다음이 350,890원 샤크 에보파워 STD+, 443,340원 로보락 H60 Hub Ultra입니다. LG A5에서 145,640원을 더 보태면 506,560원 A5 A520HC가 되는데, 같은 150W·1.97kg에 컴팩트타워(먼지비움 35초·2.1L 봉투)가 붙습니다. 2026년 9월 등록된 2026년형이라 A5(AS520WA)와 품번이 다릅니다.</div>
+
+<h2>349,000원과 350,890원 — 먼지비움 최저가의 갈림길</h2>
+
+<div style="padding-bottom:2.2em;">349,000원 아이닉 i90 맥스제로 2.0은 3L 먼지봉투에 액세서리 수납까지 되는 올인원 스테이션을 달고 나옵니다. 스펙표상 210W, 3,000mAh·29.6V 배터리, 최대 65분(에코)·파워 20분, 무게 3.1kg입니다. 에누리·다나와 등록은 흡입력 210W인데 제조사와 판매처는 308AW(모터 675W)라고 적습니다. 레이저 조명과 UV 살균 브러시, 90도로 꺾이는 접이식 연장관도 들어 있습니다. 다만 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">3.1kg은 이 표에서 가장 무거운 무게</mark>입니다. 출시 초반 배터리 펌웨어로 갑자기 방전되는 사례가 있어 업데이트·교체가 있었고, 구매자 후기에는 스테이션 먼지 비움이 100%는 아니라 머리카락이 걸리면 손으로 빼야 했다는 지적, 늦은 밤에는 자동 먼지비움 소리가 커서 수동으로 쓴다는 지적이 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">350,890원 샤크 에보파워 시스템 STD+ CS150KRAE는 정반대입니다. 완성 1.9kg으로 가장 가볍고, 먼지비움 도크는 약 15초 동안 먼지컵의 먼지를 빨아들입니다. 대신 배터리가 1,900mAh·14.8V라 최대 사용시간이 스틱 13분(핸디 17분)이고, 흡입력 숫자를 내지 않습니다. 정격 소비전력 120W만 적혀 있습니다. 물걸레 기능도 없고, 봉투형이 아니라 도크의 먼지컵을 따로 비워야 합니다. 1,890원 차이지만 사는 사람의 기준이 완전히 갈리는 두 모델입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t265-ladder-20261230.jpg" alt="무선청소기 10종 가격 사다리 168,990원~1,562,030원 — 같은 값에서 먼지비움·무게·사용시간이 갈리는 지점" style="max-width:100%;height:auto;" /></div>
+
+<h2>443,340원 로보락 — 3L 봉투·10초, 무게는 2.95kg입니다</h2>
+
+<div style="padding-bottom:2.2em;">로보락 H60 Hub Ultra는 210AW, 3L 봉투, 10초 먼지비움, 도크 브러시 수납까지 갖춘 모델이 443,340원입니다. 공식 페이지에는 본체 무게가 1.8kg으로 적혀 있습니다. 하지만 청소봉과 메인브러시를 결합한 완성 무게는 2.95kg입니다. 1.8kg만 보고 "가볍겠다"고 고르면 안 됩니다. 도크는 높이 848mm·6.2kg으로 낮은 편이지만, 도크가 먼지를 빨아들일 때 소음은 81dB입니다. 판매처 후기 63%가 '무거워요'를 골랐고, 머리카락이 안 엉키고 140도 녹색 조명이 잘 보인다는 칭찬은 반대로 많습니다.</div>
+
+<div style="padding-bottom:2.2em;">로보락은 바닥 브러시 기준 ECO 60분·MID 28분·MAX 8분, 틈새 브러시 기준 ECO 90분·MAX 10분입니다. 광고에서 90분을 앞세우지만 바닥 브러시로 최대로 돌리면 8분입니다. 충전은 약 3시간 30분, 배터리는 2,800mAh·29.6V 탈착식입니다. 청정스테이션이 있는데 손목 힘이 약하거나 소음에 예민한 집이라면 도크 소음 81dB를 미리 감안하시는 편이 좋습니다.</div>
+
+<h2>같은 150W·1.97kg인데 145,640원 차이 — LG A5와 A5 A520HC</h2>
+
+<div style="padding-bottom:2.2em;">LG 코드제로 A5 AS520WA(360,920원)와 A5 A520HC(506,560원)는 흡입력 150W, 무게 1.97kg, 배터리 1개·18.5V, 충전 4시간이 똑같습니다. 다른 건 스테이션입니다. AS520WA는 충전 스탠드만, A520HC는 35초 먼지비움·2.1L 봉투가 되는 컴팩트타워입니다. A520HC의 타워는 309×1,013×309mm·9.3kg입니다. 이름에 '컴팩트'가 붙어도 높이가 1m가 넘습니다.</div>
+
+<div style="padding-bottom:2.2em;">559,000원 LG 코드제로 A7 Core A720WA는 220W·2.47kg·올인원타워(먼지비움 30초·2.5L 봉투)입니다. A520HC보다 52,440원 비싸고 흡입력이 70W 더 셉니다. 대신 무게가 500g 늘고, 타워는 255×1,009×297mm·9.7kg입니다. 최대 사용시간은 저전력 60분, 표준 30분, 터보 7분이고, 바닥 브러시를 끼우면 저전력 40분·터보 6분입니다. 이 모델도 흡입 전용이라 물걸레 헤드가 기본 구성에 없습니다. 물걸레까지 쓰려면 A737WA(에누리 821,570원)로 올라가야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">A7 Core 구매자 후기에서 반복되는 불만은 자동 먼지비움 소리가 크다는 점, 헤드가 일자로만 움직여 구석 밀기가 어렵다는 점, 먼지봉투·부속품 값, 거치대 높이를 조절하면 충전할 때 다시 맞춰야 한다는 점입니다. 반대로 '220W라 머리카락이 잘 빨린다', 'A9보다 싸게 자동 먼지비움을 쓴다'는 평이 많습니다.</div>
+
+<h2>무게 — 1.97kg과 3.1kg 사이, 1.13kg</h2>
+
+<div style="padding-bottom:2.2em;">완성 무게로 줄 세우면 샤크 1.9kg, LG A5·A520HC 1.97kg, 삼성 제트 280W 2.3kg, LG A7 Core 2.47kg, 다이슨 V8·삼성 AI 제트 400W 2.5kg, 아이닉 i50 2.7kg, 로보락 2.95kg, 아이닉 i90 3.1kg입니다. 가장 가벼운 샤크와 가장 무거운 i90은 1.2kg 차이입니다.</div>
+
+<div style="padding-bottom:2.2em;">표기 방식도 조심해야 합니다. LG A5는 본체 1.1kg이라고 따로 적고, 완성 무게 1.97kg을 같이 적습니다. 로보락은 본체 1.8kg, 완성 2.95kg입니다. 삼성 제트 280W는 핸디 1.42kg, 완성 2.3kg입니다. 반대로 아이닉 i90의 3.1kg은 완성 무게입니다. 같은 1.8kg처럼 보여도 실제로 드는 무게는 1kg 가까이 차이 날 수 있으니, 구매 페이지에서 '본체'와 '총 무게'를 구분해 보셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">실사용 후기를 보면 아이닉 i90은 "무게감이 꽤 있어 손목이 약하면 부담", 로보락은 "무겁다"는 글이 63%, 삼성 AI 제트 400W는 "좋지만 좀 무거워 왼손·오른손을 바꿔 가며 쓴다"는 글이 반복됩니다. LG A5는 "가볍다"는 평이 가장 많고, A7 Core는 가볍다는 평과 어깨가 아프다는 평이 갈립니다.</div>
+
+<h2>흡입력 W와 AW — 숫자만으로 줄 세우면 안 됩니다</h2>
+
+<div style="padding-bottom:2.2em;">이 표에서 가장 많이 오해하는 숫자가 흡입력입니다. LG는 한국산업기술시험원(KTL) 시험에서, 본체에 연장관만 결합하고 흡입구 없이 먼지통이 빈 상태에서 터보 모드로 잰 값을 W로 적습니다. 삼성은 독일 시험기관 SLG가 핸디형·제트 모드로 잰 값을 W로 적습니다. 다이슨은 AW(에어와트)로 적고, 115AW는 부스트 모드 기준입니다. 로보락은 210AW라고 적습니다. 샤크는 흡입력 숫자를 아예 내지 않고 정격 120W만 적습니다.</div>
+
+<div style="padding-bottom:2.2em;">그래서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">삼성 400W와 LG 150W를 숫자만으로 2.67배라고 말하면 틀립니다</mark>. 재는 조건이 다릅니다. 소비전력도 다릅니다. LG A5는 정격 250W·터보 최대 450W, LG A7 Core는 350W·650W, 삼성 제트 280W는 770W, 삼성 AI 제트 400W는 청정스테이션 1,200W, 아이닉 i90은 675W, 샤크는 120W입니다. 아이닉 i90은 에누리·다나와 등록이 210W인데 제조사·판매처는 308AW라고 적어 같은 제품의 표기가 두 가지입니다. 흡입력 숫자 하나보다 '어떤 모드에서 잰 값인지'를 확인하는 편이 낫습니다.</div>
+
+<h2>'최대 40분'의 함정 — 사용시간 숫자</h2>
+
+<div style="padding-bottom:2.2em;">LG A5·A520HC의 40분은 흡입구를 빼고 표준 모드로 잰 값입니다. 바닥 브러시를 끼우면 표준 30분, 강 15분, 터보 6분입니다. LG A7 Core의 60분도 저전력 기준이고 표준 30분·터보 7분입니다. 삼성 AI 제트 400W의 100분은 대용량 배터리·저전력 기준이고, 제트 모드는 20분입니다. 로보락은 바닥 브러시 ECO 60분·MID 28분·MAX 8분, 다이슨 V8은 에코 40분이지만 모터 툴을 끼운 일반 모드가 18분입니다. 샤크는 스틱 13분·핸디 17분입니다.</div>
+
+<div style="padding-bottom:2.2em;">실제 바닥 청소 시간은 표기 최대값의 3분의 1에서 2분의 1로 잡는 게 안전합니다. 충전 시간도 같이 봐야 합니다. 아이닉 i50은 6시간, 다이슨 V8·아이닉 i90·삼성 AI 제트 400W는 5시간, LG A5·A5 A520HC·LG A7 Core는 4시간, 샤크·로보락·삼성 제트 280W는 3시간 30분입니다. 배터리가 1개뿐인 모델은 충전 중에 다시 쓰지 못합니다. 삼성 AI 제트 400W만 배터리가 2개 기본입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t265-check-20261230.jpg" alt="무선청소기 사기 전 확인 5가지 — 스테이션 먼지비움 여부, 흡입력 W·AW, 최대 사용시간, 완성 무게, 봉투·소모품과 타워 크기" style="max-width:100%;height:auto;" /></div>
+
+<h2>봉투·소모품·타워 자리 — 사고 나서 후회하는 것들</h2>
+
+<div style="padding-bottom:2.2em;">먼지봉투 용량은 LG A520HC 2.1L, LG A7 Core 2.5L, 아이닉 i90·로보락 3L, 삼성 AI 제트 400W 1.2L입니다. 용량이 크면 교체가 덜 잦습니다. 값도 다릅니다. LG A7 Core 2.5L 봉투 3매는 에누리 기준 3만 2천 원대부터, 로보락 호환 더스트백 5개는 8,160원부터입니다. 삼성은 청정스테이션 먼지봉투 1.2L를 1~2개월에 한 번 갈으라고 안내하고, 아이닉 i90은 3L 봉투로 하루 한 번 청소 기준 약 6개월을 쓴다고 합니다. 반려동물이 있는 집은 더 자주 갈립니다.</div>
+
+<div style="padding-bottom:2.2em;">타워가 설 자리도 재야 합니다. LG A7 Core 타워는 255×1,009×297mm·9.7kg, LG A520HC 컴팩트타워는 309×1,013×309mm·9.3kg, 아이닉 i90 스테이션은 310×290×1,090mm·8.24kg, 로보락 도크는 289×289×848mm·6.2kg입니다. 로보락 도크가 가장 낮고 가볍습니다. 삼성 AI 제트 400W 청정스테이션은 헤럴드경제 사용기에서 "높이만 1m가 넘고 청소기와 결합하면 무게가 상당해 옮기기 쉽지 않다"고 적었습니다. 20평대라면 거실 한쪽에 1m짜리 타워를 세울 자리가 있는지부터 보셔야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">자동 먼지비움 소음도 미리 알아 두세요. 로보락 도크는 공식 81dB이고, LG A7 Core·A520HC·아이닉 i90·삼성 AI 제트 400W 모두 '먼지 비우는 몇 초 동안 소리가 크다'는 후기가 반복됩니다. 아이닉 i90과 로보락·LG는 수동 모드로 바꿀 수 있으니, 아이가 자거나 늦은 밤에 돌리는 집이라면 자동·수동 전환이 되는지가 쓸모 있는 항목입니다.</div>
+
+<h2>이런 분에게는 비추천합니다</h2>
+
+<div style="padding-bottom:2.2em;">손목·어깨가 약해서 청소기를 가볍게 써야 하는 분은 3.1kg 아이닉 i90 맥스제로 2.0을 피하는 편이 낫습니다. 자동 먼지비움과 3L 봉투는 좋지만, 매일 39평을 한 번에 돌리면 팔이 피로하다는 후기가 있습니다. 같은 이유로 완성 2.95kg인 로보락 H60 Hub Ultra도 '본체 1.8kg'만 보고 고르면 실망할 수 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">집이 넓고 카펫이 많으면 최대 13분인 샤크 에보파워 STD+는 한 번에 끝내기 어렵습니다. 30평 이상이라면 최대 사용시간이 40분 이상이면서 배터리 탈착이 되는 모델을 고르거나, 여분 배터리 값을 함께 계산하셔야 합니다. 반대로 원룸·20평 이하에서 짧게 자주 쓰고, 1.9kg 가벼운 본체와 먼지비움 도크가 우선이라면 샤크는 35만 원대에서 좋은 선택입니다.</div>
+
+<div style="padding-bottom:2.2em;">물걸레 청소를 무선청소기 하나로 끝내려는 분은 이 표의 대부분이 '흡입 전용'이라는 점을 먼저 보셔야 합니다. LG A5 AS520WA·A520HC·A7 Core, 샤크, 로보락, 삼성 제트 280W, 다이슨 V8은 흡입 전용입니다. 아이닉 i50·i90은 물걸레(교체형) 헤드가 별매이고, 삼성 AI 제트 400W만 고온 물걸레 브러시가 기본 구성입니다. 다만 사용기에는 "고온수라지만 스팀청소기 수준은 아니다", "물걸레 브러시가 크고 무겁다"는 지적도 있습니다.</div>
+
+<div style="padding-bottom:2.2em;">'스테이션 포함' 문구만 보고 자동 먼지비움을 기대하는 분은 360,920원 LG 코드제로 A5(AS520WA)와 744,100원 삼성 제트 280W(VS70H28GZC)를 피하세요. 두 모델 모두 충전·거치만 합니다. 애초에 자동 먼지비움이 필요 없고 가볍게만 쓰고 싶다면 오히려 이 두 모델이 값과 무게 면에서 합리적입니다.</div>
+
+<h2>그래서 뭘 사야 하나 — 집 환경별 정리</h2>
+
+<div style="padding-bottom:2.2em;">처음 쓰는 무선청소기이거나 원룸·20평 이하이고 예산이 20만 원 안쪽이라면 아이닉 i50 AI 디텍트(168,990원)가 이 표에서 가장 쌉니다. 200W·2.7kg·최대 65분이고, 벽걸이 거치만 되며 충전에 6시간이 걸립니다. 물걸레 헤드는 별매입니다. 브랜드와 가벼운 무게를 우선하고 스테이션은 필요 없다면 다이슨 V8 플러피(286,510원)가 115AW·2.5kg·40분(에코)입니다. 다만 모터 툴을 끼운 일반 모드는 18분이고 먼지통이 0.54L라 대청소 때 중간에 비워야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">30만~36만 원에서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">먼지비움 스테이션을 가장 싸게 들이는 길은 349,000원 아이닉 i90 맥스제로 2.0</mark>입니다. 3L 봉투, 65분(에코), 레이저·UV, 접이식 연장관까지 있는 대신 3.1kg입니다. 가벼운 본체와 자동 먼지비움이 우선이고 20평 이하라면 350,890원 샤크 에보파워 STD+(1.9kg, 13분, 도크 먼지컵)가 맞습니다. 둘 사이에서 "무게를 감당할 수 있는가"와 "사용시간 13분이 충분한가"만 따져 보시면 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">자동 먼지비움 없이 가볍기만 하면 되는 집은 360,920원 LG 코드제로 A5(AS520WA)가 1.97kg·150W·40분(표준)입니다. 여기에 145,640원을 더해 506,560원 A5 A520HC로 가면 같은 무게·같은 흡입력에 35초 먼지비움과 2.1L 봉투가 붙습니다. 220W가 필요하고 타워 자리가 30cm 폭을 감당할 수 있다면 559,000원 LG A7 Core A720WA(2.47kg, 2.5L 봉투, 60분 저전력)입니다.</div>
+
+<div style="padding-bottom:2.2em;">넓은 집에서 바닥 브러시로 오래 돌리고 먼지를 봉투로 밀봉하고 싶다면 443,340원 로보락 H60 Hub Ultra(210AW, 3L 봉투, 10초, 바닥 ECO 60분)입니다. 완성 2.95kg과 도크 소음 81dB는 감수하셔야 합니다. 70만 원대에서는 744,100원 삼성 제트 280W(280W, 2.3kg, 0.8L 먼지통, 60분)가 흡입력과 무게의 균형이 좋지만 자동 먼지비움이 없습니다. 자동 먼지비움까지 원하면 1,078,100원 제트 AI Lite 280W(VS28D950ACB)로 334,000원을 더 내야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">150만 원을 쓴다면 1,562,030원 삼성 비스포크 제트 AI 400W(VS90F40CSG)가 이 표의 끝입니다. 400W, 최대 100분(저전력)·제트 모드 20분, 배터리 2개, 청정스테이션 14초·1.2L 봉투·UVC LED, 고온 물걸레 브러시, AI 모드 2.0까지 들어 있습니다. 대신 대용량 배터리 충전이 약 5시간이고 완성 2.5kg, 청정스테이션과 결합한 높이가 1m를 넘습니다. 노써치 리뷰는 최고 출력 흡입력과 클린 스테이션 먼지 비움 성능을 가장 높게 평가하면서도, 미세먼지 필터를 분리할 때 나사를 풀어야 하는 번거로움과 충전 시간을 단점으로 꼽았습니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 30일 값은 카드·쿠폰 즉시할인 전 표시가입니다. 에누리 카드 특가만 봐도 아이닉 i50 160,550원(하나카드), 다이슨 V8 286,470원(BC카드), 아이닉 i90 331,550원(현대카드), LG A5 356,900원(삼성카드), LG A7 Core 544,900원(롯데카드), 삼성 제트 280W 730,780원(BC카드)까지 내려갑니다. 결제 전에 카드 조건을 붙여 실제 결제액을 다시 비교하시는 편이 좋고, 가격은 하루 사이에도 바뀝니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 CES 이후 나오는 2026년형 후속 모델과 설 연휴 전 무선청소기 가격을 같은 기준으로 다시 정리하겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰는 집 평수와 바닥(마루·카펫 비율), 반려동물 유무, 먼지통 비우는 게 싫은지 여부를 댓글로 알려 주시면 10종 중 두세 개로 좁혀 드리겠습니다. 손목이 약한지도 함께 적어 주세요.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 무선청소기와 호환 먼지봉투·필터·배터리는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 무선청소기 추천 기준이나 먼지봉투·필터 관리처럼 검색해도 잘 안 나오는 얘기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 30일에 확인한 LG전자·삼성전자·다이슨·로보락·샤크닌자·아이닉 공식 사양 페이지와 에누리·다나와의 표시가, 판매처 구매자 후기와 매체 리뷰를 기준으로 정리했습니다. 가격은 카드·쿠폰 즉시할인 전 표시가라 실제 결제액과 다를 수 있고, 판매처·재고별로 수시로 바뀌니 주문 전에 같은 모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
