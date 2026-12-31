@@ -2739,7 +2739,9 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.4.49 — ✨ 실시간 자동 교정: 한글 조합 중 · 되돌린 글 · 되돌리기 스냅샷 */
   corrComp: false, corrUndone: '', corrUndoState: null, corrBusy: false, corrDone: false,
   /* v1.4.50 — 📋 교정문 붙여넣기 스마트 대체: 방금 대체한 글(재교정 보호) · 최근 미러 원문 · 최근 외부 교정 원문 */
-  corrPasted: null, lastMirrored: '', lastExternalSrc: '' };
+  corrPasted: null, lastMirrored: '', lastExternalSrc: '',
+  /* v1.4.51 — 🔌 붙여넣기 이벤트 없이 한 번에 끼어든 교정문 감지: 이벤트 직전 입력칸 값 · paste 이벤트 가드 시각(150ms) · beforeinput 선택 영역 */
+  lastTaVal: '', corrPasteGuardAt: 0, corrPrevSel: null, corrCompBase: '' };
 let state = null;
 let saveTimer = null;
 let saveIdle = 0;
@@ -5441,18 +5443,35 @@ function renderComposer(clear) {
     c = host.querySelector('.composer');
     const ta = $('#ta');
     if (ta) {
+      ui.lastTaVal = String(ta.value || '');
+      /* v1.4.51 — beforeinput: 값이 바뀌기 직전의 입력칸 값·선택 영역을 기억한다(붙여넣기 이벤트 없이 끼어드는 교정문 감지의 기준) */
+      ta.addEventListener('beforeinput', () => {
+        try { ui.lastTaVal = String(ta.value || ''); ui.corrPrevSel = [ta.selectionStart, ta.selectionEnd]; } catch (e) { }
+      });
       ta.addEventListener('input', (ev) => {
         /* v1.4.27 — 직접 타이핑·수정·삭제 → 3초 자동 전송 즉시 취소(오발송 금지) · 듣던 중이면 듣기만 끈다 */
         if (_autoSend) cancelAutoSend(false);
         if (_voice && !_voice.done) { try { finalizeVoice(_voice, { noAutoSend: true, noPaint: true, quiet: true }); } catch (e) { } }
-        ui.draft = ta.value; autosizeTa();
+        const prevVal = String(ui.lastTaVal == null ? '' : ui.lastTaVal);
+        let curVal = String(ta.value || '');
+        /* v1.4.51 — 타이핑 도중에는 절대 ta.value 를 덮어쓰지 않는다(삼성 키보드 한글 조합·자모 깨짐 방지).
+           대신 paste 이벤트 없이 한 번에 끼어든 교정문(beforeinput·input 만 온 경우)만 범용 스마트 대체로 통째 교체한다. */
+        try {
+          const sel = ui.corrPrevSel; ui.corrPrevSel = null;
+          const selReplaced = !!(sel && typeof sel[0] === 'number' && sel[0] !== sel[1]);
+          if (!(ev && ev.isComposing) && !ui.corrComp && !selReplaced && prevVal !== curVal) {
+            if (corrSmartInsert(ta, prevVal, curVal)) curVal = String(ta.value || '');
+          }
+        } catch (e) { }
+        ui.draft = curVal; autosizeTa();
         /* v1.4.48 — 입력이 바뀌면 350ms 뒤 딱맞춤(FixType) 미니창에 미러(#5991 규격 · 비밀번호·OTP 제외) */
-        try { corrMirrorSoon(ta.value); } catch (e) { }
-        /* v1.4.49 — 타이핑 중에도 실시간 자동 교정(한글 조합 중에는 절대 건드리지 않는다 · 되돌리기 해제) */
+        try { corrMirrorSoon(curVal); } catch (e) { }
+        /* v1.4.49 — 되돌리기 해제 (v1.4.51 부터 입력 중에는 자동 교정을 하지 않는다 — blur·전송 직전에만) */
         ui.corrUndone = '';
-        try { corrLiveSoon(ta, !!(ev && ev.isComposing)); } catch (e) { }
+        /* v1.4.51 — 다음 이벤트의 prev 가 될 지금 입력칸 값을 기억한다 */
+        ui.lastTaVal = curVal;
         /* v1.4.3 — 입력 끝이 @ 면 호출 칩을 저절로 연다(필요할 때만 보이는 카톡식) */
-        const v = String(ta.value || '');
+        const v = curVal;
         const want = /@[^\s]*$/.test(v) || /^\s*@\s*$/.test(v);
         if (want !== !!ui.mbOpen) { ui.mbOpen = want; try { syncMentionBar(); } catch (e) { } }
       });
@@ -5466,15 +5485,26 @@ function renderComposer(clear) {
         }
       });
       /* v1.4.49 — 한글 조합(compositionstart~compositionend) 중에는 절대 ta.value 를 건드리지 않는다(삼성 키보드 글자 깨짐 방지).
-         조합이 끝나면 디바운스를 다시 건다. */
-      ta.addEventListener('compositionstart', () => { ui.corrComp = true; try { corrLiveCancel(); } catch (e) { } });
-      ta.addEventListener('compositionend', () => { ui.corrComp = false; try { corrLiveSoon(ta, false); } catch (e) { } });
-      ta.addEventListener('blur', () => { ui.corrComp = false; });
+         v1.4.51 — 조합이 끝나도 곧바로 교정하지 않는다(타이핑 중 덮어쓰기 금지 — blur·전송 직전에만).
+         다만 조합 한 번에 한끼번에 문장이 끼어든 경우(조합 시작 전 값 대비 6자 이상 늘고, 교정문과 닮았을 때)만 스마트 대체한다. */
+      ta.addEventListener('compositionstart', () => { ui.corrComp = true; try { ui.corrCompBase = String(ta.value || ''); } catch (e) { } try { corrLiveCancel(); } catch (e) { } });
+      ta.addEventListener('compositionend', () => {
+        ui.corrComp = false;
+        try {
+          const base = String(ui.corrCompBase == null ? '' : ui.corrCompBase);
+          const cur = String(ta.value || '');
+          if (base !== cur && corrSmartInsert(ta, base, cur)) { /* 통째 대체됨 */ }
+        } catch (e) { }
+        ui.corrCompBase = '';
+        try { ui.lastTaVal = String(ta.value || ''); } catch (e) { }
+      });
+      /* v1.4.51 — 입력칸 포커스가 풀린 뒤(조합 종료 후 안전할 때) 400ms 뒤에만 자동 교정 + ↩ 되돌리기 배지 */
+      ta.addEventListener('blur', () => { ui.corrComp = false; ui.corrPrevSel = null; try { ui.lastTaVal = String(ta.value || ''); } catch (e) { } try { corrBlurSoon(); } catch (e) { } });
       /* v1.4.50 — 📋 붙여넣기 스마트 대체: 교정문처럼 닮은 글을 붙여넣으면 뒤에 붙이지 않고 통째로 바꾼다(링크·코드·남의 문장은 기존처럼 삽입) */
       ta.addEventListener('paste', (ev) => { try { corrSmartPaste(ta, ev); } catch (e) { } });
       /* v1.4.31 — 입력칸을 터치해도 자동 전송 즉시 취소(글자는 그대로 둔다 · 오발송 금지) */
       ta.addEventListener('pointerdown', () => { if (_autoSend) cancelAutoSend(false); });
-      ta.addEventListener('focus', () => { if (_autoSend) cancelAutoSend(false); applyViewportSoon(); });
+      ta.addEventListener('focus', () => { try { corrLiveCancel(); } catch (e) { } if (_autoSend) cancelAutoSend(false); applyViewportSoon(); });
     }
   } else {
     /* 입력 중에는 입력칸을 다시 만들지 않는다 — 포커스·커서·키보드가 유지되어 글이 계속 보인다 */
@@ -5485,6 +5515,7 @@ function renderComposer(clear) {
     try { syncAutoSendBar(); } catch (e) { }
     const ta = $('#ta');
     if (ta && ta.value !== (ui.draft || '')) ta.value = ui.draft || '';
+    if (ta) ui.lastTaVal = String(ta.value || '');
     if (ta) ta.placeholder = composerPlaceholder();
   }
   autosizeTa();
@@ -5497,6 +5528,7 @@ function appendMention(who) {
   ta.focus();
   autosizeTa();
   ui.draft = ta.value;
+  try { ui.lastTaVal = String(ta.value || ''); } catch (e) { }
   /* v1.4.3 — 호출 칩을 하나 골랐으면 칩 줄은 다시 점는다 */
   ui.mbOpen = false;
   try { syncMentionBar(); } catch (e) { }
@@ -5514,7 +5546,7 @@ function doSend() {
   try {
     if (text) {
       const fixed = autoCorrectText(text);
-      if (fixed !== text) { text = fixed; try { ta.value = fixed; ui.draft = fixed; autosizeTa(); } catch (e) { } }
+      if (fixed !== text) { text = fixed; try { ta.value = fixed; ui.draft = fixed; ui.lastTaVal = fixed; autosizeTa(); } catch (e) { } }
     }
   } catch (e) { }
   if (text) {
@@ -5529,8 +5561,8 @@ function commitSend(text) {
   if (_voice && !_voice.done) { try { finalizeVoice(_voice, { noAutoSend: true, noPaint: true, quiet: true }); } catch (e) { } }
   ui.draft = '';
   /* v1.4.49 — 보내면 실시간 교정 배지·되돌리기·칩 상태도 정리 */
-  try { corrLiveCancel(); clearCorrBadge(); resetCorrChipState(); ui.corrUndoState = null; ui.corrUndone = ''; } catch (e) { }
-  const ta = $('#ta'); if (ta) { ta.value = ''; ta.style.height = 'auto'; }
+  try { corrLiveCancel(); clearCorrBadge(); resetCorrChipState(); ui.corrUndoState = null; ui.corrUndone = ''; ui.corrPrevSel = null; } catch (e) { }
+  const ta = $('#ta'); if (ta) { ta.value = ''; ta.style.height = 'auto'; ui.lastTaVal = ''; }
   /* v1.4.3 — 보내면 @호출 칩 줄은 점는다 */
   ui.mbOpen = false;
   try { syncMentionBar(); autosizeTa(); } catch (e) { }
@@ -6809,7 +6841,8 @@ function toggleTts() {
   toast(want ? '🔊 음성 답변 ON — 새 AI 보고를 소리로 읽어 드립니다' : '🔇 음성 답변 OFF');
 }
 /* ================= v1.4.48 — ✨ 인앱 자동 교정 ON/OFF 토글 (앱 전용) =================
-   v1.4.49 — 타이핑 중 실시간 입력칸 반영(corrLiveSoon) · 되돌리기 · 외부 교정 결과 수신(__ctExternalCorrect)
+   v1.4.49 — 입력칸 자동 반영 · 되돌리기 · 외부 교정 결과 수신(__ctExternalCorrect)
+   v1.4.51 — 타이핑 중 덮어쓰기 중단(삼성 키보드 자모 깨짐 해결) · blur·전송 직전에만 교정 · 붙여넣기 이벤트 없이 끼어드는 교정문도 통째 대체
    지휘관 지시(#6016): "심톡애 인앱 기능도 넣어서 껐다 켰다 하게 해서 자동으로 수정되어 뭘 전달할 수 있게 하죠"
    · 앱(CommandTalkCorrect 브리지)에서만 보인다 — 웹(PWA)에서는 칩이 숨는다.
    · 상태는 앱 SharedPreferences(auto_correct_on · 기본 ON)에 저장, 앱을 다시 켜도 유지.
@@ -6869,8 +6902,9 @@ function toggleCorrect() {
     /* v1.4.49 — 끄면 예약된 실시간 교정·배지·칩 상태도 멈춘다(글자는 그대로) */
     try { corrLiveCancel(); clearCorrBadge(); resetCorrChipState(); } catch (e) { }
   } else {
-    /* v1.4.49 — 켜면 이미 입력해 둔 글도 곧 바로잡는다("교정전 켰느면 내용도 바뀌해줘야지") */
-    try { ui.corrUndone = ''; const ta = $('#ta'); if (ta) corrLiveSoon(ta, false); } catch (e) { }
+    /* v1.4.49 — 켜면 이미 입력해 둔 글도 곧 바로잡는다("교정전 켰느면 내용도 바뀌해줘야지")
+       v1.4.51 — 타이핑 중이 아닐 때만(한글 조합 중이면 건너뛴다) */
+    try { ui.corrUndone = ''; const ta = $('#ta'); if (ta && !ui.corrComp) corrLiveRun(ta); } catch (e) { }
   }
   toast(want ? '✨ 자동 교정 ON — 입력하는 대로 자연스럽게 고쳐 드립니다' : '✨ 자동 교정 OFF — 원문 그대로 보냅니다');
 }
@@ -6902,35 +6936,39 @@ function corrMirrorSoon(v) {
     }, 350);
   } catch (e) { }
 }
-/* ================= v1.4.49 — ✨ 실시간 자동 교정(입력칸 반영) · 되돌리기 · 외부(딱맞춤) 결과 수신 =================
+/* ================= v1.4.49 — ✨ 자동 교정(입력칸 반영) · 되돌리기 · 외부(딱맞춤) 결과 수신 =================
    지휘관 실폰 제보(#90108): "자동 수정된 말이 입력이 되질 않고 수정전 내용이 들어가는데 교정전 켰느면 내용도 바뀌해줘야지"
-   · 교정 ON 일 때만 · 한글 조합(compositionstart~compositionend) 중에는 절대 ta.value 를 건드리지 않는다(삼성 키보드 깨짐 방지)
-   · 멈추고 800ms 뒤(문장부호·공백·줄바꿈으로 끊기면 180ms) 교정 → 바뀌면 입력칸을 실제 교체 + 커서 유지 + 배지(되돌리기 1탭)
-   · 음성 받아쓰기·3초 자동 전송 대기·민감정보(비밀번호·키·OTP)·@호명/명령어/URL 은 건드리지 않는다 */
-let _corrLiveTm = null;
-const CORR_LIVE_DELAY_MS = 800;
-const CORR_LIVE_PUNCT_DELAY_MS = 180;
+   v1.4.51 — 타이핑 도중(입력·한글 조합 중)에는 ta.value 를 절대 덮어쓰지 않는다.
+     지휘관 실폰 제보(#90369): 삼성 키보드에서 '유ㅓㄴ핵성' 처럼 자모가 깨지고 글자가 지워진 원인이
+     타이핑 중간(800ms·180ms 디바운스)에 ta.value 를 통째로 바꿔 끼운 것 → 입력 중에는 손대지 않는다.
+   · 교정은 안전한 순간에만: ① ↑ 전송 직전(doSend) ② 입력칸 포커스가 풀린 뒤(blur·400ms 뒤)
+     ③ 교정 칩을 ON 으로 켠 직후 ④ 붙여넣기·외부 교정문이 한 번에 끼어들면 → 통째 대체(v1.4.50·51 스마트 대체)
+   · 교정 ON 일 때만 · 민감정보(비밀번호·키·OTP) · 음성 받아쓰기·3초 자동 전송 대기 중에는 건드리지 않는다 */
+let _corrBlurTm = null;
+const CORR_BLUR_DELAY_MS = 400;
 function corrLiveCancel() {
-  try { if (_corrLiveTm) { clearTimeout(_corrLiveTm); _corrLiveTm = null; } } catch (e) { }
+  try { if (_corrBlurTm) { clearTimeout(_corrBlurTm); _corrBlurTm = null; } } catch (e) { }
   try { if (ui.corrBusy) { ui.corrBusy = false; syncCorrectChip(); } } catch (e) { }
 }
 function corrLiveDelaying() { try { return !!(_voice && !_voice.done) || !!_autoSend; } catch (e) { return false; } }
-function corrLiveSoon(ta, composing) {
+/* v1.4.51 — 입력칸 포커스가 풀린 뒤 400ms 뒤에만 교정한다(곧바로 ↑ 전송을 눌러도 클릭이 먼저 들어가게 여유를 둔다).
+   타이핑 도중에는 이 함수를 부르지 않는다 — 삼성 키보드 한글 조합 중 ta.value 를 덮어쓰면 자모가 깨진다(#90369). */
+function corrBlurSoon() {
   try {
     corrLiveCancel();
-    if (!ta || !corrOn() || composing || ui.corrComp) return;
+    if (!corrOn()) return;
+    const ta = $('#ta'); if (!ta) return;
     const v = String(ta.value || '');
     if (!v.trim()) return;
-    /* 문장부호·공백·줄바꿈으로 끊겼으면 짧게, 그렇지 않으면 800ms 멈춤 뒤 */
-    const tail = v.slice(-1);
-    const delay = /[.!?,。！？\n\r\t ]/.test(tail) ? CORR_LIVE_PUNCT_DELAY_MS : CORR_LIVE_DELAY_MS;
-    /* v1.4.49 — 입력 멈춤 디바운스 동안 ✨ 교정 칩에 AI 물결/파동 표시 */
-    try {
-      if (_corrChipDoneTm) { clearTimeout(_corrChipDoneTm); _corrChipDoneTm = null; }
-      ui.corrDone = false;
-      setCorrChipBusy(true);
-    } catch (e) { }
-    _corrLiveTm = setTimeout(() => { _corrLiveTm = null; try { corrLiveRun(ta); } catch (e) { } }, delay);
+    try { setCorrChipBusy(true); } catch (e) { }
+    _corrBlurTm = setTimeout(() => {
+      _corrBlurTm = null;
+      try {
+        const t = $('#ta');
+        if (!t || !t.isConnected || document.activeElement === t) { try { setCorrChipBusy(false); } catch (e1) { } return; }
+        corrLiveRun(t);
+      } catch (e) { }
+    }, CORR_BLUR_DELAY_MS);
   } catch (e) { }
 }
 function corrLiveRun(ta) {
@@ -6968,6 +7006,7 @@ function applyCorrectedText(ta, fixed, before, kind) {
   const ne = atEnd ? nLen : Math.max(0, Math.min(nLen, e + (nLen - oldLen)));
   ta.value = fixed;
   ui.draft = fixed;
+  ui.lastTaVal = fixed;
   try { autosizeTa(); } catch (e2) { }
   try { if (document.activeElement === ta || atEnd) ta.setSelectionRange(ns, ne); } catch (e2) { }
   ui.corrUndone = '';
@@ -6996,6 +7035,7 @@ function corrUndoLive() {
   corrLiveCancel();
   ta.value = String(st.before == null ? '' : st.before);
   ui.draft = ta.value;
+  try { ui.lastTaVal = String(ta.value || ''); } catch (e) { }
   /* 되돌린 내용은 다시 교정하지 않는다 — 사용자가 글을 더 치면(input) 해제된다 */
   ui.corrUndone = ui.draft;
   ui.corrUndoState = null;
@@ -7028,23 +7068,26 @@ window.__ctExternalCorrect = function (raw) {
     return applyCorrectedText(ta, t, cur, 'external');
   } catch (e) { return false; }
 };
-/* ================= v1.4.50 — 📋 교정문 붙여넣기 스마트 대체 =================
+/* ================= v1.4.50 — 📋 교정문 붙여넣기 스마트 대체 · v1.4.51 — 🔌 범용(붙여넣기 이벤트 없이도) 스마트 대체 =================
    지휘관 실폰 제보(#90301): "글자가 대체되는 게 아니라 추가가 되는데 내가 원하는 글자를 눌렀을 때는 대체가 되도록 하자.
    붙여넣기를 했다는 건 내가 원했다는 거겠지"
    (입력칸 '사잔아왜안보일ㅋ가' 뒤에 교정문 '사진아, 왜 안 보이는 걸까요?' 가 이어 붙던 문제)
+   지휘관 실폰 제보(#90369): 삼성 키보드 클립보드 제안 칩·딱맞춤 접근성 삽입은 paste 이벤트 없이
+   beforeinput(insertText/insertFromPaste)·단일 input 이벤트로 긴 문장을 한 번에 끼워 넣는다(v1.4.50 은 paste 이벤트만 들어서 안 먹혔다).
    · 드래그 선택 중이면 기존처럼 선택 영역만 바꾼다(기본 동작).
-   · 선택 없이 이미 글이 있을 때, 붙여넣은 글이
+   · 선택 없이 이미 글이 있을 때, 붙여넣은(끼어든) 글이
      ① URL·링크·영문 코드·토큰 → 기존처럼 커서 자리에 삽입
      ② 현재 글과 완전히 같은 글 → 중복 삽입하지 않는다(실수로 두 번 붙여넣기 방지)
-     ③ 한글 교정문이고 지금 글과 닮았으면(자모 LCS 비율 ≥ 0.65 또는 자모 bigram Dice ≥ 0.75)
-        → 입력칸을 붙여넣은 글로 통째 대체
-     ④ 최근 딱맞춤으로 미러한 원문·외부 교정 결과의 원문과 지금 글이 같으면(trim) → 통째 대체
-     ⑤ 그 밖의 서로 다른 글·짧은 단어 → 기존처럼 커서 자리에 삽입
+     ③ 한글 교정문이고 지금 글과 닮았으면(자모 LCS 비율 ≥ 0.60 또는 자모 bigram Dice ≥ 0.68) → 통째 대체
+     ④ 입력칸 끝에 이미 교정문이 이어붙어 있는 중복(연속 2회 이어붙임) 또는 A+B → corr(A)+corr(B) 동시 교정 → 통째 대체
+     ⑤ 최근 딱맞춤으로 미러한 원문·외부 교정 결과의 원문과 지금 글이 같으면(trim) → 통째 대체
+     ⑥ 그 밖의 서로 다른 글·짧은 단어 → 기존처럼 커서 자리에 삽입
    · 대체하면 입력칸 위에 '✨ 교정문으로 대체됨 · ↩ 되돌리기' 배지(1탭 원복 · 6초 자동 숨김).
-   · 대체 직후 4초 동안은 그 교정문을 실시간 교정(corrLiveSoon)이 다시 건드리지 않는다. */
-const CORR_PASTE_SIM_MIN = 0.65;      /* 자모 LCS 유사도 임계치(제보 쌍 0.739 · 남남 문장 0.32) */
-const CORR_PASTE_DICE_MIN = 0.75;     /* 자모 bigram Dice 보조 임계치 */
+   · v1.4.51 — paste 이벤트가 오면 150ms 가드로 input 이벤트 쪽 감지(corrSmartInsert)와 겹쳐 두 번 돌지 않는다. */
+const CORR_PASTE_SIM_MIN = 0.60;      /* v1.4.51 — 자모 LCS 유사도 임계치(기존 0.65 → 0.60: 제보 쌍 0.756~0.892 · 남남 문장 0.32) */
+const CORR_PASTE_DICE_MIN = 0.68;     /* v1.4.51 — 자모 bigram Dice 보조 임계치(기존 0.75 → 0.68) */
 const CORR_PASTE_PROTECT_MS = 4000;
+const CORR_PASTE_GUARD_MS = 150;      /* v1.4.51 — paste 이벤트 처리 직후 input 이벤트 감지를 쉬는 시간 */
 
 /* 한글 음절을 초·중·종성 자모로 풀어 쓴다(공백·문장부호 제거 · 영숫자는 소문자 그대로) */
 function corrJamoTokens(s) {
@@ -7123,8 +7166,49 @@ function corrPasteSim(a, b) {
   const ja = corrJamoTokens(a), jb = corrJamoTokens(b);
   return { lcs: Math.round(corrJamoLcsRatio(ja, jb) * 1000) / 1000, dice: Math.round(corrJamoDice(ja, jb) * 1000) / 1000 };
 }
-/* 대체/삽입/무시 판정 — 순수 함수(시험용으로 window.__corrPasteDecide 에도 노출) */
-function corrPasteDecide(cur, pasted) {
+/* v1.4.51 — 🔁 연속 2회 중복 이어붙임 · A+B 를 한 번에 교정한 경우(#90369 실제 패턴)
+   ① 입력칸 끝에 붙여놓은 교정문이 이미 이어붙어 있으면(중복 이어붙임) → 앞의 원문과도 닮았는지 보고 대체
+   ② 입력칸 A+B 를 문장부호 경계에서 둘로 나눠 corr(A)+corr(B) 와 앞/뒤가 각각 닮았으면 대체 */
+function corrPasteDoubleMatch(cur, pasted) {
+  const aS = String(cur == null ? '' : cur).trim();
+  const bS = String(pasted == null ? '' : pasted).trim();
+  if (aS.length < 6 || bS.length < 6) return false;
+  const ta = corrJamoTokens(aS), tb = corrJamoTokens(bS);
+  if (tb.length < 8 || ta.length < 4) return false;
+  /* ① 중복 이어붙임: 입력칸 끝이 붙여넣은 글과 똑같고, 그 앞의 원문도 붙여넣은 글과 닮았다 */
+  if (ta.length > tb.length) {
+    let sameTail = true;
+    const off = ta.length - tb.length;
+    for (let i = 0; i < tb.length; i++) { if (ta[off + i] !== tb[i]) { sameTail = false; break; } }
+    if (sameTail && corrJamoLcsRatio(ta.slice(0, off), tb) >= CORR_PASTE_SIM_MIN) return true;
+  }
+  /* ② A+B → corr(A)+corr(B): 삽입문을 문장부호 경계에서 둘로 나눠 앞/뒤 조각이 각각 닮았는지 본다 */
+  if (aS.length > 220 || bS.length > 220) return false;
+  const cuts = [];
+  for (let j = 2; j < bS.length - 2 && cuts.length < 3; j++) {
+    const prevCh = bS.slice(j - 1, j);
+    if (!/[.!?。！？\n]/.test(prevCh)) continue;
+    const cut = bS.slice(j, j + 1) === ' ' ? j + 1 : j;
+    if (cut > 1 && cut < bS.length - 1 && cuts.indexOf(cut) < 0) cuts.push(cut);
+  }
+  if (!cuts.length) cuts.push(Math.floor(bS.length / 2));
+  for (let ci = 0; ci < cuts.length; ci++) {
+    const cj = cuts[ci];
+    const bj = corrJamoTokens(bS.slice(0, cj)), bjj = corrJamoTokens(bS.slice(cj));
+    const exp = Math.round(aS.length * cj / bS.length);
+    const span = Math.max(2, Math.floor(aS.length * 0.2));
+    for (let k = -2; k <= 2; k++) {
+      const i = Math.max(1, Math.min(aS.length - 1, exp + Math.round(span * k / 2)));
+      const aj = corrJamoTokens(aS.slice(0, i)), ajj = corrJamoTokens(aS.slice(i));
+      if (corrJamoLcsRatio(aj, bj) >= CORR_PASTE_SIM_MIN && corrJamoLcsRatio(ajj, bjj) >= CORR_PASTE_SIM_MIN) return true;
+    }
+  }
+  return false;
+}
+/* 대체/삽입/무시 판정 — 순수 함수(시험용으로 window.__corrPasteDecide 에도 노출)
+   opts.noSourceMatch — v1.4.51 input 이벤트 감지(corrSmartInsert)에서는 미러 원문 일치만으로 통째 대체하지 않는다
+   (타이핑 중 여러 글자가 한 번에 커밋될 때 입력칸 전체가 날아가는 것을 막기 위해 — 유사도·중복만 본다). */
+function corrPasteDecide(cur, pasted, opts) {
   const curS = String(cur == null ? '' : cur);
   const pS = String(pasted == null ? '' : pasted);
   const pt = pS.trim();
@@ -7134,12 +7218,14 @@ function corrPasteDecide(cur, pasted) {
   if (corrPasteLooksLikeLinkOrCode(pt)) return { action: 'insert', reason: 'link-or-code' };
   if (!corrPasteIsKoreanSentence(pt)) return { action: 'insert', reason: 'short-word' };
   const sim = corrPasteSim(curS, pt);
-  if (corrPasteSourceMatch(curS)) return { action: 'replace', reason: 'source-match', sim: sim };
+  if (!(opts && opts.noSourceMatch) && corrPasteSourceMatch(curS)) return { action: 'replace', reason: 'source-match', sim: sim };
   if (sim.lcs >= CORR_PASTE_SIM_MIN || sim.dice >= CORR_PASTE_DICE_MIN) return { action: 'replace', reason: 'similar', sim: sim };
+  if (corrPasteDoubleMatch(curS, pt)) return { action: 'replace', reason: 'double-similar', sim: sim };
   return { action: 'insert', reason: 'different', sim: sim };
 }
 window.__corrPasteDecide = corrPasteDecide;
 window.__corrPasteSim = corrPasteSim;
+window.__corrPasteDoubleMatch = corrPasteDoubleMatch;
 
 /* #ta paste 이벤트 처리 — 대체면 기본 동작 막고 입력칸을 교정문으로 바꾼다 */
 function corrSmartPaste(ta, ev) {
@@ -7148,7 +7234,9 @@ function corrSmartPaste(ta, ev) {
     const cd = ev.clipboardData || window.clipboardData || null;
     let pasted = '';
     try { pasted = cd && typeof cd.getData === 'function' ? String(cd.getData('text/plain') || '') : ''; } catch (e) { pasted = ''; }
-    if (!pasted) return;                               /* 클립보드 내용을 못 읽으면 브라우저 기본 동작에 맡긴다 */
+    if (!pasted) return;                               /* 클립보드 내용을 못 읽으면 브라우저 기본 동작에 맡긴다(input 감지가 이어서 판정) */
+    /* v1.4.51 — paste 이벤트가 정상적으로 오는 환경에서 input 이벤트 감지(corrSmartInsert)와 겹쳐 두 번 돌지 않게 150ms 가드 */
+    ui.corrPasteGuardAt = Date.now();
     const cur = String(ta.value || '');
     if (!cur.trim()) return;                            /* 빈 입력칸이면 기본 삽입 */
     const s = ta.selectionStart, e = ta.selectionEnd;
@@ -7166,6 +7254,7 @@ function corrSmartPaste(ta, ev) {
     const next = pasted.replace(/^\s+|\s+$/g, '');
     ta.value = next;
     ui.draft = next;
+    ui.lastTaVal = next;
     ui.corrComp = false;
     ui.corrUndone = '';
     ui.corrUndoState = { before: cur, after: next, at: Date.now(), kind: 'paste' };
@@ -7177,6 +7266,59 @@ function corrSmartPaste(ta, ev) {
     showCorrBadge('✨ 교정문으로 대체됨');
     return;
   } catch (e) { /* 어떤 경우에도 붙여넣기 자체를 막지 않는다 */ }
+}
+/* ================= v1.4.51 — 🔌 범용 스마트 대체 (paste 이벤트 없이 beforeinput·input 만으로 끼어든 교정문) =================
+   삼성 키보드 클립보드 제안 칩 · Android WebView IME · 딱맞춤 접근성 삽입은 paste 이벤트 없이
+   값이 prev → prev + inserted (또는 중간·앞) 로 한 번에 늘어난다.
+   · beforeinput/input 마다 직전 값(ui.lastTaVal)과 지금 값을 비교해 늘어난 덩어리(inserted)를 공통 접두사·접미사로 정확히 분리.
+   · delta = next.length - prev.length >= 6 인 덩어리만 본다(한 글자 타이핑·조합은 건드리지 않는다).
+   · corrPasteDecide(prev, inserted) 가 replace 면 → 입력칸을 inserted 로 즉시 통째 교체 + 커서 끝 + 배지 + ↩ 되돌리기
+     + ui.lastTaVal 동기화(무한루프 방지). URL·코드·짧은 단어·서로 다른 문장은 손대지 않는다(삽입 유지). */
+function corrExtractInserted(prev, next) {
+  const p = String(prev == null ? '' : prev), n = String(next == null ? '' : next);
+  if (!n || n.length <= p.length) return null;
+  let a = 0;
+  const maxA = Math.min(p.length, n.length);
+  while (a < maxA && p.charCodeAt(a) === n.charCodeAt(a)) a++;
+  let b = 0;
+  const maxB = Math.min(p.length - a, n.length - a);
+  while (b < maxB && p.charCodeAt(p.length - 1 - b) === n.charCodeAt(n.length - 1 - b)) b++;
+  return { beforeChunk: p.slice(0, a), inserted: n.slice(a, n.length - b), afterChunk: p.slice(a), grew: n.length - p.length };
+}
+window.__corrExtractInserted = corrExtractInserted;
+function corrSmartInsert(ta, prev, next) {
+  try {
+    if (!ta || !ta.isConnected) return false;
+    /* paste 이벤트 경로가 방금 판정했다 → 겹쳐 두 번 돌지 않는다 */
+    if (ui.corrPasteGuardAt && (Date.now() - ui.corrPasteGuardAt) < CORR_PASTE_GUARD_MS) return false;
+    const d = corrExtractInserted(prev, next);
+    if (!d) return false;
+    if (d.grew < 6) return false;
+    const inserted = String(d.inserted || '');
+    if (inserted.trim().length < 6) return false;
+    const cur = String(prev || '');
+    if (!cur.trim()) return false;
+    const plan = corrPasteDecide(cur, inserted, { noSourceMatch: true });
+    if (!plan || plan.action !== 'replace') return false;
+    if (scanSensitive(cur).length || scanSensitive(inserted).length) return false;   /* 비밀번호·토큰은 건드리지 않는다 */
+    const nx = inserted.replace(/^\s+|\s+$/g, '');
+    if (!nx) return false;
+    try { if (_autoSend) cancelAutoSend(false); } catch (e1) { }
+    try { corrLiveCancel(); } catch (e1) { }
+    ta.value = nx;
+    ui.draft = nx;
+    ui.lastTaVal = nx;
+    ui.corrComp = false;
+    ui.corrUndone = '';
+    ui.corrUndoState = { before: cur, after: nx, at: Date.now(), kind: 'insert' };
+    ui.corrPasted = { text: nx, at: Date.now() };
+    try { autosizeTa(); } catch (e1) { }
+    try { const n = nx.length; ta.setSelectionRange(n, n); } catch (e1) { }
+    try { corrMirrorSoon(nx); } catch (e1) { }
+    try { flashCorrChipDone(); } catch (e1) { }
+    showCorrBadge('✨ 교정문으로 대체됨');
+    return true;
+  } catch (e) { return false; }
 }
 /* 마크다운 표·URL·이모지·[직책] 기호를 걷어 내고 앞 2~3문장(220자 이내)만 남긴다 */
 function ttsSummary(raw) {

@@ -2,7 +2,7 @@
    - 화면은 네트워크 우선, 실패할 때만 캐시(오프라인에서도 잠금 화면은 열린다).
    - 대화·키는 이 SW와 무관하다(모두 기기 안 암호문). 캐시에는 HTML·아이콘만 둔다.
 */
-const CACHE = 'command-talk-v60';   /* v1.4.50 웹 — 📋 교정문 붙여넣기 스마트 대체(자모 유사도·미러 원문 일치·되돌리기) */
+const CACHE = 'command-talk-v61';   /* v1.4.51 웹 — 삼성키보드 자모깨짐 해결(타이핑 중 덮어쓰기 중단·blur/전송 직전 교정) · 붙여넣기 이벤트 없이 끼어드는 교정문도 통째 대체 */
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-64.png'];
 
