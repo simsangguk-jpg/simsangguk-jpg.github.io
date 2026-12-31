@@ -2737,7 +2737,9 @@ const ui = { tab: 'chat', roomId: null, locked: true, lastAct: Date.now(), fail:
   /* v1.4.27 — 🔊 음성 답변(기본 OFF · localStorage) · 지금 읽는 보고 id */
   ttsOn: null, ttsSpeakingId: '',
   /* v1.4.49 — ✨ 실시간 자동 교정: 한글 조합 중 · 되돌린 글 · 되돌리기 스냅샷 */
-  corrComp: false, corrUndone: '', corrUndoState: null, corrBusy: false, corrDone: false };
+  corrComp: false, corrUndone: '', corrUndoState: null, corrBusy: false, corrDone: false,
+  /* v1.4.50 — 📋 교정문 붙여넣기 스마트 대체: 방금 대체한 글(재교정 보호) · 최근 미러 원문 · 최근 외부 교정 원문 */
+  corrPasted: null, lastMirrored: '', lastExternalSrc: '' };
 let state = null;
 let saveTimer = null;
 let saveIdle = 0;
@@ -5468,6 +5470,8 @@ function renderComposer(clear) {
       ta.addEventListener('compositionstart', () => { ui.corrComp = true; try { corrLiveCancel(); } catch (e) { } });
       ta.addEventListener('compositionend', () => { ui.corrComp = false; try { corrLiveSoon(ta, false); } catch (e) { } });
       ta.addEventListener('blur', () => { ui.corrComp = false; });
+      /* v1.4.50 — 📋 붙여넣기 스마트 대체: 교정문처럼 닮은 글을 붙여넣으면 뒤에 붙이지 않고 통째로 바꾼다(링크·코드·남의 문장은 기존처럼 삽입) */
+      ta.addEventListener('paste', (ev) => { try { corrSmartPaste(ta, ev); } catch (e) { } });
       /* v1.4.31 — 입력칸을 터치해도 자동 전송 즉시 취소(글자는 그대로 둔다 · 오발송 금지) */
       ta.addEventListener('pointerdown', () => { if (_autoSend) cancelAutoSend(false); });
       ta.addEventListener('focus', () => { if (_autoSend) cancelAutoSend(false); applyViewportSoon(); });
@@ -6892,6 +6896,8 @@ function corrMirrorSoon(v) {
         if (!t || t.length > 2000) return;
         if (scanSensitive(t).length) return;    /* 비밀번호·키·OTP 는 딱맞춤으로도 보내지 않는다 */
         b.mirror(t);
+        /* v1.4.50 — 붙여넣기 스마트 대체 판정용: 딱맞춤으로 미러한 마지막 원문 */
+        ui.lastMirrored = t;
       } catch (e) { }
     }, 350);
   } catch (e) { }
@@ -6936,6 +6942,8 @@ function corrLiveRun(ta) {
   if (ta.selectionStart !== ta.selectionEnd) return;       /* 드래그 선택 중에는 기다린다 */
   const before = String(ta.value || '');
   if (!before.trim()) return;
+  /* v1.4.50 — 방금 붙여넣기로 대체한 교정문은 4초 동안 다시 교정하지 않는다(대체 직후 되돌림 방지) */
+  if (ui.corrPasted && before === ui.corrPasted.text && (Date.now() - ui.corrPasted.at) < CORR_PASTE_PROTECT_MS) return;
   if (ui.corrUndone && before === ui.corrUndone) return;   /* 되돌린 글은 다시 교정하지 않는다(input 이 오면 해제) */
   if (scanSensitive(before).length) return;                /* 비밀번호·토큰·OTP 는 교정하지 않는다 */
   const b = corrBridge(); if (!b) return;
@@ -6991,6 +6999,7 @@ function corrUndoLive() {
   /* 되돌린 내용은 다시 교정하지 않는다 — 사용자가 글을 더 치면(input) 해제된다 */
   ui.corrUndone = ui.draft;
   ui.corrUndoState = null;
+  try { ui.corrPasted = null; } catch (e) { }
   try { autosizeTa(); const n = ta.value.length; ta.setSelectionRange(n, n); } catch (e) { }
   clearCorrBadge();
   try { resetCorrChipState(); } catch (e) { }
@@ -7014,9 +7023,161 @@ window.__ctExternalCorrect = function (raw) {
     if (src && cur !== src) return false;      /* 다른 글의 결과면 적용하지 않는다 */
     if (t === cur) return false;
     if (scanSensitive(cur).length || scanSensitive(t).length) return false;
+    /* v1.4.50 — 붙여넣기 스마트 대체 판정용: 외부 교정 결과의 원문 */
+    try { ui.lastExternalSrc = src || cur; } catch (e) { }
     return applyCorrectedText(ta, t, cur, 'external');
   } catch (e) { return false; }
 };
+/* ================= v1.4.50 — 📋 교정문 붙여넣기 스마트 대체 =================
+   지휘관 실폰 제보(#90301): "글자가 대체되는 게 아니라 추가가 되는데 내가 원하는 글자를 눌렀을 때는 대체가 되도록 하자.
+   붙여넣기를 했다는 건 내가 원했다는 거겠지"
+   (입력칸 '사잔아왜안보일ㅋ가' 뒤에 교정문 '사진아, 왜 안 보이는 걸까요?' 가 이어 붙던 문제)
+   · 드래그 선택 중이면 기존처럼 선택 영역만 바꾼다(기본 동작).
+   · 선택 없이 이미 글이 있을 때, 붙여넣은 글이
+     ① URL·링크·영문 코드·토큰 → 기존처럼 커서 자리에 삽입
+     ② 현재 글과 완전히 같은 글 → 중복 삽입하지 않는다(실수로 두 번 붙여넣기 방지)
+     ③ 한글 교정문이고 지금 글과 닮았으면(자모 LCS 비율 ≥ 0.65 또는 자모 bigram Dice ≥ 0.75)
+        → 입력칸을 붙여넣은 글로 통째 대체
+     ④ 최근 딱맞춤으로 미러한 원문·외부 교정 결과의 원문과 지금 글이 같으면(trim) → 통째 대체
+     ⑤ 그 밖의 서로 다른 글·짧은 단어 → 기존처럼 커서 자리에 삽입
+   · 대체하면 입력칸 위에 '✨ 교정문으로 대체됨 · ↩ 되돌리기' 배지(1탭 원복 · 6초 자동 숨김).
+   · 대체 직후 4초 동안은 그 교정문을 실시간 교정(corrLiveSoon)이 다시 건드리지 않는다. */
+const CORR_PASTE_SIM_MIN = 0.65;      /* 자모 LCS 유사도 임계치(제보 쌍 0.739 · 남남 문장 0.32) */
+const CORR_PASTE_DICE_MIN = 0.75;     /* 자모 bigram Dice 보조 임계치 */
+const CORR_PASTE_PROTECT_MS = 4000;
+
+/* 한글 음절을 초·중·종성 자모로 풀어 쓴다(공백·문장부호 제거 · 영숫자는 소문자 그대로) */
+function corrJamoTokens(s) {
+  const out = [];
+  const t = String(s == null ? '' : s);
+  for (let i = 0; i < t.length; i++) {
+    const c = t.charCodeAt(i);
+    if (c >= 0xAC00 && c <= 0xD7A3) {
+      const n = c - 0xAC00;
+      out.push(0x1100 + Math.floor(n / 588));
+      out.push(0x1161 + Math.floor((n % 588) / 28));
+      const f = n % 28;
+      if (f) out.push(0x11A7 + f);
+    } else if ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122)) {
+      out.push(c >= 65 && c <= 90 ? c + 32 : c);
+    }
+  }
+  return out;
+}
+/* 자모 LCS(최장 공통 부분수열) 비율 = 2·LCS/(|a|+|b|) — 오타↔교정문처럼 글자가 바뀌어도 닮은 정도를 잡는다 */
+function corrJamoLcsRatio(a, b) {
+  const n = a.length, m = b.length;
+  if (!n || !m) return 0;
+  if (n * m > 360000) return 0;               /* 아주 긴 글은 O(n·m) 생략(bigram Dice 로 판정) */
+  let prev = new Uint16Array(m + 1), cur = new Uint16Array(m + 1);
+  for (let i = 0; i < n; i++) {
+    const ai = a[i];
+    cur[0] = 0;
+    for (let j = 0; j < m; j++) {
+      cur[j + 1] = ai === b[j] ? prev[j] + 1 : (prev[j + 1] >= cur[j] ? prev[j + 1] : cur[j]);
+    }
+    const tmp = prev; prev = cur; cur = tmp;
+  }
+  return (2 * prev[m]) / (n + m);
+}
+/* 자모 bigram Dice 계수 — 순서가 조금 바뀐 긴 문장에 보강 */
+function corrJamoDice(a, b) {
+  if (a.length < 2 || b.length < 2) return 0;
+  const ma = new Map();
+  for (let i = 0; i < a.length - 1; i++) { const k = a[i] * 65536 + a[i + 1]; ma.set(k, (ma.get(k) || 0) + 1); }
+  let inter = 0;
+  for (let i = 0; i < b.length - 1; i++) {
+    const k = b[i] * 65536 + b[i + 1];
+    const v = ma.get(k) || 0;
+    if (v > 0) { inter++; ma.set(k, v - 1); }
+  }
+  return (2 * inter) / ((a.length - 1) + (b.length - 1));
+}
+function corrHangulCount(s) { const m = String(s == null ? '' : s).match(/[가-힣]/g); return m ? m.length : 0; }
+/* 붙여넣은 글이 '링크·짧은 코드·토큰' 이면 스마트 대체 대상이 아니다(기존처럼 삽입) */
+function corrPasteLooksLikeLinkOrCode(t) {
+  const s = String(t == null ? '' : t).trim();
+  if (!s) return true;
+  if (/https?:\/\/|www\./i.test(s)) return true;
+  if (/^[A-Za-z0-9._~:\/?#@!$&'()*+,;=%-]+$/.test(s)) return true;     /* 영문·숫자·기호만 = URL·코드·토큰 */
+  if (/^[가-힣]{1,2}$/.test(s)) return true;                             /* 한두 글자(ㅋㅋ·확인)는 단순 추가 */
+  return false;
+}
+/* 붙여넣은 글이 '한글 문장' 인가 — 한글 2음절 이상이고, 문장부호·공백·6음절 이상 중 하나 */
+function corrPasteIsKoreanSentence(t) {
+  const s = String(t == null ? '' : t).trim();
+  const h = corrHangulCount(s);
+  if (h < 2) return false;
+  if (/[\s,.!?。！？~…·:;'"()\[\]]/.test(s)) return true;
+  return h >= 6;
+}
+/* 최근 딱맞춤으로 미러한 원문 또는 외부 교정 결과의 원문과 지금 입력칸이 같은가(trim 비교) */
+function corrPasteSourceMatch(cur) {
+  const c = String(cur == null ? '' : cur).trim();
+  if (!c) return false;
+  const cands = [ui.lastMirrored, ui.lastExternalSrc, (ui.corrUndoState && ui.corrUndoState.before)];
+  for (let i = 0; i < cands.length; i++) { const x = cands[i]; if (x && String(x).trim() === c) return true; }
+  return false;
+}
+function corrPasteSim(a, b) {
+  const ja = corrJamoTokens(a), jb = corrJamoTokens(b);
+  return { lcs: Math.round(corrJamoLcsRatio(ja, jb) * 1000) / 1000, dice: Math.round(corrJamoDice(ja, jb) * 1000) / 1000 };
+}
+/* 대체/삽입/무시 판정 — 순수 함수(시험용으로 window.__corrPasteDecide 에도 노출) */
+function corrPasteDecide(cur, pasted) {
+  const curS = String(cur == null ? '' : cur);
+  const pS = String(pasted == null ? '' : pasted);
+  const pt = pS.trim();
+  if (!pt) return { action: 'insert', reason: 'empty-paste' };
+  if (!curS.trim()) return { action: 'insert', reason: 'empty-current' };
+  if (pt === curS.trim()) return { action: 'block', reason: 'duplicate' };       /* 같은 글 두 번 붙여넣기 방지 */
+  if (corrPasteLooksLikeLinkOrCode(pt)) return { action: 'insert', reason: 'link-or-code' };
+  if (!corrPasteIsKoreanSentence(pt)) return { action: 'insert', reason: 'short-word' };
+  const sim = corrPasteSim(curS, pt);
+  if (corrPasteSourceMatch(curS)) return { action: 'replace', reason: 'source-match', sim: sim };
+  if (sim.lcs >= CORR_PASTE_SIM_MIN || sim.dice >= CORR_PASTE_DICE_MIN) return { action: 'replace', reason: 'similar', sim: sim };
+  return { action: 'insert', reason: 'different', sim: sim };
+}
+window.__corrPasteDecide = corrPasteDecide;
+window.__corrPasteSim = corrPasteSim;
+
+/* #ta paste 이벤트 처리 — 대체면 기본 동작 막고 입력칸을 교정문으로 바꾼다 */
+function corrSmartPaste(ta, ev) {
+  try {
+    if (!ta || !ev) return;
+    const cd = ev.clipboardData || window.clipboardData || null;
+    let pasted = '';
+    try { pasted = cd && typeof cd.getData === 'function' ? String(cd.getData('text/plain') || '') : ''; } catch (e) { pasted = ''; }
+    if (!pasted) return;                               /* 클립보드 내용을 못 읽으면 브라우저 기본 동작에 맡긴다 */
+    const cur = String(ta.value || '');
+    if (!cur.trim()) return;                            /* 빈 입력칸이면 기본 삽입 */
+    const s = ta.selectionStart, e = ta.selectionEnd;
+    if (typeof s === 'number' && typeof e === 'number' && s !== e) return;   /* 드래그 선택 중 → 선택 영역만 치환 */
+    const plan = corrPasteDecide(cur, pasted);
+    if (plan.action === 'block') {
+      ev.preventDefault();
+      toast('이미 입력칸과 같은 내용이라 붙여넣지 않았어요');
+      return;
+    }
+    if (plan.action !== 'replace') return;             /* 기존처럼 커서 자리에 삽입(기본 동작 그대로) */
+    ev.preventDefault();
+    try { if (_autoSend) cancelAutoSend(false); } catch (e1) { }
+    try { corrLiveCancel(); } catch (e1) { }
+    const next = pasted.replace(/^\s+|\s+$/g, '');
+    ta.value = next;
+    ui.draft = next;
+    ui.corrComp = false;
+    ui.corrUndone = '';
+    ui.corrUndoState = { before: cur, after: next, at: Date.now(), kind: 'paste' };
+    ui.corrPasted = { text: next, at: Date.now() };
+    try { autosizeTa(); } catch (e1) { }
+    try { const n = next.length; ta.setSelectionRange(n, n); } catch (e1) { }
+    try { corrMirrorSoon(next); } catch (e1) { }
+    try { flashCorrChipDone(); } catch (e1) { }
+    showCorrBadge('✨ 교정문으로 대체됨');
+    return;
+  } catch (e) { /* 어떤 경우에도 붙여넣기 자체를 막지 않는다 */ }
+}
 /* 마크다운 표·URL·이모지·[직책] 기호를 걷어 내고 앞 2~3문장(220자 이내)만 남긴다 */
 function ttsSummary(raw) {
   let t = String(raw == null ? '' : raw);

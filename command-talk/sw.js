@@ -2,7 +2,7 @@
    - 화면은 네트워크 우선, 실패할 때만 캐시(오프라인에서도 잠금 화면은 열린다).
    - 대화·키는 이 SW와 무관하다(모두 기기 안 암호문). 캐시에는 HTML·아이콘만 둔다.
 */
-const CACHE = 'command-talk-v59';   /* v1.4.49 웹 — ✨ 실시간 자동 교정 입력칸 반영·되돌리기·딱맞춤 결과 수신 */
+const CACHE = 'command-talk-v60';   /* v1.4.50 웹 — 📋 교정문 붙여넣기 스마트 대체(자모 유사도·미러 원문 일치·되돌리기) */
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-64.png'];
 
