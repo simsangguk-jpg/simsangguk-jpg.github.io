@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tistory body copier</title>
+<style>body{font-family:sans-serif;padding:20px}button{font-size:20px;padding:14px 26px;border:0;border-radius:10px;background:#111827;color:#fff;font-weight:700}#st{display:block;margin-top:14px;font-size:16px}#prev{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#666;border:1px solid #ddd;padding:8px;margin-top:12px;height:120px;overflow:hidden}</style>
+</head><body>
+<h1 style="font-size:18px">tistory body copier</h1>
+<button id="copy" type="button">복사</button>
+<span id="st">loading</span>
+<div id="prev"></div>
+<script>
+var file = new URLSearchParams(location.search).get('f') || '';
+var T = '';
+function load(){
+  if(!file){ document.getElementById('st').textContent = 'nofile'; return; }
+  fetch(file + '?x=' + Date.now()).then(function(r){ return r.text(); }).then(function(t){
+    T = t;
+    document.getElementById('st').textContent = 'ready ' + file + ' len ' + T.length;
+  }).catch(function(e){ document.getElementById('st').textContent = 'ERR ' + e; });
+}
+document.getElementById('copy').addEventListener('click', function(){
+  if(!T){ document.getElementById('st').textContent = 'empty'; return; }
+  navigator.clipboard.writeText(T).then(function(){
+    document.getElementById('st').textContent = 'COPIED ' + file + ' len ' + T.length;
+  }).catch(function(e){ document.getElementById('st').textContent = 'COPYERR ' + e; });
+});
+load();
+</script>
+</body></html>
