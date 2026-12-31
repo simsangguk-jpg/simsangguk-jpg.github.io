@@ -1926,10 +1926,14 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 /* ============================================================================
  * v1.4.27 — 🔊 음성 답변 토글(칩 바 · 빠른 지시 칩을 접어도 남는다) · 말풍선 🔊 초소형 버튼
  * ==========================================================================*/
-.qchips.off .qchip:not(.tg):not(.tts){display:none}
+.qchips.off .qchip:not(.tg):not(.tts):not(.corr){display:none}
 .qchips.off .qchip.tts{display:inline-flex}
 .qchip.tts{background:rgba(96,165,250,.12);color:#BBD7FF;border-color:rgba(96,165,250,.34)}
 .qchip.tts.on{background:rgba(254,229,0,.22);color:#FFEE8A;border-color:rgba(254,229,0,.55)}
+/* ===== v1.4.48 — ✨ 인앱 자동 교정 ON/OFF 토글(앱 전용 · 빠른 지시 칩을 접어도 남는다) ===== */
+.qchips.off .qchip.corr{display:inline-flex}
+.qchip.corr{background:rgba(52,211,153,.12);color:#A7F3D0;border-color:rgba(52,211,153,.34)}
+.qchip.corr.on{background:rgba(254,229,0,.22);color:#FFEE8A;border-color:rgba(254,229,0,.55)}
 .ttsm{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;margin:2px 0 0 1px;
   border-radius:999px;font-size:11px;line-height:1;background:rgba(255,255,255,.05);color:#C9CBD2;border:1px solid rgba(255,255,255,.10);touch-action:manipulation}
 .ttsm:active{transform:scale(.96)}
@@ -4731,6 +4735,7 @@ function refreshQuickChipsIfChanged() {
   if (box.querySelector('.qchip.armed')) return;
   box.outerHTML = quickChipsHtml();
   try { syncTtsChip(); } catch (e) { }
+  try { syncCorrectChip(); } catch (e) { }
 }
 /* ================= v1.4.45 — 맥락 예측 빠른 답변 칩 (보고글 탭 한 번으로 답글) =================
    지휘관 요청(#80770): 보고받은 글 아래 맥락 기반 예측 답변 2~3개 — 누르면 replyToId 답글로 즉시 전송 */
@@ -4818,6 +4823,8 @@ function quickChipsHtml() {
     urgentChipHtml() +
     /* v1.4.27 — 🔊 음성 답변 ON/OFF 토글(운전 중 양방향 음성 대화) */
     ttsChipHtml() +
+    /* v1.4.48 — ✨ 인앱 자동 교정 ON/OFF 토글(앱 전용 브리지 · 웹 PWA 에서는 안 보인다) */
+    correctChipHtml() +
     /* v1.4.45 — 최근 지휘관 발신 기록에서 자동 집계한 빠른 지시 칩 */
     qlist.map(t => '<button type="button" class="qchip" data-act="quick-chip" data-text="' + esc(t) + '" title="누르면 입력칸에 넣고, 같은 칩을 한 번 더 누르면 바로 보냅니다">' + esc(t) + '</button>').join('') +
     '</div>';
@@ -4831,6 +4838,7 @@ function syncQuickChips() {
   if (tg) { tg.setAttribute('aria-expanded', on ? 'true' : 'false'); tg.title = on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기'; }
   Array.prototype.forEach.call(box.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
   try { syncTtsChip(); } catch (e) { }
+  try { syncCorrectChip(); } catch (e) { }
 }
 function toggleQuickChips() {
   ui.quickChipsOn = !quickChipsOn();
@@ -5413,6 +5421,8 @@ function renderComposer(clear) {
         if (_autoSend) cancelAutoSend(false);
         if (_voice && !_voice.done) { try { finalizeVoice(_voice, { noAutoSend: true, noPaint: true, quiet: true }); } catch (e) { } }
         ui.draft = ta.value; autosizeTa();
+        /* v1.4.48 — 입력이 바뀌면 350ms 뒤 딱맞춤(FixType) 미니창에 미러(#5991 규격 · 비밀번호·OTP 제외) */
+        try { corrMirrorSoon(ta.value); } catch (e) { }
         /* v1.4.3 — 입력 끝이 @ 면 호출 칩을 저절로 연다(필요할 때만 보이는 카톡식) */
         const v = String(ta.value || '');
         const want = /@[^\s]*$/.test(v) || /^\s*@\s*$/.test(v);
@@ -5458,11 +5468,18 @@ function appendMention(who) {
 }
 function doSend() {
   const ta = $('#ta'); if (!ta) return;
-  const text = ta.value.trim();
+  let text = ta.value.trim();
   const pend = (Array.isArray(ui.pend) ? ui.pend : []);
   if (!text && !pend.length) return;
   /* v1.4.27 — 수동 전송(↑·칩·원터치) → 예약된 3초 자동 전송은 취소(두 번 보내지 않는다) */
   if (_autoSend) cancelAutoSend(true);
+  /* v1.4.48 — ✨ 인앱 자동 교정 ON 이면 보내기 직전에 고친다. 바뀌면 입력칸에도 반영하고 "교정됨" 토스트 */
+  try {
+    if (text) {
+      const fixed = autoCorrectText(text);
+      if (fixed !== text) { text = fixed; try { ta.value = fixed; ui.draft = fixed; autosizeTa(); } catch (e) { } }
+    }
+  } catch (e) { }
   if (text) {
     const hits = scanSensitive(text);
     if (hits.length) { openSensitiveGate(text, hits); return; }
@@ -6752,6 +6769,63 @@ function toggleTts() {
   setTtsOn(want);
   toast(want ? '🔊 음성 답변 ON — 새 AI 보고를 소리로 읽어 드립니다' : '🔇 음성 답변 OFF');
 }
+/* ================= v1.4.48 — ✨ 인앱 자동 교정 ON/OFF 토글 (앱 전용) =================
+   지휘관 지시(#6016): "심톡애 인앱 기능도 넣어서 껐다 켰다 하게 해서 자동으로 수정되어 뭘 전달할 수 있게 하죠"
+   · 앱(CommandTalkCorrect 브리지)에서만 보인다 — 웹(PWA)에서는 칩이 숨는다.
+   · 상태는 앱 SharedPreferences(auto_correct_on · 기본 ON)에 저장, 앱을 다시 켜도 유지.
+   · ON 이면 전송 직전 AutoCorrectLogic.correct 로 오타·구어 어미를 고치고, 바뀐 경우에만 "✨ 교정됨" 토스트.
+   · 끄면 원문 그대로. URL·@호명·/명령·토큰·숫자는 네이티브 교정기가 원형 그대로 둔다.
+   · 입력이 바뀌면 350ms 뒤 딱맞춤(FixType) 미니창에 미러 브로드캐스트(#5991 규격 · 비밀번호·토큰 제외). */
+function corrBridge() { try { return (window.CommandTalkCorrect && typeof window.CommandTalkCorrect.correct === 'function') ? window.CommandTalkCorrect : null; } catch (e) { return null; } }
+function corrOn() { const b = corrBridge(); if (!b) return false; try { return b.isOn() !== false; } catch (e) { return false; } }
+function correctChipHtml() {
+  const b = corrBridge(); if (!b) return '';
+  const on = corrOn();
+  return '<button type="button" class="qchip corr' + (on ? ' on' : '') + '" data-act="correct-toggle" aria-pressed="' + (on ? 'true' : 'false') + '" title="켜면 보낼 때 맞춤법·구어를 자연스럽게 고쳐 보냅니다 (끄면 원문 그대로)">✨ 교정 ' + (on ? 'ON' : 'OFF') + '</button>';
+}
+function syncCorrectChip() {
+  try {
+    const b = document.querySelector('#composerHost .qchip.corr');
+    if (!b) return;
+    const on = corrOn();
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = '✨ 교정 ' + (on ? 'ON' : 'OFF');
+  } catch (e) { }
+}
+function toggleCorrect() {
+  const b = corrBridge(); if (!b) return;
+  const want = !corrOn();
+  try { b.setOn(!!want); } catch (e) { }
+  syncCorrectChip();
+  toast(want ? '✨ 자동 교정 ON — 보낼 때 자연스럽게 고쳐 드립니다' : '✨ 자동 교정 OFF — 원문 그대로 보냅니다');
+}
+function autoCorrectText(text) {
+  /* 전송 직전 교정 — ON 이고 앱 브리지가 있을 때만. 바뀐 경우에만 "교정됨" 토스트 */
+  const t = String(text == null ? '' : text);
+  const b = corrBridge(); if (!b || !t) return t;
+  try {
+    if (b.isOn() === false) return t;
+    const out = String(b.correct(t) || '');
+    if (out && out !== t) { toast('✨ 교정됨: ' + excerpt(out, 60)); return out; }
+  } catch (e) { }
+  return t;
+}
+let _corrMirrorTm = null;
+function corrMirrorSoon(v) {
+  try {
+    const b = corrBridge(); if (!b || typeof b.mirror !== 'function') return;
+    if (_corrMirrorTm) clearTimeout(_corrMirrorTm);
+    _corrMirrorTm = setTimeout(() => {
+      try {
+        const t = String(v == null ? '' : v).trim();
+        if (!t || t.length > 2000) return;
+        if (scanSensitive(t).length) return;    /* 비밀번호·키·OTP 는 딱맞춤으로도 보내지 않는다 */
+        b.mirror(t);
+      } catch (e) { }
+    }, 350);
+  } catch (e) { }
+}
 /* 마크다운 표·URL·이모지·[직책] 기호를 걷어 내고 앞 2~3문장(220자 이내)만 남긴다 */
 function ttsSummary(raw) {
   let t = String(raw == null ? '' : raw);
@@ -8006,6 +8080,8 @@ function onAct(e) {
     case 'autosend-now': autoSendNow(); break;
     /* v1.4.27 — 🔊 음성 답변 토글 · 말풍선별 듣기/정지 */
     case 'tts-toggle': toggleTts(); break;
+    /* v1.4.48 — ✨ 인앱 자동 교정 ON/OFF 토글 */
+    case 'correct-toggle': toggleCorrect(); break;
     case 'tts-msg': {
       const mid = el.getAttribute('data-mid') || '';
       if (String(ui.ttsSpeakingId || '') === mid) { ttsStop(); toast('⏹ 음성 답변을 멈췄습니다'); break; }
