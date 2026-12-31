@@ -1,0 +1,171 @@
+<div style="padding-bottom:2.2em;">12월 31일 아침, 파주를 비롯한 수도권에 초미세먼지 '나쁨' 안내가 떴습니다. 창문을 열었다 닫기만 해도 거실 공기가 뿌옇고, 난방을 켜 둔 방은 더 답답합니다. 공기청정기 검색창에는 10만 원대 소형부터 100만 원이 넘는 거실용까지 한 화면에 섞여 나오는데, 이름은 다 '공기청정기'인데 청정면적은 18.4㎡부터 109㎡까지, 정품 필터값은 한 해 39,900원부터 480,000원까지 벌어집니다.</div>
+
+<div style="padding-bottom:2.2em;">12월 31일 에누리에서 공기청정기로 올라온 제품 가운데 10종을 골라 세웠습니다. 값은 에누리 최저 표시가(무료배송, 카드·쿠폰 즉시할인 전)이고, 청정면적·소비전력·에너지등급은 에누리·다나와 상품정보 고시와 제조사 공식 스펙을 대조했습니다. 정품 필터 가격과 교체 주기는 각 제조사 공식몰과 사용설명서, 그리고 가전제품비교가 정리한 공식몰 필터 표를 확인했습니다.</div>
+
+<div style="padding-bottom:2.2em;">먼저 눈에 들어오는 건 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">가장 싼 샤오미 미에어 스마트 4 컴팩트 118,000원과 가장 비싼 삼성 비스포크 큐브 Air 1,174,990원이 1,056,990원(9.96배) 차이</mark>라는 점입니다. 그런데 값 순서와 면적 순서가 어긋납니다. 771,480원짜리 LG 에어로타워 Hit는 18.4㎡(5.6평)로 118,000원 샤오미(27㎡)보다 좁고, 276,740원 위닉스 타워 프라임은 85.8㎡로 1,174,990원 큐브 Air(80㎡)보다 넓습니다. 정품 필터도 본체값과 따로 놉니다. LG AI 360 M5는 필터가 두 개 들어가 한 해 218,000원, 큐브 Air는 240,000원부터 시작합니다.</div>
+
+<h2>12월 31일 공기청정기 10종 — 118,000원부터 1,174,990원까지</h2>
+
+<div style="padding-bottom:2.2em;">표의 '월 전기료'는 정격 소비전력으로 하루 8시간, 한 달 30일(240시간)을 계속 틀었다고 가정해 1kWh당 258원(2026년 4분기 주택용 저압 2구간)을 곱한 최대치입니다. 실제로는 설정 농도에 닿으면 풍량이 줄어서 이보다 낮게 나옵니다. '연 필터비'는 제조사가 안내한 권장 주기(6~12개월)대로 정품 필터를 갈았을 때 1년에 드는 값입니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">12월 31일 최저가</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">청정면적</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">소비전력 · 등급</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">월 전기료<br /><span style="font-weight:400;font-size:11px;">8시간×30일</span></th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">정품 필터 · 주기</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">연 필터비</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">샤오미 미에어 스마트 4 컴팩트<br /><span style="color:#666;font-size:12px;">AC-M18-SC · 2023.01 · 2.2kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">118,000원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">27㎡<br /><span style="color:#666;font-size:12px;">16~27㎡ · 8.2평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">27W · 3등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,672원<br /><span style="color:#666;font-size:12px;">6.48kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">39,900원<br /><span style="color:#666;font-size:12px;">6~12개월</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">39,900~79,800원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 블루스카이 3100<br /><span style="color:#666;font-size:12px;">AP70F03102RTD · 2025.04 · 6.9kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">180,440원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">33.1㎡<br /><span style="color:#666;font-size:12px;">10평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">26W · 3등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,610원<br /><span style="color:#666;font-size:12px;">6.24kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">CFX-K100D 49,000원<br /><span style="color:#666;font-size:12px;">6~12개월</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">49,000~98,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 퓨리케어 360 Hit<br /><span style="color:#666;font-size:12px;">AS156HWWC · 2026.01 · 6.7kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">270,480원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">50㎡<br /><span style="color:#666;font-size:12px;">15평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">34W · 2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,105원<br /><span style="color:#666;font-size:12px;">8.16kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">탈취청정 V2 89,000원<br /><span style="color:#666;font-size:12px;">12개월 · H필터 69,000원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">89,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">위닉스 타워 프라임<br /><span style="color:#666;font-size:12px;">APRM833-JWK · 2019.11 · 8.5kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">276,740원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">85.8㎡<br /><span style="color:#666;font-size:12px;">26평 · 시험 82.7㎡</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">47W · 1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,910원<br /><span style="color:#666;font-size:12px;">11.28kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">CAF-N0S4 89,000원<br /><span style="color:#666;font-size:12px;">6~12개월</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">89,000~178,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 블루스카이 5500<br /><span style="color:#666;font-size:12px;">AP70F06103RTD · 2025.03 · 11.5kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">364,260원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60㎡<br /><span style="color:#666;font-size:12px;">18평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60W · 3등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">3,715원<br /><span style="color:#666;font-size:12px;">14.4kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">59,000원<br /><span style="color:#666;font-size:12px;">6~12개월</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">59,000~118,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">코웨이 플로우360<br /><span style="color:#666;font-size:12px;">AP-1924A · 2026.01 · 7.8kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">388,050원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">63㎡<br /><span style="color:#666;font-size:12px;">19평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">47W · 2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,910원<br /><span style="color:#666;font-size:12px;">11.28kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">에어클린 3-in-1 85,000원<br /><span style="color:#666;font-size:12px;">12개월 · 시중 134,600원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">85,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 퓨리케어 360 플러스<br /><span style="color:#666;font-size:12px;">AS195DWWA · 2026.04 · 11.5kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">579,130원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">61.2㎡<br /><span style="color:#666;font-size:12px;">18.5평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">48W · 2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,972원<br /><span style="color:#666;font-size:12px;">11.52kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">탈취청정 V2 89,000원<br /><span style="color:#666;font-size:12px;">12개월</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">89,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 오브제컬렉션 에어로타워 Hit<br /><span style="color:#666;font-size:12px;">FS065PSKA · 2025.01 · 온풍·선풍</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">771,480원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">18.4㎡<br /><span style="color:#666;font-size:12px;">5.6평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">40W(선풍)~1,500W(온풍) · 3등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,477원<br /><span style="color:#666;font-size:12px;">온풍 1,500W면 92,880원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">에어로 전용 59,000원<br /><span style="color:#666;font-size:12px;">12개월</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">59,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 오브제컬렉션 AI 360 M5<br /><span style="color:#666;font-size:12px;">AS336NSLC · 2026.01 · 20.6kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,025,656원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">109㎡<br /><span style="color:#666;font-size:12px;">33평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">80W · 2등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">4,954원<br /><span style="color:#666;font-size:12px;">19.2kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">강력탈취청정 M5 109,000원×2<br /><span style="color:#666;font-size:12px;">12개월 · 공식몰 103,500원</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">218,000원</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 비스포크 큐브 Air 인피니트 라인 AI<br /><span style="color:#666;font-size:12px;">AP90F08163EDD · 2025.02 · 21.3kg</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">1,174,990원</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">80㎡<br /><span style="color:#666;font-size:12px;">24.2평</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">36W · 1등급</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">2,229원<br /><span style="color:#666;font-size:12px;">8.64kWh</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">S필터 CFX-L1005D 120,000원×2<br /><span style="color:#666;font-size:12px;">6~12개월</span></td><td style="border:1px solid #dfe4ec;padding:9px 8px;">240,000~480,000원</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;">표의 소음과 센서는 따로 떼어 놓았습니다. 공기청정기 소음은 가장 센 바람에서 잰 '최대 풍량 소음'과 밤에 쓰는 '취침 모드 소음'이 20dB 넘게 벌어지는 제품이 있어서, 한 숫자만 보면 판단을 그르칩니다.</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+<thead>
+<tr style="background:#f4f6fa;">
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">모델</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">최대 풍량 소음</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">취침 모드</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">먼지 센서</th>
+<th style="border:1px solid #dfe4ec;padding:9px 8px;text-align:left;">눈여겨볼 점</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">샤오미 미에어 스마트 4 컴팩트</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">60dB 이하</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">20dB 이하</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM2.5</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">CADR 230㎥/h · 2.2kg · 원룸용</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 블루스카이 3100</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">공식 표기 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">수면 모드</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">먼지(일반)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">26W 최저 전력 · 손잡이 없음</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 퓨리케어 360 Hit</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">49dB (CA 47.2dB)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">21dB</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM1.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">360도 흡입 · 리모컨 없음</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">위닉스 타워 프라임</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">53dB (KCA 시험)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">수면 모드</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM2.5</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">85.8㎡ 1등급 · 2019년 모델</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 블루스카이 5500</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">공식 표기 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">수면 모드</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM1.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">이동식 바퀴 · 60W 3등급</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">코웨이 플로우360</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">공식 표기 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">21.1dB (시험)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM1.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">앱 제어 없음 · 무드등</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 퓨리케어 360 플러스</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">공식 표기 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">공식 표기 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM1.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">정품필터 인식 · BAF 인증</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 에어로타워 Hit</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">52dB (터보)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">23dB</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM1.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">온풍 10단 · 선풍 11단 · UV팬살균</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">LG 오브제컬렉션 AI 360 M5</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">CA 55dB 이하</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">공식 표기 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM1.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">109㎡ · 펫 모드 · UV살균 · 필터 2개</td></tr>
+<tr><td style="border:1px solid #dfe4ec;padding:9px 8px;">삼성 비스포크 큐브 Air</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">공식 표기 없음</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">18dB (무풍)</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">PM1.0</td><td style="border:1px solid #dfe4ec;padding:9px 8px;">펫 모드 · UV살균 · 필터 2개</td></tr>
+</tbody>
+</table>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-lineup-20261231.jpg" alt="공기청정기 10종 라인업 — 118,000원부터 1,174,990원까지 최저가·청정면적·소비전력·월 전기료·정품 필터·연 필터비·소음" style="max-width:100%;height:auto;" /></div>
+
+<h2>값 순서와 면적 순서가 어긋납니다 — 에어로타워 18.4㎡, 위닉스 85.8㎡</h2>
+
+<div style="padding-bottom:2.2em;">공기청정기를 고를 때 제일 먼저 보는 숫자가 청정면적입니다. 청정면적은 1시간에 한 번 자연환기, 천장 높이 2.4m, 30분 안에 미세먼지 88% 제거를 기준으로 협회 인증을 받은 값입니다. 청정면적을 쓰는 방의 넓이로 나누면 1㎡를 덮는 데 본체값이 얼마인지 나오는데, 10종을 이렇게 세워 보니 순서가 뒤집혔습니다.</div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1㎡당 본체값이 가장 낮은 건 276,740원 위닉스 타워 프라임(85.8㎡)으로 3,225원</mark>이고, 118,000원 샤오미 4 컴팩트는 27㎡로 4,370원, 270,480원 LG 360 Hit는 50㎡로 5,410원입니다. 반대로 가장 비싼 건 771,480원 LG 에어로타워 Hit로 18.4㎡를 덮어 1㎡당 41,928원이었습니다. 1,174,990원 큐브 Air는 80㎡로 14,687원, 1,025,656원 LG M5는 109㎡로 9,410원입니다.</div>
+
+<div style="padding-bottom:2.2em;">가장 눈에 띄는 건 1,174,990원 삼성 비스포크 큐브 Air(80㎡)와 276,740원 위닉스 타워 프라임(85.8㎡)입니다. 값이 4.25배 차이 나는데 위닉스 쪽이 5.8㎡ 더 넓습니다. 위닉스는 2019년에 나온 모델이고 PM2.5 센서, 최대 풍량 소음 53dB, 8.5kg 무게가 대가입니다. 큐브 Air는 1등급(36W)에 UV 살균, 무풍 취침 18dB, 펫 모드가 들어간 2025년 모델입니다.</div>
+
+<div style="padding-bottom:2.2em;">771,480원 LG 에어로타워 Hit는 훨씬 더 극단적입니다. 청정면적 18.4㎡(5.6평)는 118,000원 샤오미(27㎡)의 3분의 2 수준이고, 10종 가운데 가장 좁습니다. 공기청정만 보면 이 가격에 살 이유가 없습니다. 온풍 10단·선풍 11단·UV 팬살균까지 한 몸에 넣은 복합 가전이라 지금 같은 겨울에 온풍기 겸 공기청정기로 쓰는 제품입니다.</div>
+
+<h2>월 전기료 1,610원부터 4,954원, 에어로타워 온풍은 92,880원</h2>
+
+<div style="padding-bottom:2.2em;">하루 8시간, 30일을 정격으로 돌렸다고 가정하고 1kWh 258원을 곱했습니다. 26W 블루스카이 3100은 6.24kWh·1,610원, 27W 샤오미 4 컴팩트는 6.48kWh·1,672원, 34W LG 360 Hit는 8.16kWh·2,105원, 36W 큐브 Air는 8.64kWh·2,229원입니다.</div>
+
+<div style="padding-bottom:2.2em;">여기서부터는 차이가 벌어집니다. 47W 위닉스 타워 프라임과 코웨이 플로우360은 11.28kWh·2,910원, 48W LG 360 플러스는 11.52kWh·2,972원, 60W 블루스카이 5500은 14.4kWh·3,715원, 80W LG M5는 19.2kWh·4,954원입니다. 가장 높은 80W와 가장 낮은 26W의 차이는 한 달 3,344원입니다.</div>
+
+<div style="padding-bottom:2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">에어로타워 Hit는 청정(선풍 터보) 40W면 월 2,477원이지만, 온풍 10단 1,500W로 하루 8시간 틀면 360kWh·월 92,880원</mark>입니다. 공기청정기 전기료 표에 끼워 넣기에는 숫자가 너무 큽니다. 겨울 내내 거실 온풍으로 돌릴 생각이라면 전기요금 고지서를 따로 계산해 두셔야 합니다.</div>
+
+<h2>정품 필터값 — 39,900원부터 240,000원, 2개 들어가는 모델을 보세요</h2>
+
+<div style="padding-bottom:2.2em;">본체값 다음으로 큰 돈이 필터입니다. 제조사가 안내한 권장 주기는 하루 24시간 사용 기준 6개월에서 1년이고, 정품 필터값은 공식몰 판매가 기준입니다. 한 해에 한 번(12개월) 갈 때와 6개월마다 갈 때를 같이 계산했습니다.</div>
+
+<div style="padding-bottom:2.2em;">가장 싼 필터는 118,000원 샤오미 4 컴팩트의 39,900원입니다. 1년에 한 번이면 39,900원, 6개월마다면 79,800원입니다. 삼성 블루스카이 3100은 CFX-K100D 49,000원(연 49,000~98,000원), 블루스카이 5500은 59,000원(연 59,000~118,000원)입니다. LG 에어로타워 Hit는 에어로 전용 필터 59,000원으로 360° 필터와는 규격이 달라 서로 호환되지 않습니다.</div>
+
+<div style="padding-bottom:2.2em;">LG 퓨리케어 360 Hit와 360 플러스는 탈취청정 V2 필터를 1개 씁니다. 부품번호 ADQ30041401, 정가 89,000원이고 12개월 주기입니다. 같은 360° 규격 안에서 퓨리청정 H(ADQ30041412, 69,000원)로 바꿔 끼울 수도 있어 Hit는 연 69,000원까지 내려갑니다. 코웨이 플로우360은 에어클린 3-in-1 필터가 공식몰 85,000원(12개월)인데, 12월 31일 에누리에서 정품 필터만 따로 사면 134,600원(배송비 3,000원 별도)이었습니다. 정품이라도 어디서 사느냐로 5만 원 가까이 차이가 납니다.</div>
+
+<div style="padding-bottom:2.2em;">위닉스 타워 프라임은 일체형 필터 CAF-N0S4 89,000원(6~12개월, 연 89,000~178,000원)입니다. 발표된 10종 가운데 필터가 2개 들어가는 모델이 둘 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LG AI 360 M5는 강력탈취청정 M5 필터(PFSNLC01) 109,000원이 두 개(연 218,000원, 공식몰 할인 103,500원이면 207,000원), 삼성 비스포크 큐브 Air는 S필터 CFX-L1005D 120,000원이 두 개(연 240,000원, 6개월마다면 480,000원)</mark>입니다.</div>
+
+<div style="padding-bottom:2.2em;">본체값에 3년 필터값(1년에 한 번 교체)을 더해 3년 총비용을 내 보면, 118,000원 샤오미 4 컴팩트가 237,700원, 180,440원 블루스카이 3100이 327,440원, 364,260원 블루스카이 5500이 541,260원, 270,480원 LG 360 Hit가 537,480원, 276,740원 위닉스가 543,740원, 388,050원 코웨이가 643,050원, 579,130원 LG 360 플러스가 846,130원, 771,480원 에어로타워가 948,480원, 1,025,656원 LG M5가 1,679,656원, 1,174,990원 큐브 Air가 1,894,990원입니다. 가장 싼 조합과 가장 비싼 조합의 3년 차이는 1,657,290원입니다.</div>
+
+<div style="padding-bottom:2.2em;">정품이 아닌 호환 필터는 조심하셔야 합니다. 2026년 7월 한국소비자원 시험에서 공기청정기 호환 필터 20종 가운데 생활 냄새·유해가스 기준을 넘은 건 4종뿐이었습니다. LG 360° 필터는 비정품을 끼우면 디스플레이 필터 아이콘이 주황색으로 바뀌며 5초마다 깜빡이고, 비정품으로 생긴 고장은 무상 A/S 대상이 아닙니다.</div>
+
+<h2>118,000~180,000원 — 샤오미 4 컴팩트 · 블루스카이 3100</h2>
+
+<div style="padding-bottom:2.2em;">샤오미 미에어 스마트 4 컴팩트 AC-M18-SC는 지름 220mm, 높이 355mm, 무게 2.2kg의 원통형입니다. 27㎡(8.2평)를 덮고 CADR 230㎥/h, 27W, 3등급, 필터 39,900원입니다. 취침 모드 20dB 이하로 조용하지만 가장 센 바람에서는 60dB 이하로 소리가 커지고, 풍량을 직접 고르는 버튼이 없어 앱으로 조절해야 한다는 후기가 있습니다. 책상 옆이나 작은 침실 보조용으로 맞습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-photo-xiaomi-4compact-20261231.jpg" alt="샤오미 미에어 스마트 4 컴팩트를 책상 옆에 둔 모습" style="max-width:100%;height:auto;border-radius:10px;" /><div style="font-size:13.5px;color:#6b7280;margin-top:8px;">샤오미 미에어 스마트 4 컴팩트. 지름 220mm, 높이 355mm라 책상 옆에 두면 커피잔보다 조금 큰 정도입니다.</div></div>
+
+<div style="padding-bottom:2.2em;">삼성 블루스카이 3100 AP70F03102RTD는 33.1㎡(10평), 26W, 3등급, 6.9kg입니다. 10종 가운데 소비전력이 가장 낮아 월 전기료가 1,610원이고, 필터 CFX-K100D도 49,000원으로 싼 편입니다. 다만 센서가 PM1.0이 아니라 '먼지(일반)'이고, 판매처 낮은 평점 후기에서 '작동 소음' 지적이 반복되며 손잡이가 없어 옮기기 불편하다는 말도 나옵니다. 26W·3등급이라는 숫자는 최대 풍량이 그만큼 크지 않다는 뜻이기도 합니다.</div>
+
+<h2>270,480~388,050원 — LG 360 Hit · 위닉스 타워 프라임 · 블루스카이 5500 · 코웨이 플로우360</h2>
+
+<div style="padding-bottom:2.2em;">LG 퓨리케어 360 Hit AS156HWWC는 2026년 1월 모델로 50㎡(15평), 34W, 2등급, 6.7kg입니다. 360도로 사방에서 빨아들이고 PM1.0·냄새 센서, ThinQ 앱, 취침 모드 21dB가 들어갑니다. CA 인증 최대 소음은 47.2dB로 이 가격대에서 조용한 편입니다. 다만 CA 인증서의 유해가스 정화능력이 0.6으로 냄새 제거가 약하고, 리모컨이 없습니다. 17평이 넘는 거실에는 면적이 빠듯합니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-photo-lg-hit-20261231.jpg" alt="LG 퓨리케어 360 Hit를 거실 소파 옆에 둔 모습" style="max-width:100%;height:auto;border-radius:10px;" /><div style="font-size:13.5px;color:#6b7280;margin-top:8px;">소파 옆에 내려놓은 LG 퓨리케어 360 Hit. 315×511×315mm, 6.7kg이라 방과 거실을 오가며 옮기기 부담이 없습니다.</div></div>
+
+<div style="padding-bottom:2.2em;">위닉스 타워 프라임 APRM833-JWK는 85.8㎡(26평), 47W, 1등급으로 10종 가운데 1㎡당 본체값이 가장 쌉니다. 한국소비자원 시험에서 표준사용면적 82.7㎡(표시의 96%), 최대 소음 53dB, 연간 에너지비용 16,000원, 연간 필터비 89,000원이 나왔습니다. 2019년 모델이라 PM2.5 센서에 무게 8.5kg이고, 조용함보다 넓은 면적과 효율을 보는 제품입니다.</div>
+
+<div style="padding-bottom:2.2em;">삼성 블루스카이 5500 AP70F06103RTD는 60㎡(18평), 60W, 3등급, 11.5kg입니다. 출시가 579,000원에서 364,260원까지 내려왔고 PM1.0 센서, 이동식 바퀴, SmartThings가 들어갑니다. 60W·3등급은 같은 값대 LG 360 Hit(34W·2등급)와 견주면 전기를 더 쓰고 소음 표기도 공개하지 않았습니다.</div>
+
+<div style="padding-bottom:2.2em;">코웨이 플로우360 AP-1924A는 2026년 1월 모델로 63㎡(19평), 47W, 2등급, 7.8kg입니다. 공식 시험 기준 최저소음 21.1dB, 3-in-1 일체형 필터, 무드등이 특징입니다. 다만 Wi-Fi 앱 제어를 지원하지 않고, 에누리 최저가 388,050원과 다나와·쿠팡 최저가 349,000원이 39,050원 차이 납니다. 필터도 공식몰 85,000원과 시중 정품 134,600원이 갈립니다.</div>
+
+<h2>579,130~1,174,990원 — LG 360 플러스 · 에어로타워 · M5 · 큐브 Air</h2>
+
+<div style="padding-bottom:2.2em;">LG 퓨리케어 360 플러스 AS195DWWA는 61.2㎡(18.5평), 48W, 2등급, 11.5kg입니다. 출시가 1,109,000원에서 579,130원으로 반값 가까이 내려왔고, 정품 필터 인식 센서와 BAF 인증이 들어갑니다. 소음 점수가 동급 대비 아쉽다는 평가가 있고, 필터는 360 Hit와 같은 탈취청정 V2 89,000원입니다. 같은 60㎡대 블루스카이 5500보다 20만 원 넘게 비쌉니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-photo-lg-360plus-20261231.jpg" alt="LG 퓨리케어 360 플러스를 식탁 옆에 둔 모습" style="max-width:100%;height:auto;border-radius:10px;" /><div style="font-size:13.5px;color:#6b7280;margin-top:8px;">LG 퓨리케어 360 플러스(AS195DWWA). 높이 587mm로 360 Hit(511mm)보다 7.6cm 높습니다.</div></div>
+
+<div style="padding-bottom:2.2em;">LG AI 360 M5 AS336NSLC는 109㎡(33평), 80W, 2등급, 20.6kg입니다. 출시가 1,870,000원에서 1,025,656원까지 내려왔고 UV 살균, 펫 모드, 싱글·듀얼 청정, 클린부스터, 4.3인치 LCD가 들어갑니다. 문제는 필터입니다. 강력탈취청정 M5 필터가 두 개 들어가 12개월마다 109,000원×2, 한 해 218,000원이 필터값으로 나갑니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-photo-lg-m5-20261231.jpg" alt="LG 오브제컬렉션 AI 360 M5를 거실 벽 앞에 둔 모습" style="max-width:100%;height:auto;border-radius:10px;" /><div style="font-size:13.5px;color:#6b7280;margin-top:8px;">LG AI 360 M5. 377×1,100×377mm에 20.6kg으로, 세워 두면 성인 허리 높이 정도 됩니다.</div></div>
+
+<div style="padding-bottom:2.2em;">삼성 비스포크 큐브 Air 인피니트 라인 AI AP90F08163EDD는 80㎡(24.2평), 36W, 1등급, 21.3kg입니다. 출시가 1,599,000원에서 1,174,990원으로 내려왔고 UV 살균, 펫 모드, 무풍 취침 18dB, 무드등이 들어갑니다. 21.3kg에 바퀴가 있어도 매트 위에서는 잘 굴러가지 않는다는 후기가 있고, S필터 2개가 120,000원×2로 한 해 240,000원, 6개월마다 갈면 480,000원입니다. 10년을 쓴다고 하면 필터값만 240만~480만 원입니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-ladder-20261231.jpg" alt="공기청정기 10종 최저가 사다리 · ㎡당 본체값 · 월 전기료 · 정품 필터값 · 3년 총비용" style="max-width:100%;height:auto;" /></div>
+
+<h2>소음은 최대 풍량과 취침 모드를 나눠 봅니다 — 18dB부터 60dB</h2>
+
+<div style="padding-bottom:2.2em;">'조용하다'는 후기는 대부분 취침 모드 기준입니다. 샤오미 4 컴팩트는 취침 20dB 이하지만 최대 풍량에서는 60dB 이하로 소리가 커지고, 블루스카이 3100도 공기가 나빠질 때 바람 소리가 크다는 후기가 반복됩니다. 반대로 LG 360 Hit는 21~49dB(CA 인증 최대 47.2dB), 에어로타워 Hit는 터보 52dB에 취침 23dB, 위닉스 타워 프라임은 KCA 시험 최대 풍량 53dB입니다.</div>
+
+<div style="padding-bottom:2.2em;">한국소비자원이 2022년 시험한 공기청정기 8종은 최대 풍량 소음이 46~53dB(A)였습니다. 사람이 소음 차이를 느끼는 최소 폭은 3dB(A)으로 소개됐습니다. 같은 66㎡대라도 49dB과 53dB이 갈렸습니다. 침실에 둘 거라면 취침 모드 dB을, 거실에서 강하게 돌릴 거라면 최대 풍량 dB을 보세요. 공식 dB을 공개하지 않은 제품은 후기에서 '작동 소음' 지적이 있는지 확인하는 편이 좋습니다.</div>
+
+<h2>이런 분께는 비추천합니다</h2>
+
+<div style="padding-bottom:2.2em;">원룸이나 10평 이하 방에 100만 원대 제품을 놓는 건 돈에 비해 체감이 적습니다. 27~33㎡ 샤오미 4 컴팩트(118,000원)·블루스카이 3100(180,440원)으로도 공기 상태가 나쁠 때를 빼면 충분하다는 후기가 많습니다. 반대로 30평대 거실이나 주방이 트인 구조에 18.4㎡ 에어로타워 Hit를 공기청정 용도로만 놓으면 넓이가 턱없이 모자랍니다.</div>
+
+<div style="padding-bottom:2.2em;">소음에 예민한데 최대 소음이 공개되지 않은 제품을 침실에 두는 것도 피해야 합니다. 블루스카이 3100과 5500, 코웨이 플로우360, LG 360 플러스는 최대 풍량 소음 수치를 공식 표기로 찾지 못했습니다. 후기에서는 '취침 모드는 조용한데 공기가 나쁘면 바람 소리가 커진다'는 말이 반복됩니다. 밤에는 취침 모드로 고정해 두시고, 수면에 민감하면 취침 18~21dB를 공개한 제품(큐브 Air, LG 360 Hit, 에어로타워)을 먼저 보세요.</div>
+
+<div style="padding-bottom:2.2em;">가전 구독·렌탈과 본품 구매를 섞어 비교하는 것도 금물입니다. 렌탈은 매달 요금에 관리가 들어가는 대신 총액이 본품값보다 커지고, 에누리 목록에서도 LG 360 플러스에 월 렌탈료 25,900원, 하이드로타워 Max에 월 59,900원이 붙어 있었습니다. 반대로 갤러리 같은 기능이 필요 없고 스스로 필터를 갈 수 있다면 본품 구매가 낫습니다. 6개월마다 필터를 갈아야 하는 모델(위닉스, 큐브 Air)은 부담이 2배가 됩니다.</div>
+
+<div style="padding-bottom:2.2em;">호환 필터로 아끼는 건 추천하지 않습니다. 2026년 7월 소비자원 시험에서 호환 필터 20종 중 4종만 유해가스·냄새 기준을 넘었고, LG 360° 필터는 비정품을 쓰면 필터 아이콘이 주황색으로 깜빡이며 A/S도 안 됩니다. 필터값이 비싸게 느껴지면 본체값이 싼 모델로 바꾸거나, 공식몰 할인가(예: M5 필터 103,500원, 퓨리청정 H 69,000원)를 노리는 편이 낫습니다.</div>
+
+<h2>그래서 뭘 사야 하나 — 집 환경별 정리</h2>
+
+<div style="padding-bottom:2.2em;">원룸·작은 방(20㎡ 안팎)이고 예산 20만 원 이하면 샤오미 미에어 스마트 4 컴팩트(118,000원, 27W, 2.2kg, 필터 39,900원)가 가장 쌉니다. 삼성 앱(SmartThings)과 A/S를 챙기고 싶으면 블루스카이 3100(180,440원, 26W)이 선택지입니다. 다만 3100은 센서가 일반 먼지 센서입니다.</div>
+
+<div style="padding-bottom:2.2em;">15평 안팎 거실이라면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LG 퓨리케어 360 Hit(270,480원, 50㎡, 34W, 21~49dB, 필터 89,000원)</mark>가 무난합니다. 18~19평이라면 블루스카이 5500(364,260원, 60㎡, PM1.0)과 코웨이 플로우360(388,050원, 63㎡, 47W, 최저 21.1dB)을 비교해 보세요. 전기세와 등급은 코웨이, 앱 제어와 A/S는 삼성입니다. 넓은 거실을 가장 싸게 덮고 싶으면 위닉스 타워 프라임(276,740원, 85.8㎡, 1등급)이 답인데, 53dB 소음을 감당할 수 있어야 합니다.</div>
+
+<div style="padding-bottom:2.2em;">겨울에 온풍까지 하나로 해결하고 싶으면 LG 에어로타워 Hit(771,480원, 18.4㎡)입니다. 다만 18.4㎡는 하나의 방 크기라 거실 전체를 덮기에는 부족하고, 온풍 1,500W로 돌리면 월 92,880원이 따로 나갑니다. 온풍기와 공기청정기를 따로 사는 가격과 비교해 보시는 편이 좋습니다.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-photo-lg-aerotower-20261231.jpg" alt="LG 오브제컬렉션 에어로타워 Hit를 거실 창가에 둔 모습" style="max-width:100%;height:auto;border-radius:10px;" /><div style="font-size:13.5px;color:#6b7280;margin-top:8px;">폭 265mm, 높이 1,120mm의 가는 기둥형 에어로타워 Hit. 선풍기 자리에 세워 두고 겨울에는 온풍으로 돌립니다.</div></div>
+
+<div style="padding-bottom:2.2em;">30평대 거실과 프리미엄 기능(UV 살균, 펫 모드, 넓은 청정면적)을 원하면 LG AI 360 M5(1,025,656원, 109㎡)와 삼성 비스포크 큐브 Air(1,174,990원, 80㎡, 1등급, 36W, 무풍 취침 18dB)가 최종 후보입니다. 1㎡당 값은 M5(9,410원)가 큐브 Air(14,687원)보다 쌉니다. 반대로 소음·무풍·1등급(36W)을 보면 큐브 Air입니다. 둘 다 필터가 2개(연 218,000원 vs 240,000원~480,000원)라는 점은 꼭 기억하세요.</div>
+
+<div style="padding-bottom:2.2em;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-check-20261231.jpg" alt="공기청정기 사기 전 확인 5가지 — 청정면적 1.3배 여유, 표시면적과 실측 차이, 필터 개수와 단가·주기, 최대·취침 소음, 에너지등급과 온풍 전기료" style="max-width:100%;height:auto;" /></div>
+
+<div style="padding-bottom:2.2em;">12월 31일 값은 카드·쿠폰 즉시할인 전 표시가입니다. 에누리 카드특가만 봐도 LG 360 Hit 267,660원(현대카드), 블루스카이 5500 356,730원(NH카드), 에어로타워 Hit 736,660원(BC카드), 큐브 Air 1,069,250원(현대카드)까지 내려갑니다. 다나와 최저가도 에누리와 다른 경우가 있어(샤오미 115,990원, 코웨이 349,000원) 결제 전에 같은 모델명으로 두 곳을 다시 확인하시길 권합니다.</div>
+
+<div style="padding-bottom:2.2em;">다음 글에서는 1월 초미세먼지 시즌에 맞춰 공기청정기 필터값과 교체 주기를 다시 계산하고, 가성비 필터 호환 포맷도 같은 기준으로 정리하겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+
+<div style="padding-bottom:2.2em;">지금 쓰는 방 평수와 아이·반려동물 유무, 밤에 얼마나 조용해야 하는지를 댓글로 알려 주시면 10종 중 두세 개로 좁혀 드리겠습니다. 지금 쓰는 공기청정기 모델명과 필터를 언제 갈았는지도 함께 적어 주세요.</div>
+
+<div style="padding-bottom:1.2em;padding-top:0.6em;border-top:1px solid #e6e9ef;">🛍️ <b>구매 동선 안내</b><br />이 글에서 비교한 공기청정기와 정품 필터·프리필터는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<div style="padding-bottom:2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 공기청정기 추천 기준이나 필터·소음처럼 검색해도 잘 안 나오는 얘기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+
+<div style="padding-bottom:2.2em;font-size:14px;color:#5b6270;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2026년 12월 31일에 확인한 에누리·다나와의 표시가와 상품정보 고시, LG전자·삼성닷컴·위닉스·코웨이·샤오미 공식 스펙과 공식몰 필터 가격, 한국소비자원 '공기청정기 8종 비교시험'(2022.10)과 2026년 7월 호환 필터 시험 결과, 판매처 구매자 후기를 기준으로 정리했습니다. 사진은 LG전자·샤오미 공식몰에서 가져왔습니다. 가격은 카드·쿠폰 즉시할인 전 표시가라 실제 결제액과 다를 수 있고, 판매처·재고별로 수시로 바뀌니 주문 전에 같은 모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
