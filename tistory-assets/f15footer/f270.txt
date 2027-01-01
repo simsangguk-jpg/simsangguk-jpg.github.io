@@ -1,0 +1,39 @@
+<div class="sg-footer-wrap" style="margin:28px 0 18px 0;font-family:inherit;">
+<div class="sg-shorts-box" id="sgf-shorts-270" data-yt="BDDy0qFYzTg" style="margin:22px 0;padding:0;background:#fff;border:1px solid #e2e6ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);">
+<div class="sg-shorts-stage" style="position:relative;width:100%;cursor:pointer;"><img src="https://i.ytimg.com/vi/BDDy0qFYzTg/hq720.jpg" alt="유튜브 쇼츠 바로 재생" style="width:100%;height:auto;display:block;"><div style="position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 55%,rgba(0,0,0,0) 100%);color:#fff;display:flex;align-items:center;gap:12px;"><span style="width:46px;height:46px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;flex:0 0 46px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"><span style="color:#fff;font-size:20px;line-height:1;margin-left:3px;">▶</span></span><span style="display:block;min-width:0;"><span style="display:block;font-size:19px;font-weight:800;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.6);">이 자리에서 바로 재생</span><span style="display:block;font-size:12.5px;color:#e5e7eb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">소통의 공간 · 로봇청소기 10종 482,800원~1,567,520원 3.25배</span></span></div></div>
+<div style="padding:12px 12px;background:#f8f9fb;border-top:1px solid #e8ecf2;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"><button type="button" class="sg-play-btn" style="flex:1 1 0;min-width:140px;padding:10px 6px;background:#111827;color:#fff;font-weight:700;border:none;border-radius:10px;font-size:12.5px;cursor:pointer;white-space:nowrap;text-align:center;">🎬 블로그에서 바로 재생</button><a href="https://www.youtube.com/shorts/BDDy0qFYzTg" target="_blank" rel="noopener" style="flex:1 1 0;min-width:140px;display:inline-block;padding:10px 6px;background:#ff0000;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:12.5px;white-space:nowrap;text-align:center;">▶ 유튜브 쇼츠 바로 보기</a></div></div>
+<script>
+(function(){
+  function sgfPlay(box){
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    var id=box.getAttribute("data-yt");
+    if(!st || !id || st.getAttribute("data-playing")) return;
+    st.setAttribute("data-playing","1");
+    st.innerHTML='<div style="background:#000;display:flex;justify-content:center;"><iframe width="100%" height="560" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="YouTube Shorts" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;max-width:420px;border:0;"></iframe></div>';
+  }
+  function sgfBind(){
+    var box=document.getElementById("sgf-shorts-270");
+    if(!box) return;
+    var st=box.querySelector(".sg-shorts-stage");
+    if(st) st.addEventListener("click",function(){ sgfPlay(box); });
+    var bs=box.querySelectorAll("button.sg-play-btn");
+    for(var i=0;i<bs.length;i++) bs[i].addEventListener("click",function(){ sgfPlay(box); });
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", sgfBind); } else { sgfBind(); }
+})();
+</script>
+
+<div style="margin:26px 0 18px 0;">
+<div style="font-weight:700;font-size:17px;margin-bottom:10px;color:#111;">📌 함께 보면 좋은 글</div>
+<table class="sg-related-table" style="width:100%;border-collapse:collapse;border:1px solid #e1e5ec;background:#fff;border-radius:10px;overflow:hidden;">
+<thead><tr style="background:#f3f5f8;text-align:left;">
+<th style="padding:10px 8px;border-bottom:1px solid #e1e5ec;width:96px;font-size:13px;color:#333;">이미지</th>
+<th style="padding:10px 10px;border-bottom:1px solid #e1e5ec;font-size:13px;color:#333;">제목 · 핵심 내용 · 바로가기</th>
+</tr></thead><tbody>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/269" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t269-photo-01-airfryer.jpg" alt="에어프라이어 10종 50,060원~329,000원 6.57배 — 329,000원 스팀 오븐보다 50,060원 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/269" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">에어프라이어 10종 50,060원~329,000원 6.57배 — 329,000원 스팀 오븐보다 50,060원 16L이 용량당 5.3배, 2,750W 듀얼 전기료 7,095원</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">에어프라이어 10종의 1월 1일 최저가와 용량·전기료·조리 기능을 비교했습니다....</div><a href="https://feelyour15.tistory.com/269" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/268" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t268-photo-01-winterbed.jpg" alt="전기요·온수매트 10종 31,630원~410,770원 12.99배 — 410,770원 AI 온수매트보다 29 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/268" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">전기요·온수매트 10종 31,630원~410,770원 12.99배 — 410,770원 AI 온수매트보다 29,750원 더블 전기요가 24% 넓고, 70W 초절전형 월 전기료 4,334원</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">전기요·온수매트 10종의 12월 31일 최저가와 면적·소비전력·전기료를 비교했습니다....</div><a href="https://feelyour15.tistory.com/268" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+<tr style="border-bottom:1px solid #eef1f5;"><td style="padding:10px 8px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/267" style="display:block;"><img src="https://simsangguk-jpg.github.io/tistory-assets/t267-lineup-20261231.jpg" alt="공기청정기 10종 118,000원~1,174,990원 — 771,480원 에어로타워가 118,000원 샤오미 관련 글 썸네일" style="width:84px;height:60px;object-fit:cover;border-radius:8px;display:block;border:1px solid #e8ecf2;"></a></td><td style="padding:10px 10px;vertical-align:middle;"><a href="https://feelyour15.tistory.com/267" style="font-weight:700;font-size:14.5px;color:#111;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;">공기청정기 10종 118,000원~1,174,990원 — 771,480원 에어로타워가 118,000원 샤오미보다 좁고, 1,174,990원 큐브 Air는 연 필터값 240,000원</a><div style="font-size:12.5px;color:#555;line-height:1.45;margin-bottom:6px;">공기청정기 10종의 12월 31일 최저가와 청정면적·필터값·전기료를 비교했습니다....</div><a href="https://feelyour15.tistory.com/267" style="display:inline-block;padding:4px 10px;background:#eef4ff;color:#1565c0;font-size:12.5px;font-weight:700;border-radius:6px;text-decoration:none;">👉 글 바로 보러가기</a></td></tr>
+</tbody></table></div>
+<blockquote class="sg-quote-box" style="margin:24px 0 8px 0;padding:16px 18px;background:#fffbf0;border-left:4px solid #f59e0b;border-radius:8px;"><div style="font-weight:700;font-size:13px;color:#b45309;margin-bottom:6px;">💡 오늘의 명언</div><div style="font-size:15px;color:#1f2937;line-height:1.65;font-weight:500;">“좋은 디자인은 가능한 한 적게 디자인한 것이다”<br><span style="font-size:13px;color:#6b7280;">— 디터 람스, 『Weniger, aber besser』(1995)</span></div></blockquote>
+</div>
