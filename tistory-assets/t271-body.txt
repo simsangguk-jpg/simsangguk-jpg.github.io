@@ -1,0 +1,457 @@
+<div style="padding-bottom: 2.2em;">2027년 1월 1일, 오늘부터 보조배터리 기내 반입 기준이 달라졌습니다. 지난해까지는 100Wh를 넘고 160Wh 이하인 보조배터리도 항공사 승인을 받으면 기내에 들고 탈 수 있었는데, 오늘 탑승분부터는 그 예외가 사라졌습니다. 100Wh를 넘으면 승인이든 뭐든 없습니다. 기내 반입도, 위탁수하물도 안 됩니다.</div>
+<div style="padding-bottom: 2.2em;">3.7V 기준으로 100Wh는 27,000mAh입니다. 흔히 파는 10,000mAh(37Wh)나 20,000mAh(74Wh)는 그대로 들고 탈 수 있고, 1인당 두 개까지입니다. 문제는 30,000mAh입니다. 30,000mAh × 3.7V ÷ 1,000 = 111Wh라서 한 개라도 반입이 막힙니다. 온라인몰 상품 페이지에는 아직 '기내 반입 가능'이라고 적힌 3만mAh 제품이 남아 있어서, 지난해 말에 산 분들은 오늘 공항에서 낭패를 볼 수 있습니다.</div>
+<div style="padding-bottom: 2.2em;">오늘 다나와 가격비교에서 국내 정식 유통(KC 안전확인) 모델 가운데 최근 등록된 보조배터리 10종을 골라 값을 세어 봤습니다. 가장 싼 앤커 졸로 A110D가 22,900원, 가장 비싼 앤커 랩탑 파워뱅크 A1695가 89,000원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">66,100원(3.89배) 차이</mark>입니다. 싼 게 10,000mAh, 비싼 게 25,000mAh라서 용량만으로 비교하면 공정하지 않으니, Wh당 값으로도 다시 줄 세워 봤습니다. 결과는 아래에 있습니다.</div>
+
+<h2 data-ke-size="size26">오늘부터 바뀐 것 — 100Wh 넘으면 승인받아도 못 탑니다</h2>
+<div style="padding-bottom: 2.2em;">근거는 국제항공운송협회(IATA) 위험물 운송 규정(DGR) 제68판입니다. 2027년 1월 1일 시행되면서 'Power banks exceeding 100 Wh(100Wh를 넘는 보조배터리)'가 표 2.3.C의 승객·승무원 휴대 금지 품목에 올랐습니다. 지난해 3월 국제민간항공기구(ICAO)가 100Wh 초과 160Wh 이하를 항공사 승인 조건으로 열어 뒀지만, IATA는 68판에 이 예외를 넣지 않았습니다. 보조배터리 제조사에 대한 규제 감독이 약하다는 지적과, 승무원용 보조배터리 상한을 100Wh로 걸어 둔 것이 이유로 꼽힙니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">구분</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">2026년 12월 31일 탑승분까지</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">2027년 1월 1일 탑승분부터</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">100Wh 이하 보조배터리</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1인 2개, 기내 휴대</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">그대로 (1인 2개, 기내 휴대)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">100Wh 초과 ~ 160Wh 이하</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">항공사 승인 시 1인 2개, 기내 휴대</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">반입 금지 (기내·위탁 모두 불가)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">160Wh 초과</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">반입 금지</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">반입 금지</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">위탁수하물</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">용량과 관계없이 불가</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">불가</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">기내 사용·충전</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">전면 금지 (2026년 4월 20일부터)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">금지</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">기내 선반 보관</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">금지 (직접 소지 또는 좌석 앞 주머니)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">금지</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">단락(합선) 방지</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">절연테이프·지퍼백·보호 파우치로 개별 보호</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">필수</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-bottom: 2.2em;">국적 항공사 10곳이 같은 기준을 공지했습니다. 대한항공(아시아나 통합), 제주항공, 진에어, 트리니티항공(옛 티웨이항공), 에어부산, 에어서울, 이스타항공, 에어프레미아, 에어로케이항공, 파라타항공입니다. 진에어 공지는 "국내 전 항공사 일괄 적용"이라고 적었고, 해외 출발·환승 편은 이용 항공사 규정을 따로 봐야 한다고 덧붙였습니다.</div>
+<div style="padding-bottom: 2.2em;">여기서 한 가지 짚어 둘 게 있습니다. 국토교통부 고시 「항공위험물운송기술기준」(제2026-783호, 12월 17일 시행)은 아직 100Wh 초과~160Wh 이하를 항공사 승인 조건으로 허용하는 문구를 그대로 두고 있습니다. 2027년 1월 1일부로 고시가 바뀌었다는 자료는 확인되지 않았습니다. 다만 같은 고시가 항공사가 정부 기준보다 엄격한 규정을 둘 수 있게 하고 있어서, 오늘 이후에는 항공사 공지의 100Wh 기준이 실제로 적용됩니다. 공항 안내판이나 쇼핑몰 설명이 160Wh 기준으로 남아 있더라도 그 말을 믿으면 안 됩니다.</div>
+<div style="padding-bottom: 2.2em;">기준은 출국일이 아니라 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">비행기를 타는 날(탑승일)</mark>입니다. 이스타항공은 1월 1일 전에 출국했더라도 1월 1일 이후 귀국편에는 강화된 기준이 적용된다고 안내했습니다. 지난해 말 항공사 승인을 받아 100Wh~160Wh 제품을 들고 나갔다면, 귀국길에 그 제품은 기내에 못 들고 옵니다. 현지에서 처분하거나, 아예 국내에서 100Wh 이하로 바꿔 가는 편이 안전합니다.</div>
+<div style="padding-bottom: 2.2em;">기내에서의 사용 제한도 그대로입니다. 보조배터리로 휴대폰·노트북을 충전하거나, 보조배터리 자체를 충전하는 것 모두 금지입니다. 선반에 올리지 말고 직접 들거나 좌석 앞 주머니에 넣어야 하고, 단자에 절연테이프를 붙이거나 지퍼백·보호 파우치에 한 개씩 넣어 단락을 막아야 합니다. 이 조치는 2027년에 새로 생긴 게 아니라 2026년 4월 20일부터 국토교통부 기준으로 시행해 오던 것입니다.</div>
+<div style="padding-bottom: 2.2em;">리콜 제품은 용량과 상관없이 아예 안 됩니다. 2026년 10월 2일부터 국적 항공사들이 리콜된 보조배터리의 기내 반입과 위탁을 모두 막았습니다. 10월 10일 기준 보도된 11종은 JTC 21700-2P 10000mAh, KLIFE 1260100-1P3S, 신지모루 오밀리엠 M슬림팩(SPB_PWBK_MGSF), 이케아 바름프론트 E2037·E2038, 두인 JTS-PB100, 단미 Pebble, <b>앤커 A1642</b>, <b>샤오미 PB2030MI</b>, 팬톤 PBP-100, 머레이 21700 5000mAh, 보바 VA-111입니다. 앤커와 샤오미는 브랜드 전체가 아니라 이 특정 모델명만 해당됩니다. 제품 뒤에 인쇄된 모델명과 KC 인증번호를 제품안전정보센터(safetykorea.kr)에서 직접 대조해 보시길 권합니다.</div>
+
+<h2 data-ke-size="size26">100Wh 계산 — 3.7V로 27,000mAh, 3만mAh는 111Wh</h2>
+<div style="padding-bottom: 2.2em;">보조배터리에는 보통 mAh만 크게 적혀 있어서 기준이 Wh인 게 헷갈립니다. 계산식은 mAh × 정격전압(V) ÷ 1,000 = Wh입니다. 국토교통부 안내도 3.7V 기준이고, 진에어·제주항공·에어로케이도 100Wh 옆에 27,000mAh를 함께 적습니다. 다만 제품에 Wh가 따로 적혀 있으면 그 값을 먼저 보는 게 정확합니다. 전압이 3.85V까지 올라가는 제품은 같은 27,000mAh라도 104Wh로 기준을 넘습니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">표기 용량</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">3.6V일 때</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">3.7V일 때</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">3.85V일 때</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">2027년 1월 1일 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10,000mAh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">36Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">38.5Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1인 2개까지 가능</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">20,000mAh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">72Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">74Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">77Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1인 2개까지 가능</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">25,000mAh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">90Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">92.5Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">96.3Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1인 2개까지 가능</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">26,800mAh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">96.5Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">99.2Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">103.2Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">3.85V 표기는 초과</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">30,000mAh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">108Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">111Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">115.5Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">반입 금지</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">40,000mAh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">144Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">148Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">154Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">반입 금지</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-bottom: 2.2em;">예외가 하나 있습니다. 리튬인산철(LFP) 배터리를 쓴 30,000mAh 제품은 전압이 3.2V라서 96Wh로 100Wh 아래입니다. 같은 3만mAh라도 셀 전압에 따라 갈리니, mAh 숫자만 보고 버리거나 들고 가면 안 됩니다. 제주항공은 전압별로 mAh가 표시된 제품은 최대 전압으로 계산한다고 안내합니다. 용량이나 전압 표시가 없거나 지워져서 확인이 안 되면 항공사가 운송을 거절할 수 있습니다.</div>
+<div style="padding-bottom: 2.2em;">개수는 합계가 아니라 개당으로 따집니다. 20,000mAh 두 개는 합이 148Wh라도 각각 74Wh라서 2개까지 들고 탈 수 있습니다. 반대로 30,000mAh 한 개는 111Wh라서 하나도 안 됩니다. 100Wh 이하라도 1인 2개 상한은 항공사가 늘려 줄 수 없습니다.</div>
+
+<h2 data-ke-size="size26">1월 1일 보조배터리 10종 — 22,900원부터 89,000원까지</h2>
+<div style="padding-bottom: 2.2em;">1월 1일 오후 다나와 가격비교에서 판매처가 여러 곳이고 최근 등록된 국내 정식 유통 모델 가운데 삼성전자·앤커·아트뮤·유그린의 대표 10종을 골랐습니다. 값은 모두 다나와 최저 표시가(카드·쿠폰 즉시할인 전)이고, 괄호 안 숫자는 그 가격을 찍은 판매처 수입니다. 용량은 제조사·다나와 표기값을 썼고, Wh가 공개되지 않은 제품은 3.7V로 환산한 계산값이라고 표시했습니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델 · 출시</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">1월 1일 최저가</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">용량 (mAh · Wh)</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최대 출력 · 단일</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">포트</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">무게 · 두께</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">무선</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 졸로 A110D<br />2026.01</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">22,900원<br />(5몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10,000mAh<br />37Wh 계산</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">22.5W<br />22.5W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">내장 C 1<br />+ C 1 + A 1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">229g<br />15.4mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">-</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성전자 EB-P3401<br />2026.04</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">29,220원<br />(131몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10,000mAh<br />37Wh 정격</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">25W<br />25W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">C 2</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">215g<br />14.9mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">-</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성전자 EB-P4520<br />2024.03</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">38,860원<br />(197몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">20,000mAh<br />74Wh 정격</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">45W<br />45W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">C 3</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">402g<br />25.5mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">-</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아트뮤 QB410<br />2026.04</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">47,700원<br />(24몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10,000mAh<br />37Wh 정격</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">20W<br />(부스트 30W)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">C 2</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">190g<br />15.4mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">Qi2 15W</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 나노 A1638<br />2025.12</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">49,900원<br />(7몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10,000mAh<br />37Wh 계산</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">45W<br />45W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">내장 C 1<br />+ C 1 + A 1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">230g<br />36mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">-</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 A1118<br />2026.08</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">57,000원<br />(4몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">20,000mAh<br />74Wh 계산</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">합계 87W<br />C 65W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">내장 C 1<br />+ C 1 + A 1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">440g<br />26mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">-</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아트뮤 QB610<br />2026.01</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">59,700원<br />(19몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10,000mAh<br />39.1Wh 정격</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유선 45W<br />45W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">C 1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">188g<br />16.7mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">Qi2.2 25W</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유그린 PB720<br />2025.06</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">65,700원<br />(5몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">20,000mAh<br />72Wh 정격</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">100W<br />100W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">C 2 + A 1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">420g<br />26.7mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">-</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유그린 PB773<br />2026.01</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">68,520원<br />(8몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10,000mAh<br />36Wh 제조사</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유선 30W<br />30W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">내장 C 1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">254g<br />21mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">Qi2.2 25W</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 랩탑 A1695<br />2025.11</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">89,000원<br />(23몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">25,000mAh<br />90Wh 정격</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">합계 165W<br />C 100W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">내장 C 2<br />+ C 1 + A 1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">595g<br />49mm</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">-</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-bottom: 2.2em;">10종을 한눈에 보면 10,000mAh 여섯 종(22,900~68,520원), 20,000mAh 세 종(38,860~65,700원), 25,000mAh 한 종(89,000원)으로 나뉩니다. 10,000mAh 안에서도 최저와 최고가 2.99배(45,620원) 차이입니다. 무선충전이 붙으면 값이 확 올라가고, 20,000mAh 이상은 출력이 45W에서 165W까지 벌어집니다.</div>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post271/t271-photo-01-samsung.jpg" alt="삼성전자 PD PPS 45W 보조배터리 EB-P4520과 갤럭시 기기" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">삼성전자 EB-P4520(베이지). C타입 포트 3개로 3대를 동시에 꽂을 수 있다. 사진: 삼성전자 공식 상세컷</div></div>
+
+<h2 data-ke-size="size26">Wh당 값으로 다시 줄 세우면 — 1위와 10위가 3.63배</h2>
+<div style="padding-bottom: 2.2em;">용량이 다르니 총액만으로는 비싼지 싼지 알기 어렵습니다. 최저가를 정격 용량(Wh)으로 나눠 1Wh에 얼마인지 계산해 봤습니다. 여기서 1위는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">삼성전자 EB-P4520으로 1Wh당 525원</mark>입니다. 20,000mAh(74Wh)에 45W, 3포트인데 38,860원이라 10,000mAh 제품보다 오히려 Wh당 값이 쌉니다. 10위는 유그린 PB773으로 1Wh당 1,903원입니다. 1위와 10위가 3.63배 차이입니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">순위</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최저가</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">용량</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">1Wh당</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성전자 EB-P4520</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">38,860원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">74Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">525원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 졸로 A110D</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">22,900원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">619원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">3</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 A1118</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">57,000원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">74Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">770원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">4</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성전자 EB-P3401</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">29,220원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">790원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">5</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유그린 PB720</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">65,700원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">72Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">913원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 랩탑 A1695</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">89,000원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">90Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">989원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">7</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아트뮤 QB410</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">47,700원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1,289원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 나노 A1638</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">49,900원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1,349원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">9</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아트뮤 QB610</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">59,700원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">39.1Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1,527원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유그린 PB773</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">68,520원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">36Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1,903원</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-bottom: 2.2em;">이 표가 모든 걸 말해 주지는 않습니다. 무선충전이나 내장 케이블, 얇은 두께처럼 값에 안 잡히는 기능이 빠져 있기 때문입니다. 그래도 "용량만 놓고 보면 어디가 싼가"는 분명해집니다. 20,000mAh를 찾는다면 EB-P4520이, 10,000mAh 가운데 가볍게 들고 다닐 것을 찾는다면 A110D나 EB-P3401이 값이 좋습니다. 반대로 PB773은 36Wh·254g·유선 30W인데 68,520원이라, 1Wh당 값만 보면 10종 가운데 가장 비쌉니다.</div>
+
+<h2 data-ke-size="size26">10,000mAh 여섯 종 — 무선 15W·25W, 내장 케이블 차이</h2>
+<div style="padding-bottom: 2.2em;">10,000mAh는 휴대폰 한 대를 한 번에서 두 번 채우는 용량입니다. 37Wh 안팎이라 기내 반입도 여유롭습니다. 문제는 값이 22,900원부터 68,520원까지 세 배 가까이 벌어지는데, 그 차이가 주로 무선충전과 케이블, 두께에서 나온다는 점입니다.</div>
+<h3 data-ke-size="23">22,900원 앤커 졸로 A110D — 내장 C 케이블, 15.4mm</h3>
+<div style="padding-bottom: 2.2em;">10종 가운데 가장 쌉니다. 22.5W 출력에 C타입 케이블이 몸체에 붙어 있고, USB-C 포트 1개와 USB-A 포트 1개가 더 있습니다. 두께 15.4mm, 무게 229g. 다만 여러 기기를 같이 꽂으면 합계 출력이 15W로 떨어진다는 점은 알고 사셔야 합니다. 갤럭시 25W 초고속충전(PPS)이 목적이라면 이 제품은 22.5W라서 한 단계 아래입니다.</div>
+<h3 data-ke-size="23">29,220원 삼성전자 EB-P3401 — 25W PPS, 14.9mm, 215g</h3>
+<div style="padding-bottom: 2.2em;">10종 가운데 가장 얇고(14.9mm), 유선 제품 가운데 가장 가볍습니다(215g). C타입 포트 2개, 최대 25W, PD 3.0과 PPS를 지원해 갤럭시 S·Z 시리즈의 25W 초고속충전이 그대로 됩니다. C to C 케이블(0.2m)이 동봉됩니다. USB-A 포트가 없고 내장 케이블도 아니라서, A타입 케이블을 쓰는 기기가 있다면 변환 케이블이 필요합니다. A110D보다 6,320원 비싸지만 그 차이는 PPS와 0.5mm 얇은 두께, 14g 가벼운 무게로 돌아옵니다.</div>
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post271/t271-photo-02-anker-zolo.jpg" alt="앤커 졸로 A110D 내장 C타입 케이블 보조배터리" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">앤커 졸로 A110D. 몸체에 C타입 케이블이 붙어 있어 선을 따로 챙기지 않아도 된다. 사진: 앤커코리아 공식몰</div></div>
+<h3 data-ke-size="23">47,700원 아트뮤 QB410 — Qi2 15W, 190g, 받침대</h3>
+<div style="padding-bottom: 2.2em;">무선충전이 필요하면 여기서부터 봅니다. Qi2 공식 인증으로 아이폰 12 이후 모델에 자석으로 붙어 최대 15W, 유선은 20W(부스트 30W)입니다. C타입 포트 2개, 두께 15.4mm, 무게 190g으로 가볍습니다. 뒤에 받침대가 있어 세워 두고 영상을 보면서 충전할 수 있고, 스트랩형 C타입 케이블(60W)이 동봉됩니다. 갤럭시 S25 이후 Qi2 지원 기종에서도 최대 15W 수준으로 붙여 쓸 수 있지만, 마그네틱 케이스나 링이 필요합니다.</div>
+<h3 data-ke-size="23">49,900원 앤커 나노 A1638 — 45W, 내장 릴 케이블, 두께 36mm</h3>
+<div style="padding-bottom: 2.2em;">10,000mAh인데 45W로 노트북까지 충전할 수 있는 제품입니다. C타입 릴형 케이블이 몸체에 들어 있고 C타입 포트 1개, USB-A 포트 1개가 더 있습니다. 다만 두께가 36mm로 10,000mAh 여섯 종 가운데 가장 두껍고(무게는 230g) 무선충전은 없습니다. QB410과 값이 2,200원 차이인데, 무선충전을 포기하고 유선 45W를 얻는 선택입니다. 블루·핑크·화이트는 62,900원으로 올라가니 블랙 49,900원을 노리시는 게 좋습니다.</div>
+<h3 data-ke-size="23">59,700원 아트뮤 QB610 — Qi2.2 25W, 유선 45W, 188g</h3>
+<div style="padding-bottom: 2.2em;">무선 25W(Qi2.2)를 지원하는 제품입니다. 형제 모델인 QB410보다 12,000원 비싸지만 무선 출력이 15W에서 25W로 올라가고, 유선도 20W에서 45W로 세지며, 무게는 188g으로 오히려 2g 가볍습니다. 정격 용량도 39.1Wh로 조금 더 큽니다. 대신 C타입 포트는 1개뿐이고 케이블은 60W 3A C to C(약 20cm)가 동봉됩니다. 25W 무선은 아이폰 16(iOS 26 이상) 시리즈 이후나 Qi2.2 25W를 지원하는 기종에서만 나오고, 아이폰 12~15나 갤럭시는 15W 수준으로 떨어집니다. 내 휴대폰이 25W를 받지 못한다면 QB410과의 차이는 유선 45W뿐입니다.</div>
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post271/t271-photo-04-artmu-qb410.jpg" alt="아트뮤 QB410 Qi2 15W 맥세이프 보조배터리" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">아트뮤 QB410(화이트). 접이식 받침대가 있어 세워 두고 무선충전할 수 있다. 사진: 아트뮤 공식몰</div></div>
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post271/t271-photo-05-artmu-qb610.jpg" alt="아트뮤 QB610 Qi2.2 25W 맥세이프 보조배터리" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">아트뮤 QB610(그레이·화이트). Qi2.2 25W 무선과 45W 유선을 같이 지원한다. 사진: 아트뮤 공식몰</div></div>
+<h3 data-ke-size="23">68,520원 유그린 PB773 — Qi2.2 25W, 내장 케이블, 254g</h3>
+<div style="padding-bottom: 2.2em;">아트뮤 QB610과 같은 Qi2.2 25W 무선 제품인데 8,820원 더 비쌉니다. 차이는 내장 C타입 케이블(30W)과 무게·두께입니다. PB773은 254g·21mm로 QB610(188g·16.7mm)보다 66g 무겁고 두껍습니다. 정격 용량은 36Wh로 QB610(39.1Wh)보다 3.1Wh 작고, 유선 출력도 30W로 낮습니다. 받침대도 없습니다. 대신 케이블을 두고 다닐 일이 없고 2년 보증을 안내하는 점이 장점입니다. 값과 무게를 함께 보면, 25W 무선이 꼭 필요한 최신 아이폰 사용자가 아니라면 QB610이나 QB410이 더 낫습니다.</div>
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post271/t271-photo-06-ugreen-pb773.jpg" alt="유그린 MagFlow PB773 Qi2.2 25W 보조배터리" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">유그린 MagFlow PB773. 일체형 C타입 케이블이 스트랩처럼 붙어 있다. 사진: 유그린 공식몰</div></div>
+
+<h2 data-ke-size="size26">20,000mAh 이상 네 종 — 45W·87W·100W·165W</h2>
+<div style="padding-bottom: 2.2em;">20,000mAh는 보통 72~74Wh라서 100Wh 기준에 여유가 있습니다. 74Wh 제품 두 개를 들고 타면 합계 148Wh지만 각각 74Wh라 1인 2개 제한에도 걸리지 않습니다. 노트북을 쓰거나 하루 종일 밖에 있는 날에 맞는 용량이고, 그만큼 무게가 400g을 넘습니다.</div>
+<h3 data-ke-size="23">38,860원 삼성전자 EB-P4520 — 45W, C 3개, Wh당 525원</h3>
+<div style="padding-bottom: 2.2em;">10종 가운데 Wh당 값이 가장 쌉니다. C타입 포트 3개, 최대 45W(초고속 충전 2.0), PD 3.0과 PPS를 지원합니다. 다만 45W는 한 대만 연결했을 때이고, 두 대를 꽂으면 25W+20W, 세 대를 다 꽂으면 합계 30W(5V/2A 고정)로 떨어집니다. 402g·25.5mm라 얇지는 않습니다. 0.3m C to C 케이블이 동봉됩니다. 갤럭시북이나 그램처럼 45W PD면 충분한 노트북, 또는 갤럭시 휴대폰과 태블릿을 함께 쓰는 분께 가장 무난합니다.</div>
+<h3 data-ke-size="23">57,000원 앤커 A1118 — 합계 87W, C 단일 65W, 440g</h3>
+<div style="padding-bottom: 2.2em;">20,000mAh에 내장 C 케이블, C타입 포트 1개, USB-A 포트 1개가 있습니다. 합계 87W지만 C타입 단일 출력은 65W입니다. EB-P4520보다 18,140원 비싼데 단일 출력이 45W에서 65W로 올라가고 내장 케이블이 생깁니다. 다만 65W 노트북을 원한다면 유그린 PB720(100W, 65,700원)과 8,700원 차이입니다. PB720은 420g으로 더 가볍고 단일 100W라, A1118은 65W로 충분하고 앤커 공식몰 보증을 원할 때 고르는 정도입니다.</div>
+<h3 data-ke-size="23">65,700원 유그린 PB720 — 100W, 72Wh, 420g</h3>
+<div style="padding-bottom: 2.2em;">C타입 포트 2개와 USB-A 포트 1개, C타입 단일 100W, 본체 입력 65W입니다. 20,000mAh 제품 가운데 단일 100W를 내는 유일한 모델이고, EB-P4520(402g)보다 18g 무겁습니다. 맥북 에어·LG 그램·갤럭시북처럼 65~100W PD를 받는 노트북을 쓸 때 의미가 있습니다. 무게가 부담되고 노트북 충전이 아니라면 45W EB-P4520과 기능 차이가 크지 않습니다.</div>
+<h3 data-ke-size="23">89,000원 앤커 랩탑 A1695 — 25,000mAh 90Wh, 165W, 595g</h3>
+<div style="padding-bottom: 2.2em;">10종 가운데 유일한 25,000mAh, 90Wh입니다. 100Wh에 가장 가깝습니다. C타입 케이블 2개가 내장(하나는 릴형)이고 C타입 포트 1개, USB-A 포트 1개가 더 있어 최대 4대를 동시에 꽂을 수 있습니다. 합계 165W, C타입 단일 100W, 본체 입력도 100W입니다. 다만 595g·49mm라 가방에 넣으면 꽤 묵직하고, 140W를 받는 16인치 맥북 프로는 충전은 되지만 속도가 줄어듭니다. 한 대씩 번갈아 꽂는 용도라면 100W PB720이 23,300원 싸고 가볍습니다. 노트북·태블릿·휴대폰을 한꺼번에 꽂아야 할 때 값어치가 나옵니다.</div>
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post271/t271-photo-03-anker-laptop.jpg" alt="앤커 랩탑 파워뱅크 A1695 165W 25000mAh" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">앤커 랩탑 파워뱅크 A1695. C타입 케이블 두 개가 내장돼 있다. 사진: 앤커코리아 공식몰</div></div>
+
+<h2 data-ke-size="size26">기내 반입·KC·보증 — 10종 모두 100Wh 이하, 확인할 것 세 가지</h2>
+<div style="padding-bottom: 2.2em;">고른 10종은 모두 100Wh 이하라 2027년 1월 1일 기준으로도 기내에 들고 탈 수 있습니다. 가장 큰 A1695가 90Wh, 그다음 EB-P4520과 A1118이 74Wh입니다. 다만 1인 2개 제한은 그대로라서 20,000mAh 두 개까지만 가능합니다. 25,000mAh 한 개와 20,000mAh 한 개를 함께 들고 타는 것도 각각 100Wh 이하라 2개까지는 됩니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">KC 안전확인</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">에너지</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">보증 (표기)</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">리콜 11종 해당</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 졸로 A110D</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">ZU10851-25002</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">18개월 (회원 24개월)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성전자 EB-P3401</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">YU102416-26001</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1년 (케이블 6개월)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성전자 EB-P4520</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">XU103282-23002</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">74Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1년 (케이블 6개월)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아트뮤 QB410</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">YU102414-26002</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2년 무상</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 나노 A1638</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">ZU101652-24001</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">37Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">18개월 (회원 24개월)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 A1118</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">ZU10346-26001</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">74Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">18개월 (회원 24개월)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아트뮤 QB610</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">YU102414-25001</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">39.1Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2년 무상</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유그린 PB720</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">XU103227-24002</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">72Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">판매처 표기 1년</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">유그린 PB773</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">XU103175-25013</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">36Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2년</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 랩탑 A1695</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">XU101568-25029</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">90Wh</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">18개월 (회원 24개월)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">아니오</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-bottom: 2.2em;">지난해 10월 국적 항공사가 막은 리콜 11종에는 앤커 A1642와 샤오미 PB2030MI가 들어 있습니다. 이번 10종에는 앤커 A110D·A1638·A1118·A1695가 있는데, 모델명이 다르므로 리콜 11종에는 해당하지 않습니다. 다만 앤커 A1112011(Anker 321 PowerCore 5K)처럼 11종 보도 목록 뒤에 제품안전정보센터 리콜 목록에 따로 올라 있는 앤커 제품도 있으니, 모델명이 A1118과 비슷하다고 헷갈리지 마시고 본체에 적힌 모델명을 직접 확인하시길 권합니다.</div>
+<div style="padding-bottom: 2.2em;">보증은 판매처와 구매 시점에 따라 조금씩 다릅니다. 삼성은 제조사 기본 보증이 1년이고 동봉 케이블은 6개월입니다. 앤커는 소형 액세서리 기준 기본 18개월, 공식 홈페이지 회원 가입 시 최대 24개월이고, 해외 직구·비인증 판매자는 보증에서 빠집니다. 아트뮤는 공식 안내 기준 구입일로부터 2년 무상보증(택배비는 기간별 차등)입니다. 유그린은 PB773을 2년 보증으로 안내하고 PB720은 판매처 표기가 1년이라, 구매 전 상품 고시를 한 번 보시는 게 좋습니다.</div>
+
+<h2 data-ke-size="size26">이런 분께는 비추천합니다</h2>
+<div style="padding-bottom: 2.2em;"><b>비행기 안에서 쓰려는 분</b>에게는 어떤 보조배터리도 추천하지 않습니다. 2027년 1월 1일 기준으로 기내에서 보조배터리로 다른 기기를 충전하거나 보조배터리 자체를 충전하는 것이 금지입니다. 기내 반입은 '들고 타는 것'까지만 허용됩니다. 비행기에서 충전이 필요하면 좌석 콘센트나 USB 포트가 있는 기재·좌석을 예약하는 편이 낫습니다.</div>
+<div style="padding-bottom: 2.2em;"><b>무선 25W를 기대하는 안드로이드·구형 아이폰 사용자</b>에게 QB610·PB773의 프리미엄은 사실 크지 않습니다. 갤럭시 S25 이후 Qi2 지원 기종은 최대 15W 수준이고, 아이폰 12~15도 15W까지입니다. 이 경우 QB410(47,700원)과의 차이는 무선 속도가 아니라 유선 45W와 188g 무게뿐입니다.</div>
+<div style="padding-bottom: 2.2em;"><b>가방을 최대한 가볍게</b> 하고 싶은 분에게 A1695(595g·49mm)와 A1118(440g), PB720(420g)은 부담입니다. 10,000mAh로 충분하다면 EB-P3401(215g·14.9mm)이나 A110D(229g)가 낫고, 무선충전까지 포기할 수 있다면 QB610(188g)이나 QB410(190g)이 더 가볍습니다. 반대로 야외에서 하루 종일 노트북을 돌려야 한다면 20,000mAh로는 부족할 수 있습니다.</div>
+<div style="padding-bottom: 2.2em;"><b>140W급 노트북(16인치 맥북 프로 등)을 빠르게 채우려는 분</b>에게는 이번 10종 모두 한계가 있습니다. A1695조차 C타입 단일 100W이고, 140W를 받는 기기는 충전은 되지만 속도가 줄어듭니다. 140W를 제대로 쓰려면 140W 출력을 지원하는 별도 모델을 찾으세요. 단, 그런 대용량 모델은 100Wh를 넘어 기내 반입이 막힐 수 있으니 구매 전에 정격 Wh부터 확인해야 합니다.</div>
+<div style="padding-bottom: 2.2em;"><b>값만 보고 30,000mAh를 사려는 분</b>은 특히 조심해야 합니다. 오늘부터 3.7V 기준 30,000mAh(111Wh)는 국적 항공사 기내 반입이 안 됩니다. 쇼핑몰 상품 설명에 '기내 반입 가능'이라고 적혀 있어도 2026년 말 이전 안내라면 160Wh 기준일 수 있습니다. 제품에 적힌 정격 Wh 표기를 먼저 보고, 없으면 mAh × 전압 ÷ 1,000으로 계산해 보세요.</div>
+
+<h2 data-ke-size="size26">그래서 뭘 사야 하나 — 상황별 정리</h2>
+<div style="padding-bottom: 2.2em;"><b>갤럭시를 쓰고 가볍게 들고 다닌다</b>면 삼성전자 EB-P3401(29,220원). 25W PPS 초고속충전에 215g·14.9mm, C타입 포트 2개로 휴대폰과 이어폰을 같이 채울 수 있습니다. 케이블을 따로 챙기기 싫고 값이 먼저라면 앤커 졸로 A110D(22,900원)가 6,320원 싼 대신 22.5W·PPS 미지원입니다.</div>
+<div style="padding-bottom: 2.2em;"><b>아이폰에 붙여 쓰는 무선충전</b>이 목적이면 아트뮤 QB410(47,700원)이 190g으로 가볍고 받침대까지 있습니다. 유선 45W와 최신 아이폰의 25W 무선이 필요하면 QB610(59,700원)을 고르세요. 유그린 PB773(68,520원)은 내장 케이블과 2년 보증이 끌릴 때만 추천합니다. 값·무게·출력 모두 QB610보다 불리합니다.</div>
+<div style="padding-bottom: 2.2em;"><b>노트북까지 챙긴다</b>면 용량과 출력에 따라 셋으로 갈립니다. 45W PD 노트북(그램·갤럭시북 일부)이나 갤럭시 기기 위주라면 삼성 EB-P4520(38,860원)이 Wh당 525원으로 가장 경제적입니다. 65~100W 노트북 한 대를 제대로 채우려면 유그린 PB720(65,700원, 100W·420g). 노트북과 휴대폰·태블릿을 동시에 여러 대 꽂아야 하면 앤커 랩탑 A1695(89,000원, 165W·25,000mAh)입니다.</div>
+<div style="padding-bottom: 2.2em;"><b>비행기를 자주 탄다</b>면 20,000mAh(72~74Wh) 두 개가 가장 실용적입니다. 각각 100Wh 이하라 1인 2개까지 들고 탈 수 있고, 한 대는 가방에, 한 대는 좌석 앞 주머니에 넣어두기 좋습니다. 25,000mAh(90Wh)는 100Wh에 가장 가깝지만 1인 2개 중 한 자리를 90Wh로 쓰는 셈이라, 두 개를 다 25,000mAh로 채우면 180Wh로 개수는 2개라도 부담이 큽니다. 어디까지나 개당 기준으로만 통과합니다.</div>
+<div style="padding-bottom: 2.2em;"><b>10,000mAh 하나로 45W까지</b> 쓰고 싶다면 앤커 나노 A1638(49,900원)이 있습니다. 두께 36mm는 두껍지만 내장 릴 케이블로 45W를 내고, 무선충전이 필요 없으면 QB410과 2,200원 차이입니다.</div>
+
+<h2 data-ke-size="size26">1월 1일 값은 표시가 — 결제 전에 확인할 것</h2>
+<div style="padding-bottom: 2.2em;">여기 적은 값은 2027년 1월 1일 오후 다나와 가격비교 최저 표시가(카드·쿠폰 즉시할인 전)라 실제 결제액과 다를 수 있고, 판매처·재고에 따라 하루에도 바뀝니다. 같은 모델인데 색상·구성에 따라 값이 갈리는 경우도 있습니다. 앤커 나노 A1638은 블랙 49,900원이지만 블루·핑크·화이트는 62,900원이고, 앤커 A1695는 국내 정품 89,000원과 해외구매 148,190원이 따로 잡힙니다. 아트뮤 QB610은 그레이·화이트 모두 59,700원이지만, QB410은 아트뮤 공식몰 기본 모델이 38,800원으로 다나와 최저가(47,700원)보다 쌀 수 있습니다. 주문 화면에서 모델명과 구성을 꼭 다시 확인하세요.</div>
+<div style="padding-bottom: 2.2em;">값이 싸 보여도 해외 직구·병행수입은 KC 인증과 국내 A/S가 빠질 수 있습니다. 이번 10종은 모두 다나와 상품정보에 KC 안전확인 인증번호가 공개된 국내 정식 유통 모델입니다. 제품이 왔을 때 본체의 모델명과 KC 번호가 상품 페이지와 같은지, Wh 표기가 있는지 한 번 확인해 두면 공항에서 당황할 일이 없습니다.</div>
+<div style="padding-bottom: 2.2em;">다음 글에서는 여행 가방 속 보조배터리와 함께 챙기면 좋은 멀티탭·여행용 어댑터를 같은 기준으로 비교하겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+<div style="padding-bottom: 2.2em;">지금 쓰는 보조배터리의 mAh와 Wh 표기, 주로 충전하는 기기(갤럭시·아이폰·노트북)를 댓글로 알려 주시면 10종 가운데 두세 개로 좁혀 드리겠습니다.</div>
+<div style="padding-bottom: 2.2em;">🛍️ 구매 동선 안내<br />이 글에서 비교한 보조배터리는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 '못산템' 컬렉션에 모아 두었습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+<div style="padding-bottom: 2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 보조배터리처럼 검색해도 설명이 제각각인 얘기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+<div style="padding-bottom: 2.2em;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2027년 1월 1일 오후에 확인한 다나와 가격비교 최저 표시가와 상품정보 고시, 각 제조사 공식몰(삼성전자·앤커코리아·아트뮤·유그린), IATA DGR 제68판 변경 요약과 2.3.1.4(100Wh 초과 보조배터리 휴대 금지), IATA 승객 보조배터리 안내, 국토교통부 항공위험물운송기술기준 고시(제2026-783호)와 2026년 4월 보도자료, 국적 항공사 공지(대한항공·제주항공·진에어·트리니티항공·에어부산·에어서울·이스타항공·에어프레미아·에어로케이항공·파라타항공), 제품안전정보센터 리콜 목록을 기준으로 정리했습니다. 사진은 각 제조사 공식몰의 실사 사진입니다. 가격은 카드·쿠폰 즉시할인 전 표시가라 실제 결제액과 다를 수 있고, 판매처·재고별로 수시로 바뀌니 주문 전에 같은 모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
