@@ -391,7 +391,17 @@
 
   function draw() {
     if (!DATA) return;
+    var scrollMap = {};
+    var oldChips = app.querySelectorAll('.cc-fchips[aria-label]');
+    Array.prototype.forEach.call(oldChips, function (el) {
+      scrollMap[el.getAttribute('aria-label')] = el.scrollLeft;
+    });
     app.innerHTML = backHtml() + headerHtml() + filtersHtml() + weekdaysHtml() + gridHtml() + footHtml() + metaHtml();
+    var newChips = app.querySelectorAll('.cc-fchips[aria-label]');
+    Array.prototype.forEach.call(newChips, function (el) {
+      var key = el.getAttribute('aria-label');
+      if (scrollMap.hasOwnProperty(key)) el.scrollLeft = scrollMap[key];
+    });
     bind();
   }
 
