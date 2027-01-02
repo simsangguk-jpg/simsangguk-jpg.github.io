@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>body copy helper</title>
+<button id="b" style="font-size:22px;padding:14px 22px;">본문 클립보드로 복사</button>
+<pre id="s">대기</pre>
+<script>
+const btn=document.getElementById('b'), s=document.getElementById('s');
+btn.onclick=async()=>{
+  try{
+    s.textContent='불러오는 중...';
+    const r=await fetch('body.b64?v='+Date.now(),{cache:'no-store'});
+    const b64=(await r.text()).trim();
+    const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+    const text=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    const cps=[...text]; let h=2166136261>>>0; for(const ch of cps){h^=ch.codePointAt(0); h=Math.imul(h,16777619)>>>0;}
+    await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([text],{type:'text/html'})})]);
+    s.textContent='COPIED len='+cps.length+' fnv='+h+' head='+text.slice(0,40);
+  }catch(e){ s.textContent='ERR '+e; }
+};
+</script>
