@@ -1723,6 +1723,9 @@ table.mdt tbody tr.sum td:first-child{color:#FFE98A}
 .img3d:active{transform:translateY(2px);border-bottom-width:2px}
 .pop-row.img .lb{color:#D8C4FF;font-weight:800}
 .pop-row.img .ic{color:#C9B2FF}
+/* v1.4.53b — 꾹 누르기 메뉴 🔊 음성 읽기(말풍선 아래 상시 스피커 버튼에서 이동) */
+.pop-row.tts .lb{color:#BBD7FF;font-weight:800}
+.pop-row.tts .ic{color:#9CCBFF}
 /* ============================================================================
  * v1.4.20 — 🔗 주소 복사 버튼 (이미지 저장 바로 옆 · 지휘관 지시 #2814)
  *   기존 .img3d(이미지 저장)·.sh3d(공유)와 같은 3D 보더 계열의 청록색 버튼.
@@ -1934,6 +1937,13 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .qchips.off .qchip.corr{display:inline-flex}
 .qchip.corr{background:rgba(52,211,153,.12);color:#A7F3D0;border-color:rgba(52,211,153,.34)}
 .qchip.corr.on{background:rgba(254,229,0,.22);color:#FFEE8A;border-color:rgba(254,229,0,.55)}
+/* ===== v1.4.53 — 하단 빠른말 바 '↩ 맥락 추천' 줄(최근 글·↩ 답장 대상에 맞는 답변 · 탭 한 번에 그 글에 답글 전송) ===== */
+.qctxrow{display:flex;gap:5px;align-items:center;overflow-x:auto;padding:0 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qctxrow::-webkit-scrollbar{display:none}
+.qchip.ctx{height:28px;padding:0 11px;font-size:11.5px;background:rgba(125,211,252,.12);color:#BAE6FD;border-color:rgba(125,211,252,.44)}
+.qchip.ctx::before{content:'↩';margin-right:3px;font-size:10px;opacity:.9}
+.qchip.ctx:active{transform:scale(.96);background:rgba(125,211,252,.24);color:#E0F2FE}
+.qchip.ctx.busy,.qchip.ctx:disabled{opacity:.6}
 /* ===== v1.4.49 — ✨ 교정 칩 상태: 교정 중(AI 물결·파동) · 적용됨(✓ 교정됨 1.5초) ===== */
 .qchip.corr.busy{position:relative;overflow:hidden;color:#FFEE8A;border-color:rgba(254,229,0,.55);
   background:linear-gradient(90deg,rgba(52,211,153,.10),rgba(254,229,0,.30),rgba(52,211,153,.10));background-size:200% 100%;
@@ -2192,6 +2202,7 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .qrbar .qr-warn{font-size:11px;font-weight:800;color:#FCA5A5}
 .msg.me .bubble .qrbar .qr-dom{color:#0B4EA2}
 .msg.me .bubble .qrbar .qr-copy{color:#111827;border-color:rgba(0,0,0,.2);background:rgba(0,0,0,.06)}
+/* v1.4.53 — 말풍선 아래 인라인 추천 칩(.prbar)은 제거됨(지시 #94448) → 하단 빠른말 바 .qchip.ctx 로 이동. 아래 규칙은 옛 캐시 대비 잔존 */
 .prbar{display:flex;gap:5px;margin-top:5px;max-width:100%;overflow-x:auto;padding-bottom:1px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .prbar::-webkit-scrollbar{display:none}
 .prbar .prb{flex:0 0 auto;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(125,211,252,.42);background:rgba(125,211,252,.12);color:#BAE6FD;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation;font-family:inherit;-webkit-appearance:none;appearance:none}
@@ -4382,15 +4393,9 @@ function msgHasShareLinks(text) {
   const s = String(text == null ? '' : text);
   return (typeof hasMdTable === 'function' && hasMdTable(s)) || /https?:\/\/[^\s<>"'`]+/i.test(s);
 }
-function tblActsHtml(text, m) {
-  if (typeof msgHasShareLinks !== 'function' || !msgHasShareLinks(text)) return '';
-  const sid = String((m && m.id) == null ? '' : m.id);
-  return '<div class="tbl-acts">' +
-    '<button class="img3d" data-act="msg-saveimg" data-mid="' + esc(sid) + '" title="이 표를 깔끔한 PNG 이미지로 저장">🖼️ 이미지 저장</button>' +
-    '<button class="cp3d" data-act="msg-copyurls" data-mid="' + esc(sid) + '" title="이 글의 사이트 주소만 한 번에 복사">🔗 주소 복사</button>' +
-    '<button class="sh3d" data-act="msg-share" data-mid="' + esc(sid) + '" title="표 이미지와 클릭 링크를 카카오톡·문자로 바로 공유">📤 공유</button>' +
-    '</div>';
-}
+/* v1.4.53b — 지휘관 지시(#94480) patch v1.4.53b: 말풍선 아래 상시 [이미지 저장][주소 복사][공유] 줄은 그리지 않는다.
+   같은 동작은 메시지를 꾹 누르면 뜨는 메뉴(MsgPop) 안 🖼️ 이미지 저장 · 🔗 주소 복사 · 📤 공유 로 들어 있다(핸들러 그대로). */
+function tblActsHtml(text, m) { return ''; }
 /* ---------- v1.3.2 · 카톡 소형 프로필 (#62825) ----------
    도형(스퀴클) 34px 안에 AI 종류별 그림 + AI 이름(피클1 · 뮤즈1 · 제미나이1)을 넣고,
    도형 아래 직책 캡션은 없앴다(직책은 도형 오른쪽 이름줄로 올라간다). 같은 AI 종류는 언제나 같은 색·같은 그림이다. */
@@ -4484,8 +4489,7 @@ function meBubbleHtml(text, ts, un, pending, m) {
     '<div class="body">' +
     '<div class="linerow"><div class="bubble' + (m.kind === 'urgent' ? ' urgb' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + richText(text, true) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
-    /* v1.4.18 — 표가 든 내 말풍선에도 [🖼️ 이미지 저장] · [📤 공유] */
-    tblActsHtml(text, m) +
+    /* v1.4.53b — 지시 #94480: 말풍선 아래 상시 [이미지 저장][주소 복사][공유] 줄 제거 → 꾹 누르기 메뉴로 이동 */
     /* v1.4.29 — 지휘관 @호명 말풍선 아래 호명 추적 칩 줄(✓ 답신 · 👁 확인 · ⏳ 미확인) */
     mtkTrackHtml(m) +
     '</div></div>';
@@ -4510,14 +4514,10 @@ function aiBubbleHtml(role, name, mark, text, ts, un, chips, m, kind, first) {
       : '<div class="who"><span class="t">' + esc(roleTxt) + '</span>' + (chips || '') + rbtn + '</div>') +
     '<div class="linerow"><div class="bubble' + (crb ? ' crb' : '') + (chiefSum ? ' crb-sum' : '') + (m.kind === 'urgent' ? ' urgb' : '') + '">' + quoteHtml(m.replyTo) + attHtml(m.file) + (chiefSum ? chiefSummaryHtml(text, m.id) : (crb ? unifiedReportHtml(text, m.id, m) : richText(text, false))) + '</div>' + metaHtml(ts, un, m.editedAt) + '</div>' +
     reactionBarHtml(m) +
-    /* v1.4.27 — 🔊 이 보고 소리로 듣기/정지(초소형 · 보고·종합보고 말풍선에만) */
-    ttsMsgBtnHtml(m) +
-    /* v1.4.18 — 표가 든 말풍선 아래 [🖼️ 이미지 저장] · [📤 공유] (참모장 요약 카드는 .cs-acts 안에 따로) */
-    (chiefSum ? '' : tblActsHtml(text, m)) +
+    /* v1.4.53b — 지시 #94480: 말풍선 아래 🔊 스피커·[이미지 저장][주소 복사][공유] 상시 버튼 제거 → 꾹 누르기 메뉴로 이동 */
     /* v1.4.26 — 보고·종합보고 말풍선 아래 원터치 응답 [승인][보류][재확인] (그 글을 인용한 답장) */
     quickReplyBarHtml(m) +
-    /* v1.4.45 — 맥락 예측 빠른 답변 칩(탭 한 번으로 replyToId 답글 즉시 전송) */
-    predictBarHtml(m) +
+    /* v1.4.53 — 지휘관 지시(#94448): 말풍선 아래 인라인 예측 칩 줄(.prbar)은 그리지 않는다 → 입력줄 위 하단 빠른말 바의 ↩ 맥락 추천으로 이동 */
     '</div></div>';
 }
 /* v1.4.8 — 채팅 상단 요약(상황 1줄 + 결재·분장 띠). 이 부분이 바뀌었을 때만 이 부분만 다시 그린다 */
@@ -4750,6 +4750,8 @@ function patchChat(opt) {
   try { updateDownBtn(); } catch (e) { }
   /* v1.4.15 — 새 말풍선이 붙으면 다음 첫 프레임 캐시도 갱신 */
   try { if (dialed || (opt.fresh && opt.fresh.length)) scheduleFastCache(); } catch (e) { }
+  /* v1.4.53 — 새 보고가 오거나 내 답글이 붙으면 하단 빠른말 바의 ↩ 맥락 추천도 따라 갱신 */
+  try { refreshQuickChipsIfChanged(); } catch (e) { }
   return true;
 }
 /* ================= 입력줄 (키보드에 가려지지 않게) ================= */
@@ -4850,6 +4852,8 @@ function replyBarHtml() {
 function syncReplyBar() {
   const slot = $('#replySlot');
   if (slot) slot.innerHTML = replyBarHtml();
+  /* v1.4.53 — ↩ 답장 대상이 바뀌면 하단 빠른말 바의 맥락 추천도 그 글 기준으로 바뀐다 */
+  try { refreshQuickChipsIfChanged(); } catch (e) { }
 }
 function composerHtml() {
   const staff = state.staff;
@@ -4858,6 +4862,8 @@ function composerHtml() {
   return '<div class="composer">' +
     '<div id="replySlot">' + replyBarHtml() + '</div>' +
     '<div id="attSlot">' + attPreviewHtml() + '</div>' +
+    /* v1.4.53 — ↩ 맥락 추천 칩 줄(최근 글·↩ 답장 대상에 맞는 답변 · 탭 한 번=그 글에 답글) — 있을 때만 보인다 */
+    '<div id="quickCtxHost">' + quickCtxRowHtml() + '</div>' +
     /* v1.4.26 — ⚡ 빠른 지시 칩 한 줄(입력줄 위 · 가로 스크롤 · ⚡ 로 접기/펴기) */
     quickChipsHtml() +
     '<div class="mentionbar' + (ui.mbOpen ? ' on' : '') + '" id="mentionBar">' + mentionHtml() + '</div>' +
@@ -4932,44 +4938,46 @@ function refreshQuickChipsIfChanged() {
   const box = document.querySelector('#composerHost .qchips');
   if (!box) return;
   const list = quickChipsAuto();
-  const key = list.join('|');
+  const cx = quickCtxChips();
+  /* v1.4.53 — ↩ 맥락 추천 줄을 먼저 맞춘다(최근 글·↩ 답장 대상이 바뀌면 바로 따라 바뀐다) */
+  try {
+    const ch = document.querySelector('#composerHost #quickCtxHost');
+    if (ch) { const want = quickCtxRowHtml(cx); if (ch._h !== want) { ch.innerHTML = want; ch._h = want; } }
+  } catch (e) { }
+  const key = quickChipsKey(list, cx);
   if (box.getAttribute('data-qkey') === key) return;
   if (box.querySelector('.qchip.armed')) return;
   box.outerHTML = quickChipsHtml();
   try { syncTtsChip(); } catch (e) { }
   try { syncCorrectChip(); } catch (e) { }
 }
-/* ================= v1.4.45 — 맥락 예측 빠른 답변 칩 (보고글 탭 한 번으로 답글) =================
-   지휘관 요청(#80770): 보고받은 글 아래 맥락 기반 예측 답변 2~3개 — 누르면 replyToId 답글로 즉시 전송 */
+/* ================= v1.4.53 — 맥락 예측 빠른 답변 (지휘관 지시 #94448) =================
+   지휘관: "심톡 메시지 하단에 뜨는 이 미리보기 창은 없애자. 하단 빠른말 기능에서 잘 답변하도록 업데이트만 잘해줘"
+   · v1.4.45 의 말풍선 아래 인라인 예측 칩(.prbar)은 더 이상 그리지 않는다(0건).
+   · 같은 맥락 추천을 입력줄 위 하단 빠른말 바(quickChipsHtml)의 [↩ 맥락 칩]으로 옮겼다.
+     탭 한 번이면 그 글을 인용한 답글이 바로 나간다(predReplySend — v1.4.45 동작 그대로).
+   · 규칙을 넓혀 승인·제작·진행 보고·필요한 조치까지 상황에 맞는 답변 3개를 고른다. */
 const PRED_RULES = [
+  { key: 'post', re: /(공개본|공개\s*본|수정해서|수정\s*후|재게시|다시\s*게시|삭제|내려|비공개\s*(?:로|처리|전환|설정|내려)|그대로\s*둘|그대로\s*둬|공개\s*여부)/, chips: ['수정해서 게시해', '그대로 둬', '긴급으로 처리해'] },
+  { key: 'judge', re: /(승인|결재|판단\s*(?:이\s*)?(?:필요|해\s*주|해\s*줘)|결정\s*(?:이\s*)?(?:필요|해\s*주|해\s*줘)|검토\s*(?:요청|부탁|필요)|선택\s*(?:이\s*)?(?:필요|해\s*주)|어떻게\s*할까|진행할까|해도\s*(?:될지|될까)|의견\s*(?:을\s*)?(?:주|부탁))/, chips: ['승인합니다', '보류합니다', '다시 검토해'] },
   { key: 'qr', re: /(QR|큐알|큐\s*알|로그인|본인\s*인증|인증\s*번호|인증\s*코드|인증\s*대기|세션|비밀번호|2차\s*인증)/i, chips: ['완료', '다시', '금고에 저장해'] },
-  { key: 'post', re: /(공개본|공개\s*본|수정해서|수정\s*후|재게시|다시\s*게시|삭제|내려|비공개|그대로\s*둘|그대로\s*둬|공개\s*여부)/, chips: ['수정해서 게시해', '그대로 둬', '긴급으로 처리해'] },
-  { key: 'ok', re: /(승인|검토|애드센스|연동|결재|권한|결제|발행\s*승인|확인\s*요청)/, chips: ['바로 진행해', '확인', '결과 보고해'] },
-  { key: 'def', re: /./, chips: ['확인', '수고했어', '다음 조치 진행해'] }
+  { key: 'issue', re: /(오류(?!\s*(?:0|가?\s*없))|에러(?!\s*(?:0|가?\s*없))|실패|안\s*됩|안됩|막혔|막힘|차단|복구|문제\s*(?:가|있))/, chips: ['긴급으로 처리해', '다시 해', '진행 보고해'] },
+  { key: 'make', re: /(제작|만들|촬영|편집|발행\s*(?:할|해|해요|해\s*주|승인|준비|예정)|업로드|작성|쇼츠|릴스|블로그|영상|아이콘|디자인|앱\s*(?:개발|출시|업데)|버전\s*업|새\s*앱)/, chips: ['제작해서 올리도록 해요', '진행 보고해', '필요한 조치'] },
+  { key: 'ok', re: /(애드센스|연동\s*(?:을\s*)?(?:할|해|해\s*주|해\s*줘|필요|요청|승인|완료|진행)|권한|결제\s*(?:를\s*)?(?:진행|요청|필요|해\s*주|해\s*줘|승인)|설치|확인\s*요청|바로\s*진행|진행\s*가능|진행해|맡아)/, chips: ['바로 진행해', '확인', '결과 보고해'] },
+  { key: 'def', re: /./, chips: ['확인', '진행 보고해', '필요한 조치'] }
 ];
 function predictReplies(m, text) {
   if (!m || isMine(m)) return [];
   const t = String(text == null ? m.text : text).trim();
-  if (t.length < 8) return [];
-  if (/^(안녕|고마워|수고|감사|넵|네|ok|ㅇㅋ)[\s.!~]*$/i.test(t)) return [];
+  if (t.length < 2) return [];
+  if (/^(안녕|고마워|수고|감사|넵|네|ok|ㅇㅋ|완료|확인)[\s.!~]*$/i.test(t)) return [];
   for (let i = 0; i < PRED_RULES.length; i++) {
     if (PRED_RULES[i].re.test(t)) return PRED_RULES[i].chips.slice(0, 3);
   }
   return [];
 }
-function predictBarHtml(m) {
-  if (!m) return '';
-  const sid = String(m.id == null ? '' : m.id);
-  if (!/^[0-9]+$/.test(sid)) return '';
-  const kind = String(m.kind || '');
-  const text = String(m.text || '');
-  const isReport = kind === 'report' || kind === 'urgent' || kind === 'chief' || (typeof looksStructuredReport === 'function' && looksStructuredReport(text));
-  if (!isReport && text.length < 24) return '';
-  const chips = predictReplies(m, text);
-  if (!chips.length) return '';
-  return '<div class="prbar" role="group" aria-label="예측 빠른 답변">' +
-    chips.map(c => '<button type="button" class="prb" data-act="pred-reply" data-mid="' + esc(sid) + '" data-text="' + esc(c) + '" title="' + esc(c) + ' — 이 글에 답글로 바로 보냅니다">' + esc(c) + '</button>').join('') + '</div>';
-}
+/* v1.4.53 — 말풍선 아래 인라인 예측 칩 줄(.prbar)은 그리지 않는다(미리보기 창 제거). 같은 추천은 하단 빠른말 바에서 보여 준다. */
+function predictBarHtml(m) { return ''; }
 async function predReplySend(mid, text, btn) {
   const tx = String(text || '').trim();
   if (!tx) return;
@@ -5016,10 +5024,47 @@ function quickChipsOn() {
   try { if (state && state.settings && state.settings.quickChips != null) return !!state.settings.quickChips; } catch (e) { }
   return true;
 }
+/* ================= v1.4.53 — 하단 빠른말 바 '↩ 맥락 추천' =================
+   대상 글: ① ↩ 답장 대상으로 고른 글이 있으면 그 글, 없으면 ② 서버에 올라온 가장 최근 글(내 글이 마지막이면 추천 없음).
+   입력줄 위 별도 한 줄(#quickCtxHost · .qctxrow) — 가로 스크롤, 있을 때만 보인다(⚡ 로 접으면 함께 숨김).
+   칩을 탭하면 그 글을 인용해 즉시 답글로 보낸다(predReplySend — v1.4.45 인라인 칩과 같은 동작). */
+function quickCtxMsg() {
+  const rid = (ui && ui.reply && ui.reply.id != null) ? String(ui.reply.id) : '';
+  if (rid) return (state.relayMsgs || []).find(x => String(x.id) === rid) || null;
+  const list = state.relayMsgs || [];
+  const last = list.length ? list[list.length - 1] : null;
+  if (!last || isMine(last)) return null;
+  return last;
+}
+function quickCtxChips() {
+  let m = null;
+  try { m = quickCtxMsg(); } catch (e) { m = null; }
+  if (!m) return { mid: '', who: '', chips: [] };
+  const sid = String(m.id == null ? '' : m.id);
+  if (!/^[0-9]+$/.test(sid)) return { mid: '', who: '', chips: [] };
+  const chips = predictReplies(m, String(m.text || '')) || [];
+  return { mid: sid, who: String(m.author || m.role || '부대원'), chips: chips.slice(0, 3) };
+}
+function quickCtxRowHtml(cx) {
+  if (!quickChipsOn()) return '';
+  cx = cx || quickCtxChips();
+  if (!cx.chips || !cx.chips.length) return '';
+  return '<div class="qctxrow" id="quickCtxRow" role="group" aria-label="맥락 추천 답변 — 탭 한 번으로 이 글에 답글">' +
+    cx.chips.map(t => '<button type="button" class="qchip ctx" data-act="pred-reply" data-mid="' + esc(cx.mid) + '" data-text="' + esc(t) + '" title="' + esc(t) + ' — 탭 한 번으로 ' + esc(cx.who) + ' 님에게 답글로 바로 보냅니다">' + esc(t) + '</button>').join('') +
+    '</div>';
+}
+function quickChipsKey(list, cx) {
+  return (list || []).join('|') + '##' + String((cx && cx.mid) || '') + '##' + String((cx && cx.chips) ? cx.chips.join('|') : '');
+}
 function quickChipsHtml() {
   const on = quickChipsOn();
   const qlist = quickChipsAuto();
-  return '<div class="qchips' + (on ? '' : ' off') + '" id="quickChips" data-qkey="' + esc(qlist.join('|')) + '" role="group" aria-label="빠른 지시 칩">' +
+  const cx = quickCtxChips();
+  /* 맥락 추천(위 줄)과 같은 문구는 자주 쓰는 칩에서 뺀다(같은 칩 두 번 방지) */
+  const cu = {};
+  cx.chips.forEach(t => { cu[t] = 1; });
+  const flist = qlist.filter(t => !cu[t]);
+  return '<div class="qchips' + (on ? '' : ' off') + '" id="quickChips" data-qkey="' + esc(quickChipsKey(qlist, cx)) + '" role="group" aria-label="빠른 지시 칩">' +
     '<button type="button" class="qchip tg" data-act="quick-chips-toggle" title="' + (on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기') + '" aria-expanded="' + (on ? 'true' : 'false') + '">⚡</button>' +
     /* v1.4.39 — 🚨 긴급보고 전송 토글(항상 보임 · 한 번 보내면 자동 해제) */
     urgentChipHtml() +
@@ -5027,8 +5072,8 @@ function quickChipsHtml() {
     ttsChipHtml() +
     /* v1.4.48 — ✨ 인앱 자동 교정 ON/OFF 토글(앱 전용 브리지 · 웹 PWA 에서는 안 보인다) */
     correctChipHtml() +
-    /* v1.4.45 — 최근 지휘관 발신 기록에서 자동 집계한 빠른 지시 칩 */
-    qlist.map(t => '<button type="button" class="qchip" data-act="quick-chip" data-text="' + esc(t) + '" title="누르면 입력칸에 넣고, 같은 칩을 한 번 더 누르면 바로 보냅니다">' + esc(t) + '</button>').join('') +
+    /* v1.4.45 — 최근 지휘관 발신 기록에서 자동 집계한 빠른 지시 칩(맥락 추천과 겹치는 문구는 뺀다) */
+    flist.map(t => '<button type="button" class="qchip" data-act="quick-chip" data-text="' + esc(t) + '" title="누르면 입력칸에 넣고, 같은 칩을 한 번 더 누르면 바로 보냅니다">' + esc(t) + '</button>').join('') +
     '</div>';
 }
 function syncQuickChips() {
@@ -5036,6 +5081,11 @@ function syncQuickChips() {
   if (!box) return;
   const on = quickChipsOn();
   box.classList.toggle('off', !on);
+  /* v1.4.53 — ⚡ 로 접으면 ↩ 맥락 추천 줄(#quickCtxHost)도 함께 숨긴다 · 펴면 다시 보인다 */
+  try {
+    const ch = document.querySelector('#composerHost #quickCtxHost');
+    if (ch) { const want = quickCtxRowHtml(); if (ch._h !== want) { ch.innerHTML = want; ch._h = want; } }
+  } catch (e) { }
   const tg = box.querySelector('.qchip.tg');
   if (tg) { tg.setAttribute('aria-expanded', on ? 'true' : 'false'); tg.title = on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기'; }
   Array.prototype.forEach.call(box.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
@@ -6016,6 +6066,9 @@ const MsgPop = {
     if (!m) { toast('원문을 찾지 못했습니다'); return null; }
     const mine = canEditMsg(m);
     const emojiOnly = !!opt.emojiOnly;
+    /* v1.4.53b — 꾹 누르기 메뉴로 옮긴 버튼들: 내 글이면 🔊 음성 읽기는 빼고, 지금 읽는 중이면 '음성 멈춤' */
+    const ttsNow = String(ui.ttsSpeakingId || '') === mid;
+    const isMyMsg = (m.from === 'me') || isMine(m);
     /* 말풍선 자리 기준으로 띄운다 — 누른 요소(⋯·길게 누른 말풍선·반응 칩)를 그대로 받는다 */
     let anchor = opt.anchor || null;
     if (!anchor || !anchor.getBoundingClientRect) {
@@ -6030,12 +6083,12 @@ const MsgPop = {
       /* v1.4.31 (지휘관 요청 #74070) — "복사버튼은 답장 밑에" · 📋 복사(전체) · ✂️ 일부 복사(드래그 선택 복사) */
       popRow('msg-copy', mid, '📋', '복사', 'copy') +
       popRow('msg-selcopy', mid, '✂️', '일부 복사', 'selcopy') +
-      /* v1.4.17 — 📤 이 말풍선을 카톡·문자로 바로 공유(지휘관 지시 #2703) */
+      /* v1.4.53b (지휘관 지시 #94480) — 말풍선 아래 상시 버튼을 꾹 누르기 메뉴로 통합:
+         🔊 음성 읽기(읽는 중이면 음성 멈춤) · 🖼️ 이미지 저장 · 🔗 주소 복사 · 📤 공유 (핸들러는 기존 그대로) */
+      (isMyMsg ? '' : popRow('tts-msg', mid, ttsNow ? '⏹' : '🔊', ttsNow ? '음성 멈춤' : '음성 읽기', 'tts')) +
+      popRow('msg-saveimg', mid, '🖼️', '이미지 저장', 'img') +
+      popRow('msg-copyurls', mid, '🔗', '주소 복사', 'cpu') +
       popRow('msg-share', mid, '📤', '공유', 'share') +
-      /* v1.4.18 — 🖼️ 표가 든 글은 PNG 이미지로도 저장(지휘관 지시 2026-12-19) */
-      (hasMdTable(m.text) ? popRow('msg-saveimg', mid, '🖼️', '이미지 저장', 'img') : '') +
-      /* v1.4.20 — 🔗 이 글의 사이트 주소만 복사(지휘관 지시 #2814) */
-      (msgHasShareLinks(m.text) ? popRow('msg-copyurls', mid, '🔗', '주소 복사', 'cpu') : '') +
       popRow('v14-save', mid, '⭐', '저장') + '</div>';
     root.innerHTML = '<div class="popbk"></div>' +
       '<div class="pop' + (emojiOnly ? ' emoji-only' : ' tail') + '" role="dialog" aria-label="' + esc(mine ? '내 글 관리' : '메시지 메뉴') + '">' +
@@ -6276,8 +6329,9 @@ function bindSwipe() {
       if (!swipeSt || swipeSt.dead || swipeSt.moved) return;
       swipeSt.dead = true;
       /* v1.3.6 — 어떤 말풍선이든 꾹 누르면 카톡식 메뉴: 이모지 반응 바 + 수정·삭제·답장·복사
-         v1.4.7 — 바텀시트 대신 누른 말풍선 옆 컴팩트 팝업(그 말풍선을 기준으로 자리를 잡는다) */
-      openMsgMenu(swipeSt.mid, swipeSt.el);
+         v1.4.7 — 바텀시트 대신 누른 말풍선 옆 컴팩트 팝업(그 말풍선을 기준으로 자리를 잡는다)
+         v1.4.53b — 같은 순간 contextmenu 가 먼저 열었으면 두 번 열지 않는다 */
+      if (!MsgPop.isOpen()) openMsgMenu(swipeSt.mid, swipeSt.el);
     }, 520);
   }, { passive: true });
   document.addEventListener('pointermove', e => {
@@ -6326,6 +6380,20 @@ function bindSwipe() {
       s.moved = true; clearTimeout(s.lp);
     }
   }, { passive: true });
+  /* v1.4.53b — 오른쪽 클릭·길게 누르기가 contextmenu 로 올 때도 같은 꾹 누르기 메뉴를 연다
+     (복사·음성 읽기·이미지 저장·주소 복사·공유). 링크(a.msg-link)·입력칸·팝업 안은 기본 동작 그대로 둔다. */
+  document.addEventListener('contextmenu', e => {
+    if (ui.locked || ui.tab !== 'chat') return;
+    const tg = e.target;
+    const el = (tg && tg.closest) ? tg.closest('#msgs .msg') : null;
+    if (!el) return;
+    if (tg.closest('a.msg-link, input, textarea, select, .pop')) return;
+    const mid = el.getAttribute('data-mid');
+    if (!mid) return;
+    e.preventDefault();
+    if (MsgPop.isOpen()) return;
+    openMsgMenu(mid, el);
+  });
 }
 /* ================= v1.4.45 — 보고받은 말풍선 더블탭(300ms) → 파란 체크 토글 =================
    지휘관 요청(#80738): "내가 보고받은 메시지를 더블클릭하면 체크 이모티콘이 자동추가되게하자".
@@ -7604,15 +7672,8 @@ function ttsOnIncoming(list) {
     try { ttsSpeakMessage(m); } catch (e) { }
   });
 }
-function ttsMsgBtnHtml(m) {
-  if (!m) return '';
-  const kind = String(m.kind || '');
-  if (kind !== 'chief' && kind !== 'report' && kind !== 'approval') return '';
-  const sid = String(m.id == null ? '' : m.id);
-  if (!/^[0-9]+$/.test(sid)) return '';
-  const on = String(ui.ttsSpeakingId || '') === sid;
-  return '<button type="button" class="ttsm' + (on ? ' on' : '') + '" data-act="tts-msg" data-mid="' + esc(sid) + '" title="' + (on ? '읽기 멈춤' : '이 보고 소리로 듣기') + '" aria-label="음성으로 듣기">' + (on ? '⏹' : '🔊') + '</button>';
-}
+/* v1.4.53b — 지휘관 지시(#94480): 말풍선 아래 상시 🔊 스피커 버튼은 그리지 않는다 → 꾹 누르기 메뉴의 🔊 음성 읽기 로 이동 */
+function ttsMsgBtnHtml(m) { return ''; }
 function syncTtsSpeaking() {
   try {
     Array.prototype.forEach.call(document.querySelectorAll('#msgs .ttsm'), function (b) {
@@ -8754,6 +8815,7 @@ function onAct(e) {
     /* v1.4.49 — ✨ 실시간 자동 교정 되돌리기 1탭 */
     case 'corr-undo': corrUndoLive(); break;
     case 'tts-msg': {
+      try { MsgPop.close(); } catch (e) { }
       const mid = el.getAttribute('data-mid') || '';
       if (String(ui.ttsSpeakingId || '') === mid) { ttsStop(); toast('⏹ 음성 답변을 멈췄습니다'); break; }
       const m = findMsgById(mid);
@@ -8764,7 +8826,7 @@ function onAct(e) {
     case 'quick-chips-toggle': toggleQuickChips(); break;
     case 'quick-chip': quickChipTap(el.getAttribute('data-text') || ''); break;
     case 'quick-reply': quickReplySend(el.getAttribute('data-mid') || '', el.getAttribute('data-text') || ''); break;
-    /* v1.4.45 — 맥락 예측 빠른 답변 칩(탭 한 번 → replyToId 답글 즉시 전송) */
+    /* v1.4.45 → v1.4.53 — 하단 빠른말 바 ↩ 맥락 추천 칩(탭 한 번 → replyToId 답글 즉시 전송) */
     case 'pred-reply': predReplySend(el.getAttribute('data-mid') || '', el.getAttribute('data-text') || '', el); break;
     /* v1.4.45 — 통일 보고 결론 카드 [▸ 세부내용 전체보기/접기] */
     case 'rep-toggle': {
