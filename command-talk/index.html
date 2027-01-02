@@ -2224,6 +2224,143 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .bubble .msg-link{color:#7DD3FC;font-weight:700;text-decoration:underline;text-decoration-thickness:1.4px;text-underline-offset:2px;word-break:break-word;overflow-wrap:anywhere}
 .msg.me .bubble .msg-link{color:#0B4EA2;text-decoration-color:rgba(11,78,162,.7)}
 .cr .msg-link{color:#7DD3FC}
+
+/* ============================================================================
+ * v1.4.52 — 📖 가독성 대개편 (지휘관 지시 #6523~#6529 · NN/g F패턴·청킹 + KRDS 모바일 타이포)
+ *   · 본문 15.5px / 줄간격 1.56 / 왼쪽 정렬 / 중립 밝은 색(#F1F5F9) 400
+ *   · 위계: 섹션 헤더(■·짧은 번호 제목) = 노랑 #FACC15 700 · 라벨/키 = 노랑 700 · 링크 = 시안 칩 1색
+ *   · 번호 항목은 번호 배지 + 제목(중립) + 정보 줄 + 링크 칩 — 전체 파란 볼드 제거
+ *   · 문단·항목 간 여백 8~10px · 결론 카드는 노란 테두리 · 1.26배(≈19.5px)
+ * ==========================================================================*/
+.bubble.crb { --cr-fs: 15.5px; --cr-lh: 1.56; --cr-tx: #F1F5F9; --cr-mut: #CBD5E1; --cr-key: #FACC15; --cr-line: #7DD3FC; text-align: left; }
+html.v14-fs1 .bubble.crb { --cr-fs: 16.2px; }
+html.v14-fs2 .bubble.crb { --cr-fs: 17.2px; }
+.bubble.crb .cr, .bubble.crb .repbluf, .chiefsum .cr { font-size: var(--cr-fs, 15.5px); line-height: var(--cr-lh, 1.56); color: var(--cr-tx, #F1F5F9); text-align: left; letter-spacing: -.1px; }
+.bubble.crb { white-space: pre-wrap; }
+.bubble.crb .cr-gap { height: 9px; }
+/* 섹션 헤더 — ■ 와 짧은 번호 제목(1. 2. 3.)을 같은 색·굵기·여백으로 통일 */
+.bubble.crb .cr .cr-h1 {
+  margin: 15px 0 7px; padding: 1px 0 1px 9px;
+  font-size: calc(var(--cr-fs, 15.5px) * 1.06); font-weight: 700; line-height: 1.45;
+  color: var(--cr-key, #FACC15); border-left: 3px solid var(--cr-key, #FACC15);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.bubble.crb .cr > .cr-h1:first-child { margin-top: 2px; }
+.bubble.crb .cr .cr-h2 {
+  margin: 15px 0 7px; padding: 0 0 5px;
+  font-size: calc(var(--cr-fs, 15.5px) * 1.06); font-weight: 700; line-height: 1.45;
+  color: var(--cr-key, #FACC15); border-bottom: 1px solid rgba(250, 204, 21, .22);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.bubble.crb .cr .cr-h2 .cr-no { color: var(--cr-key, #FACC15); font-weight: 700; font-variant-numeric: tabular-nums; }
+.bubble.crb .cr .cr-h1 .cr-role {
+  display: inline-block; font-size: .70em; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+  background: rgba(255, 255, 255, .06); color: #CBD5E1; border: 1px solid rgba(255, 255, 255, .14); vertical-align: 2px; margin-right: 2px;
+}
+.bubble.crb .cr .cr-h3 { margin: 11px 0 5px; font-size: var(--cr-fs, 15.5px); font-weight: 700; line-height: 1.5; color: #E2E8F0; word-break: keep-all; }
+.bubble.crb .cr .cr-h3::before { background: var(--cr-line, #7DD3FC); }
+/* 본문 — 중립 밝은 색 · 400 · 왼쪽 정렬 */
+.bubble.crb .cr .cr-p, .bubble.crb .cr .cr-s {
+  margin: 0 0 8px; padding: 0; font-size: var(--cr-fs, 15.5px); font-weight: 400; line-height: var(--cr-lh, 1.56);
+  color: var(--cr-tx, #F1F5F9); word-break: keep-all; overflow-wrap: anywhere;
+}
+.bubble.crb .cr .cr-p:last-child, .bubble.crb .cr .cr-s:last-child { margin-bottom: 0; }
+.bubble.crb .cr .cr-lead { margin: 11px 0 6px; padding: 0; font-size: var(--cr-fs, 15.5px); font-weight: 700; line-height: 1.5; color: #E2E8F0; word-break: keep-all; overflow-wrap: anywhere; }
+.bubble.crb .cr .cr-cs { display: block; margin-top: 5px; }
+.bubble.crb .cr .cr-cs:first-child { margin-top: 0; }
+/* 불릿 (라벨 없는 불릿) */
+.bubble.crb .cr .cr-li {
+  display: flex; gap: 6px; align-items: flex-start; margin: 0 0 8px; padding: 0;
+  font-size: var(--cr-fs, 15.5px); font-weight: 400; line-height: var(--cr-lh, 1.56); color: var(--cr-tx, #F1F5F9);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.bubble.crb .cr .cr-li .cr-b { flex: 0 0 auto; color: #94A3B8; font-weight: 700; line-height: inherit; min-width: .75em; }
+.bubble.crb .cr .cr-li .cr-lt { flex: 1; min-width: 0; }
+/* 키: 값 행 — 키(노랑 700)가 왼쪽 앞에 오고 값(중립 #F1F5F9 400)이 이어서 흐른다(390px 전체 폭 사용).
+   ① ② ③ 나열·긴 값은 키 아래 줄 단위로 내려 쓴다(.col). */
+.bubble.crb .cr .cr-kv {
+  display: block; margin: 0 0 9px; padding: 0;
+  font-size: var(--cr-fs, 15.5px); line-height: var(--cr-lh, 1.56); word-break: keep-all; overflow-wrap: anywhere;
+}
+.bubble.crb .cr .cr-kv .cr-k { display: inline; color: var(--cr-key, #FACC15); font-weight: 700; margin-right: 6px; word-break: keep-all; overflow-wrap: anywhere; }
+.bubble.crb .cr .cr-kv .cr-v { display: inline; color: var(--cr-tx, #F1F5F9); font-weight: 400; word-break: keep-all; overflow-wrap: anywhere; }
+.bubble.crb .cr .cr-k::after { content: ':'; color: #94A3B8; font-weight: 400; margin-left: 1px; }
+.bubble.crb .cr .cr-kv.col .cr-k { display: block; margin: 0 0 4px; }
+.bubble.crb .cr .cr-kv.col .cr-v { display: block; }
+.bubble.crb .cr .cr-kv.col .cr-v .cr-cs { display: block; margin-top: 4px; }
+.bubble.crb .cr .cr-kv.col .cr-v .cr-cs:first-child { margin-top: 0; }
+/* 번호 항목 — 번호 배지(노랑) + 제목(중립) + 정보 줄 + 링크 칩 */
+.bubble.crb .cr .cr-item { margin: 0 0 12px; padding: 0 0 10px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.bubble.crb .cr .cr-item:last-child { border-bottom: 0; margin-bottom: 2px; padding-bottom: 0; }
+.bubble.crb .cr .cr-item-h { display: flex; gap: 8px; align-items: flex-start; }
+.bubble.crb .cr .cr-num {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; margin-top: 1px; padding: 0 6px;
+  border-radius: 7px; background: rgba(250, 204, 21, .14); border: 1px solid rgba(250, 204, 21, .38);
+  color: var(--cr-key, #FACC15); font-size: .82em; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.bubble.crb .cr .cr-item-t { flex: 1; min-width: 0; font-size: var(--cr-fs, 15.5px); font-weight: 400; line-height: var(--cr-lh, 1.56); color: var(--cr-tx, #F1F5F9); word-break: keep-all; overflow-wrap: anywhere; }
+.bubble.crb .cr .cr-item-t .cr-kw { color: var(--cr-key, #FACC15); font-weight: 700; }
+.bubble.crb .cr .cr-item-m { margin: 4px 0 0 30px; font-size: .96em; font-weight: 400; line-height: 1.5; color: var(--cr-mut, #CBD5E1); word-break: keep-all; overflow-wrap: anywhere; }
+.bubble.crb .cr .cr-item-l { margin: 5px 0 0 30px; }
+/* 긴 URL → 짧은 정보성 링크 칩(href 원문 유지) */
+.bubble.crb .cr .msg-link.mdt-url {
+  display: inline-flex; align-items: center; max-width: 100%; min-height: 30px; padding: 2px 10px; border-radius: 9px;
+  border: 1px solid rgba(125, 211, 252, .45); background: rgba(125, 211, 252, .10); color: #BAE6FD;
+  font-size: .95em; font-weight: 700; line-height: 1.35; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bubble.crb .cr .msg-link.mdt-url:active { opacity: .65; }
+.bubble .msg-link.urlchip { vertical-align: baseline; }
+/* SHA-256 해시 칩 · dr_ ID — monospace 코드 칩(해시는 탭 시 전체 복사) */
+.bubble .cr-hash {
+  display: inline-flex; align-items: center; max-width: 100%; min-height: 30px; padding: 2px 9px; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #E2E8F0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; font-weight: 500; line-height: 1.35; letter-spacing: 0;
+  cursor: pointer; touch-action: manipulation; -webkit-appearance: none; appearance: none;
+}
+.bubble .cr-hash:active { background: rgba(255, 255, 255, .12); }
+.msg.me .bubble .cr-hash { color: #111827; border-color: rgba(0, 0, 0, .2); background: rgba(0, 0, 0, .06); }
+.bubble.crb .cr .cr-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; font-weight: 500; padding: 1px 5px; border-radius: 5px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .10); color: #CBD5E1; word-break: break-all;
+}
+/* 강조 — 굵게/키/별/배지/시각 : 포인트 색은 노랑·시안 2색만 */
+.bubble.crb .mdb { color: var(--cr-key, #FACC15); font-weight: 700; }
+.bubble.crb .cr .ctic, .bubble.crb .repbluf .ctic { color: #E2E8F0; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+.bubble.crb .cr .cr-star, .bubble.crb .cr .cr-key { color: #FACC15; font-weight: 700; background: rgba(250, 204, 21, .14); border-radius: 4px; padding: 0 2px; }
+.bubble.crb .cr .cr-badge { font-size: .68em; font-weight: 700; padding: 1px 5px; border-radius: 5px; }
+.bubble.crb .cr-time { color: inherit; font-weight: 500; font-variant-numeric: tabular-nums; }
+.bubble.crb .cr .cr-msg-link, .bubble.crb .cr .msg-link { color: var(--cr-line, #7DD3FC); }
+/* BLUF — [직책] · 결론 카드(노란 테두리 · 본문의 1.26배 ≈ 19.5px) · 핵심 · 접기 버튼 */
+.bubble.crb .repbluf .rb-role {
+  display: inline-block; font-size: .72em; font-weight: 700; padding: 2px 8px; border-radius: 7px; margin-bottom: 6px;
+  background: rgba(255, 255, 255, .05); color: #CBD5E1; border: 1px solid rgba(255, 255, 255, .14);
+}
+.bubble.crb .repbluf .rb-title { font-size: calc(var(--cr-fs, 15.5px) * 1.06); font-weight: 700; line-height: 1.45; color: #E2E8F0; margin: 2px 0 7px; word-break: keep-all; }
+.bubble.crb .repbluf .rb-concl {
+  display: flex; gap: 9px; align-items: flex-start; padding: 11px 12px; border-radius: 12px; margin: 3px 0 8px;
+  background: rgba(250, 204, 21, .07); border: 1.5px solid rgba(250, 204, 21, .72);
+}
+.bubble.crb .repbluf .rb-tag {
+  flex: 0 0 auto; font-size: .70em; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-top: 3px;
+  background: #FACC15; color: #1A1400; line-height: 1.35;
+}
+.bubble.crb .repbluf .rb-txt { font-size: calc(var(--cr-fs, 15.5px) * 1.26); font-weight: 700; line-height: 1.45; color: #FEF3C7; word-break: keep-all; overflow-wrap: anywhere; }
+.bubble.crb .repbluf .rb-core { margin: 2px 0 4px; }
+.bubble.crb .repbluf .rb-line { font-size: var(--cr-fs, 15.5px); font-weight: 400; line-height: var(--cr-lh, 1.56); color: var(--cr-tx, #F1F5F9); padding: 2px 0; word-break: keep-all; overflow-wrap: anywhere; }
+.bubble.crb .repbluf .rb-acts { margin-top: 8px; }
+.bubble.crb .repbluf .rb-btn {
+  display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 42px; padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 11px; background: #171B22; color: var(--cr-key, #FACC15);
+  font-family: inherit; font-size: .92em; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-appearance: none; appearance: none;
+}
+.bubble.crb .repbluf .rb-btn:active { background: #222733; transform: translateY(1px); }
+.bubble.crb .repbluf .rep-detail { margin-top: 10px; border-top: 1px dashed rgba(255, 255, 255, .14); padding-top: 8px; }
+/* 표 — 본문 크기에 맞춰 읽기 편하게 */
+.bubble.crb .cr .cr-tbl { margin: 8px 0 6px; }
+.bubble.crb table.mdt { font-size: .88em; line-height: 1.45; }
+.bubble.crb table.mdt th { font-size: .86em; color: #E2E8F0; background: rgba(125, 211, 252, .10); border-color: rgba(125, 211, 252, .22); }
+.bubble.crb table.mdt td { color: #F1F5F9; }
+.chiefsum .cr .cr-h1 { color: var(--cr-key, #FACC15); border-left-color: var(--cr-key, #FACC15); }
 </style>
 </head>
 <body>
@@ -3892,9 +4029,23 @@ function linkCutOf(tok) {
   } else if (url.length <= 7) return null;
   return { url: url, href: hasScheme ? url : ('https://' + url), trail: trail, bare: !hasScheme };
 }
+/* v1.4.52 — 긴 URL 은 2~3줄 먹는 생 주소 대신 짧은 정보성 칩으로(예: [네이버 스마트스토어 ↗] · [군인생활연구소 /25 ↗]).
+   href·title 은 원문 주소 그대로 — 누르면 외부 브라우저로 열리고, 복사·공유·주소 복사는 raw text 를 그대로 쓴다. */
+function linkChipWanted(cut) {
+  if (!cut || !cut.url) return false;
+  const u = String(cut.url);
+  if (u.length >= 30) return true;
+  const low = u.toLowerCase();
+  return /^https?:\/\/(?:[a-z0-9-]+\.)*(?:smartstore\.naver\.com|shopping\.naver\.com|coupang\.com|gmarket\.co\.kr|tistory\.com|blog\.naver\.com|drive\.google\.com|docs\.google\.com|youtube\.com|youtu\.be|instagram\.com|github\.com|notion\.so|naver\.me)(?::\d+)?(?:[/?#]|$)/i.test(low);
+}
 function linkAnchorHtml(cut) {
   if (!cut) return '';
-  return '<a class="msg-link" href="' + esc(cut.href) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cut.href) + '">' + esc(cut.url) + '</a>' + esc(cut.trail);
+  const href = esc(cut.href);
+  if (linkChipWanted(cut)) {
+    const lbl = urlShortLabel(cut.href);
+    return '<a class="msg-link mdt-url urlchip" href="' + href + '" target="_blank" rel="noopener noreferrer" title="' + href + '" aria-label="' + esc(lbl + ' — ' + cut.href) + '">' + esc(lbl) + ' ↗</a>' + esc(cut.trail);
+  }
+  return '<a class="msg-link" href="' + href + '" target="_blank" rel="noopener noreferrer" title="' + href + '">' + esc(cut.url) + '</a>' + esc(cut.trail);
 }
 function urlAnchorHtml(cut) {
   if (!cut || !cut.url) return '';
@@ -3957,19 +4108,30 @@ function linkifyEsc(raw) {
    사이트는 내가 바로 들어갈 수 있게" → 채팅 표에서도 **텍스트** 는 금색 굵게,
    URL 셀은 '네이버쇼핑 ↗' 같은 라벨 링크(누르면 바로 그 주소로). href 는 원문 그대로. */
 const URL_SITE_LABELS = [
+  ['smartstore.naver.com', '네이버 스마트스토어'],
   ['search.shopping.naver.com', '네이버쇼핑'], ['shopping.naver.com', '네이버쇼핑'],
   ['store.ohou.se', '오늘의집'], ['ohou.se', '오늘의집'],
   ['dealnotes.kr', '딜노트'], ['enuri.com', '에누리'], ['nosearch.com', '노써치'], ['danawa.com', '다나와'],
   ['coupang.com', '쿠팡'], ['samsung.com', '삼성전자'], ['lge.com', 'LG전자'], ['lg.com', 'LG전자'],
-  ['gmarket.co.kr', 'G마켓'], ['11st.co.kr', '11번가'], ['auction.co.kr', '옥션'], ['29cm.co.kr', '29CM'],
-  ['blog.naver.com', '네이버블로그'], ['tistory.com', '티스토리'], ['youtube.com', '유튜브'], ['youtu.be', '유튜브'],
+  ['link.gmarket.co.kr', '지마켓'], ['gmarket.co.kr', '지마켓'], ['11st.co.kr', '11번가'], ['auction.co.kr', '옥션'], ['29cm.co.kr', '29CM'],
+  ['blog.naver.com', '네이버 블로그'], ['tistory.com', '티스토리'], ['youtube.com', '유튜브'], ['youtu.be', '유튜브'],
   ['instagram.com', '인스타그램'], ['github.com', 'GitHub'], ['github.io', 'GitHub Pages'],
   ['docs.google.com', '구글 문서'], ['drive.google.com', '구글 드라이브'], ['notion.so', '노션'],
   ['simsangguk.workers.dev', '심톡 서버']
 ];
+/* v1.4.52 — 티스토리 주소는 블로그 이름 + 글 번호로 짧게(예: 군인생활연구소 /25 ↗) */
+const URL_TISTORY_NAMES = [
+  ['gunin-lab', '군인생활연구소'], ['carlife-lab', '자동차 살림노트'],
+  ['feelyour15', '소통의 공간'], ['feelyour20', '만남의 광장'], ['feelyour88', '자격증 합격노트']
+];
 function urlSiteLabel(u) {
   try {
-    const host = new URL(String(u)).hostname.replace(/^www\./i, '').toLowerCase();
+    const pu = new URL(String(u));
+    const host = pu.hostname.replace(/^www\./i, '').toLowerCase();
+    if (/(^|\.)tistory\.com$/.test(host)) {
+      const sub = host.split('.')[0] || '';
+      for (let i = 0; i < URL_TISTORY_NAMES.length; i++) if (URL_TISTORY_NAMES[i][0] === sub) return URL_TISTORY_NAMES[i][1];
+    }
     for (let i = 0; i < URL_SITE_LABELS.length; i++) {
       const h = URL_SITE_LABELS[i][0];
       if (host === h || host.endsWith('.' + h)) return URL_SITE_LABELS[i][1];
@@ -3977,6 +4139,19 @@ function urlSiteLabel(u) {
     const p = host.split('.').filter(Boolean);
     return p[0] || host || '링크';
   } catch (e) { return '링크'; }
+}
+function urlShortLabel(u) {
+  let label = urlSiteLabel(u);
+  try {
+    const pu = new URL(String(u));
+    const host = pu.hostname.replace(/^www\./i, '').toLowerCase();
+    const seg = pu.pathname.split('/').filter(Boolean);
+    if (/(^|\.)tistory\.com$/.test(host) && seg.length) {
+      const no = String(seg[0]).replace(/\.html$/i, '').replace(/[^0-9]/g, '');
+      if (no) label += ' /' + no;
+    }
+  } catch (e) { }
+  return label;
 }
 /* "**굵게**" 마크다운 → 조각 [{b: 1|0, t: '...'}] (기호 ** 는 남기지 않는다) */
 function mdBoldRuns(raw) {
@@ -4069,7 +4244,7 @@ function mdTableUrlCellHtml(raw, cellFn) {
     out += cellFn(s.slice(last, h.i));
     const cut = linkCutOf(h.t);
     if (cut) {
-      out += '<a class="msg-link mdt-url" href="' + esc(cut.href) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cut.href) + '">' + esc(urlSiteLabel(cut.href)) + ' ↗</a>' + esc(cut.trail);
+      out += '<a class="msg-link mdt-url" href="' + esc(cut.href) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cut.href) + '">' + esc(urlShortLabel(cut.href)) + ' ↗</a>' + esc(cut.trail);
     } else out += esc(h.t);
     last = h.i + h.t.length;
   });
@@ -4086,11 +4261,11 @@ function richTextInlineCore(text, mine) {
   let out = '', last = 0, m;
   LINK_RE.lastIndex = 0;
   while ((m = LINK_RE.exec(raw))) {
-    out += mentionEsc(raw.slice(last, m.index), mine);
+    out += hashifyHtml(mentionEsc(raw.slice(last, m.index), mine));
     out += linkAnchorHtml(linkCutOf(m[0])) || esc(m[0]);
     last = m.index + m[0].length;
   }
-  out += mentionEsc(raw.slice(last), mine);
+  out += hashifyHtml(mentionEsc(raw.slice(last), mine));
   return out;
 }
 /* ================= v1.4.14 · 채팅 말풍선 마크다운 표 렌더링 =================
@@ -8600,6 +8775,13 @@ function onAct(e) {
       render();
       break;
     }
+    /* v1.4.52 — SHA-256 해시 칩 탭 → 축약 전 전체 해시를 클립보드로 */
+    case 'hash-copy': {
+      const hx = el.getAttribute('data-hash') || '';
+      if (!hx) break;
+      copyText(hx).then(ok => toast(ok ? '📋 SHA-256 전체를 복사했습니다' : '복사에 실패했습니다'));
+      break;
+    }
     /* v1.4.45 — QR 로그인 바로 열기(외부 브라우저/앱) · QR 내용 복사 */
     case 'qr-open': {
       const qh = el.getAttribute('data-href') || '';
@@ -12983,6 +13165,18 @@ function useReportRenderer(m, text) {
   const rk = String((m && m.kind) || '');
   return (rk === 'report' || rk === 'urgent') && String(text || '').trim().length >= 24;
 }
+/* v1.4.52 — 40~64자 SHA-256 해시는 한 줄 축약 칩(앞 8자…끝 3자) · 탭하면 전체 해시 복사 */
+function hashChipHtml(hex) {
+  const h = String(hex || '');
+  if (h.length < 40 || h.length > 64) return '';
+  const short = h.slice(0, 8) + '…' + h.slice(-3);
+  return '<button type="button" class="cr-hash" data-act="hash-copy" data-hash="' + esc(h) + '" title="SHA-256 전체 복사: ' + esc(h) + '" aria-label="SHA-256 ' + esc(h) + ' 전체 복사">' + esc(short) + '</button>';
+}
+function hashifyHtml(html) {
+  return String(html == null ? '' : html).replace(/(^|[^0-9A-Fa-f])([0-9a-fA-F]{40,64})(?![0-9a-fA-F])/g, function (mm, pre, hex) {
+    return pre + hashChipHtml(hex);
+  });
+}
 function reportInline(raw) {
   const s = String(raw == null ? '' : raw);
   /* v1.4.19 — **굵게** 는 별표 기호 없이 금색 굵은 글씨로
@@ -13006,6 +13200,8 @@ function reportInlineCore(raw) {
     x = x.replace(/★/g, '<span class="cr-star">★</span>');
     x = x.replace(/!!([^!\n]{1,40})!!/g, '<span class="cr-key">$1</span>');
     x = x.replace(/(^|[^\d:])([01]?\d|2[0-3]):([0-5]\d)(?!\d)/g, '$1<span class="cr-time">$2:$3</span>');
+    x = x.replace(/\b(dr_[a-z0-9]{6,})\b/g, '<span class="cr-id">$1</span>');
+    x = hashifyHtml(x);
     return x;
   };
   LINK_RE.lastIndex = 0;
@@ -13044,13 +13240,37 @@ function reportFirstSentence(s, max) {
   const lim = max || 100;
   return t.length > lim ? t.slice(0, lim - 1) + '…' : t;
 }
+/* v1.4.52 — 본문 앞쪽에 명시한 「■ 결론」/「결론:」이 있으면 그 첫 핵심 줄을 결론 카드로 쓴다(지시 #6523 "요점·중점이 딱 정리되게"). */
+function reportExplicitConclusion(lines) {
+  for (let i = 0; i < lines.length && i < 8; i++) {
+    const ln = String(lines[i] || '').trim();
+    if (!ln) continue;
+    const body = ln.replace(/^\[([^\[\]<>]{1,14})\]\s*/, '').trim();
+    if (!/^[■▪▶◆]?\s*(?:핵심\s*)?(?:결론|요약)/.test(body)) continue;
+    if (/^[■▪▶◆]?\s*(?:핵심\s*)?(?:결론|요약)\s*[:：]?\s*$/.test(body)) {
+      for (let j = i + 1; j < lines.length && j < i + 4; j++) {
+        const nx = String(lines[j] || '').trim().replace(/^[–—\-·•]\s*/, '').trim();
+        if (!nx) continue;
+        if (/^[■▪▶◆|]/.test(nx)) break;   /* 빈 결론 뒤에 다른 섹션/표가 오면 결론으로 쓰지 않는다 */
+        return nx;
+      }
+      continue;
+    }
+    const mm = body.match(/^(?:[■▪▶◆]\s*)?(?:핵심\s*)?(?:결론|요약)\s*[:：]\s*(.+)$/);
+    if (mm && mm[1].trim()) return mm[1].trim();
+  }
+  return '';
+}
 function reportUnifiedModel(text) {
   const lines = String(text == null ? '' : text).split(/\r?\n/);
   const out = { role: '', title: '', conclusion: '', core: [], tableLines: [], foldLines: [] };
-  let tableDone = false, conclTaken = false, titleDone = false, firstSeen = false;
+  let tableDone = false, conclTaken = false, titleDone = false, firstSeen = false, nonEmptyIdx = 0;
+  const explicitConcl = reportExplicitConclusion(lines);
+  if (explicitConcl) { out.conclusion = reportFirstSentence(explicitConcl, 100); conclTaken = true; }
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i], ln = String(raw || '').trim();
     if (!ln) { out.foldLines.push(''); continue; }
+    const neIdx = nonEmptyIdx++;
     if (!firstSeen) {
       firstSeen = true;
       const rm = ln.match(/^\[([^\[\]<>]{1,14})\]\s*/);
@@ -13067,9 +13287,10 @@ function reportUnifiedModel(text) {
       const c2 = String(lines[i + 1] || '').trim();
       if (c2) { out.conclusion = reportFirstSentence(c2, 110); conclTaken = true; i++; continue; }
     }
-    const mk = body.match(/^[■▪▶◆]\s*(?:핵심|주요\s*내용|요지)\s*[:：]?\s*(.*)$/);
+    /* v1.4.52 — "■ 핵심 결과" 같은 섹션 제목을 핵심 값 "결과" 로 잘못 뽑던 버그 수정(콜론 있거나 "■ 핵심" 단독일 때만) */
+    const mk = body.match(/^[■▪▶◆]\s*(?:핵심|주요\s*내용|요지)(?:\s*[:：]\s*(.*)|\s*)$/);
     if (mk) {
-      let v = mk[1].trim();
+      let v = (mk[1] || '').trim();
       if (!v && i + 1 < lines.length) { const nv = String(lines[i + 1] || '').trim(); if (nv && !/^\|/.test(nv)) { v = nv; i++; } }
       if (v) out.core.push(v);
       continue;
@@ -13084,11 +13305,14 @@ function reportUnifiedModel(text) {
         tableDone = true; i = j - 1; continue;
       }
     }
-    if (/^(?:[■▪▶◆]\s*)?(?:다음\s*조치|다음\s*단계|향후\s*조치|조치\s*사항|next)\b/i.test(body.replace(/[:：].*$/, '')) || /^(?:[■▪▶◆]\s*)?(?:다음\s*조치|다음\s*단계)/.test(body)) {
-      const one = body.replace(/^[■▪▶◆]\s*/, '').trim();
-      if (one.length <= 64) { out.core.push(one); continue; }
+    /* v1.4.52 — "■ 다음 조치" 섹션 제목만 덩그러니 결론 영역에 올라오던 것 제거(같은 줄에 짧은 내용이 있을 때만 핵심으로) */
+    const na = body.match(/^(?:[■▪▶◆]\s*)?(?:다음\s*조치|다음\s*단계|향후\s*조치|조치\s*사항|next)\s*[:：]\s*(.+)$/i);
+    if (na) {
+      const one = (na[1] || '').trim();
+      if (one && one.length <= 64) { out.core.push('다음 조치: ' + one); continue; }
     }
-    if (!titleDone && /■/.test(body) && /보고|현황|결과|요약/.test(body) && body.length <= 60) {
+    /* v1.4.52b — 제목은 맨 앞 1~2번째 줄만. 뒤에 나오는 "■ 핵심 결과" 같은 섹션 제목은 세부에 그대로 둔다. */
+    if (!titleDone && (neIdx === 0 || !conclTaken) && /■/.test(body) && /보고|현황|결과|요약/.test(body) && body.length <= 60) {
       out.title = ln; titleDone = true; continue;
     }
     if (!conclTaken && !/^[■▪▶◆]/.test(body) && !/^\|/.test(ln)) {
@@ -13135,6 +13359,131 @@ function reportBodyHtml(text) {
   }
   return reportBodyRaw(srcT);
 }
+/* ================= v1.4.52 — 📖 가독성 대개편 보고 렌더러 (지휘관 지시 #6523~#6529) =================
+   NN/g F패턴·청킹·전면 로딩 + KRDS 모바일 타이포그래피:
+   · 본문 15.5px / 줄간격 1.56 / 왼쪽 정렬 · 중립 밝은 색(#F1F5F9) weight 400
+   · 핵심 라벨·키만 노랑(#FACC15) 700 · 링크는 시안(#7DD3FC) 짧은 칩 — 포인트 색 2색만
+   · 번호 항목 전체를 파란 볼드로 칠하던 cr-h2 오용 제거(짧은 명사형 제목만 섹션 헤더로)
+   · 긴 문단은 문장·절 단위로 끊고(청킹) · "키: 값" 은 키-값 행 · ① ② ③ 는 줄 단위로
+   · 원문(text)은 그대로 — 표시만 정리(복사·공유·주소 복사·이미지 저장은 raw text 사용) */
+function crSplitSentences(s) {
+  const t = String(s == null ? '' : s).trim();
+  if (t.length < 80) return [t];
+  const out = [];
+  let buf = '';
+  for (let i = 0; i < t.length; i++) {
+    const ch = t.charAt(i);
+    buf += ch;
+    if ((ch === '.' || ch === '!' || ch === '?' || ch === '。') && i + 1 < t.length && /\s/.test(t.charAt(i + 1))) {
+      const nextCh = t.charAt(i + 2) || '';
+      if (/[a-z0-9]/.test(nextCh)) continue;   /* 소수·버전·파일명(.md 등) 보호 */
+      out.push(buf.trim()); buf = '';
+    }
+  }
+  if (buf.trim()) out.push(buf.trim());
+  return out.length > 1 ? out : [t];
+}
+function crSoftSplit(s) {
+  const t = String(s == null ? '' : s).trim();
+  if (t.length < 85) return [t];
+  const out = [];
+  let buf = '', depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t.charAt(i);
+    if (ch === '(' || ch === '（' || ch === '[') depth++;
+    else if ((ch === ')' || ch === '）' || ch === ']') && depth > 0) depth--;
+    buf += ch;
+    if (depth === 0 && ch === ',' && i + 1 < t.length && /\s/.test(t.charAt(i + 1))) {
+      out.push(buf.trim()); buf = '';
+    }
+  }
+  if (buf.trim()) out.push(buf.trim());
+  if (out.length < 2) return [t];
+  if (out.some(x => x.length < 10)) return [t];
+  return out;
+}
+function crChunkLines(s) {
+  const out = [];
+  crSplitSentences(s).forEach(sen => { crSoftSplit(sen).forEach(c => out.push(c)); });
+  return out;
+}
+function crSplitCircled(s) {
+  const t = String(s == null ? '' : s).trim();
+  if (!/[①-⑳]/.test(t)) return null;
+  const parts = t.split(/(?=[①-⑳])/).map(x => x.trim()).filter(Boolean);
+  return parts.length >= 2 ? parts : null;
+}
+/* 번호 줄 — 짧은 명사형 제목만 섹션 헤더(cr-h2). 긴 줄·문장·URL·가격 나열은 번호 항목(cr-item)으로 그린다. */
+function crNumHeader(line) {
+  const m = /^(\d{1,2})\.\s+(.+)$/.exec(String(line == null ? '' : line).trim());
+  if (!m) return null;
+  const body = m[2].trim();
+  if (body.length > 28) return null;
+  if (/\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}/.test(body)) return null;
+  if (/[:：]/.test(body)) return null;
+  if (/[—–]\s/.test(body)) return null;
+  if (/(니다|합니다|됩니다|입니다|습니다|한다|된다|이다|하자|주세요|보세요|봅니다|줍니다)[.!?]?$/.test(body)) return null;
+  return { no: m[1], title: body };
+}
+function crNumItem(line) {
+  const m = /^(\d{1,2})\.\s+(.+)$/.exec(String(line == null ? '' : line).trim());
+  if (!m) return null;
+  return { no: m[1], body: m[2].trim() };
+}
+/* "– 항목: 내용" · "1순위: 내용" · "장점: 내용" · "적용: 내용" → 키-값 행.
+   날짜·시각이 키 안에 있는 가격 문장(예 "가격은 2027-01-02 14:25~…")은 라벨로 보지 않는다. */
+function crKvParts(line) {
+  const raw = String(line == null ? '' : line).trim();
+  let s = raw, bullet = '';
+  const bm = s.match(/^([–—\-·•])\s*/);
+  if (bm) { bullet = bm[1]; s = s.slice(bm[0].length).trim(); }
+  if (!s || /^https?:\/\//i.test(s)) return null;
+  const i = s.search(/[:：]/);
+  if (i <= 0) return null;
+  const key = s.slice(0, i).trim(), val = s.slice(i + 1).trim();
+  if (!key || !val) return null;
+  if (key.length > 22) return null;
+  if (/https?:\/\//i.test(key)) return null;
+  if (/\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}/.test(key)) return null;
+  if (/[.!?。]$/.test(key)) return null;
+  if (/(니다|합니다|됩니다|입니다|습니다|한다|된다|이다)$/.test(key)) return null;
+  return { bullet: bullet, key: key, val: val };
+}
+/* 값 안의 ① ② ③ 나열 · 긴 문장 · " · " 항목 구분을 줄 단위로 나눌 조각(없으면 null → 키와 한 줄 흐름) */
+function crValueParts(val) {
+  const raw = String(val == null ? '' : val).trim();
+  const parts = crSplitCircled(raw);
+  if (parts) return parts;
+  const chunks = crChunkLines(raw);
+  if (chunks.length > 1) return chunks;
+  if (raw.length >= 70) {
+    const segs = raw.split(/\s+·\s+/).map(x => x.trim()).filter(Boolean);
+    if (segs.length >= 2 && segs.every(x => x.length >= 8)) return segs;
+  }
+  return null;
+}
+function crBulletLinesHtml(line) {
+  const raw = String(line == null ? '' : line).trim();
+  const bm = raw.match(/^([–—\-·•])\s*(.*)$/);
+  const mark = bm ? bm[1] : '·';
+  const body = bm ? bm[2] : raw;
+  const chunks = crChunkLines(body);
+  return chunks.map(x => '<div class="cr-li"><span class="cr-b">' + esc(mark) + '</span><span class="cr-lt">' + reportInline(x) + '</span></div>').join('');
+}
+function crNumItemHtml(it) {
+  const segs = it.body.split(/\s+[—–]\s+/).map(x => x.trim()).filter(Boolean);
+  let head = segs.shift() || it.body;
+  let kw = '';
+  const km = /^(\[[^\]\n]{1,22}\])\s*(.*)$/.exec(head);
+  if (km) { kw = km[1]; head = km[2]; }
+  let ih = '<div class="cr-item"><div class="cr-item-h"><span class="cr-num">' + esc(it.no) + '</span><span class="cr-item-t">' +
+    (kw ? '<span class="cr-kw">' + esc(kw) + '</span> ' : '') + reportInline(head) + '</span></div>';
+  segs.forEach(sg => {
+    if (/^https?:\/\/\S+$/i.test(sg)) ih += '<div class="cr-item-l">' + reportInline(sg) + '</div>';
+    else ih += '<div class="cr-item-m">' + reportInline(sg) + '</div>';
+  });
+  return ih + '</div>';
+}
 function reportBodyRaw(text) {
   const lines = String(text == null ? '' : text).split(/\r?\n/);
   let out = '<div class="cr">';
@@ -13142,7 +13491,7 @@ function reportBodyRaw(text) {
     const raw = lines[li];
     const line = String(raw || '').trim();
     if (!line) { out += '<div class="cr-gap"></div>'; continue; }
-    /* v1.4.14 — 파이프 표(| 채널 | 완료 | 진행중 | 미완료 |) 다크 테이블 렌더 */
+    /* 1) 파이프 표(| 채널 | 완료 | 진행중 | 미완료 |) 다크 테이블 */
     if (typeof pipeCells === 'function') {
       const hc = pipeCells(line);
       const sc = (li + 1 < lines.length) ? pipeCells(String(lines[li + 1] || '')) : null;
@@ -13154,20 +13503,49 @@ function reportBodyRaw(text) {
           if (!rc) break;
           rows.push(rc); j++;
         }
-        /* v1.4.19 — 표 셀 속 URL 은 '네이버쇼핑 ↗' 도메인 라벨 링크로(href 는 원문) */
         out += '<div class="cr-tbl">' + mdTableHtml(rows, function (t) { return mdTableUrlCellHtml(t, reportInline); }) + '</div>';
         li = j - 1;
         continue;
       }
     }
-    if (/^(\[[^\]\n]{1,14}\]\s*)?■/.test(line)) {
+    /* 2) ■ ▪ ▶ ◆ 섹션 헤더 */
+    if (/^(\[[^\]\n]{1,14}\]\s*)?[■▪▶◆]/.test(line)) {
       let h = reportInline(line);
       h = h.replace(/^\[([^\[\]<>]{1,14})\]\s*/, '<span class="cr-role">[$1]</span> ');
       out += '<div class="cr-h1">' + h + '</div>'; continue;
     }
-    if (/^\d+\.\s/.test(line)) { out += '<div class="cr-h2">' + reportInline(line) + '</div>'; continue; }
+    /* 3) 번호 줄 — 짧은 제목 = 섹션 헤더 / 긴 줄 = 번호 항목(전체 파란 볼드 제거) */
+    if (/^\d{1,2}\.\s/.test(line)) {
+      const nh = crNumHeader(line);
+      if (nh) { out += '<div class="cr-h2"><span class="cr-no">' + esc(nh.no) + '.</span> ' + reportInline(nh.title) + '</div>'; continue; }
+      const it = crNumItem(line);
+      if (it) { out += crNumItemHtml(it); continue; }
+    }
+    /* 4) 가. 나. 다. 소제목 */
     if (/^[가-하]\.\s/.test(line)) { out += '<div class="cr-h3">' + reportInline(line) + '</div>'; continue; }
-    if (/^[–—\-·•]\s?/.test(line)) { out += '<div class="cr-li">' + reportInline(line) + '</div>'; continue; }
+    /* 5) 키: 값 행 */
+    const kv = crKvParts(line);
+    if (kv) {
+      const vparts = crValueParts(kv.val);
+      if (vparts) out += '<div class="cr-kv col"><span class="cr-k">' + reportInline(kv.key) + '</span><div class="cr-v">' + vparts.map(x => '<span class="cr-cs">' + reportInline(x) + '</span>').join('') + '</div></div>';
+      else out += '<div class="cr-kv"><span class="cr-k">' + reportInline(kv.key) + '</span> <span class="cr-v">' + reportInline(kv.val) + '</span></div>';
+      continue;
+    }
+    /* 6) – — - · • 불릿 (라벨 없는 불릿) */
+    if (/^[–—\-·•]\s?/.test(line)) { out += crBulletLinesHtml(line); continue; }
+    /* 7) 콜론으로 끝나는 도입 줄 — 굵은 도입문으로 구분 */
+    if (/[:：]$/.test(line) && line.length <= 130) { out += '<div class="cr-lead">' + reportInline(line) + '</div>'; continue; }
+    /* 8) 일반 문단 — 긴 벽돌 문단은 문장·절 단위로 끊어 읽기 쉽게 */
+    const chunks = crChunkLines(line);
+    if (chunks.length > 1) {
+      chunks.forEach(x => { out += '<div class="cr-s">' + reportInline(x) + '</div>'; });
+      continue;
+    }
+    const circ = crSplitCircled(line);
+    if (circ && line.length >= 40) {
+      out += '<div class="cr-p">' + circ.map(x => '<span class="cr-cs">' + reportInline(x) + '</span>').join('') + '</div>';
+      continue;
+    }
     out += '<div class="cr-p">' + reportInline(line) + '</div>';
   }
   return out + '</div>';

@@ -2,7 +2,7 @@
    - 화면은 네트워크 우선, 실패할 때만 캐시(오프라인에서도 잠금 화면은 열린다).
    - 대화·키는 이 SW와 무관하다(모두 기기 안 암호문). 캐시에는 HTML·아이콘만 둔다.
 */
-const CACHE = 'command-talk-v61';   /* v1.4.51 웹 — 삼성키보드 자모깨짐 해결(타이핑 중 덮어쓰기 중단·blur/전송 직전 교정) · 붙여넣기 이벤트 없이 끼어드는 교정문도 통째 대체 */
+const CACHE = 'command-talk-v62';   /* v1.4.52 웹 — 가독성 대개편: 위계 정상화·본문 15.5px·결론 카드·문장 청킹·키-값 행·긴 URL 짧은 칩·SHA-256 축약 */
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-64.png'];
 
