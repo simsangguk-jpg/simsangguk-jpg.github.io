@@ -1,0 +1,283 @@
+<div style="padding-bottom: 2.2em;">출근길 지하철 문이 닫히고 바퀴 소리가 올라오는 순간, 이어폰을 꽂고 노이즈캔슬링을 켜면 귀가 한 겹 막히는 느낌이 듭니다. 그런데 검색창에 "노이즈캔슬링 무선 이어폰"을 치면 22,900원짜리와 416,130원짜리가 나란히 뜹니다. 이름은 둘 다 노이즈캔슬링 무선 이어폰이고, ANC를 켜면 둘 다 조용해집니다.</div>
+<div style="padding-bottom: 2.2em;">2027년 1월 2일 저녁 6시 40분, 다나와 가격비교 최저 표시가(정품·무료배송 기준)로 QCY부터 젠하이저까지 10종을 세어 봤습니다. 가장 싼 QCY T13 Pro ANC가 22,900원, 가장 비싼 젠하이저 모멘텀 트루 와이어리스 5(MTW5)가 416,130원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">차이 393,230원, 18.17배</mark>입니다.</div>
+<div style="padding-bottom: 2.2em;">10종을 나란히 놓고 ANC를 켠 상태의 재생시간으로 값을 나눠 보니 숫자가 한 번 더 뒤집혔습니다. ANC 켜고 한 시간 듣는 데 22,900원 QCY는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2,863원</mark>, 416,130원 젠하이저는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">69,355원</mark>입니다. 같은 '한 시간의 조용함'인데 24배 차이입니다. 반대로 35만 원 소니와 사무실 소음 차단이 거의 같다는 21만 원대 앤커도 있습니다.</div>
+<div style="padding-bottom: 2.2em;">값은 2027년 1월 2일 저녁 6시 40분 다나와 최저 표시가이고, 카드·쿠폰 즉시할인 전 금액입니다. 해외구매는 국내 A/S와 KC 인증 문제가 있어 표에서는 뺐고 본문과 마지막에 따로 적었습니다. 사양은 다나와 상품정보와 각 제조사 공식 페이지·설명서로 확인했고, 노이즈캔슬링 평가는 RTINGS(2026년 12월 10일 갱신), SoundGuys, 한국소비자원 2025년 7월 무선이어폰 10종 시험 결과와 대조했습니다.</div>
+<h2 data-ke-size="size26">22,900원 QCY부터 416,130원 젠하이저까지 — 1월 2일 저녁 값 10종</h2>
+<div style="padding-bottom: 2.2em;">값이 싼 순서로 줄 세웠습니다. 괄호 안은 그 가격에 판매 중인 몰 수입니다. 'ANC 켠 1회'는 이어버드만으로 ANC를 켜고 들을 수 있는 제조사 공개 시간이고, 슬래시 뒤는 충전 케이스를 더한 최대 시간입니다. 레드미 버즈 8 프로처럼 ANC를 켠 시간을 공개하지 않은 모델은 그렇다고 적었습니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델 (모델명)</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최저가 (몰 수)</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">드라이버·코덱</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">ANC 켠 1회 / 케이스 포함</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">방수</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">멀티포인트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">QCY T13 Pro ANC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">22,900원 (17몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">13mm · AAC/SBC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 49시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IPX4</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">샤오미 레드미 버즈 8 프로 (M2535E1)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">94,480원 (18몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">동축 트리플 · LDAC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">미공개(8시간은 ANC 끔) / 33시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP54</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">낫싱 이어 (3a)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">141,550원 (15몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">12mm · LDAC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 25시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP54 (케이스 포함)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">지원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 사운드코어 리버티 5 프로 (D1203)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">219,900원 (7몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">9.2mm · LDAC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6.5시간 / 28시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP55</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">3대 (LDAC 시 2대)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">JBL TOUR PRO 3</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">248,000원 (97몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10.2mm+BA 듀얼 · LDAC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 44시간(ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP55</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">애플 에어팟 프로 3 (MFHP4KH/A)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">272,670원 (170몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">하이 익스커션 · AAC/SBC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 24시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP57 (케이스 포함)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">없음 (애플 기기 자동 전환)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">보스 QC 울트라 이어버드 2세대</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">278,070원 (71몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">커스텀튠 · aptX Adaptive</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 24시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IPX4</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 갤럭시 버즈4 프로 (SM-R640)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">306,770원 (227몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2-way · SSC UHQ/LC3</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 26시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP57 (이어버드)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">지원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">소니 WF-1000XM6</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">349,960원 (97몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8.4mm · LDAC/LC3</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 24시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IPX4</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">젠하이저 모멘텀 트루 와이어리스 5 (MTW5)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">416,130원 (15몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">7mm · aptX Lossless</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 40시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP54</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대 (기본 꺼짐)</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom: 2.2em;">표만 보면 10종 모두 'ANC 지원'이라 비슷해 보이지만 뜯어보면 결이 다릅니다. 고음질 무선 코덱은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LDAC가 5종(샤오미·낫싱·앤커·JBL·소니), aptX가 2종(보스·젠하이저), 삼성 전용 SSC가 1종</mark>이고, 애플과 QCY는 AAC·SBC만 씁니다. 방수는 IP57(애플은 케이스까지, 삼성은 이어버드만), IP55(JBL·앤커), IP54(샤오미·낫싱·젠하이저), IPX4(QCY·보스·소니) 순입니다.</div>
+<div style="padding-bottom: 2.2em;">멀티포인트, 그러니까 휴대폰과 노트북을 동시에 붙여 두는 기능은 10종 중 9종이 됩니다. 애플 에어팟 프로 3만 이 기능이 없고, 대신 같은 애플 계정 기기끼리 알아서 옮겨 가는 '자동 전환'을 씁니다. 앤커는 3대까지 되고, 젠하이저 MTW5는 멀티포인트가 기본으로 꺼져 있어 앱에서 켜야 합니다.</div>
+<h2 data-ke-size="size26">값이 싼 순서로 — 2만 원대 QCY, 9만 원대 샤오미, 14만 원 낫싱</h2>
+<h3 data-ke-size="size23">22,900원 QCY T13 Pro ANC — ANC 켜고 8시간, 1시간당 2,863원</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-01-qcy-t13-pro-anc.jpg" alt="QCY T13 Pro ANC 노이즈캔슬링 무선 이어폰" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">QCY T13 Pro ANC. 13mm 드라이버에 ANC를 켜고 8시간, 케이스 포함 49시간을 표기한 2만 원대 모델이다. 사진: 다나와 상품 이미지</div></div>
+
+<div style="padding-bottom: 2.2em;">13mm 드라이버를 넣고 블루투스 6.0, 적응형 ANC, 주변 소리 듣기, 6개 마이크를 붙였습니다. ANC를 켜면 이어버드만으로 8시간, 끄면 11시간이고, 케이스(450mAh)를 더하면 최대 49시간이라고 적혀 있습니다. IPX4 생활 방수에 멀티포인트 2대, 저지연 게임 모드를 지원합니다. 이어버드 배터리는 40mAh입니다.</div>
+<div style="padding-bottom: 2.2em;">G마켓 기존가는 31,900원이고, 1월 2일 다나와 최저가는 17몰 기준 22,900원입니다. 가격 기록을 보면 12월 27~29일에는 19,400원까지 내려갔다가 다시 올라왔습니다. 쿠팡 리뷰 214개 평점 4.85, 다나와 의견 27개 평점 5.0입니다.</div>
+<div style="padding-bottom: 2.2em;">아쉬운 점은 분명합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LDAC나 aptX 같은 고음질 코덱이 없고, 무선충전도 없습니다</mark>. ANC도 50dB(제조사 표기)라고 하지만 40만 원대 플래그십과 같은 급은 아닙니다. 통화 품질은 '목소리가 조금 멀게 들린다'는 구매평이 있을 정도로 평범합니다. 그래도 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2만 원으로 ANC·멀티포인트·8시간을 다 챙기려면</mark> 이보다 나은 선택이 거의 없습니다. 물에 자주 젖는 운동용이라면 IPX4인 점은 감안하세요.</div>
+<h3 data-ke-size="size23">94,480원 샤오미 레드미 버즈 8 프로 — 55dB ANC에 LDAC, 동축 트리플 드라이버</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-02-xiaomi-redmi-buds-8-pro.jpg" alt="샤오미 레드미 버즈 8 프로 REDMI Buds 8 Pro 무선 이어폰" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">샤오미 레드미 버즈 8 프로. 동축 트리플 드라이버와 LDAC, 최대 55dB ANC를 10만 원 아래에 담았다. 사진: 샤오미 공식 페이지</div></div>
+
+<div style="padding-bottom: 2.2em;">모델명은 M2535E1입니다. 동축 트리플 드라이버에 LDAC, 돌비 오디오, 헤드 트래킹을 넣었고 ANC는 최대 55dB(중국 국가계량연구원 시험 기준), 소음 저감 대역은 최대 5kHz라고 샤오미가 밝혔습니다. 블루투스 5.4, IP54, 멀티포인트 2대, 5분 충전에 2시간 재생입니다. 이어버드 5.3g, 케이스 36.3g으로 합쳐 46.9g입니다.</div>
+<div style="padding-bottom: 2.2em;">값은 18몰 기준 94,480원이고, 샤오미 공식몰·브랜드스토어에서도 95,800원 안팎에 팔립니다. 10만 원 아래에서 LDAC와 트리플 드라이버를 둘 다 가진 모델은 이것뿐입니다.</div>
+<div style="padding-bottom: 2.2em;">그런데 표의 '8시간/33시간'은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">ANC를 끄고, 듀얼 기기 연결도 끈 조건</mark>이라고 샤오미가 주석에 적어 두었습니다. ANC를 켰을 때 몇 시간인지는 국내 페이지에 나와 있지 않습니다. 55dB라는 숫자도 시험 조건이 따로 있는 최대치라 실사용 체감은 플래그십과 차이가 납니다. 무선충전이 없고, 충전 케이스에 배터리 잔량 표시창도 없습니다.</div>
+<h3 data-ke-size="size23">141,550원 낫싱 이어 (3a) — 45dB ANC에 LDAC, 이어버드와 케이스 모두 IP54</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-03-nothing-ear-3a.jpg" alt="낫싱 이어 3a Nothing Ear (3a) 노이즈캔슬링 무선 이어폰" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">낫싱 이어 (3a). 12mm 드라이버와 LDAC, 45dB ANC를 넣고 이어버드와 케이스 모두 IP54를 받았다. 사진: 낫싱 공식 페이지</div></div>
+
+<div style="padding-bottom: 2.2em;">낫싱의 보급형 라인인 Ear (3a)는 12mm 드라이버에 LDAC(Hi-Res 인증), 블루투스 6.0, 적응형 ANC 45dB, 360도 공간 음향, AI 통역·녹음, 멀티포인트를 넣었습니다. 이어버드 4.6g, 케이스 41g이고 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">이어버드와 케이스가 모두 IP54</mark> 방수·방진입니다. 방수 등급을 케이스까지 준 모델은 10종 중 낫싱과 애플 둘뿐입니다.</div>
+<div style="padding-bottom: 2.2em;">배터리는 공식 페이지 기준 AAC로 ANC를 끄면 10시간, 켜면 6시간이고, 케이스를 더하면 42시간(ANC 끔)·25시간(ANC 켬)입니다. LDAC를 켜면 ANC 끄고 6시간, 켜고 4.5시간으로 줄어듭니다. USB-C만 지원하고 무선충전은 없습니다. 정품 최저가는 15몰 기준 141,550원이고, 해외구매는 12몰 기준 124,890원입니다.</div>
+<div style="padding-bottom: 2.2em;">비추천 대상은 고음질 코덱을 켜 놓고 오래 듣는 분입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LDAC와 ANC를 같이 켜면 4.5시간</mark>이라 출퇴근 왕복이 길면 하루를 못 버팁니다. 반대로 적당한 ANC와 LDAC, 개성 있는 디자인, 케이스까지 되는 IP54를 14만 원에 원한다면 후보에 넣을 만합니다.</div>
+<h2 data-ke-size="size26">20만 원대 두 대 — 앤커는 사무실 소음에서 소니와 붙고, JBL은 케이스가 터치스크린</h2>
+<h3 data-ke-size="size23">219,900원 앤커 사운드코어 리버티 5 프로 — RTINGS가 중급형 최고로 꼽은 이유</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-04-soundcore-liberty-5-pro.jpg" alt="앤커 사운드코어 리버티 5 프로 Soundcore Liberty 5 Pro 무선 이어폰" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">앤커 사운드코어 리버티 5 프로. 9.2mm 드라이버, LDAC, IP55, 3대 멀티포인트로 RTINGS 중급형 1위에 올랐다. 사진: 사운드코어 공식 페이지</div></div>
+
+<div style="padding-bottom: 2.2em;">모델명 D1203입니다. 9.2mm 드라이버에 LDAC(앱·펌웨어 업데이트 후), 돌비 애트모스를 지원하고, 적응형 ANC 4.0과 마이크 8개·VPU 2개를 넣었습니다. ANC 켜고 6.5시간, 끄면 12시간이고, 케이스를 더하면 28시간(ANC 켬)·50시간(ANC 끔)입니다. IP55 방수·방진(이어버드만), 멀티포인트 3대(LDAC를 켜면 2대), 무선충전(마그네틱은 안 됨), 5분 충전에 4시간 재생입니다. 이어버드 5.9g, 케이스 포함 68.5g입니다.</div>
+<div style="padding-bottom: 2.2em;">가격은 앤커코리아 정가 249,900원에서 12% 내린 219,900원이고, 다나와도 7몰 기준 같은 값입니다. RTINGS(2026년 12월 10일 갱신)는 이 모델을 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">'중급형 노이즈캔슬링 이어폰 1위'</mark>로 꼽았습니다. '붐비는 사무실 소음은 소니 WF-1000XM6와 거의 똑같이 줄이고, 비행기와 도심 소음에서만 조금 뒤진다'고 적었습니다. 측정 재생시간은 6.9시간이었습니다.</div>
+<div style="padding-bottom: 2.2em;">아쉬운 점은 케이스입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">케이스를 합치면 68.5g</mark>으로 무거운 편이고, 무선충전은 되지만 자석으로 붙는 방식은 아닙니다. LDAC는 펌웨어 업데이트를 해야 열리고, 그 상태에서는 멀티포인트가 2대까지만 됩니다. '소니의 조용함을 절반값에'가 목표라면 가장 현실적인 답입니다.</div>
+<h3 data-ke-size="size23">248,000원 JBL TOUR PRO 3 — 8시간·케이스 44시간, 케이스에 1.57인치 터치스크린</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-05-jbl-tour-pro-3.jpg" alt="JBL TOUR PRO 3 투어 프로 3 노이즈캔슬링 무선 이어폰 스마트 케이스" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">JBL TOUR PRO 3. 10.2mm 다이내믹과 BA 듀얼 드라이버, 케이스에 1.57인치 터치스크린을 넣었다. 사진: 다나와 상품 이미지</div></div>
+
+<div style="padding-bottom: 2.2em;">10.2mm 다이내믹 드라이버와 밸런스드 아마추어(BA)를 한쪽에 같이 넣은 듀얼 드라이버입니다. LDAC, 블루투스 5.3, 트루 어댑티브 ANC 2.0, 6개 마이크, 360도 공간 음향, 오라캐스트를 지원합니다. ANC 켜고 8시간(적응형 ANC 2.0이면 7시간), 끄면 11시간이고, 케이스를 더하면 최대 44시간입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">IP55 방수·방진, 멀티포인트 2대, 무선충전</mark>을 지원합니다. 이어버드 5.6g, 케이스 71.8g입니다.</div>
+<div style="padding-bottom: 2.2em;">이 모델의 무기는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1.57인치 터치스크린이 달린 스마트 케이스</mark>입니다. 케이스에서 바로 재생·통화·설정을 바꿀 수 있고, 케이스를 케이블로 이어 오디오 송신기처럼 쓸 수도 있습니다. 2024년 10월에 나온 모델이지만 출시가 399,000원에서 지금은 97몰 기준 248,000원까지 내려왔습니다. 2025년 7월 한국소비자원 무선이어폰 10종 시험에서도 이 모델이 시험 대상에 들어갔는데, ANC를 켰을 때 연속 재생시간이 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">9시간 10분으로 10종 중 가장 길었습니다</mark>. 외부 소음 제거 성능도 고가 5종 중 하나로 '우수' 평가를 받았습니다(당시 다른 4종은 이전 세대 모델이었습니다).</div>
+<div style="padding-bottom: 2.2em;">단점도 케이스에서 나옵니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">케이스만 71.8g</mark>이라 주머니에 넣으면 묵직하고, 터치스크린은 호불호가 갈립니다. 블루투스도 5.3이라 LE 오디오는 업데이트로 열리는 방식입니다. ANC 최상급을 바라기보다 배터리가 넉넉하고 기능 많은 만능형을 원한다면 맞습니다.</div>
+<h2 data-ke-size="size26">27만~35만 원 플래그십 — 5,400원 차이로 갈리는 애플과 보스, 6시간이 발목 잡는 삼성</h2>
+<h3 data-ke-size="size23">272,670원 애플 에어팟 프로 3 — 8시간·IP57·심박수, 대신 AAC만</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-06-apple-airpods-pro-3.jpg" alt="애플 에어팟 프로 3 AirPods Pro 3 무선 이어폰" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">애플 에어팟 프로 3. ANC 켜고 8시간, 이어버드와 케이스 모두 IP57, 심박수 측정과 실시간 번역이 들어갔다. 사진: 애플</div></div>
+
+<div style="padding-bottom: 2.2em;">모델명 MFHP4KH/A, 출시가는 369,000원입니다. ANC를 켜고 최대 8시간, 케이스를 더하면 24시간이고, 공간 음향을 켜면 7.5시간, 운동 중 심박수 측정을 켜면 6.5시간으로 줄어듭니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">이어버드와 케이스 모두 IP57</mark> 등급(방진·방수)이고, 무선충전·맥세이프·애플워치 충전기·Qi 충전을 모두 받습니다. 심박수 측정, 실시간 번역(베타), 보청기 기능, 카메라 제어 같은 기능도 들어갑니다.</div>
+<div style="padding-bottom: 2.2em;">값은 1월 2일 170몰 기준 272,670원으로, 출시가 369,000원에서 약 26% 내렸습니다. 애플 공식 가격은 여전히 369,000원이고, 해외구매는 43몰 기준 268,640원입니다. RTINGS는 '노이즈 캔슬링이 소니 WF-1000XM6와 대등하고, 중역대 사람 말소리는 오히려 더 잘 막는다'고 평가했고, ANC 켜고 측정한 재생시간은 약 9시간이었습니다. SoundGuys도 '외부 소음의 체감 음량을 평균 90% 줄였다'고 적었습니다.</div>
+<div style="padding-bottom: 2.2em;">단점은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">안드로이드나 윈도우와 쓰면 기능 대부분이 빠진다</mark>는 점입니다. AAC·SBC만 지원해 LDAC·aptX를 못 쓰고, 멀티포인트도 없습니다. 그래픽 EQ도 애플 기기의 3밴드 EQ만 됩니다. 아이폰을 쓴다면 10종 중 가장 무난하고, 안드로이드·윈도우를 같이 쓴다면 이 돈으로 앤커나 소니를 보는 편이 낫습니다. 참고로 구형 '에어팟 프로 2(USB-C)'는 지금도 349,000원(106몰)이라 프로 3보다 76,330원 비쌉니다.</div>
+<h3 data-ke-size="size23">278,070원 보스 QC 울트라 이어버드 2세대 — 에어팟 프로 3와 5,400원 차이로 갈리는 것</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-07-bose-qc-ultra-earbuds-2.jpg" alt="보스 QC 울트라 이어버드 2세대 Bose QuietComfort Ultra Earbuds 2nd Gen" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">보스 QC 울트라 이어버드 2세대. 적응형 ANC와 커스텀튠, 8마이크 AI 통화, 무선충전을 넣었다. 사진: 보스</div></div>
+
+<div style="padding-bottom: 2.2em;">출시가는 359,000원이고, 적응형 ANC(ActiveSense), 커스텀튠, 8마이크 AI 통화 노이즈 억제, 몰입형 공간 음향을 넣었습니다. ANC 켜고 6시간(공간 음향을 켜면 4시간), 케이스가 3번 더 충전해 최대 24시간입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">aptX Adaptive, IPX4, 멀티포인트 2대, 무선충전</mark>을 지원하고, 이어버드는 7g으로 젠하이저 MTW5와 함께 10종 중 가장 무겁습니다.</div>
+<div style="padding-bottom: 2.2em;">1월 2일 71몰 기준 278,070원입니다. 에어팟 프로 3보다 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">5,400원 비싼데</mark> 저음 노이즈 억제가 강점이고, aptX Adaptive와 몰입형 공간 음향이 붙습니다. 한국소비자원 2025년 7월 시험에서는 1세대 QC 울트라 이어버드가 고가 5종 중 하나로 소음 제거 '우수' 평가를 받았습니다.</div>
+<div style="padding-bottom: 2.2em;">아쉬운 건 배터리입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">ANC 켜면 6시간, 공간 음향까지 켜면 4시간</mark>이라 장거리 비행에는 부족합니다. 무게 7g은 낫싱(4.6g)의 1.5배가 넘습니다. '가장 조용한 이어폰'을 원한다면 후보지만, 오래 듣는 것까지 바라면 소니나 앤커로 가야 합니다.</div>
+<h3 data-ke-size="size23">306,770원 삼성 갤럭시 버즈4 프로 — 24비트/96kHz SSC, 6시간이 아쉽다</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-08-samsung-buds4-pro.jpg" alt="삼성 갤럭시 버즈4 프로 Galaxy Buds4 Pro SM-R640 무선 이어폰" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">삼성 갤럭시 버즈4 프로. 2-way 스피커와 SSC UHQ(24비트/96kHz), IP57이 강점이지만 ANC 켜면 6시간이다. 사진: 삼성전자</div></div>
+
+<div style="padding-bottom: 2.2em;">모델명 SM-R640입니다. 우퍼와 평판형 트위터를 한쪽에 넣은 2-way 스피커에 SSC UHQ(24비트/96kHz), LC3, 블루투스 6.1, 적응형 ANC, 헤드 제스처를 넣었습니다. ANC 켜고 6시간, 케이스를 더하면 26시간이고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">이어버드만 IP57</mark>(케이스는 방수 아님)입니다. 이어버드 5.1g, 케이스 44.3g으로 가벼운 편이고, 무선충전과 멀티포인트를 지원합니다.</div>
+<div style="padding-bottom: 2.2em;">출시가는 359,000원이고, 1월 2일 227몰 기준 306,770원입니다. 24비트/96kHz SSC UHQ는 One UI 6.1.1 이상인 갤럭시 S26·S25·S24·S23 시리즈와 Z 폴드·플립 5~7, 탭 S9~S11에서만 열립니다. 즉 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">갤럭시가 아니면 이 모델의 핵심 기능이 빠집니다</mark>. 갤럭시에서는 AI 통역(듣고 읽기), 대화 감지, 사이렌 감지, 헤드 제스처도 쓸 수 있습니다.</div>
+<div style="padding-bottom: 2.2em;">아쉬운 점은 6시간 배터리와, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">충전 케이블이 기본 구성에 없다</mark>는 점입니다. 케이스도 방수가 안 됩니다. 갤럭시 폰·태블릿을 같이 쓰고 통역 기능을 쓸 수 있다면 30만 원이 아깝지 않지만, 다른 폰과도 섞어 쓸 생각이라면 소니나 앤커가 유리합니다.</div>
+<h3 data-ke-size="size23">349,960원 소니 WF-1000XM6 — RTINGS가 1위로 꼽은 이유</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-09-sony-wf-1000xm6.jpg" alt="소니 WF-1000XM6 노이즈캔슬링 무선 이어폰" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">소니 WF-1000XM6. QN3e 프로세서와 8개 마이크로 RTINGS 노이즈캔슬링 1위에 올랐다. 사진: 소니코리아</div></div>
+
+<div style="padding-bottom: 2.2em;">출시가는 499,000원이고, 소니코리아 공식몰 가격은 429,000원입니다. 다나와 최저가는 97몰 기준 349,960원, 해외구매는 96몰 기준 320,400원입니다. 8.4mm 새 드라이버에 QN3e 노이즈캔슬링 프로세서와 V2 통합 프로세서를 넣었고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">8개 마이크(한쪽 4개)</mark>로 ANC를 처리합니다. LDAC·LC3·AAC·SBC, 8시간(NC 켜고)·12시간(NC 끄고), 케이스 포함 24시간입니다. 이어버드 6.5g, 케이스 47g, IPX4, 멀티포인트, 무선충전, 360 리얼리티 오디오를 지원합니다.</div>
+<div style="padding-bottom: 2.2em;">RTINGS는 2026년 12월 10일 '베스트 노이즈캔슬링 이어폰' 1위로 이 모델을 골랐습니다. '비행기와 도심 소음을 애플 에어팟 프로 3를 뺀 어떤 후보보다 더 잘 막는다', '애플 생태계에 묶이지 않고 안드로이드·아이폰 모두에서 그래픽 EQ를 쓸 수 있어 1위'라고 적었습니다. 앞선 WF-1000XM5도 호평을 받았는데, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">구형 XM5는 133몰 기준 288,890원</mark>으로 XM6보다 61,070원 쌉니다. ANC를 더 강하게, 최신형으로 가려면 XM6입니다.</div>
+<div style="padding-bottom: 2.2em;">단점은 무게와 핏입니다. 6.5g은 가볍지 않고, RTINGS는 '귀가 작으면 뚱뚱한 형태인 이어버드가 헐거워 빠질 수 있다'고 적었습니다. IPX4로 방수 등급이 높지 않고, LDAC를 켜면 배터리가 표기(8시간)보다 짧아집니다. RTINGS는 시험 중 케이스 충전 핀이 빠지는 일을 겪어 '양쪽이 모두 충전되는지 확인하라'고도 했습니다.</div>
+<h2 data-ke-size="size26">416,130원 젠하이저 MTW5 — 가장 비싼데 ANC 켜면 6시간, 1시간당 69,355원</h2>
+<h3 data-ke-size="size23">젠하이저 모멘텀 트루 와이어리스 5 (MTW5) — aptX Lossless·교체형 배터리</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post273/t273-photo-10-sennheiser-mtw5.jpg" alt="젠하이저 모멘텀 트루 와이어리스 5 Momentum True Wireless 5 MTW5" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">젠하이저 모멘텀 트루 와이어리스 5. 7mm TrueResponse 드라이버와 aptX Lossless를 넣은 10종 최고가 모델이다. 사진: 젠하이저</div></div>
+
+<div style="padding-bottom: 2.2em;">2026년 9월 출시 모델이고, 7mm TrueResponse 드라이버에 aptX Lossless·aptX Adaptive·AAC·SBC, 블루투스 6.0을 지원합니다. ANC 켜고 6시간, 끄면 12시간이며, 케이스를 더하면 최대 40시간입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">이어버드 IP54</mark>(공식 설명서 기준, 케이스는 방수 아님), 이어버드 7g, 케이스 55g, 무선충전(Qi), 멀티포인트 2대(기본 꺼짐), 오라캐스트, 돌비 애트모스, 헤드 트래킹, 360 공간 음향을 지원합니다. 한쪽에 마이크 4개(AI·빔포밍)가 들어가고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">배터리는 표준 공구로 교체할 수 있게</mark> 설계됐습니다.</div>
+<div style="padding-bottom: 2.2em;">다나와 최저가는 15몰 기준 416,130원입니다. 10종 중 가장 비싸고, ANC 시간당 값은 69,355원으로 QCY(2,863원)의 24배가 넘습니다. 그런데 케이스 포함 40시간을 기준으로 하면 총 사용시간 1시간당 10,403원으로 소니(14,582원)나 애플(11,361원)보다 오히려 낮습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">비싼 값은 ANC 켤 때가 아니라, 케이스까지 합친 총량과 음질·코덱에</mark> 붙은 셈입니다. 다만 그 40시간은 ANC를 끈 조건입니다.</div>
+<div style="padding-bottom: 2.2em;">아쉬운 점은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LDAC를 지원하지 않아</mark> 아이폰에서는 AAC, 안드로이드에서는 aptX 계열로만 연결된다는 것입니다. ANC 켜면 6시간으로 짧고, 멀티포인트는 앱에서 직접 켜야 하며, 이어버드가 7g으로 무겁습니다. 같은 브랜드 구형 '모멘텀 트루 와이어리스 4(MTW4)'는 50몰 기준 299,000원으로 117,130원 싸고, ANC 켜고 7시간에 IP54, aptX Lossless를 지원합니다. 음질을 최우선으로 보는 분이 아니라면 MTW4가 더 합리적입니다.</div>
+<h2 data-ke-size="size26">ANC 켠 1시간당 값으로 다시 줄 세우면 — 2,863원부터 69,355원까지 24배</h2>
+<div style="padding-bottom: 2.2em;">총액만 보면 비싼 모델이 손해처럼 보이지만 재생시간이 다릅니다. 최저가를 ANC 켜고 이어버드만으로 듣는 시간으로 나눠 '한 시간당 값'을 계산했습니다(원 단위 반올림). 케이스 포함 최대 시간은 제조사 공개값을 그대로 적었고, ANC를 켠 기준(애플·보스·삼성·소니·앤커·낫싱)과 끈 기준(JBL·샤오미·젠하이저)이 섞여 있습니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최저가</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">ANC 켜고 1회</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">ANC 1시간당</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">케이스 포함 최대</th>
+</tr></thead><tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">QCY T13 Pro ANC</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">22,900원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2,863원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">49시간</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">샤오미 레드미 버즈 8 프로</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">94,480원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">미공개(8시간은 ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">계산 제외</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">33시간(ANC 끔)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">낫싱 이어 (3a)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">141,550원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">23,592원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">25시간(ANC 켬)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 리버티 5 프로</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">219,900원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6.5시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">33,831원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">28시간(ANC 켬)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">JBL TOUR PRO 3</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">248,000원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">31,000원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">44시간(ANC 끔)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">애플 에어팟 프로 3</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">272,670원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">34,084원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">24시간(ANC 켬)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">보스 QC 울트라 2세대</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">278,070원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">46,345원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">24시간(ANC 켬)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 갤럭시 버즈4 프로</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">306,770원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">51,128원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">26시간(ANC 켬)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">소니 WF-1000XM6</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">349,960원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">43,745원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">24시간(NC 켬)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">젠하이저 MTW5</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">416,130원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">69,355원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">40시간(ANC 끔)</td>
+</tr>
+</tbody></table>
+
+<div style="padding-bottom: 2.2em;">표를 위에서 아래로 읽으면 값은 18배 커지는데 ANC 시간당 값은 24배까지 벌어집니다. ANC 켜고 6시간인 모델이 낫싱·보스·삼성·젠하이저 넷이고, 8시간을 주는 모델은 QCY·JBL·애플·소니 넷입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">416,130원 젠하이저가 6시간이라는 점이 시간당 값을 69,355원으로 끌어올린 주범</mark>입니다. 반대로 2만 원대 QCY는 8시간을 줘서 2,863원, 35만 원 소니는 8시간을 줘서 43,745원입니다.</div>
+<div style="padding-bottom: 2.2em;">사무실 소음만 본다면 계산이 달라집니다. RTINGS 기준으로 앤커 리버티 5 프로는 소니와 사무실 소음 차단이 거의 같고, 시간당 값은 33,831원 대 43,745원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">9,914원(22.7%) 차이</mark>입니다. JBL TOUR PRO 3도 31,000원으로 소니보다 12,745원 쌉니다. 35만 원을 다 쓸지, 22만~25만 원으로 만족할지는 비행기 소음을 얼마나 자주 만나느냐가 가릅니다.</div>
+<h2 data-ke-size="size26">표에 안 적히는 세 가지 — 코덱, 방수, 멀티포인트</h2>
+<div style="padding-bottom: 2.2em;"><b>코덱</b>부터 봅니다. LDAC는 샤오미·낫싱·앤커·JBL·소니, aptX는 보스·젠하이저, 삼성 SSC UHQ는 갤럭시에서만 열립니다. 아이폰은 이 셋 다 못 쓰고 AAC로 연결됩니다. 그래서 아이폰 사용자라면 코덱을 보고 돈을 더 낼 이유가 거의 없습니다. 반대로 안드로이드에서 LDAC를 쓰고 싶으면 10만 원대 샤오미·낫싱부터 35만 원 소니까지 선택지가 넓습니다.</div>
+<div style="padding-bottom: 2.2em;"><b>방수</b>는 IP 뒤의 두 숫자를 따로 봐야 합니다. 첫 숫자는 먼지, 둘째는 물입니다. IP57인 애플 에어팟 프로 3(케이스까지)와 삼성 갤럭시 버즈4 프로(이어버드만)가 가장 높고, IP55 JBL·앤커, IP54 샤오미·낫싱·젠하이저, IPX4 QCY·보스·소니 순입니다. 비 오는 날 러닝이나 땀 많은 운동을 한다면 IP55 이상이 안전합니다.</div>
+<div style="padding-bottom: 2.2em;"><b>멀티포인트</b>는 휴대폰과 노트북을 동시에 연결해 두는 기능으로 10종 중 9종이 됩니다. 애플 에어팟 프로 3만 빠져 있고(애플 기기끼리 자동 전환), 앤커는 3대까지, 젠하이저는 기본이 꺼짐입니다. 노트북 화상회의와 휴대폰을 오간다면 이 항목이 ANC 다음으로 먼저 따져야 할 부분입니다.</div>
+<div style="padding-bottom: 2.2em;">한국소비자원 2025년 7월 시험 결과도 덧붙입니다. 고가 5종(보스 QC 울트라, 갤럭시 버즈3 프로, 소니 WF-1000XM5, 에어팟 프로 2세대, JBL TOUR PRO 3)은 ANC로 소음을 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">18dB 이상 줄여 '우수'</mark>, 중저가 4종은 '양호', 아이리버 1종은 '보통'이었습니다. 전체 범위는 14~22dB였습니다. 2만~9만 원 모델도 ANC가 아예 안 되는 건 아니지만, 비행기 엔진 소리처럼 낮게 깔리는 소음에서 차이가 납니다.</div>
+<h2 data-ke-size="size26">그래서 뭘 사야 하나 — 상황별로 이렇게</h2>
+<div style="padding-bottom: 2.2em;"><b>2만 원으로 ANC만 켜 본다</b>면 QCY T13 Pro ANC(22,900원)입니다. ANC 켜고 8시간, 케이스 포함 49시간, 멀티포인트 2대까지 있어 입문용으로 흠잡을 곳이 적습니다. 단 LDAC·무선충전·높은 방수는 없습니다.</div>
+<div style="padding-bottom: 2.2em;"><b>10만 원 아래에서 음질까지</b> 바라면 샤오미 레드미 버즈 8 프로(94,480원)입니다. LDAC, 트리플 드라이버, IP54, 멀티포인트 2대를 10만 원 아래에 줍니다. 대신 ANC 켠 재생시간이 공개되지 않았고 무선충전이 없습니다.</div>
+<div style="padding-bottom: 2.2em;"><b>20만 원대에서 조용함을 최대로</b> 원하면 앤커 사운드코어 리버티 5 프로(219,900원)입니다. RTINGS가 중급형 1위로 꼽았고 IP55·LDAC·3대 멀티포인트·무선충전을 다 갖췄습니다. 케이스가 무겁고 LDAC+멀티포인트가 2대 제한인 점은 감수해야 합니다. 배터리 넉넉함과 스마트 케이스를 원하면 JBL TOUR PRO 3(248,000원, ANC 켜고 8시간·케이스 44시간)가 대안입니다.</div>
+<div style="padding-bottom: 2.2em;"><b>아이폰을 쓴다</b>면 애플 에어팟 프로 3(272,670원)가 가장 무난합니다. IP57, 8시간, 심박수·번역·보청기 기능까지 아이폰 하나로 이어집니다. 안드로이드나 윈도우 PC와 섞어 쓴다면 같은 돈으로 앤커나 소니가 낫습니다.</div>
+<div style="padding-bottom: 2.2em;"><b>갤럭시 폰·태블릿을 같이 쓰고 통역 기능을 쓴다</b>면 삼성 갤럭시 버즈4 프로(306,770원)입니다. 24비트/96kHz SSC UHQ와 5.1g 경량, IP57이 강점이지만 ANC 켜면 6시간이 한계입니다.</div>
+<div style="padding-bottom: 2.2em;"><b>비행기를 자주 타고 폰을 가리지 않는다</b>면 소니 WF-1000XM6(349,960원)가 정답에 가깝습니다. RTINGS 1위, LDAC, 8시간, 멀티포인트를 다 갖췄고 구형 XM5(288,890원)가 절충안입니다. <b>음질·코덱을 최우선</b>으로 본다면 젠하이저 MTW5(416,130원)지만, ANC 켜면 6시간이라 총량이 아쉽다면 MTW4(299,000원)를 보세요.</div>
+<h2 data-ke-size="size26">1월 2일 값은 표시가 — 결제 전에 확인할 것</h2>
+<div style="padding-bottom: 2.2em;">여기 적은 값은 2027년 1월 2일 저녁 6시 40분 다나와 가격비교 최저 표시가(카드·쿠폰 즉시할인 전, 무료배송 기준)라 실제 결제액과 다를 수 있고, 판매처·색상·재고에 따라 하루에도 바뀝니다. QCY처럼 12월 말 19,400원까지 내려갔다가 오른 모델도 있습니다.</div>
+<div style="padding-bottom: 2.2em;">같은 이름의 다른 세대가 더 비싼 경우도 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">에어팟 프로 2(USB-C) 349,000원(106몰)은 프로 3(272,670원)보다 76,330원 비싸고, 갤럭시 버즈4(오픈형)는 208,770원(223몰), 앤커 리버티 5 프로 맥스는 299,900원(5몰), 소니 WF-1000XM5는 288,890원(133몰)</mark>입니다. 주문 전에 모델명을 꼭 확인하세요.</div>
+<div style="padding-bottom: 2.2em;">해외구매는 더 싼 경우가 많습니다. 갤럭시 버즈4 프로 199,900원(53몰), 에어팟 프로 3 268,640원(43몰), 소니 WF-1000XM6 320,400원(96몰), 낫싱 이어 (3a) 124,890원(12몰)입니다. 다만 국내 A/S와 KC 인증, 보증 조건이 다를 수 있어 표에서는 정품만 비교했습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">모델명(예: SM-R640, WF-1000XM6, MTW5, D1203, M2535E1)과 판매자, 배송비까지 결제 화면에서 다시 확인</mark>하세요.</div>
+<div style="padding-bottom: 2.2em;">다음 글에서는 무선 이어폰을 2~3년 쓸 때 먼저 한계로 오는 게 배터리인지, 방수 등급인지, 코덱인지 따져 보겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+<div style="padding-bottom: 2.2em;">지금 쓰는 이어폰과 주로 마주하는 소음(지하철·비행기·사무실), 예산을 댓글로 남겨 주시면 10종 가운데 두세 개로 좁혀 드리겠습니다.</div>
+<div style="padding-bottom: 2.2em;">🛍️ 구매 동선 안내<br />이 글에서 비교한 노이즈캔슬링 무선 이어폰은 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 몰아보기 코너에 정리해 둘 예정입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+<div style="padding-bottom: 2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 이어폰처럼 스펙표만 봐서는 고르기 어려운 이야기를 카페에서 나누고 있으니 궁금한 점은 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a><br />카페 초대장을 나누는 방 공지도 올려 두었습니다 → <a href="https://cafe.naver.com/f-e/cafes/31580071/articles/69" target="_blank" rel="noopener">초대장 나눔방 공지</a></div>
+<div style="padding-bottom: 2.2em;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2027년 1월 2일 저녁에 확인한 다나와 가격비교 최저 표시가와 상품정보 고시, 제조사 공식 페이지·설명서(애플, 삼성전자, 소니코리아·소니 도움말, 보스, 젠하이저, 앤커 사운드코어, QCY, 샤오미, 낫싱, JBL), 리뷰(RTINGS 2026년 12월 10일 갱신, SoundGuys), 한국소비자원 2025년 7월 무선이어폰 10종 시험 결과를 기준으로 정리했습니다. 사진은 각 제조사 공식 페이지의 제품 이미지이고, QCY와 JBL은 다나와 상품 이미지입니다. 가격은 카드·쿠폰 즉시할인 전 표시가라 실제 결제액과 다를 수 있으니 주문 전에 같은 모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
