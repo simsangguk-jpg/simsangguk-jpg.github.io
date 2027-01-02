@@ -3,98 +3,87 @@
 <div style="padding-bottom: 2.2em;">10종을 나란히 놓고 ANC를 켠 상태의 재생시간으로 값을 나눠 보니 숫자가 한 번 더 뒤집혔습니다. ANC 켜고 한 시간 듣는 데 22,900원 QCY는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">2,863원</mark>, 416,130원 젠하이저는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">69,355원</mark>입니다. 같은 '한 시간의 조용함'인데 24배 차이입니다. 반대로 35만 원 소니와 사무실 소음 차단이 거의 같다는 21만 원대 앤커도 있습니다.</div>
 <div style="padding-bottom: 2.2em;">값은 2027년 1월 2일 저녁 6시 40분 다나와 최저 표시가이고, 카드·쿠폰 즉시할인 전 금액입니다. 해외구매는 국내 A/S와 KC 인증 문제가 있어 표에서는 뺐고 본문과 마지막에 따로 적었습니다. 사양은 다나와 상품정보와 각 제조사 공식 페이지·설명서로 확인했고, 노이즈캔슬링 평가는 RTINGS(2026년 12월 10일 갱신), SoundGuys, 한국소비자원 2025년 7월 무선이어폰 10종 시험 결과와 대조했습니다.</div>
 <h2 data-ke-size="size26">22,900원 QCY부터 416,130원 젠하이저까지 — 1월 2일 저녁 값 10종</h2>
-<div style="padding-bottom: 2.2em;">값이 싼 순서로 줄 세웠습니다. 괄호 안은 그 가격에 판매 중인 몰 수입니다. 'ANC 켠 1회'는 이어버드만으로 ANC를 켜고 들을 수 있는 제조사 공개 시간이고, 슬래시 뒤는 충전 케이스를 더한 최대 시간입니다. 레드미 버즈 8 프로처럼 ANC를 켠 시간을 공개하지 않은 모델은 그렇다고 적었습니다.</div>
+<div style="padding-bottom: 2.2em;">값이 싼 순서로 줄 세웠습니다. 괄호 안은 그 가격에 판매 중인 몰 수입니다. 'ANC 켠 1회'는 이어버드만으로 ANC를 켜고 들을 수 있는 제조사 공개 시간이고, '케이스 포함'은 충전 케이스를 더한 최대 시간입니다. 레드미 버즈 8 프로처럼 ANC를 켠 시간을 공개하지 않은 모델은 '미공개'라고 적었습니다.</div>
 <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55;" data-ke-align="alignLeft">
 <thead>
 <tr style="background: #f4f6fa;">
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델 (모델명)</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최저가 (몰 수)</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">드라이버·코덱</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">ANC 켠 1회 / 케이스 포함</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">방수</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">멀티포인트</th>
+<th style="border: 1px solid #dfe4ec; padding: 7px 4px; text-align: left; font-size: 11.5px; line-height: 1.4;">모델 (모델명)</th>
+<th style="border: 1px solid #dfe4ec; padding: 7px 4px; text-align: left; font-size: 11.5px; line-height: 1.4;">최저가 (몰 수)</th>
+<th style="border: 1px solid #dfe4ec; padding: 7px 4px; text-align: left; font-size: 11.5px; line-height: 1.4;">ANC 켠 1회<br>/ 케이스 포함</th>
+<th style="border: 1px solid #dfe4ec; padding: 7px 4px; text-align: left; font-size: 11.5px; line-height: 1.4;">방수</th>
+<th style="border: 1px solid #dfe4ec; padding: 7px 4px; text-align: left; font-size: 11.5px; line-height: 1.4;">멀티포인트</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">QCY T13 Pro ANC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">22,900원 (17몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">13mm · AAC/SBC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 49시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IPX4</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">QCY T13 Pro ANC</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">22,900원</span><br><span style="color:#6b7280;font-size:11px;">(17몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">8시간</span><br>/ 49시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IPX4</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">2대</td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">샤오미 레드미 버즈 8 프로 (M2535E1)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">94,480원 (18몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">동축 트리플 · LDAC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">미공개(8시간은 ANC 끔) / 33시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP54</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">샤오미 레드미 버즈 8 프로<br><small>(M2535E1)</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">94,480원</span><br><span style="color:#6b7280;font-size:11px;">(18몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">미공개</span><br>/ 33시간 (ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IP54</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">2대</td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">낫싱 이어 (3a)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">141,550원 (15몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">12mm · LDAC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 25시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP54 (케이스 포함)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">지원</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">낫싱 이어 (3a)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">141,550원</span><br><span style="color:#6b7280;font-size:11px;">(15몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">6시간</span><br>/ 25시간 (ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IP54<br><small>케이스 포함</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">지원</td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 사운드코어 리버티 5 프로 (D1203)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">219,900원 (7몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">9.2mm · LDAC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6.5시간 / 28시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP55</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">3대 (LDAC 시 2대)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">앤커 사운드코어 리버티 5 프로<br><small>(D1203)</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">219,900원</span><br><span style="color:#6b7280;font-size:11px;">(7몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">6.5시간</span><br>/ 28시간 (ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IP55</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">3대<br><small>LDAC 시 2대</small></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">JBL TOUR PRO 3</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">248,000원 (97몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">10.2mm+BA 듀얼 · LDAC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 44시간(ANC 끔)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP55</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">JBL TOUR PRO 3</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">248,000원</span><br><span style="color:#6b7280;font-size:11px;">(97몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">8시간</span><br>/ 44시간 (ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IP55</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">2대</td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">애플 에어팟 프로 3 (MFHP4KH/A)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">272,670원 (170몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">하이 익스커션 · AAC/SBC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 24시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP57 (케이스 포함)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">없음 (애플 기기 자동 전환)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">애플 에어팟 프로 3<br><small>(MFHP4KH/A)</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">272,670원</span><br><span style="color:#6b7280;font-size:11px;">(170몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">8시간</span><br>/ 24시간 (ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IP57<br><small>케이스 포함</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">없음<br><small>애플 자동 전환</small></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">보스 QC 울트라 이어버드 2세대</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">278,070원 (71몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">커스텀튠 · aptX Adaptive</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 24시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IPX4</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">보스 QC 울트라 이어버드 2세대</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">278,070원</span><br><span style="color:#6b7280;font-size:11px;">(71몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">6시간</span><br>/ 24시간 (ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IPX4</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">2대</td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 갤럭시 버즈4 프로 (SM-R640)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">306,770원 (227몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2-way · SSC UHQ/LC3</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 26시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP57 (이어버드)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">지원</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">삼성 갤럭시 버즈4 프로<br><small>(SM-R640)</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">306,770원</span><br><span style="color:#6b7280;font-size:11px;">(227몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">6시간</span><br>/ 26시간 (ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IP57<br><small>이어버드만</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">지원</td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">소니 WF-1000XM6</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">349,960원 (97몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8.4mm · LDAC/LC3</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간 / 24시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IPX4</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">소니 WF-1000XM6</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">349,960원</span><br><span style="color:#6b7280;font-size:11px;">(97몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">8시간</span><br>/ 24시간 (NC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IPX4</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">2대</td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">젠하이저 모멘텀 트루 와이어리스 5 (MTW5)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">416,130원 (15몰)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">7mm · aptX Lossless</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간 / 40시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">IP54</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2대 (기본 꺼짐)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">젠하이저 모멘텀 트루 와이어리스 5<br><small>(MTW5)</small></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">416,130원</span><br><span style="color:#6b7280;font-size:11px;">(15몰)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;"><span style="white-space:nowrap;">6시간</span><br>/ 40시간 (ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">IP54</td>
+<td style="border: 1px solid #dfe4ec; padding: 7px 4px; font-size: 12.5px; line-height: 1.5;">2대<br><small>기본 꺼짐</small></td>
 </tr>
 </tbody>
 </table>
@@ -176,85 +165,74 @@
 <div style="padding-bottom: 2.2em;">다나와 최저가는 15몰 기준 416,130원입니다. 10종 중 가장 비싸고, ANC 시간당 값은 69,355원으로 QCY(2,863원)의 24배가 넘습니다. 그런데 케이스 포함 40시간을 기준으로 하면 총 사용시간 1시간당 10,403원으로 소니(14,582원)나 애플(11,361원)보다 오히려 낮습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">비싼 값은 ANC 켤 때가 아니라, 케이스까지 합친 총량과 음질·코덱에</mark> 붙은 셈입니다. 다만 그 40시간은 ANC를 끈 조건입니다.</div>
 <div style="padding-bottom: 2.2em;">아쉬운 점은 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LDAC를 지원하지 않아</mark> 아이폰에서는 AAC, 안드로이드에서는 aptX 계열로만 연결된다는 것입니다. ANC 켜면 6시간으로 짧고, 멀티포인트는 앱에서 직접 켜야 하며, 이어버드가 7g으로 무겁습니다. 같은 브랜드 구형 '모멘텀 트루 와이어리스 4(MTW4)'는 50몰 기준 299,000원으로 117,130원 싸고, ANC 켜고 7시간에 IP54, aptX Lossless를 지원합니다. 음질을 최우선으로 보는 분이 아니라면 MTW4가 더 합리적입니다.</div>
 <h2 data-ke-size="size26">ANC 켠 1시간당 값으로 다시 줄 세우면 — 2,863원부터 69,355원까지 24배</h2>
-<div style="padding-bottom: 2.2em;">총액만 보면 비싼 모델이 손해처럼 보이지만 재생시간이 다릅니다. 최저가를 ANC 켜고 이어버드만으로 듣는 시간으로 나눠 '한 시간당 값'을 계산했습니다(원 단위 반올림). 케이스 포함 최대 시간은 제조사 공개값을 그대로 적었고, ANC를 켠 기준(애플·보스·삼성·소니·앤커·낫싱)과 끈 기준(JBL·샤오미·젠하이저)이 섞여 있습니다.</div>
+<div style="padding-bottom: 2.2em;">총액만 보면 비싼 모델이 손해처럼 보이지만 재생시간이 다릅니다. 최저가를 ANC 켜고 이어버드만으로 듣는 시간(QCY·JBL·애플·소니 8시간, 앤커 6.5시간, 낫싱·보스·삼성·젠하이저 6시간)으로 나눠 '한 시간당 값'을 계산했습니다(원 단위 반올림). 샤오미는 ANC 켠 시간이 공개되지 않아 계산에서 뺐습니다. 케이스 포함 최대 시간은 제조사 공개값을 그대로 적었고, ANC를 켠 기준과 끈 기준이 섞여 있습니다.</div>
 <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55;" data-ke-align="alignLeft">
 <thead>
 <tr style="background: #f4f6fa;">
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최저가</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">ANC 켜고 1회</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">ANC 1시간당</th>
-<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">케이스 포함 최대</th>
+<th style="border: 1px solid #dfe4ec; padding: 8px 6px; text-align: left; font-size: 12.5px;">모델</th>
+<th style="border: 1px solid #dfe4ec; padding: 8px 6px; text-align: left; font-size: 12.5px;">최저가</th>
+<th style="border: 1px solid #dfe4ec; padding: 8px 6px; text-align: left; font-size: 12.5px;">ANC 1시간당</th>
+<th style="border: 1px solid #dfe4ec; padding: 8px 6px; text-align: left; font-size: 12.5px;">케이스 포함 최대</th>
 </tr></thead><tbody>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">QCY T13 Pro ANC</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">22,900원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">2,863원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">49시간</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>QCY T13 Pro ANC</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">22,900원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">2,863원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>49시간</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">샤오미 레드미 버즈 8 프로</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">94,480원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">미공개(8시간은 ANC 끔)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">계산 제외</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">33시간(ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>샤오미 레드미 버즈 8 프로</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">94,480원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">계산 제외</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>33시간 (ANC 끔)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">낫싱 이어 (3a)</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">141,550원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">23,592원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">25시간(ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>낫싱 이어 (3a)</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">141,550원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">23,592원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>25시간 (ANC 켬)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">앤커 리버티 5 프로</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">219,900원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6.5시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">33,831원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">28시간(ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>앤커 리버티 5 프로</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">219,900원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">33,831원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>28시간 (ANC 켬)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">JBL TOUR PRO 3</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">248,000원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">31,000원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">44시간(ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>JBL TOUR PRO 3</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">248,000원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">31,000원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>44시간 (ANC 끔)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">애플 에어팟 프로 3</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">272,670원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">34,084원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">24시간(ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>애플 에어팟 프로 3</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">272,670원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">34,084원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>24시간 (ANC 켬)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">보스 QC 울트라 2세대</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">278,070원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">46,345원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">24시간(ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>보스 QC 울트라 2세대</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">278,070원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">46,345원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>24시간 (ANC 켬)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 갤럭시 버즈4 프로</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">306,770원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">51,128원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">26시간(ANC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>삼성 갤럭시 버즈4 프로</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">306,770원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">51,128원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>26시간 (ANC 켬)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">소니 WF-1000XM6</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">349,960원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">8시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">43,745원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">24시간(NC 켬)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>소니 WF-1000XM6</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">349,960원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">43,745원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>24시간 (NC 켬)</span></td>
 </tr>
 <tr>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">젠하이저 MTW5</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">416,130원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">6시간</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">69,355원</td>
-<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">40시간(ANC 끔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>젠하이저 MTW5</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">416,130원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span style="white-space:nowrap;">69,355원</span></td>
+<td style="border: 1px solid #dfe4ec; padding: 8px 6px; font-size: 13px; line-height: 1.5;"><span>40시간 (ANC 끔)</span></td>
 </tr>
 </tbody></table>
 
