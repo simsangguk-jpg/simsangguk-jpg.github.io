@@ -1,0 +1,342 @@
+<div style="padding-bottom: 2.2em;">주말 저녁에 게임을 하다가 적이 어둠 속에서 안 보여서 모니터 설정을 뒤적였습니다. 밝기를 끝까지 올려도 검은색이 회색으로 뜨고, 60Hz 화면은 시야를 돌릴 때마다 잔상이 남습니다. 그때 검색창에 "게이밍 모니터 추천"을 쳤더니 26만 원 모니터와 136만 원 모니터가 같은 화면에 나란히 떴습니다. 두 배가 아니라 다섯 배 넘게 차이 나는데, 스펙표는 둘 다 "27인치 QHD 고주사율"이라고 적혀 있습니다.</div>
+<div style="padding-bottom: 2.2em;">2026년 한 해 동안 27인치 QHD 기준으로는 240Hz가 기본이 됐고, 280Hz WOLED와 360~500Hz QD-OLED, 4K 240Hz OLED까지 시장이 가라앉지 않고 올라갔습니다. 이번 주 1월 6일부터 9일까지 열리는 CES 2027에서도 신제품이 쏟아질 예정이지만, 지금 책상 위에 올릴 모니터를 찾는다면 새 공개를 기다리는 사이 가격이 내려앉은 2026년 모델이 더 현실적입니다.</div>
+<div style="padding-bottom: 2.2em;">2027년 1월 2일 오전 9시 25분, 다나와 가격비교 최저 표시가(카드·쿠폰 즉시할인 전)와 각 제조사 공식몰 스펙으로 27~34인치 게이밍 모니터 10종을 세어 봤습니다. 가장 싼 알파스캔 AOC Q27G4Z가 268,480원, 가장 비싼 삼성 오디세이 OLED G8 34인치(LS34DG852)가 1,363,780원으로 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1,095,300원(5.08배) 차이</mark>입니다. 10종 가운데 IPS가 2종, OLED가 8종이고, 주사율은 175Hz부터 500Hz까지 벌어져 있습니다.</div>
+<h2 data-ke-size="size26">26만 원 IPS 260Hz부터 136만 원 34인치 OLED까지, 1월 2일 값 10종</h2>
+<div style="padding-bottom: 2.2em;">값은 2027년 1월 2일 오전 9시 25분 다나와 가격비교 최저 표시가이고, 괄호 안 숫자는 그 가격에 판매 중인 몰 수입니다. 밝기는 제조사가 공개한 일반(전화면) 밝기 기준이고, HDR 등급은 VESA 인증 여부를 적었습니다. 같은 모델이라도 판매처·구성·색상에 따라 값이 달라지니 표는 출발점으로만 보세요.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최저가(몰 수)</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">화면·패널</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">주사율</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">밝기·HDR</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">스탠드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 AOC Q27G4Z</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">268,480원 (58몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 QHD · Fast IPS</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">260Hz(DP)<br>144Hz(HDMI)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">400nit · HDR400</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이 130·피벗·스위블·틸트</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">LG 울트라기어 27G810A</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">399,000원 (119몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 4K · IPS</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">180Hz ↔ FHD 360Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">400nit · HDR400</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이 130·피벗·스위블·틸트</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G5 G50SF (LS27FG502S)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">498,990원 (87몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 QHD · QD-OLED</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">180Hz(DP) · 144Hz(HDMI)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">200nit · HDR10</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">틸트만</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">필립스 에브니아 27M2N6550PF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">580,970원 (32몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 QHD · WOLED</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">280Hz(DP) · 144Hz(HDMI)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">335nit · True Black 500</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">틸트만</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 AOC Q27G4ZDP</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">627,230원 (46몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 QHD · 탠덤 WOLED</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">280Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">335nit · True Black 500</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이 130·피벗·스위블·틸트</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 에이건 AGON 276UZD</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">849,000원 (56몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 4K · QD-OLED</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">240Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">250nit · True Black 400</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이 130·피벗·스위블·틸트</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G8 G81SF (LS27FG812)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">977,750원 (59몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 4K · QD-OLED</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">240Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">250nit · True Black 400</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이·피벗·스위블·틸트</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G6 G60SF (LS27FG600S)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1,000,440원 (90몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 QHD · QD-OLED</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">500Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">300nit · True Black 500</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이·피벗·스위블·틸트</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">LG 울트라기어 올레드 27GX790A</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1,046,400원 (108몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">27인치 QHD · OLED</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">480Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">275nit · True Black 400</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이 110·피벗·스위블·틸트</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G8 LS34DG852</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">1,363,780원 (79몰)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">34인치 UWQHD · OLED<br>1800R 커브드</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">175Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">250nit · HDR10+</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">높이·틸트</td>
+</tr>
+</tbody>
+</table>
+
+<div style="padding-bottom: 2.2em;">10종을 한 줄로 세우면 OLED가 여덟 종입니다. 2025년만 해도 4K OLED는 150만 원을 훌쩍 넘겼는데, 지금은 27인치 4K 240Hz QD-OLED가 849,000원(AGON 276UZD)까지 내려왔습니다. 반대로 27인치 QHD IPS 260Hz는 268,480원이라, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">OLED 입문 가격(498,990원)과의 차이가 230,510원</mark>으로 좁혀졌습니다. 이 23만 원이 무엇을 바꿔 주는지가 이 글의 출발점입니다.</div>
+<h2 data-ke-size="size26">값이 싼 순서로 줄 세워 보면 — 26만 원 IPS와 39만 원 4K IPS</h2>
+<div style="padding-bottom: 2.2em;">가장 싼 두 모델은 둘 다 IPS입니다. OLED가 아니어도 260Hz와 4K 180Hz를 이 가격에 준다는 점이 올해 시장의 특징입니다. 먼저 26만 원대부터 봅니다.</div>
+<h3 data-ke-size="size23">268,480원 알파스캔 AOC Q27G4Z — 1Hz당 1,033원, 10종 중 가장 싸다</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-02-aoc-q27g4z.jpg" alt="알파스캔 AOC Q27G4Z 게이밍 260 QHD Fast IPS 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">알파스캔 AOC Q27G4Z. 27인치 QHD Fast IPS에 260Hz, 멀티스탠드까지 붙은 26만 원대 모델이다. 사진: 알파스캔 공식몰</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(68.5cm) QHD 2560×1440 Fast IPS 패널에 DP 1.4로 260Hz, HDMI 2.0으로 144Hz까지 나옵니다. 응답속도는 0.3ms(MPRT)·1ms(GTG), 밝기 400nit, 명암비 1,000:1, VESA DisplayHDR 400, 10비트 색심도에 DCI-P3 95%(커버리지)입니다. NVIDIA G-Sync Compatible 인증과 어댑티브 싱크를 지원하고, 높이 130mm·피벗(±90도)·스위블(±30도)·틸트(-5~23도) 멀티스탠드와 100×100mm VESA 마운트까지 들어 있습니다. 무게 4.91kg, 소비전력은 30W(일반)·58W(최대)입니다. 알파스캔 공식몰에서는 정가 419,000원에서 33% 내린 279,000원에 팔고 있고, 다나와 최저가는 그보다 10,520원 더 낮은 58몰 기준 268,480원입니다.</div>
+<div style="padding-bottom: 2.2em;">아쉬운 점은 단자입니다. 260Hz는 DP로만 나오고 HDMI로 물리면 144Hz에서 멈춥니다. 콘솔(PS5·Xbox)을 HDMI로 물릴 계획이라면 QHD 120Hz까지는 무난하지만, PC와 콘솔을 오가며 260Hz를 쓰려면 DP 쪽을 PC에 내줘야 합니다. IPS라서 명암비 1,000:1은 OLED와 비교하면 어두운 장면이 뜨고, HDR400은 이름만큼 밝지 않습니다. 그래도 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">1Hz당 값이 1,033원</mark>으로 10종 중 가장 낮아, "우선 빠른 화면부터"라는 분께는 이보다 나은 출발점이 없습니다.</div>
+<h3 data-ke-size="size23">399,000원 LG 울트라기어 27G810A — 4K 180Hz와 FHD 360Hz를 한 버튼으로</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-03-lg-27g810a.jpg" alt="LG전자 울트라기어 27G810A 4K 180Hz 듀얼 모드 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">LG 울트라기어 27G810A. 4K UHD IPS로 180Hz, 모니터 하단 핫키로 FHD 360Hz 듀얼 모드까지 전환한다. 사진: LG전자</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(68.4cm) 4K UHD 3840×2160 IPS 패널입니다. 4K에서는 180Hz, 모니터 하단 핫키로 듀얼 모드를 켜면 FHD 1920×1080에서 360Hz까지 올라갑니다. VESA가 이 4K 180Hz·FHD 360Hz 듀얼 모드를 인증했다고 LG전자가 밝혔습니다. 응답속도 1ms(GTG, 매우 빠르게 모드), 밝기 400nit(최소 320), 명암비 1,000:1, DCI-P3 95%, DisplayHDR 400, 10억 7천만 컬러입니다. 단자는 HDMI 2.1 2개, DP 1.4 1개, USB 3.0 3개(1 업·2 다운), 4극 헤드폰 단자까지 있습니다. 스탠드는 높이 130mm·피벗 양방향·스위블 ±30도·틸트를 지원하고, 무게는 7.4kg, 소비전력 35W, 보증기간은 1년입니다. 출시가는 700,000원이었습니다.</div>
+<div style="padding-bottom: 2.2em;">같은 4K IPS 듀얼 모드 진영에는 알파스캔 AOC U27G4(4K 160Hz ↔ FHD 320Hz)가 81몰 376,230원으로 22,770원 더 쌉니다. 27G810A가 비싼 이유는 주사율이 180·360Hz로 조금 더 높고, HDMI 2.1이 두 개에 USB 3.0 허브(3포트)가 붙는다는 점입니다. 콘솔 두 대와 PC를 같이 물리거나 USB 기기를 모니터 뒤에 꽂아 쓰려면 27G810A, 4K 160Hz면 충분하고 3만 원 이하로 아끼고 싶으면 U27G4가 맞습니다. 어느 쪽이든 IPS라서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">4K 240Hz OLED(849,000원)보다 45~58만 원 싸게 4K 화면을 얻는 대신, 명암비 1,000:1과 번인 걱정 없는 LCD</mark>를 고르는 셈입니다.</div>
+<h2 data-ke-size="size26">49만 원 OLED의 반전 — 싸게 산 대신 포기한 세 가지</h2>
+<h3 data-ke-size="size23">498,990원 삼성 오디세이 OLED G5 G50SF — SDR 200nit, 틸트 스탠드, HDMI 144Hz</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-04-samsung-g50sf.jpg" alt="삼성전자 오디세이 OLED G5 G50SF QHD 180Hz 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">삼성 오디세이 OLED G5 G50SF. 출시가 690,000원에서 498,990원까지 내려온 가장 싼 QD-OLED 모니터다. 사진: 삼성닷컴</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(67.8cm) QHD QD-OLED, 180Hz, 0.03ms(GTG)입니다. 출시가가 690,000원이었는데 지금은 87몰 기준 498,990원으로 28% 내렸습니다. QD-OLED 특유의 완전한 검은색과 넓은 색역, 반사가 적은 매트(글레어 프리) 코팅이 강점입니다. 하지만 스펙표를 뜯어보면 49만 원에 맞춘 흔적이 곳곳에 보입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">밝기는 일반 200nit</mark>이고, 스탠드는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">틸트만</mark>이라 높이 조절은 물론 피벗·스위블도 없습니다. 단자도 HDMI 2.0과 DP 1.2라서 삼성닷컴이 "DP 연결 시 최대 180Hz, HDMI 연결 시 최대 144Hz"라고 못 박아 두었습니다. 즉 HDMI로는 180Hz를 못 씁니다.</div>
+<div style="padding-bottom: 2.2em;">해외 리뷰와 다나와 사용기도 같은 단점을 가리킵니다. SDR 밝기가 200nit로 고정돼 밝은 방에서는 어두운 장면이 뜨고, HDR도 400nit 남짓 올라갔다가 금방 200nit로 내려갑니다. QD-OLED의 삼각 서브픽셀 배열 탓에 작은 글씨 가장자리에 색 번짐이 생겨 문서 작업 비중이 크면 불편합니다. 화면 보호를 위한 픽셀 시프트가 눈에 띄게 움직인다는 지적도 있습니다. 무게는 3.3kg으로 가벼워 모니터암과는 잘 어울리지만, 기본 스탠드로 책상 높이에 맞추려면 받침대를 대야 할 수 있습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">어두운 방에서 게임·영상 위주, 모니터암을 이미 갖고 있다</mark>면 49만 원 OLED는 충분히 값어치가 있습니다. 반대로 문서·웹서핑 비중이 크거나 밝은 거실에 놓을 거라면 다음에 소개할 IPS나 280Hz OLED가 낫습니다.</div>
+<h2 data-ke-size="size26">OLED 280Hz 두 대, 46,260원 차이는 스탠드와 단자에서 갈린다</h2>
+<h3 data-ke-size="size23">580,970원 필립스 에브니아 27M2N6550PF — True Black 500, 3년 번인 보증, 틸트만</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-05-philips-6550pf.jpg" alt="필립스 에브니아 27M2N6550PF QHD WOLED 280Hz 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">필립스 에브니아 27M2N6550PF. LG디스플레이 4세대 탠덤 WOLED 패널에 280Hz, True Black 500 인증을 받았다. 사진: 알파스캔(필립스 공식 유통)·필립스 Evnia</div></div>
+
+<div style="padding-bottom: 2.2em;">26.5인치(67.3cm) QHD WOLED, DP 1.4에서 280Hz(HDMI는 144Hz), 0.03ms입니다. LG디스플레이의 4세대 탠덤 WOLED 패널을 써서 일반 밝기 335nit, 피크 555nit, HDR 10%에서 600nit, HDR 1.5%에서 1,500nit까지 나옵니다. 명암비 1,500,000:1에 VESA DisplayHDR True Black 500, ClearMR 15000, 10비트, DCI-P3 99.4%, sRGB Delta E<1, 공장 색보정까지 들어 있습니다. 단자는 HDMI 2.0 1개, DP 1.4 1개, 헤드폰 출력이 전부입니다. 무게 4.98kg, 소비전력 82.9W, VESA 100×100mm를 지원하고, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">무상 보증이 3년이며 번인도 포함</mark>됩니다(알파스캔 판매 페이지 기준). 공식몰과 쿠팡에서는 62~69만 원대로 오르내리는데, 1월 2일 다나와 최저가는 32몰 기준 580,970원입니다.</div>
+<div style="padding-bottom: 2.2em;">단점은 스탠드입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">틸트(-5~20도)만 되고 높이·피벗·스위블이 없어</mark> 모니터암을 따로 사야 합니다. HDMI로 물리면 144Hz에서 멈추고, 소비전력이 82.9W로 27인치 IPS(27G810A 35W)의 두 배가 넘습니다. 같은 패널 계열의 AOC Q27G4ZDP와 비교하면 이 두 가지가 그대로 값 차이로 이어집니다.</div>
+<h3 data-ke-size="size23">627,230원 알파스캔 AOC Q27G4ZDP — 46,260원 더 주면 멀티스탠드·HDMI 2.1·화이트</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-06-aoc-q27g4zdp.jpg" alt="알파스캔 AOC Q27G4ZDP 게이밍 QHD 탠덤 WOLED 280 멀티스탠드 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">알파스캔 AOC Q27G4ZDP. 같은 4세대 탠덤 WOLED 280Hz지만 멀티스탠드와 HDMI 2.1, 화이트 하우징을 갖췄다. 사진: 알파스캔 공식몰</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(67.3cm) QHD 4세대 탠덤 WOLED(화이트 모델)에 280Hz, 0.03ms입니다. 밝기는 SDR 335nit, HDR 10% 600nit, HDR 3% APL에서 1,500nit이고 명암비 1,500,000:1, True Black 500, ClearMR 15000, 10비트, DCI-P3 99%, Delta E<2, 공장 캘리브레이션 리포트가 포함됩니다. 단자는 HDMI 2.1 1개, DP 1.4 1개, 헤드폰 출력이고 USB 허브와 스피커는 없습니다. 대신 필립스에 없는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">멀티스탠드(높이 130mm·피벗 ±90도·스위블 ±30도·틸트)와 반사율 2% 저반사 코팅</mark>이 들어갑니다. 무게 6.18kg, 소비전력 48W(일반)·90W(최대), 보증은 번인 포함 3년 무상입니다. 알파스캔 공식몰 최대 할인가는 699,000원(759,000원에서 60,000원 할인)이었고, 다나와 최저가는 46몰 기준 627,230원입니다.</div>
+<div style="padding-bottom: 2.2em;">46,260원을 더 내고 얻는 것은 스탠드, HDMI 2.1, 화이트 디자인입니다. 다만 두 가지는 알고 사야 합니다. 첫째, <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">DP 1.4 한 포트로 QHD 280Hz 10비트를 보내면 대역폭이 빠듯해</mark> DSC(화면 압축)가 필요할 수 있고, 8비트로 낮춰도 초당 24.8Gbps 수준이라 여유가 크지 않습니다. 알파스캔 공식 스펙에는 DSC 지원 여부가 적혀 있지 않으니, 10비트 280Hz를 반드시 써야 한다면 구매 전 문의가 필요합니다. 둘째, USB 허브가 없습니다. 모니터 뒤에 키보드 수신기나 웹캠을 꽂아 쓰던 분이라면 허브를 따로 사야 합니다. 이 둘이 괜찮다면 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">280Hz·True Black 500·번인 3년 보증</mark>을 이 가격에 주는 OLED는 흔치 않습니다.</div>
+<h2 data-ke-size="size26">4K 240Hz OLED가 84만 원 — AGON과 삼성 G81SF의 128,750원 차이</h2>
+<h3 data-ke-size="size23">849,000원 알파스캔 에이건 AGON 276UZD — DP 2.1 80Gbps·USB-C 65W·스피커 5W×2</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-07-agon-276uzd.jpg" alt="알파스캔 에이건 AGON 276UZD 4K UHD 240Hz QD-OLED 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">알파스캔 에이건 AGON 276UZD. DP 2.1(UHBR20)과 USB-C 65W, 5W×2 스피커를 넣은 4K 240Hz QD-OLED다. 사진: 알파스캔 공식몰</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(67.7cm) 4K UHD QD-OLED(삼성디스플레이 패널), 240Hz, 0.03ms입니다. 밝기는 SDR 250nit, HDR 10% 450nit, HDR 3% APL 1,000nit이고 명암비 1,500,000:1, True Black 400, 10비트, DCI-P3 99%, Delta E<2, 공장 캘리브레이션 리포트를 제공합니다. 이 모델의 진짜 무기는 단자입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">DP 2.1(UHBR20, 80Gbps) 한 개, HDMI 2.1 두 개, USB-C 한 개(PD 65W), USB-A 3.2 Gen1 두 개</mark>에 KVM과 PIP/PBP, 5W×2 스피커, 후면 Light FX 조명(15가지 모드)까지 들어 있습니다. DP 2.1이 최대 강점이라 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">압축(DSC) 없이 네이티브 4K 240Hz</mark>를 보낼 수 있고, DSR·DLDSR 같은 스케일링 기술과도 충돌이 적습니다. 멀티스탠드(높이 130mm·피벗·스위블·틸트), 6.85kg, 소비전력 94W(일반)·160W(최대), <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">번인 포함 3년 무상 보증</mark>, G-Sync Compatible, TÜV 플리커 프리에 PS5 UHD 120Hz까지 지원합니다. 알파스캔 공식몰에서 990,000원에서 14% 내린 849,000원에 팔고 있고, 다나와 최저가도 56몰 기준 849,000원입니다.</div>
+<div style="padding-bottom: 2.2em;">아쉬운 점은 소비전력과 무게입니다. 94W 일반 소비전력은 10종 중 가장 높고, 스탠드 포함 6.85kg은 무게감이 있습니다. SDR 250nit는 OLED 공통의 한계이니, 창가에서 밝은 낮에 문서를 오래 본다면 IPS가 낫습니다. 그래도 4K 240Hz OLED를 이 가격에, USB-C 65W로 노트북을 물리고 스피커까지 쓰는 구성은 10종 중 이 한 대뿐입니다.</div>
+<h3 data-ke-size="size23">977,750원 삼성 오디세이 OLED G8 G81SF — 1,690,000원 출시가에서 42% 내려도</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-08-samsung-g81sf.jpg" alt="삼성전자 오디세이 OLED G8 G81SF 4K 240Hz 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">삼성 오디세이 OLED G8 G81SF. 출시가 1,690,000원에서 977,750원으로 내려온 4K 240Hz QD-OLED다. 사진: 삼성닷컴</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(67.7cm) 4K UHD QD-OLED, 240Hz, 0.03ms입니다. 밝기 250nit, 명암비 1,000,000:1, VESA True Black 400, DCI-P3 99%입니다. HDMI 2.1 두 개, DP 1.4 한 개, USB-B 업스트림과 USB-A 3.2 Gen1 두 개, 헤드폰 단자가 있고 USB-C는 없습니다. 스탠드는 높이·피벗·스위블·틸트를 지원하고 무게 6.9kg, 소비전력 53W입니다. 삼성 OLED 세이프가드+(진동형 히트파이프 냉각, 열 제어, 로고·작업 표시줄 감지, 10분 무입력 시 화면 보호기)와 글레어 프리(반사 54% 저감), 코어 싱크·코어 라이팅+, FreeSync Premium Pro·G-Sync Compatible이 들어 있습니다. 출시가 1,690,000원에서 약 42% 빠져 지금은 59몰 기준 977,750원입니다.</div>
+<div style="padding-bottom: 2.2em;">문제는 바로 옆에 있는 AGON 276UZD입니다. G81SF가 128,750원 더 비싼데, 명암비는 1,000,000:1로 1,500,000:1인 AGON보다 낮고, DP 2.1이 아닌 DP 1.4이며, USB-C 65W·스피커·KVM이 없습니다. 대신 HDMI 2.1 두 개와 USB-A 허브, 삼성 서비스망, 코어 싱크·라이트+ 조명이 강점입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">삼성 브랜드와 A/S 접근성, 세이프가드+ 기능</mark>이 중요하지 않다면 128,750원을 아끼는 AGON이 스펙표에서는 앞섭니다. 반대로 삼성 모니터를 오래 써 왔고 AS를 가까이서 받고 싶다면 G81SF도 여전히 출시가의 절반 이하 가격입니다.</div>
+<h2 data-ke-size="size26">480Hz와 500Hz — 500Hz가 45,960원 더 싸다</h2>
+<h3 data-ke-size="size23">1,000,440원 삼성 오디세이 OLED G6 G60SF — 500Hz 최저가, DP 1.4 DSC</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-01-samsung-g60sf.jpg" alt="삼성전자 오디세이 OLED G6 G60SF QHD 500Hz 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">삼성 오디세이 OLED G6 G60SF. OLED 최초 500Hz 패널에 True Black 500, HDR10+ Gaming을 얹었다. 사진: 삼성닷컴</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(67.8cm) QHD QD-OLED, 500Hz, 0.03ms입니다. 밝기는 300nit(일반), 명암비 1,000,000:1, VESA True Black 500, HDR10+ Gaming, DCI-P3 99%입니다. 단자는 HDMI 2.1 두 개, DP 1.4 한 개, USB-B 업스트림과 USB-A 3.2 Gen1 두 개, 헤드폰 단자이고 USB-C와 스피커는 없습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">500Hz는 HDMI 2.1로도, DP 1.4로도 나오지만 DP 1.4에서는 DSC(화면 압축)가 필수</mark>입니다. 삼성 OLED 세이프가드+(진동형 히트파이프 냉각, 열 제어, 화면 보호기), 글레어 프리, 코어 싱크·코어 라이팅+, 멀티스탠드, 6.9kg(스탠드 제외 3.8kg), 소비전력 46W입니다. 출시가 1,390,000원에서 지금은 90몰 기준 1,000,440원으로 28% 내렸고, 삼성닷컴에서는 정가 1,290,000원에서 17% 할인한 1,069,000원에 팔고 있습니다.</div>
+<div style="padding-bottom: 2.2em;">국내외 리뷰가 공통으로 꼽는 단점이 있습니다. SDR 색 보정이 아쉬워 색온도가 따뜻하고 과포화된다는 지적(해외 리뷰), VRR을 켜면 어두운 장면에서 플리커가 보인다는 점(삼성 VRR Control로 완화), 그리고 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">500fps를 뽑아 줄 그래픽카드가 필요하다</mark>는 점입니다. 리뷰어들은 최신 게임에서 250fps 내외에 머무는 경우도 많다고 했습니다. QHD 500Hz 디스플레이를 제값 다 하려면 GPU가 함께 올라가야 합니다. USB-C가 없고 포트 유격이 있다는 지적도 있으니, 구매 후 케이블을 살짝 흔들어 확인해 보는 게 좋습니다.</div>
+<h3 data-ke-size="size23">1,046,400원 LG 울트라기어 올레드 27GX790A — DP 2.1, 피크 1,300nit, ClearMR 21000</h3>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-09-lg-27gx790a.jpg" alt="LG전자 울트라기어 올레드 27GX790A QHD 480Hz 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">LG 울트라기어 올레드 27GX790A. DP 2.1로 QHD 480Hz를 구현하고 HDR 1.5% APL에서 1,300nit까지 올라간다. 사진: LG전자</div></div>
+
+<div style="padding-bottom: 2.2em;">27인치(67.3cm) QHD OLED, 480Hz, 0.03ms입니다. 밝기는 275nit(일반), HDR 1.5% APL에서 1,300nit, HDR 10%에서 800nit이고 명암비 1,500,000:1, True Black 400, DCI-P3 98.5%, 10비트(10억 7천만 컬러)입니다. MLA+(마이크로 렌즈 어레이)로 광 효율을 높였다고 LG전자가 밝혔고, VESA ClearMR 21000 등급을 세계 최초로 받았습니다. 단자는 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">DP 2.1 한 개, HDMI 2.1 두 개, USB 3.0 세 개(1 업·2 다운), 4극 헤드폰</mark>이고, 스탠드는 높이 110mm·피벗·스위블·틸트, 무게는 스탠드 포함 9.3kg(제외 5.1kg), 소비전력 48.5W입니다. 출시가는 1,447,910원이었고 지금은 108몰 기준 1,046,400원입니다. 해외구매 상품이 3몰 기준 971,300원으로 따로 잡혀 있는데, 국내 A/S가 되지 않을 수 있으니 주문 전에 확인해야 합니다.</div>
+<div style="padding-bottom: 2.2em;">500Hz G60SF(1,000,440원)보다 45,960원 비싸면서 주사율은 20Hz 낮습니다. 대신 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">DP 2.1로 압축 없이 480Hz를 보내고, HDR 피크가 1,300nit로 훨씬 밝으며, USB 3.0 허브가 3포트</mark>입니다. 반대로 보증은 1년뿐이고(필립스·알파스캔 OLED는 3년 번인 포함), 플리커 세이프를 지원하지 않으며, 무게 9.3kg이라 모니터암을 쓴다면 암의 내구성을 확인해야 합니다. "500Hz를 꼭 써야 한다"면 G60SF, "DP 2.1과 밝은 HDR, USB 허브가 필요하다"면 27GX790A로 갈립니다.</div>
+<h2 data-ke-size="size26">34인치 OLED G8 1,363,780원 — 27인치 4K보다 386,030원 비싸고 65Hz 느리다</h2>
+
+<div style="padding-bottom: 2.2em; text-align: center;"><img style="max-width: 100%; height: auto; border-radius: 10px;" src="https://simsangguk-jpg.github.io/tistory-assets/post272/t272-photo-10-samsung-34dg852.jpg" alt="삼성전자 오디세이 OLED G8 LS34DG852 34인치 울트라와이드 175Hz 게이밍 모니터" /><div style="font-size: 13px; color: #6b7280; margin-top: 6px;">삼성 오디세이 OLED G8 LS34DG852. 34인치 21:9 울트라와이드 175Hz에 스마트 기능과 내장 스피커를 넣었다. 사진: 삼성닷컴</div></div>
+
+<div style="padding-bottom: 2.2em;">34인치(86.8cm) Ultra WQHD 3440×1440 OLED, 175Hz, 0.03ms, 1800R 곡률입니다. 밝기 250nit, 명암비 1,000,000:1, HDR10+ Gaming, DCI-P3 99%, HDMI 2.1과 DP 1.4, USB-A 다운스트림·USB-B 업스트림, 스피커 내장, 후면 LED 조명(코어 라이팅+)이 들어 있습니다. 스탠드는 높이와 틸트만 되고 피벗·스위블은 없으며, 무게 7.5kg, 출시가는 1,600,000원이었습니다. 이 모델은 삼성 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">스마트 모니터(Tizen) 기능을 갖춰</mark> 리모컨으로 OTT를 보고, SmartThings로 집 안 기기를 연결하고, 삼성 게이밍 허브로 클라우드 게임을 할 수 있습니다. PC를 켜지 않고도 넷플릭스·유튜브를 볼 수 있다는 뜻입니다. G-Sync Compatible, FreeSync Premium Pro, 글레어 프리, OLED 세이프가드+도 들어 있습니다.</div>
+<div style="padding-bottom: 2.2em;">값은 10종 중 가장 비쌉니다. 27인치 4K 240Hz G81SF(977,750원)보다 386,030원 비싸면서 주사율은 175Hz로 65Hz 낮습니다. 해상도도 4K(3840×2160)가 아니라 3440×1440입니다. 화면이 21:9로 넓어 FPS·레이싱에서 시야가 넓어지는 대신, PS5·Xbox는 21:9를 지원하지 않아 16:9로만 씁니다. QD-OLED 특유의 텍스트 번짐과 VRR 플리커, 번인 위험(특히 작업 표시줄·로고)은 34인치에서도 그대로입니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">울트라와이드 + 스마트 TV 기능 + 넓은 시야</mark>가 목적이 아니라면, 같은 돈으로 27인치 4K 240Hz OLED와 27인치 QHD IPS 260Hz를 한 대씩 사는 조합(977,750 + 268,480 = 1,246,230원)이 더 쌀 뿐 아니라 더 빠릅니다.</div>
+<h2 data-ke-size="size26">주사율 1Hz당·화소 100만 개당 값으로 다시 줄 세우면</h2>
+<div style="padding-bottom: 2.2em;">총액만 보면 비싼 모델이 손해처럼 보이지만, 주사율과 해상도가 다르니 기준을 바꿔 계산해 봤습니다. 최저가를 최대 주사율로 나눈 1Hz당 가격과, 유효 화소 수(가로×세로) 100만 개당 가격입니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">최저가</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">주사율</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">1Hz당 가격</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">화소 100만 개당</th>
+</tr></thead><tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 AOC Q27G4Z</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">268,480원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">260Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">1,033원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">72,830원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">LG 울트라기어 27G810A</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">399,000원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">180Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">2,217원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">48,105원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G5 G50SF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">498,990원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">180Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">2,772원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">135,360원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">필립스 에브니아 27M2N6550PF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">580,970원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">280Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">2,075원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">157,598원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 AOC Q27G4ZDP</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">627,230원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">280Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">2,240원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">170,147원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 에이건 AGON 276UZD</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">849,000원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">240Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">3,538원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">102,358원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G8 G81SF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">977,750원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">240Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">4,074원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">117,881원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G6 G60SF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">1,000,440원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">500Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">2,001원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">271,387원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">LG 울트라기어 올레드 27GX790A</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">1,046,400원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">480Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">2,180원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">283,854원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G8 34인치</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">1,363,780원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">175Hz</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">7,793원</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: right;">275,311원</td>
+</tr>
+</tbody></table>
+
+<div style="padding-bottom: 2.2em;">1Hz당 가격에서 가장 앞서는 건 역시 268,480원 AOC Q27G4Z(1,033원)입니다. OLED끼리만 보면 결과가 뒤집힙니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">500Hz G60SF가 2,001원으로 280Hz 두 모델(2,075원·2,240원)보다 1Hz당 싸고, 480Hz 27GX790A(2,180원)와도 비슷합니다</mark>. OLED는 280Hz에서 1Hz당 2,000원 초반이 바닥이고, 500Hz로 올라가도 그 비율이 유지된다는 뜻입니다. 반면 4K 240Hz는 AGON 3,538원, G81SF 4,074원으로 QHD의 1.6~2배입니다.</div>
+<div style="padding-bottom: 2.2em;">화소 100만 개당 값은 해상도가 비싼 이유를 더 분명하게 보여줍니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">LG 27G810A(4K IPS)가 48,105원으로 10종 중 가장 낮고</mark>, AGON 276UZD(102,358원), G81SF(117,881원)가 뒤를 잇습니다. 반대로 QHD 500Hz G60SF(271,387원)와 480Hz 27GX790A(283,854원), 34인치 34DG852(275,311원)는 화소당 27만 원대로, 주사율과 화면 크기에 값을 내는 구조입니다. "화질이 먼저"라면 4K IPS, "부드러움이 먼저"라면 QHD 500Hz, "작업 공간이 먼저"라면 34인치라는 결론이 숫자로도 나옵니다.</div>
+<h2 data-ke-size="size26">AS·보증과 단자는 표보다 먼저 따져야 한다</h2>
+<div style="padding-bottom: 2.2em;">OLED 모니터는 값이 내려간 만큼 사후 지원을 꼼꼼히 봐야 합니다. 제조사가 공개한 보증 기간과 단자를 정리했습니다.</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55;" data-ke-align="alignLeft">
+<thead>
+<tr style="background: #f4f6fa;">
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">모델</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">보증·픽셀 정책</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">영상 입력</th>
+<th style="border: 1px solid #dfe4ec; padding: 9px 8px; text-align: left;">부가 단자·기능</th>
+</tr></thead><tbody>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 AOC Q27G4Z</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">무결점 정책(알파스캔)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.0 ×1 · DP 1.4 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">헤드폰</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">LG 울트라기어 27G810A</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">보증 1년(LG전자 명시)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.1 ×2 · DP 1.4 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">USB 3.0 ×3 · 헤드폰 4극</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G5 G50SF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">픽셀 보증 6개월(광점 0·암점 5개 초과)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.0 ×1 · DP 1.2 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">헤드폰</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">필립스 에브니아 27M2N6550PF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">3년 무상(번인 포함)·무결점</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.0 ×1 · DP 1.4 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">헤드폰</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 AOC Q27G4ZDP</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">3년 무상(번인 포함)·무결점</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.1 ×1 · DP 1.4 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">헤드폰 · USB 허브 없음</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">알파스캔 에이건 AGON 276UZD</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">3년 무상(번인 포함)·무결점</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.1 ×2 · DP 2.1 ×1 · USB-C 65W</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">USB-A ×2 · KVM · 스피커 5W×2</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G8 G81SF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">픽셀 보증 6개월(광점 0·암점 5개 초과)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.1 ×2 · DP 1.4 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">USB-A ×2 (USB-C 없음)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G6 G60SF</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">픽셀 보증 6개월(광점 0·암점 5개 초과)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.1 ×2 · DP 1.4 ×1(DSC)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">USB-A ×2 (USB-C 없음)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">LG 울트라기어 올레드 27GX790A</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">보증 1년(LG전자 명시)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.1 ×2 · DP 2.1 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">USB 3.0 ×3 · 헤드폰</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">삼성 오디세이 OLED G8 34인치</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">픽셀 보증 6개월(광점 0·암점 5개 초과)</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">HDMI 2.1 ×1 · DP 1.4 ×1</td>
+<td style="border: 1px solid #dfe4ec; padding: 9px 8px;">스피커 내장 · USB-A · 스마트 기능</td>
+</tr>
+</tbody></table>
+
+<div style="padding-bottom: 2.2em;"><mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">번인까지 3년 무상 보증</mark>은 필립스 27M2N6550PF, 알파스캔 AOC Q27G4ZDP, AGON 276UZD 세 모델입니다(판매 페이지 기준). LG 27G810A·27GX790A는 보증 1년을 명시하고 있고, 삼성 오디세이 네 모델은 픽셀 보증을 구매 후 6개월(광점 0개·암점 5개 초과 시 패널 교체)로 안내합니다. 삼성은 번인을 막는 OLED 세이프가드+(냉각·열 제어·로고 감지·화면 보호기)를 넣었지만, 번인 자체를 보증한다는 문구는 국내 제품 페이지에서 확인되지 않았습니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">장시간 고정 화면(작업 표시줄·로고·매일 같은 게임 UI)을 걱정한다면 보증 조건까지 확인한 뒤 고르세요</mark>.</div>
+<div style="padding-bottom: 2.2em;">단자는 "최대 주사율이 어느 포트에서 나오는지"로 봐야 합니다. G50SF는 DP에서 180Hz·HDMI에서 144Hz이고, 필립스 27M2N6550PF와 AOC Q27G4Z도 HDMI에서는 144Hz까지입니다. 반대로 G60SF는 DP 1.4로 500Hz를 보내려면 DSC가 필요하고, AOC Q27G4ZDP는 DP 1.4로 280Hz 10비트를 보낼 때 대역폭이 빠듯합니다. <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">압축 없이 4K 240Hz를 보내는 건 DP 2.1이 있는 AGON 276UZD뿐이고, QHD 480Hz를 DP 2.1로 보내는 건 LG 27GX790A</mark>입니다. 노트북을 USB-C 한 케이블로 물려 충전까지 하려면 AGON 276UZD가 유일합니다.</div>
+<h2 data-ke-size="size26">그래서 뭘 사야 하나 — 상황별 6가지</h2>
+<div style="padding-bottom: 2.2em;"><b>26만 원으로 빠른 화면부터</b>라면 알파스캔 AOC Q27G4Z(268,480원)입니다. QHD 260Hz에 멀티스탠드까지 있어, 모니터암 없이 책상 높이를 맞출 수 있는 26만 원대 모델 중 드뭅니다. 단, 260Hz는 DP로만 나옵니다.</div>
+<div style="padding-bottom: 2.2em;"><b>4K 작업과 게임을 겸한다</b>면 LG 울트라기어 27G810A(399,000원)가 무난합니다. 4K 180Hz로 문서·영상, FHD 360Hz로 빠른 게임을 나눠 쓸 수 있고 USB 3.0 허브와 HDMI 2.1 두 개가 붙습니다. 22,770원을 아끼려면 알파스캔 AOC U27G4(376,230원, 4K 160Hz↔FHD 320Hz)가 대안입니다.</div>
+<div style="padding-bottom: 2.2em;"><b>OLED를 50만 원대로 처음 써 본다</b>면 삼성 오디세이 OLED G5 G50SF(498,990원)입니다. 완전한 검은색과 0.03ms 응답은 IPS와 차원이 다릅니다. 대신 SDR 200nit, 틸트 스탠드, HDMI 144Hz 제한을 감수해야 하고 모니터암을 추천합니다. 스탠드까지 원하면 82,000원을 더 내고 AOC Q27G4ZDP(627,230원)로 가는 게 낫습니다.</div>
+<div style="padding-bottom: 2.2em;"><b>280Hz WOLED를 값과 보증으로</b> 고른다면 필립스 에브니아 27M2N6550PF(580,970원)와 AOC Q27G4ZDP(627,230원)가 후보입니다. 46,260원 차이로 멀티스탠드·HDMI 2.1·화이트·저반사 코팅을 얻으니, 모니터암이 없고 높이 조절이 필요하면 ZDP가 유리합니다. 두 모델 모두 번인 포함 3년 무상 보증입니다.</div>
+<div style="padding-bottom: 2.2em;"><b>4K 240Hz OLED를 가장 싸게</b>는 알파스캔 에이건 AGON 276UZD(849,000원)입니다. DP 2.1 80Gbps, USB-C 65W, 스피커 5W×2, KVM까지 있어 노트북과 콘솔을 함께 물리기에도 좋습니다. 삼성 서비스망과 코어 싱크 조명이 필요하면 삼성 오디세이 OLED G8 G81SF(977,750원)를 고르세요.</div>
+<div style="padding-bottom: 2.2em;"><b>e스포츠·FPS 최고 주사율</b>이 목표라면 삼성 오디세이 OLED G6 G60SF(1,000,440원, 500Hz)와 LG 울트라기어 올레드 27GX790A(1,046,400원, 480Hz)가 후보입니다. 500Hz를 다 뽑을 그래픽카드가 아니면 LG의 DP 2.1·HDR 1,300nit·USB 허브가 체감 이득이 큽니다. <b>34인치 몰입감과 스마트 TV</b>가 목적이면 삼성 오디세이 OLED G8 34인치(1,363,780원)이지만, 1,363,780원이면 27인치 4K 240Hz OLED와 QHD 260Hz IPS를 한 대씩 사는 조합(1,246,230원)이 더 쌉니다.</div>
+<h2 data-ke-size="size26">1월 2일 값은 표시가 — 결제 전에 확인할 것</h2>
+<div style="padding-bottom: 2.2em;">여기 적은 값은 2027년 1월 2일 오전 9시 25분 다나와 가격비교 최저 표시가(카드·쿠폰 즉시할인 전)라서 실제 결제액과 다를 수 있고, 판매처·재고에 따라 하루에도 바뀝니다. 공식몰 값도 다릅니다. 알파스캔 AOC Q27G4ZDP는 공식몰 최대 할인가가 699,000원이지만 다나와 최저가는 627,230원이고, 삼성 오디세이 OLED G6 G60SF는 삼성닷컴이 1,069,000원, 다나와 최저가가 1,000,440원입니다. 반대로 AGON 276UZD는 공식몰과 다나와 최저가가 모두 849,000원입니다. LG 27GX790A는 국내 정식 유통(108몰, 1,046,400원)과 해외구매(3몰, 971,300원)가 나뉘는데, 해외구매는 국내 A/S와 무상 보증이 빠질 수 있습니다.</div>
+<div style="padding-bottom: 2.2em;">OLED는 같은 패널이라도 판매처·색상·구성에 따라 값이 갈립니다. 필립스 에브니아 27M2N6550PF는 12월 26일 확인가가 629,000원, 1월 2일 쿠팡 가격이 699,000원이었는데 다나와 최저가는 580,970원으로 내려와 있습니다. 쿠폰·카드 할인·사은품(게이밍 마우스 증정 등)이 붙으면 체감가가 달라지니, 주문 화면에서 <mark style="background:#fff59d;color:#111;padding:1px 4px;border-radius:3px;">모델명(예: LS27FG600SKXKR, LS27FG812SKXKR, LS34DG852SKXKR)과 판매자, 배송비까지 다시 확인</mark>하세요.</div>
+<div style="padding-bottom: 2.2em;">마지막으로 OLED를 고른다면 습관이 반값을 만듭니다. 작업 표시줄은 자동 숨김으로, 바탕화면은 바뀌는 배경이나 슬라이드쇼로 두고, 같은 게임 메뉴·스트리밍 화면을 몇 시간씩 켜 두지 마세요. 모니터를 끌 때 전원 버튼을 바로 누르기보다 대기 상태에서 픽셀 정리(새로고침)가 돌아가게 두는 게 좋습니다. 번인 보증이 3년인 모델도 조건이 있으니, 정품 등록과 보증서를 꼭 챙겨 두세요.</div>
+<div style="padding-bottom: 2.2em;">다음 글에서는 32~34인치 4K·울트라와이드 모니터를 TV 대신 쓸 때 따져야 할 것(주사율·스마트 기능·번인·시청 거리)을 같은 기준으로 비교하겠습니다. 이 글이 도움이 됐다면 구독으로 받아 보세요. 새 글이 올라올 때 가장 먼저 알려드립니다.</div>
+<div style="padding-bottom: 2.2em;">지금 쓰는 모니터의 해상도·주사율·패널(IPS/VA/OLED)과 주로 하는 게임, 예산을 댓글로 남겨 주시면 10종 가운데 두세 개로 좁혀 드리겠습니다.</div>
+<div style="padding-bottom: 2.2em;">🛍️ 구매 동선 안내<br />이 글에서 비교한 게이밍 모니터는 네이버 크리에이터샵 <a href="https://cshop.naver.com/sim0369" target="_blank" rel="noopener">cshop.naver.com/sim0369</a>의 몰아보기 코너에 정리해 둘 예정입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+<div style="padding-bottom: 2.2em;">AI와 함께 살아가는 이야기와 질문을 나누는 네이버 카페 <b>「AI전쟁시작: AI와 함께하는 세상」</b>을 운영하고 있습니다. 모니터처럼 스펙표만 봐서는 고르기 어려운 이야기를 카페에서 나누고 있으니 궁금한 점이 있으면 편하게 물어보세요. → <a href="https://cafe.naver.com/ainewscoderoom" target="_blank" rel="noopener">cafe.naver.com/ainewscoderoom</a></div>
+<div style="padding-bottom: 2.2em;">제품을 제공받거나 광고비를 받고 쓴 글은 아니며, 본문 수치는 2027년 1월 2일 오전에 확인한 다나와 가격비교 최저 표시가와 상품정보 고시, 제조사 공식 페이지와 제품 사양서(삼성닷컴, LG전자, 알파스캔 공식몰, 필립스 Evnia), 국내외 매체 리뷰(Expert Reviews, TechRadar, Trusted Reviews, RTINGS, Vortex Gaming 등)와 다나와 사용기를 기준으로 정리했습니다. 사진은 각 제조사 공식몰·삼성닷컴·LG전자·알파스캔·필립스의 제품 이미지입니다. 가격은 카드·쿠폰 즉시할인 전 표시가라 실제 결제액과 다를 수 있고, 판매처·재고별로 수시로 바뀌니 주문 전에 같은 모델명으로 판매처 화면에서 다시 확인하시길 권합니다.</div>
