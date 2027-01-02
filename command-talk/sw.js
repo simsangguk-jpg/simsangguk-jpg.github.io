@@ -2,7 +2,7 @@
    - 화면은 네트워크 우선, 실패할 때만 캐시(오프라인에서도 잠금 화면은 열린다).
    - 대화·키는 이 SW와 무관하다(모두 기기 안 암호문). 캐시에는 HTML·아이콘만 둔다.
 */
-const CACHE = 'command-talk-v63';   /* v1.4.53 웹 — 말풍선 하단 인라인 추천 칩 제거 · 하단 빠른말 바 ↩ 맥락 추천 통합 */
+const CACHE = 'command-talk-v64';   /* v1.4.54 웹 — 폴드8 가로·펼침 2단 지휘본부 레이아웃 · 하단 빠른말 바 1줄 통합·자주 쓰는 말 자동 최적화 */
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-64.png'];
 

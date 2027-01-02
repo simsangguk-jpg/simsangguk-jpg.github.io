@@ -498,6 +498,9 @@ main{flex:1 1 auto;min-height:0;order:1;overflow-y:auto;overflow-x:hidden;paddin
 .calldesk .cd1{font-size:13.5px;font-weight:900;color:#FFEE8A}
 .calldesk .cd2{font-size:11px;color:#C6C8CE;margin-top:5px;line-height:1.6;word-break:keep-all}
 .mentionbar .mtag.call{background:rgba(254,229,0,.16);color:#FEE500;border-color:rgba(254,229,0,.48);font-weight:800}
+/* v1.4.54b — ⭐ 기본 호출(참모총장·참모장) 토글 칩 — 기본 ON */
+.mentionbar .mtag.dcall{background:rgba(255,255,255,.06);color:#B9BBC2;border-color:rgba(255,255,255,.14);font-weight:800}
+.mentionbar .mtag.dcall.on{background:rgba(254,229,0,.14);color:#FFEE8A;border-color:rgba(254,229,0,.42)}
 
 /* ---------- 조직도 (다단계 위계 트리) ---------- */
 .troot{padding:16px 16px 2px}
@@ -1937,6 +1940,9 @@ button.dgs-h:active{background:rgba(255,255,255,.05)}
 .qchips.off .qchip.corr{display:inline-flex}
 .qchip.corr{background:rgba(52,211,153,.12);color:#A7F3D0;border-color:rgba(52,211,153,.34)}
 .qchip.corr.on{background:rgba(254,229,0,.22);color:#FFEE8A;border-color:rgba(254,229,0,.55)}
+/* ===== v1.4.54 — 하단 빠른말 바 1줄 통합(⚡·🚨 긴급·음성·교정 → ↩ 맥락 추천 → 최적화된 자주 쓰는 말) ===== */
+#composerHost .qchips{height:33px;padding:1px 2px 4px;gap:4px;align-items:center;flex-wrap:nowrap}
+#composerHost .qchips .qchip.ctx{flex:0 0 auto}
 /* ===== v1.4.53 — 하단 빠른말 바 '↩ 맥락 추천' 줄(최근 글·↩ 답장 대상에 맞는 답변 · 탭 한 번에 그 글에 답글 전송) ===== */
 .qctxrow{display:flex;gap:5px;align-items:center;overflow-x:auto;padding:0 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qctxrow::-webkit-scrollbar{display:none}
@@ -2372,6 +2378,91 @@ html.v14-fs2 .bubble.crb { --cr-fs: 17.2px; }
 .bubble.crb table.mdt th { font-size: .86em; color: #E2E8F0; background: rgba(125, 211, 252, .10); border-color: rgba(125, 211, 252, .22); }
 .bubble.crb table.mdt td { color: #F1F5F9; }
 .chiefsum .cr .cr-h1 { color: var(--cr-key, #FACC15); border-left-color: var(--cr-key, #FACC15); }
+/* ============================================================================
+ * v1.4.54 — 🖥️ 폴드8 가로·펼침 2단 지휘본부 레이아웃 (지휘관 지시 #94514·#94524)
+ *   · 820px 이상 와이드 화면에서만 html.ct-2col 이 붙는다(좁은 화면 1단 100% 그대로).
+ *   · 왼쪽 = 지휘본부 채팅 · 오른쪽 = 상황판 | 조직도 | 세부내용 패널(300~440px · 약 38%)
+ *   · ◧ 버튼(헤더·패널)으로 언제든 1단으로 접기/펼치기(상태 localStorage ct_side_collapsed_v1).
+ * ==========================================================================*/
+#sidePanel{display:none}
+.sidebtn{display:none}
+@media (min-width:820px){
+  .sidebtn{display:grid}
+  html.ct-2col #app{max-width:none;width:100%;display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(300px,38vw,440px);
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:0}
+  html.ct-2col #topbar{grid-column:1;grid-row:1;min-width:0}
+  html.ct-2col #noticeHost{grid-column:1;grid-row:2;min-width:0}
+  html.ct-2col #main{grid-column:1;grid-row:3;min-width:0}
+  html.ct-2col #composerHost{grid-column:1;grid-row:4;min-width:0}
+  html.ct-2col #tabbar{grid-column:1;grid-row:5;max-width:none;width:100%}
+  html.ct-2col #main .msgs{max-width:820px;margin:0 auto;width:100%}
+  html.ct-2col #composerHost .composer{max-width:none}
+  html.ct-2col #sidePanel{display:flex;grid-column:2;grid-row:1 / span 5;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+    background:#101013;border-left:1px solid #2C2C33;box-shadow:-6px 0 18px rgba(0,0,0,.35);z-index:20}
+  html.ct-2col .downbtn{right:calc(clamp(300px,38vw,440px) + 14px)}
+  html.ct-2col #toast{left:calc((100% - clamp(300px,38vw,440px)) / 2)}
+}
+.sidebtn.on{color:var(--kakao);background:rgba(254,229,0,.12)}
+#sidePanel .sp-head{flex:0 0 auto;display:flex;align-items:stretch;gap:2px;height:calc(48px + var(--safe-t));padding:var(--safe-t) 4px 0 6px;
+  background:#0E0E11;border-bottom:1px solid #2C2C33}
+#sidePanel .sp-tab{flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:13px;font-weight:800;color:#8E9097;letter-spacing:-.01em;position:relative;border-bottom:3px solid transparent;white-space:nowrap}
+#sidePanel .sp-tab.on{color:var(--kakao);border-bottom-color:var(--kakao)}
+#sidePanel .sp-tab:active{background:rgba(255,255,255,.05)}
+#sidePanel .sp-collapse{flex:0 0 auto;width:40px;min-height:44px;display:grid;place-items:center;color:#C6C8CE;font-size:16px;font-weight:900;
+  border-left:1px solid rgba(255,255,255,.07);margin-left:2px}
+#sidePanel .sp-collapse:active{background:rgba(255,255,255,.07)}
+#sidePanel .sp-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 10px calc(18px + var(--safe-b));
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sp-empty{padding:22px 12px;border-radius:14px;border:1px dashed var(--line-s);color:#9A9CA4;text-align:center;line-height:1.65}
+.sp-empty b{display:block;color:#E8E8EA;font-size:13.5px;margin-bottom:4px}
+.sp-empty span{font-size:11.5px}
+.sp-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sp-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line)}
+.sp-tile b{font-size:17px;font-weight:900;line-height:1.1}
+.sp-tile span{font-size:10px;font-weight:800;color:#9A9CA4;white-space:nowrap}
+.sp-tile.done b{color:#4ADE80}.sp-tile.prog b{color:#FBBF24}.sp-tile.todo b{color:#F87171}.sp-tile.pct b{color:#FEE500}
+.sp-line{margin-top:8px;padding:8px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);
+  font-size:11.5px;font-weight:800;color:#D6D8DE;line-height:1.45;word-break:keep-all}
+.sp-sec{margin-top:14px}
+.sp-sec h4{margin:0 2px 7px;font-size:11.5px;font-weight:900;color:#A9ABB3;letter-spacing:.03em;display:flex;align-items:center;gap:6px}
+.sp-sec h4 span{color:#FEE500;font-weight:900}
+.sp-task{display:flex;align-items:center;gap:7px;min-height:36px;padding:5px 8px;border-radius:10px;background:var(--card);
+  border:1px solid var(--line);margin-bottom:5px}
+.sp-chk{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid rgba(254,229,0,.4);color:#FEE500;font-size:13px;font-weight:900;
+  display:grid;place-items:center;background:rgba(254,229,0,.1);touch-action:manipulation}
+.sp-tx{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;color:#ECEDEF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-who{flex:0 0 auto;font-size:10px;font-weight:800;color:#8E9097;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-foot{display:flex;gap:6px;margin-top:12px}
+.sp-foot .btn{flex:1;min-height:38px}
+#sidePanel .sp-body .dir{margin-bottom:6px}
+#sidePanel .sp-body .dirhd{padding:7px 9px}
+#sidePanel .sp-body .dir .dir-r1{font-size:12px}
+.sp-orghead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px 8px;font-size:11.5px;color:#9A9CA4}
+.sp-orghead b{color:#F2F2F3;font-size:12.5px}
+.sp-orgrow{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:6px 8px;margin-bottom:5px;border-radius:12px;text-align:left;
+  background:var(--card);border:1px solid var(--line);color:inherit;touch-action:manipulation}
+.sp-orgrow:active{background:rgba(254,229,0,.10);border-color:rgba(254,229,0,.4)}
+.sp-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#55565C}
+.sp-dot.on{background:#4ADE80;box-shadow:0 0 6px rgba(74,222,128,.85)}
+.sp-orgmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sp-orgl1{display:flex;align-items:center;gap:5px;min-width:0;font-size:12.5px;font-weight:900;color:#F2F2F3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-orgl1 em{font-style:normal;font-weight:700;font-size:10.5px;color:#9A9CA4}
+.sp-orgl1 small{font-size:9.5px;font-weight:800;color:#7E8088}
+.sp-orgl2{font-size:11px;color:#B7B9C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-orgl2 i{color:#6E6E74;font-style:normal}
+.sp-at{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#FEE500;
+  background:rgba(254,229,0,.12);border:1px solid rgba(254,229,0,.3);font-size:14px}
+.sp-detail{display:flex;flex-direction:column;gap:8px}
+.sp-dh{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.sp-dt{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:900;color:#F2F2F3}
+.sp-dt span{font-size:10.5px;font-weight:700;color:#8E9097}
+.sp-da{display:flex;gap:6px;flex-wrap:wrap}
+.sp-da .btn{flex:0 1 auto;min-height:34px;padding:6px 10px;font-size:11.5px}
+.sp-dbody{padding:12px 13px;border-radius:14px;background:var(--ai-bg);border:1px solid var(--line);font-size:14px;line-height:1.56;
+  overflow-wrap:anywhere;word-break:break-word}
 </style>
 </head>
 <body>
@@ -2384,6 +2475,16 @@ try { if (location.protocol === 'file:') document.documentElement.classList.add(
   <main id="main"></main>
   <nav class="tabbar" id="tabbar"></nav>
   <div id="composerHost"></div>
+  <!-- v1.4.54 — 가로·펼침 2단 보조 패널(상황판 | 조직도 | 세부내용). 820px 미만·1단 모드에서는 CSS 로 숨는다 -->
+  <aside id="sidePanel" aria-label="보조 패널" aria-hidden="true">
+    <div class="sp-head" id="sideTabs" role="tablist" aria-label="보조 패널 탭">
+      <button type="button" class="sp-tab" role="tab" data-act="side-tab" data-stab="board" aria-selected="false">상황판</button>
+      <button type="button" class="sp-tab" role="tab" data-act="side-tab" data-stab="org" aria-selected="false">조직도</button>
+      <button type="button" class="sp-tab" role="tab" data-act="side-tab" data-stab="detail" aria-selected="false">세부내용</button>
+      <button type="button" class="sp-collapse" data-act="side-collapse" title="패널 접기 — 1단으로 넓게 보기" aria-label="보조 패널 접기">▸</button>
+    </div>
+    <div class="sp-body" id="sideBody"></div>
+  </aside>
 </div>
 <div id="sheetRoot"></div>
 <!-- v1.4.7 — 말풍선 꾹 누르기···· 메뉴: 바텀시트 대신 말풍선 옆에 뜨는 카톡식 컴팩트 팝업 -->
@@ -3081,6 +3182,8 @@ function lockMarkup(mode, err) {
 }
 function renderGate(err) {
   ui.locked = true;
+  /* v1.4.54 — 잠기면 2단 보조 패널·그리드도 함께 내린다 */
+  try { document.documentElement.classList.remove('ct-2col'); const _sp = document.getElementById('sidePanel'); if (_sp) _sp.setAttribute('aria-hidden', 'true'); } catch (e) { }
   const tb = $('#topbar'), nav = $('#tabbar'), main = $('#main'), ch = $('#composerHost');
   if (tb) tb.style.display = 'none';
   if (nav) nav.style.display = 'none';
@@ -3500,10 +3603,13 @@ function render() {
   const main = $('#main');
   if (ui.lastTab !== ui.tab) { main.scrollTop = 0; ui.lastTab = ui.tab; }
   main.style.paddingBottom = '';
+  /* v1.4.54 — 2단 전환·보조 패널 조작으로 다시 그릴 때도 읽던 채팅 자리를 그대로 지킨다 */
+  const _keepTop = (ui.keepScroll && ui.tab === 'chat') ? main.scrollTop : -1;
   if (ui.tab === 'chat') {
     main.innerHTML = chatHtml();
     /* v1.4.8 — 다음 최소 패치가 비교할 수 있게 노드마다 키·지문을 찍는다 */
     try { stampChatDom(main); } catch (e) { }
+    if (_keepTop >= 0) { try { main.scrollTop = _keepTop; } catch (e) { } }
     renderComposer();
     if (ui.markFresh) {
       /* v1.3.7 — 새로 켰을 때 맨 아래로 박지 않고 '여기까지 읽으셨습니다' 자리로 내려 준다
@@ -3533,6 +3639,8 @@ function render() {
   try { updateDownBtn(); } catch (e) { }
   /* v1.4.15 — 다음에 앱을 켤 때 첫 프레임에 바로 그릴 수 있게 마지막 화면을 가볍게 캐시 */
   try { if (typeof scheduleFastCache === 'function') scheduleFastCache(); } catch (e) { }
+  /* v1.4.54 — 가로·펼침 2단: 오른쪽 보조 패널(상황판·조직도·세부내용)을 함께 그린다 */
+  try { renderSide(); } catch (e) { }
 }
 /* ============================================================================
  * v1.4.39 — 🚨 긴급보고알림 (지휘관 지시 #3943 · 서버 v1.14.18)
@@ -3854,6 +3962,8 @@ function renderTop() {
       '<span class="tb-meta">· 심톡 · ' + esc(relayShortStatus(rr)) + '</span></div></div>' +
       urgBtn +
       '<button class="tb-btn tbbtn" data-act="v14-drawer" title="방 메뉴(서랍)">☰' + (ap ? '<span class="nb">' + ap + '</span>' : '') + '</button>' +
+      /* v1.4.54 — ◧ 2단 보조 패널 접기/펼치기(820px 이상 와이드에서만 보인다 · 상태 localStorage 기억) */
+      '<button class="tb-btn sidebtn' + ((typeof twoColActive === 'function' && twoColActive()) ? ' on' : '') + '" data-act="side-toggle" title="◧ 보조 패널 접기/펼치기" aria-pressed="' + ((typeof twoColActive === 'function' && twoColActive()) ? 'true' : 'false') + '">◧</button>' +
       gear + lock;
   } else if (ui.tab === 'board') {
     if (ui.boardView === 'daily') {
@@ -4752,6 +4862,8 @@ function patchChat(opt) {
   try { if (dialed || (opt.fresh && opt.fresh.length)) scheduleFastCache(); } catch (e) { }
   /* v1.4.53 — 새 보고가 오거나 내 답글이 붙으면 하단 빠른말 바의 ↩ 맥락 추천도 따라 갱신 */
   try { refreshQuickChipsIfChanged(); } catch (e) { }
+  /* v1.4.54 — 2단 보조 패널도 바뀐 자료만 조용히 따라 갱신 */
+  try { refreshSideIfChanged(); } catch (e) { }
   return true;
 }
 /* ================= 입력줄 (키보드에 가려지지 않게) ================= */
@@ -4807,7 +4919,7 @@ function applyViewportSoon() {
   });
 }
 function bindViewport() {
-  const h = () => applyViewportSoon();
+  const h = () => { applyViewportSoon(); try { refreshSideSoon(); } catch (e) { } };
   try { const vv = window.visualViewport; if (vv) { vv.addEventListener('resize', h, { passive: true }); vv.addEventListener('scroll', h, { passive: true }); } } catch (e) { }
   window.addEventListener('resize', h, { passive: true });
   window.addEventListener('orientationchange', h, { passive: true });
@@ -4831,11 +4943,14 @@ function mentionHtml() {
   const staff = state.staff;
   /* v1.3.9 — 📣 호출: 부대원을 톡 눌러 바로 부르는 원터치 시트(맨 앞에 둔다) */
   const call = staff.length ? '<button class="mtag call" data-act="call-open" title="부대원 바로 호출">📣 호출</button>' : '';
+  /* v1.4.54b — ⭐ 기본 호출 토글: 켜면(기본) 모든 지휘관 메시지에 참모총장·참모장이 기본 호출된다 */
+  const dcallOn = defaultCallOn();
+  const dcall = '<button type="button" class="mtag dcall' + (dcallOn ? ' on' : '') + '" data-act="default-call-toggle" aria-pressed="' + (dcallOn ? 'true' : 'false') + '" title="켜면(기본) 모든 지휘관 메시지에 참모총장·참모장을 기본으로 호출합니다 · 눌러서 끄기">⭐ 기본호출(참모총장·참모장) ' + (dcallOn ? 'ON' : 'OFF') + '</button>';
   const chips = (staff.length ? '<button class="mtag all" data-act="mention" data-who="전체">@전체</button>' : '') +
     staff.map(s => '<button class="mtag" data-act="mention" data-who="' + esc(mentionLabel(s)) + '">@' + esc(mentionLabel(s)) + '</button>').join('');
   /* v1.2.1 — 급할 때 바로 그 AI 앱으로: 칩 하나로 열어 고르게 한다(부대원이 늘어도 줄이 안 길어짐) */
   const go = staff.length ? '<span class="mtdiv"></span><button class="mtag go" data-act="launch-open" title="AI 앱 바로 열기">🚀 앱 열기</button>' : '';
-  return call + chips + go;
+  return call + dcall + chips + go;
 }
 /* ---------- v1.3.0 · 드래그 답장 미리보기 줄 ---------- */
 function replyBarHtml() {
@@ -4862,9 +4977,7 @@ function composerHtml() {
   return '<div class="composer">' +
     '<div id="replySlot">' + replyBarHtml() + '</div>' +
     '<div id="attSlot">' + attPreviewHtml() + '</div>' +
-    /* v1.4.53 — ↩ 맥락 추천 칩 줄(최근 글·↩ 답장 대상에 맞는 답변 · 탭 한 번=그 글에 답글) — 있을 때만 보인다 */
-    '<div id="quickCtxHost">' + quickCtxRowHtml() + '</div>' +
-    /* v1.4.26 — ⚡ 빠른 지시 칩 한 줄(입력줄 위 · 가로 스크롤 · ⚡ 로 접기/펴기) */
+    /* v1.4.54 — 하단 빠른말 바 1줄 통합(⚡·🚨·음성·교정 → ↩ 맥락 추천 → 최적화된 자주 쓰는 말) — 별도 맥락 줄 제거 */
     quickChipsHtml() +
     '<div class="mentionbar' + (ui.mbOpen ? ' on' : '') + '" id="mentionBar">' + mentionHtml() + '</div>' +
     /* v1.4.31 — 🎤 음성 입력 실시간 미리보기 바(#voiceLiveBox) — 입력줄 바로 위 · 듣는 중 실시간 자막 / ⏱ 자동 전송 대기 */
@@ -4891,6 +5004,81 @@ const QUICK_CHIPS = ['진행 보고해', '승인합니다', '보류합니다', '
    빠른 지시 칩이 자동으로 최신화". 최근 200건 · 빈도 + 최신 가중 · URL/비밀번호/긴 문장 제외 */
 const QUICK_CHIPS_MAX = 6;
 let quickChipsCache = { key: '', list: null };
+/* ================= v1.4.54 — 자주 쓰는 말 자동 최적화 (지휘관 지시 #94536) =================
+   · 빠른말 칩을 탭하거나 지휘관이 짧은 지시(2~24자)를 직접 보낼 때마다 localStorage 'ct_quick_use_v1' 에
+     { 문구: { c: 사용 횟수, at: 최근 시각 } } 을 가볍게 기록한다.
+   · 의미·핵심어가 겹치는 문구(필요한 조치 / 필요한 조치들은 적극적으로 해요 / 조치해요)는
+     정규화(공백·끝맺음·수식어 제거) + 포함 관계로 묶어 가장 짧고 자주 쓰는 1개만 남긴다.
+   · 정렬: 현재 맥락의 ↩ 추천(앞 2~3개) → 사용 빈도·최근성 점수 높은 자주 쓰는 말(최대 6개) */
+const QUICK_USE_KEY = 'ct_quick_use_v1';
+const QUICK_GENERIC_KEYS = { '확인': 1, '완료': 1, '승인': 1, '보류': 1, '다시': 1, '네': 1, '예': 1, '응': 1, '좋아': 1, '감사': 1, '수고': 1 };
+let quickUseMem = null;
+let _quickUseLast = { t: '', at: 0 };
+function quickUseLoad() {
+  if (quickUseMem) return quickUseMem;
+  try {
+    const o = JSON.parse(localStorage.getItem(QUICK_USE_KEY) || '{}');
+    quickUseMem = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  } catch (e) { quickUseMem = {}; }
+  return quickUseMem;
+}
+function quickUseSave() { try { localStorage.setItem(QUICK_USE_KEY, JSON.stringify(quickUseMem || {})); } catch (e) { } }
+/* 사용 기록용 정규화 — 2~24자 짧은 지시만(질문·주소·비밀번호·긴 문장 제외) */
+function normalizeQuickUseText(raw) {
+  const orig = String(raw == null ? '' : raw);
+  if (/[\r\n]/.test(orig)) return '';
+  if (/[?？]/.test(orig)) return '';
+  let t = orig.replace(/\s+/g, ' ').trim();
+  t = t.replace(/^[\-•·👉✅✔️!\s]+/, '').replace(/[.!~…]+$/g, '').trim();
+  if (t.length < 2 || t.length > 24) return '';
+  if (/https?:\/\/|www\.|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|@[0-9A-Za-z가-힣]|#[0-9]/.test(t)) return '';
+  if (/[0-9]{4,}/.test(t)) return '';
+  if (/(비밀번호|비번|패스워드|인증번호|OTP|토큰|API\s*키|카드번호|계좌번호|주민)/i.test(t)) return '';
+  if (/[.!?？]/.test(t)) return '';
+  if (t.split(' ').filter(Boolean).length > 6) return '';
+  return t;
+}
+/* 문구 핵심 키 — 공백·문장부호·끝맺음(해요/합니다/해줘…)·수식어(적극적으로…)·조사 제거 */
+function quickCoreKey(t) {
+  let s = String(t == null ? '' : t).toLowerCase().replace(/[\s.,!?~·'"“”‘’()\[\]{}<>]+/g, '');
+  for (let i = 0; i < 4; i++) {
+    const before = s;
+    s = s.replace(/(적극적으로|가능하면|바랍니다|바래요|부탁드려요|부탁해요|부탁합니다|주세요|해주세요|해줘요|해줘|해요|합니다|하기|해라|해|줘|요)+$/g, '');
+    s = s.replace(/(들은|들을|은|는|이|가|을|를|도|만|의|에|로|와|과)$/g, '');
+    if (s === before) break;
+  }
+  if (!s) s = String(t == null ? '' : t).toLowerCase().replace(/[\s.,!?~·'"“”‘’()\[\]{}<>]+/g, '');
+  return s;
+}
+/* 두 문구가 같은 말인가 — 핵심 키가 같거나, 짧은 핵심어(2자↑·일반 단답 제외)가 긴 쪽에 들어 있으면 같은 묶음 */
+function quickCoreSimilar(a, b) {
+  const ka = quickCoreKey(a), kb = quickCoreKey(b);
+  if (!ka || !kb) return false;
+  if (ka === kb) return true;
+  const s = (ka.length <= kb.length) ? ka : kb;
+  const l = (ka.length <= kb.length) ? kb : ka;
+  if (s.length < 2 || QUICK_GENERIC_KEYS[s]) return false;
+  return l.indexOf(s) >= 0;
+}
+/* 사용 기록 — 같은 순간(탭→전송)에 두 번 세지 않는다 */
+function quickUseRecord(raw, src) {
+  const t = normalizeQuickUseText(raw);
+  if (!t) return false;
+  const now = Date.now();
+  if (_quickUseLast.t === t && (now - _quickUseLast.at) < 900) return false;
+  _quickUseLast = { t: t, at: now };
+  const u = quickUseLoad();
+  const cur = u[t] || { c: 0, at: 0 };
+  u[t] = { c: Math.max(0, Number(cur.c || 0)) + 1, at: now };
+  const keys = Object.keys(u);
+  if (keys.length > 120) {
+    keys.sort((a, b) => Number((u[a] && u[a].at) || 0) - Number((u[b] && u[b].at) || 0)).slice(0, keys.length - 120).forEach(k => { delete u[k]; });
+  }
+  quickUseSave();
+  /* v1.4.54 — 캐시만 비운다. 바를 곧바로 갈아끼우면 방금 탭한 칩이 자리 이동해 '한 번 더 누르면 전송'이 어긋난다 → 다음 갱신(전송·새 글) 때 순서에 반영 */
+  quickChipsCache.key = ''; quickChipsCache.list = null;
+  return true;
+}
 function normalizeQuickChipText(raw) {
   const orig = String(raw == null ? '' : raw);
   if (/[\r\n]/.test(orig)) return '';
@@ -4908,28 +5096,68 @@ function normalizeQuickChipText(raw) {
 function quickChipsAuto() {
   const list = (state.relayMsgs || []).slice(-200);
   const last = list.length ? list[list.length - 1] : null;
-  const key = list.length + '|' + (last ? String(last.id) + '|' + String(last.text || '').length + '|' + String(last.reactions ? 1 : 0) : '');
+  const use = quickUseLoad();
+  const useSig = Object.keys(use).sort().map(k => k + ':' + Number((use[k] && use[k].c) || 0) + ':' + Number((use[k] && use[k].at) || 0)).join(',');
+  const key = list.length + '|' + (last ? String(last.id) + '|' + String(last.text || '').length + '|' + String(last.reactions ? 1 : 0) : '') + '|' + useSig;
   if (quickChipsCache.key === key && quickChipsCache.list) return quickChipsCache.list;
-  const cnt = {}, lastAt = {};
+  const hist = {};
   let n = 0, maxAt = 0;
   list.forEach((m, idx) => {
     if (!m || String(m.memberId || '') !== 'commander') return;
     const t = normalizeQuickChipText(m.text);
     if (!t) return;
     n++;
-    cnt[t] = (cnt[t] || 0) + 1;
     const atv = Number(m.at || m.id || idx) || idx;
-    lastAt[t] = Math.max(lastAt[t] || 0, atv);
+    const h = hist[t] = hist[t] || { c: 0, at: 0 };
+    h.c++; h.at = Math.max(h.at, atv);
     if (atv > maxAt) maxAt = atv;
   });
-  const scored = Object.keys(cnt).map(t => {
-    const rec = maxAt > 0 ? Math.max(0, Math.min(1, (lastAt[t] || 0) / maxAt)) : 0;
-    return { t: t, c: cnt[t], score: cnt[t] * (1 + 0.6 * rec) };
-  }).sort((a, b) => b.score - a.score || b.c - a.c || String(b.t).localeCompare(String(a.t)));
+  /* 후보 = 최근 지휘관 발신 기록 + 빠른말 칩 사용 기록(localStorage) */
+  const cand = {};
+  Object.keys(hist).forEach(t => { cand[t] = { c: hist[t].c, at: hist[t].at || 0 }; });
+  Object.keys(use).forEach(t => {
+    if (!normalizeQuickUseText(t)) return;
+    const u = use[t] || {};
+    const c = Math.max(0, Number(u.c) || 0);
+    if (c <= 0) return;
+    const prev = cand[t] || { c: 0, at: 0 };
+    cand[t] = { c: prev.c + c, at: Math.max(prev.at || 0, Number(u.at) || 0) };
+  });
+  /* 유사 문구 묶음(정규화 + 포함 관계) → 가장 짧고 자주 쓰는 대표 1개 */
+  let refAt = maxAt || 0;
+  Object.keys(cand).forEach(t => { refAt = Math.max(refAt, cand[t].at || 0); });
+  const list0 = Object.keys(cand);
+  const parent = {};
+  list0.forEach(t => { parent[t] = t; });
+  const find = x => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  const union = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[rb] = ra; };
+  for (let i = 0; i < list0.length; i++) {
+    for (let j = i + 1; j < list0.length; j++) {
+      if (quickCoreSimilar(list0[i], list0[j])) union(list0[i], list0[j]);
+    }
+  }
+  const groups = {};
+  list0.forEach(t => {
+    const r = find(t);
+    (groups[r] = groups[r] || []).push(t);
+  });
+  const scored = Object.keys(groups).map(r => {
+    const ms = groups[r].map(t => ({ t: t, c: cand[t].c, at: cand[t].at || 0 }));
+    let total = 0, at = 0;
+    ms.forEach(x => { total += x.c; at = Math.max(at, x.at); });
+    /* 대표: 사용 횟수가 큰 것 → 짧은 문구 → 최근 → 가나다 */
+    ms.sort((a, b) => (b.c - a.c) || (a.t.length - b.t.length) || (b.at - a.at) || String(a.t).localeCompare(String(b.t)));
+    const rec = refAt > 0 ? Math.max(0, Math.min(1, at / refAt)) : 0;
+    return { t: ms[0].t, c: total, at: at, score: total * (1 + 0.6 * rec) };
+  }).sort((a, b) => (b.score - a.score) || (b.c - a.c) || (b.at - a.at) || (a.t.length - b.t.length) || String(a.t).localeCompare(String(b.t)));
   const out = scored.slice(0, QUICK_CHIPS_MAX).map(x => x.t);
-  /* 히스토리가 부족할 때만 기본 칩으로 폴백 */
+  /* 히스토리가 부족할 때만 기본 칩으로 폴백(이미 있는 묶음과 겹치면 넣지 않는다) */
   if (n < 10 || out.length < 3) {
-    QUICK_CHIPS.forEach(d => { if (out.length < QUICK_CHIPS_MAX && out.indexOf(d) < 0) out.push(d); });
+    QUICK_CHIPS.forEach(d => {
+      if (out.length >= QUICK_CHIPS_MAX) return;
+      if (out.some(t => quickCoreSimilar(t, d))) return;
+      out.push(d);
+    });
   }
   quickChipsCache = { key: key, list: out };
   return out;
@@ -4939,11 +5167,7 @@ function refreshQuickChipsIfChanged() {
   if (!box) return;
   const list = quickChipsAuto();
   const cx = quickCtxChips();
-  /* v1.4.53 — ↩ 맥락 추천 줄을 먼저 맞춘다(최근 글·↩ 답장 대상이 바뀌면 바로 따라 바뀐다) */
-  try {
-    const ch = document.querySelector('#composerHost #quickCtxHost');
-    if (ch) { const want = quickCtxRowHtml(cx); if (ch._h !== want) { ch.innerHTML = want; ch._h = want; } }
-  } catch (e) { }
+  /* v1.4.54 — 한 줄 빠른말 바 전체(토글 + ↩ 맥락 추천 + 자주 쓰는 말)를 키로 비교해 바뀌면 갈아끼운다 */
   const key = quickChipsKey(list, cx);
   if (box.getAttribute('data-qkey') === key) return;
   if (box.querySelector('.qchip.armed')) return;
@@ -4981,6 +5205,8 @@ function predictBarHtml(m) { return ''; }
 async function predReplySend(mid, text, btn) {
   const tx = String(text || '').trim();
   if (!tx) return;
+  /* v1.4.54 — ↩ 맥락 추천 칩 사용도 자주 쓰는 말 기록에 반영 */
+  try { quickUseRecord(tx, 'ctx'); } catch (e) { }
   const key = String(mid == null ? '' : mid);
   ui.prBusy = ui.prBusy || {};
   if (ui.prBusy[key]) return;
@@ -5026,7 +5252,7 @@ function quickChipsOn() {
 }
 /* ================= v1.4.53 — 하단 빠른말 바 '↩ 맥락 추천' =================
    대상 글: ① ↩ 답장 대상으로 고른 글이 있으면 그 글, 없으면 ② 서버에 올라온 가장 최근 글(내 글이 마지막이면 추천 없음).
-   입력줄 위 별도 한 줄(#quickCtxHost · .qctxrow) — 가로 스크롤, 있을 때만 보인다(⚡ 로 접으면 함께 숨김).
+   v1.4.54 — 별도 줄(#quickCtxHost · .qctxrow) 제거: 한 줄 빠른말 바(#quickChips) 안에 맥락 추천 버튼으로 들어간다(⚡ 로 접으면 함께 숨김).
    칩을 탭하면 그 글을 인용해 즉시 답글로 보낸다(predReplySend — v1.4.45 인라인 칩과 같은 동작). */
 function quickCtxMsg() {
   const rid = (ui && ui.reply && ui.reply.id != null) ? String(ui.reply.id) : '';
@@ -5045,26 +5271,23 @@ function quickCtxChips() {
   const chips = predictReplies(m, String(m.text || '')) || [];
   return { mid: sid, who: String(m.author || m.role || '부대원'), chips: chips.slice(0, 3) };
 }
-function quickCtxRowHtml(cx) {
+/* v1.4.54 — 한 줄 바 안의 ↩ 맥락 추천 버튼들(별도 줄·래퍼 없음 · ⚡ 로 접으면 함께 숨는다) */
+function quickCtxChipsHtml(cx) {
   if (!quickChipsOn()) return '';
   cx = cx || quickCtxChips();
   if (!cx.chips || !cx.chips.length) return '';
-  return '<div class="qctxrow" id="quickCtxRow" role="group" aria-label="맥락 추천 답변 — 탭 한 번으로 이 글에 답글">' +
-    cx.chips.map(t => '<button type="button" class="qchip ctx" data-act="pred-reply" data-mid="' + esc(cx.mid) + '" data-text="' + esc(t) + '" title="' + esc(t) + ' — 탭 한 번으로 ' + esc(cx.who) + ' 님에게 답글로 바로 보냅니다">' + esc(t) + '</button>').join('') +
-    '</div>';
+  return cx.chips.map(t => '<button type="button" class="qchip ctx" data-act="pred-reply" data-mid="' + esc(cx.mid) + '" data-text="' + esc(t) + '" title="' + esc(t) + ' — 탭 한 번으로 ' + esc(cx.who) + ' 님에게 답글로 바로 보냅니다">' + esc(t) + '</button>').join('');
 }
 function quickChipsKey(list, cx) {
-  return (list || []).join('|') + '##' + String((cx && cx.mid) || '') + '##' + String((cx && cx.chips) ? cx.chips.join('|') : '');
+  return (list || []).join('|') + '##' + String((cx && cx.mid) || '') + '##' + String((cx && cx.chips) ? cx.chips.join('|') : '') + '##' + (quickChipsOn() ? '1' : '0');
 }
 function quickChipsHtml() {
   const on = quickChipsOn();
   const qlist = quickChipsAuto();
   const cx = quickCtxChips();
-  /* 맥락 추천(위 줄)과 같은 문구는 자주 쓰는 칩에서 뺀다(같은 칩 두 번 방지) */
-  const cu = {};
-  cx.chips.forEach(t => { cu[t] = 1; });
-  const flist = qlist.filter(t => !cu[t]);
-  return '<div class="qchips' + (on ? '' : ' off') + '" id="quickChips" data-qkey="' + esc(quickChipsKey(qlist, cx)) + '" role="group" aria-label="빠른 지시 칩">' +
+  /* v1.4.54 — 맥락 추천과 같거나 유사한 문구(핵심어 포함 관계)는 자주 쓰는 칩에서 뺀다(같은 말 두 번 방지) */
+  const flist = qlist.filter(t => !(cx.chips || []).some(c => (c === t) || quickCoreSimilar(t, c)));
+  return '<div class="qchips' + (on ? '' : ' off') + '" id="quickChips" data-qkey="' + esc(quickChipsKey(qlist, cx)) + '" role="group" aria-label="빠른말 바 — 빠른 지시 한 줄">' +
     '<button type="button" class="qchip tg" data-act="quick-chips-toggle" title="' + (on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기') + '" aria-expanded="' + (on ? 'true' : 'false') + '">⚡</button>' +
     /* v1.4.39 — 🚨 긴급보고 전송 토글(항상 보임 · 한 번 보내면 자동 해제) */
     urgentChipHtml() +
@@ -5072,7 +5295,9 @@ function quickChipsHtml() {
     ttsChipHtml() +
     /* v1.4.48 — ✨ 인앱 자동 교정 ON/OFF 토글(앱 전용 브리지 · 웹 PWA 에서는 안 보인다) */
     correctChipHtml() +
-    /* v1.4.45 — 최근 지휘관 발신 기록에서 자동 집계한 빠른 지시 칩(맥락 추천과 겹치는 문구는 뺀다) */
+    /* v1.4.53 — ↩ 맥락 추천(현재 메시지 맥락에 맞는 상위 2~3개 · 탭 한 번=그 글에 답글) */
+    quickCtxChipsHtml(cx) +
+    /* v1.4.54 — 최적화(자주 쓰는 말 우선 정렬·유사 문구 통합)된 빠른 지시 칩(최대 6개) */
     flist.map(t => '<button type="button" class="qchip" data-act="quick-chip" data-text="' + esc(t) + '" title="누르면 입력칸에 넣고, 같은 칩을 한 번 더 누르면 바로 보냅니다">' + esc(t) + '</button>').join('') +
     '</div>';
 }
@@ -5080,15 +5305,18 @@ function syncQuickChips() {
   const box = document.querySelector('#composerHost .qchips');
   if (!box) return;
   const on = quickChipsOn();
-  box.classList.toggle('off', !on);
-  /* v1.4.53 — ⚡ 로 접으면 ↩ 맥락 추천 줄(#quickCtxHost)도 함께 숨긴다 · 펴면 다시 보인다 */
-  try {
-    const ch = document.querySelector('#composerHost #quickCtxHost');
-    if (ch) { const want = quickCtxRowHtml(); if (ch._h !== want) { ch.innerHTML = want; ch._h = want; } }
-  } catch (e) { }
-  const tg = box.querySelector('.qchip.tg');
-  if (tg) { tg.setAttribute('aria-expanded', on ? 'true' : 'false'); tg.title = on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기'; }
+  /* v1.4.54 — ⚡ 로 접기/펴기: 한 줄 바 전체를 다시 그린다(접으면 ↩ 맥락 추천·자주 쓰는 말 숨김 · ⚡·🚨·🔊·✨ 토글은 남음) */
   Array.prototype.forEach.call(box.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
+  const list = quickChipsAuto();
+  const cx = quickCtxChips();
+  const key = quickChipsKey(list, cx);
+  if (box.getAttribute('data-qkey') !== key) {
+    box.outerHTML = quickChipsHtml();
+  } else {
+    box.classList.toggle('off', !on);
+    const tg = box.querySelector('.qchip.tg');
+    if (tg) { tg.setAttribute('aria-expanded', on ? 'true' : 'false'); tg.title = on ? '빠른 지시 칩 접기' : '빠른 지시 칩 펼치기'; }
+  }
   try { syncTtsChip(); } catch (e) { }
   try { syncCorrectChip(); } catch (e) { }
 }
@@ -5105,13 +5333,10 @@ function quickChipTap(text) {
   const ta = $('#ta');
   if (!ta) { toast('채팅 화면에서만 빠른 지시를 쓸 수 있습니다'); return; }
   const cur = String(ta.value || '').trim();
-  const box = document.querySelector('#composerHost .qchips');
-  const resetArmed = () => {
-    if (!box) return;
-    Array.prototype.forEach.call(box.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
-  };
   if (cur === tx) {
-    resetArmed();
+    try { quickUseRecord(tx, 'chip-send'); } catch (e) { }
+    const b0 = document.querySelector('#composerHost .qchips');
+    if (b0) Array.prototype.forEach.call(b0.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
     ui.draft = tx;
     doSend();
     return;
@@ -5119,8 +5344,11 @@ function quickChipTap(text) {
   ta.value = cur ? (cur + ' ' + tx) : tx;
   ui.draft = ta.value;
   try { autosizeTa(); ta.focus(); } catch (e) { }
+  /* v1.4.54 — 칩 사용 기록(횟수·최근 시각) → 자주 쓰는 말 자동 최적화(기록 뒤 최신 노드를 다시 잡는다) */
+  try { quickUseRecord(tx, 'chip'); } catch (e) { }
+  const box = document.querySelector('#composerHost .qchips');
   if (box) {
-    resetArmed();
+    Array.prototype.forEach.call(box.querySelectorAll('.qchip.armed'), c => { c.classList.remove('armed'); c.textContent = c.getAttribute('data-text') || ''; });
     Array.prototype.forEach.call(box.querySelectorAll('.qchip[data-act="quick-chip"]'), c => {
       if (c.getAttribute('data-text') === tx) { c.classList.add('armed'); c.textContent = tx + ' · 보내기'; }
     });
@@ -5152,6 +5380,8 @@ function quickReplyBarHtml(m) {
 function quickReplySend(mid, text) {
   const tx = String(text || '').trim();
   if (!tx) return;
+  /* v1.4.54 — 원터치 응답 탭도 자주 쓰는 말 기록에 반영 */
+  try { quickUseRecord(tx, 'quick-reply'); } catch (e) { }
   const m = findMsgById(mid);
   if (!m) { toast('원문을 찾지 못했습니다'); return; }
   ui.reply = { id: m.id, author: m.author || '상대', role: m.role || '', preview: excerpt(String(m.text || ''), 60) };
@@ -5781,6 +6011,8 @@ function doSend() {
   commitSend(text);
 }
 function commitSend(text) {
+  /* v1.4.54 — 지휘관이 직접 보낸 짧은 지시(2~24자)도 자주 쓰는 말 자동 최적화에 기록(탭→전송 900ms 중복 방지) */
+  try { quickUseRecord(text, 'send'); } catch (e) { }
   /* v1.4.27 — 보내는 순간 자동 전송 예약·듣던 음성은 정리한다 */
   if (_autoSend) cancelAutoSend(true);
   if (_voice && !_voice.done) { try { finalizeVoice(_voice, { noAutoSend: true, noPaint: true, quiet: true }); } catch (e) { } }
@@ -7721,7 +7953,14 @@ function mtkMentionTargets(text) {
 /* v1.4.40 — 지휘관 답글(replyTo)도 호명으로 추적: 원글 작성자(부대원)를 호명 대상에 더한다.
    서버 v1.14.19 가 지휘관 답글의 원글 작성자를 자동 호출(calledByCommander)하는 것과 같은 기준. */
 function mtkCallTargets(m) {
-  const out = mtkMentionTargets(m && m.text);
+  /* v1.4.54b — 지휘관 지시(#94583): 지휘관이 보내는 모든 메시지에 참모총장·참모장을 기본 호출 대상으로 포함(기본 ON)
+     · 기존 @전체·개별 @부대원·답글 호명은 그대로 두고 합집합(중복 없음)으로 합친다.
+     · 부대원(AI) 글에는 붙지 않는다(isMine 인 지휘관 글에만). */
+  const out = [];
+  const seenT = {};
+  const addT = (t) => { const v = String(t || '').trim(); if (!v || seenT[v]) return; seenT[v] = 1; out.push(v); };
+  if (m && isMine(m) && defaultCallOn()) defaultCallRoles().forEach(addT);
+  mtkMentionTargets(m && m.text).forEach(addT);
   try {
     const rt = m && m.replyTo;
     if (rt && rt.author) {
@@ -8693,7 +8932,37 @@ function onAct(e) {
   const act = el.getAttribute('data-act');
   const id = el.getAttribute('data-id');
   switch (act) {
-    case 'tab': ui.tab = el.getAttribute('data-tab'); Sheet.close(); render(); break;
+    case 'tab': {
+      const tabId = el.getAttribute('data-tab');
+      Sheet.close();
+      /* v1.4.54 — 2단(와이드·펼침)에서는 아래 탭의 상황판·조직도를 오른쪽 패널 탭으로 바로 포커싱(채팅·스크롤 유지) */
+      if (twoColActive() && (tabId === 'board' || tabId === 'org')) {
+        sideSetTab(tabId === 'org' ? 'org' : 'board', true);
+        toast((tabId === 'org' ? '👥 조직도' : '📌 상황판') + ' 패널을 오른쪽에 열었습니다');
+        break;
+      }
+      ui.tab = tabId; render(); break;
+    }
+    /* ===== v1.4.54 — 2단 보조 패널(상황판 | 조직도 | 세부내용) ===== */
+    case 'side-tab': sideSetTab(el.getAttribute('data-stab') || 'board', true); break;
+    case 'side-collapse': toggleSideCollapsed(); break;
+    case 'side-toggle': toggleSideCollapsed(); break;
+    case 'side-open-full': sideFullOpen(el.getAttribute('data-view') || 'board'); break;
+    case 'side-detail-close': ui.sideDetail = null; ui.sideTab = 'detail'; renderSide(true); break;
+    case 'side-detail-reply': {
+      const sdMid = el.getAttribute('data-mid') || '';
+      if (sdMid) replyToMsgId(sdMid);
+      const sdTa = $('#ta'); if (sdTa) { try { sdTa.focus(); } catch (e) { } }
+      break;
+    }
+    case 'side-mention': {
+      const smId = el.getAttribute('data-id') || '';
+      const smSt = (state.staff || []).find(x => String(x.id) === smId || String(x.relayId) === smId);
+      const smWho = el.getAttribute('data-who') || (smSt ? mentionLabel(smSt) : '');
+      if (!smWho) { toast('부대원을 찾지 못했습니다'); break; }
+      sideMention(smWho);
+      break;
+    }
     /* v1.3.0 — 통합 상황판 · 드래그 답장 */
     case 'sb-toggle': {
       ui.sbOpen = !ui.sbOpen;
@@ -8831,6 +9100,8 @@ function onAct(e) {
     /* v1.4.45 — 통일 보고 결론 카드 [▸ 세부내용 전체보기/접기] */
     case 'rep-toggle': {
       const rmid = el.getAttribute('data-mid') || '';
+      /* v1.4.54 — 2단 모드: 말풍선을 접지 않고 우측 '세부내용' 탭에 보고서 전체를 연다(채팅 스크롤 유지) */
+      if (twoColActive()) { sideOpenDetail(rmid); break; }
       if (!ui.repOpen || typeof ui.repOpen !== 'object') ui.repOpen = {};
       ui.repOpen[rmid] = !ui.repOpen[rmid];
       try { if (patchChat({})) break; } catch (err) { }
@@ -8895,6 +9166,7 @@ function onAct(e) {
       try {
         await relayDirective(body);
         if (body.status === 'done') { try { dirFolderState().done = true; } catch (e) { } }
+        if (ui.tab === 'chat') ui.keepScroll = true;   /* v1.4.54 — 2단 보조 패널에서 진행률을 바꿔도 채팅 스크롤 유지 */
         render();
         toast('📊 진행률 ' + pct + '% 보고' + (body.status === 'done' ? ' — 완료 처리' : ''));
       } catch (e) { toast('진행률 갱신 실패: ' + (e.message || '')); }
@@ -8953,6 +9225,7 @@ function onAct(e) {
         await relayDirective({ id: did, status: st });
         /* v1.4.1 — 완료로 바꾸면 완료 폴더를 열어 어디로 옮겼는지 보이게 한다 */
         if (st === 'done') { try { dirFolderState().done = true; } catch (e) { } }
+        if (ui.tab === 'chat') ui.keepScroll = true;   /* v1.4.54 — 2단 보조 패널에서 상태를 바꿔도 채팅 스크롤 유지 */
         render();
         toast('지시 상태 — ' + dirStatusLabel(st));
       } catch (e) { toast('변경 실패: ' + (e.message || '')); }
@@ -9110,6 +9383,15 @@ function onAct(e) {
       } catch (e) { toast('서버 연결 실패: ' + e.message); }
     })(); break;
     case 'mention': appendMention(el.getAttribute('data-who')); break;
+    /* v1.4.54b — ⭐ 기본 호출(참모총장·참모장) 켜기/끄기(기본 ON) */
+    case 'default-call-toggle': {
+      const dcv = !defaultCallOn();
+      setDefaultCallOn(dcv);
+      try { syncMentionBar(); } catch (e) { }
+      try { if (!patchChat({})) render(); } catch (e) { try { render(); } catch (e2) { } }
+      toast(dcv ? '⭐ 기본 호출 ON — 모든 메시지에 참모총장·참모장을 기본으로 호출합니다' : '⭐ 기본 호출 OFF — 직접 @호명한 부대원만 호출합니다');
+      break;
+    }
     /* v1.2.1 — 🚀 앱 열기: 지시를 복사하고 그 AI 앱(없으면 웹)을 바로 띄운다 */
     case 'launch-open': openLaunchSheet(); break;
     case 'launch': launchAiApp(staffById(id)); break;
@@ -9846,6 +10128,11 @@ async function relaySendOrder(text, kind, missionId, reply) {
   if (!relayReady()) return false;
   try {
     const body = { text, kind: kind || 'order', missionId: missionId || null };
+    /* v1.4.54b — 지휘관 지시(#94583): 모든 지휘관 메시지에 참모총장·참모장을 기본 호출 대상으로 payload 에 싣는다(기본 ON) */
+    try {
+      if (defaultCallOn()) { const dcr = defaultCallRoles(); if (dcr.length) body.callRoles = dcr; }
+      const mts = mtkMentionTargets(text); if (mts.length) body.mentions = mts;
+    } catch (e) { }
     /* v1.6.0 — 답장이면 원문 id 를 같이 보낸다 */
     if (reply && reply.id != null && reply.id !== '') {
       body.replyToId = reply.id;
@@ -12481,6 +12768,8 @@ function dailyCatHeaderCounts(grp, cat) {
 }
 function dailyRepaintLive(taskIds) {
   try {
+    /* v1.4.54 — 2단 보조 패널의 오늘 미완료 체크·숫자도 바로 따라 갱신 */
+    try { refreshSideIfChanged(); } catch (e) { }
     if (ui.locked || ui.tab !== 'board' || ui.boardView !== 'daily') return false;
     const main = $('#main');
     if (!main) return false;
@@ -14328,6 +14617,8 @@ function v141OnAct(e) {
       /* v1.4.16 — 참모장 종합 보고: [▼ 세부내용 전체 보기] ↔ [▲ 세부내용 접기] (그 말풍선만 부드럽게 전환) */
       const box = el.closest('.chiefsum');
       const mid = el.getAttribute('data-mid') || (box && box.getAttribute('data-mid')) || '';
+      /* v1.4.54 — 2단 모드: 우측 '세부내용' 탭에 종합 보고 전체를 연다(채팅 스크롤 유지) */
+      if (twoColActive()) { sideOpenDetail(mid); break; }
       if (!ui.chiefOpen || typeof ui.chiefOpen !== 'object') ui.chiefOpen = {};
       const open = !ui.chiefOpen[mid];
       ui.chiefOpen[mid] = open;
@@ -16030,6 +16321,275 @@ function shareBoardData() {
   return shareTextData('📊 심톡 오늘 현황', shareBoardText(), { subtitle: shareBoardSubtitle(), text: shareBoardCardText() });
 }
 
+/* ============================================================================
+ * v1.4.54b — ⭐ 기본 호출: 참모총장·참모장 (지휘관 지시 #94583)
+ *   지휘관: "그리고 내가 하는 모든 말에 참모총장과 참모장은 기본으로 호출되게 기능을 꼭 넣어 줘."
+ *   · 지휘관이 보내는 모든 메시지의 호명 추적 칩 · 전송 payload(callRoles)에 참모총장·참모장을 기본 포함.
+ *   · 기존 @전체·개별 @부대원·답글 호명은 그대로 두고 합집합(중복 없음)으로 합친다.
+ *   · 기본값 항상 ON · 원할 때만 @ 호출 칩 줄의 ⭐ 기본호출 토글로 끈다(localStorage ct_default_call_v1).
+ *   · 부대원(AI)이 올린 글에는 절대 붙지 않는다(지휘관 메시지에만 · 무한 호출 방지).
+ * ==========================================================================*/
+var DEFAULT_CALL_KEY = 'ct_default_call_v1';
+function defaultCallOn() { try { return localStorage.getItem(DEFAULT_CALL_KEY) !== '0'; } catch (e) { return true; } }
+function setDefaultCallOn(v) { try { localStorage.setItem(DEFAULT_CALL_KEY, v ? '1' : '0'); } catch (e) { } }
+/* 기본 호출 대상: 참모총장 → 참모장(실제 부대원 직책·이름에서 찾고, 없으면 직책 이름 그대로) */
+function defaultCallRoles() {
+  const staff = (state && state.staff) || [];
+  const out = [];
+  const add = (t) => { const v = String(t || '').trim(); if (v && out.indexOf(v) < 0) out.push(v); };
+  const pick = (re, nm) => staff.find(s => re.test(String(s.title || '')) || String(s.name || '') === nm);
+  const cs = pick(/참모총장/, '피클1');
+  add(cs ? (mentionLabel(cs) || cs.title || cs.name) : '참모총장');
+  const ch = pick(/참모장/, '제미나이1');
+  add(ch ? (mentionLabel(ch) || ch.title || ch.name) : '참모장');
+  return out;
+}
+/* ============================================================================
+ * v1.4.54 — 🖥️ 폴드8 가로·펼침 2단 지휘본부 레이아웃 (지휘관 지시 #94514·#94524)
+ *   · 820px 이상 와이드(폴드8 펼침 가로 등)에서만 2단 활성 · 좁은 화면(390·690 세로)은 기존 1단 100% 그대로.
+ *   · 왼쪽 = 지휘본부 채팅(기존 그대로) · 오른쪽 = 상황판 | 조직도 | 세부내용 보조 패널(300~440px).
+ *   · ◧(헤더·패널)으로 접기/펼치기 — 상태는 localStorage 'ct_side_collapsed_v1' 에 기억.
+ *   · 2단에서 '▸ 세부내용 전체보기' 를 누르면 채팅 스크롤을 밀지 않고 우측 '세부내용' 탭에 전체 보고를 연다.
+ * ==========================================================================*/
+var SIDE_COL_KEY = 'ct_side_collapsed_v1';
+var SIDE_ONLINE_MS = 15 * 60 * 1000;
+var _sideRszT = 0;
+function twoColWide() {
+  try { return !!(window.matchMedia && window.matchMedia('(min-width: 820px)').matches); }
+  catch (e) { return (Number(window.innerWidth) || 0) >= 820; }
+}
+function sideCollapsedGet() { try { return localStorage.getItem(SIDE_COL_KEY) === '1'; } catch (e) { return false; } }
+function sideCollapsedSet(v) { try { localStorage.setItem(SIDE_COL_KEY, v ? '1' : '0'); } catch (e) { } }
+function twoColActive() {
+  return !!(state && !ui.locked && ui.tab === 'chat' && twoColWide() && !sideCollapsedGet());
+}
+function sideTabNow() { const t = ui.sideTab; return (t === 'org' || t === 'detail') ? t : 'board'; }
+function sideOnline(s) {
+  if (!s) return false;
+  const at = Number(s.lastActiveAt || s.lastSeen || s.statusUpdatedAt || 0);
+  return at > 0 && (Date.now() - at) <= SIDE_ONLINE_MS;
+}
+function sideRefreshSoon() {
+  clearTimeout(_sideRszT);
+  _sideRszT = setTimeout(() => { try { renderSide(false); } catch (e) { } }, 60);
+}
+function refreshSideSoon() { sideRefreshSoon(); }
+function refreshSideIfChanged() {
+  try { if (twoColActive() || document.documentElement.classList.contains('ct-2col')) renderSide(false); } catch (e) { }
+}
+function refreshSideLayout() { try { renderSide(false); } catch (e) { } }
+/* ---------- 상황판 탭: 오늘 완료/진행중/미완료 요약 · 수익/작업속도 한 줄 · 열린 핵심 지시 · 미완료 체크 ---------- */
+function sideDailyTodoRows(limit) {
+  const rows = [];
+  let total = 0;
+  const ms = dailyData().members || [];
+  ms.forEach(m => (m.tasks || []).forEach(t => {
+    if (t.noise) return;
+    const tg = Math.max(1, Number(t.target || 1)), cnt = Number(t.count || 0);
+    if (t.done || cnt >= tg) return;
+    total++;
+    if (rows.length < limit) rows.push({ m: m, t: t, who: String(m.name || m.role || '').trim() });
+  }));
+  return { rows: rows, total: total };
+}
+function sideBoardHtml() {
+  const c = dailyStatCounts();
+  const bm = (typeof boardNumberModel === 'function') ? boardNumberModel() : null;
+  const t = (bm && bm.total) ? bm.total : null;
+  const wd = t ? Number(t.done || 0) : c.done;
+  const wp = t ? Number(t.inProgress || 0) : c.prog;
+  const wq = t ? Number(t.todo || 0) : c.todo;
+  const wall = wd + wp + wq;
+  const wrate = wall ? Math.round(wd / wall * 100) : 0;
+  const m = (typeof revMetricsData === 'function') ? revMetricsData() : null;
+  let revTxt = '💵 오늘 수익 — · ⚡ 작업 ' + wd + '/' + wall + ' (' + wrate + '%)';
+  try {
+    if (m && (m.revenue || m.todayRev)) {
+      const rv = m.revenue || {};
+      const tr = m.todayRev || null;
+      const a = rv.adsense || {};
+      const usd = (tr && tr.adsenseUsd != null) ? Number(tr.adsenseUsd) : (a.todayUsd != null ? Number(a.todayUsd) : null);
+      revTxt = '💵 오늘 수익 ' + (usd != null ? fmtUsdN(usd) : '—') + ' · ⚡ 작업 ' + wd + '/' + wall + ' (' + wrate + '%)';
+    }
+  } catch (e) { }
+  const openAll = openDirsOf();
+  const open = openAll.slice(0, 5);
+  let out = '<div class="sp-board">';
+  out += '<div class="sp-tiles" id="spTiles">' +
+    '<div class="sp-tile done"><b id="spDone">' + c.done + '</b><span>✅ 오늘 완료</span></div>' +
+    '<div class="sp-tile prog"><b id="spProg">' + c.prog + '</b><span>🔄 진행중</span></div>' +
+    '<div class="sp-tile todo"><b id="spTodo">' + c.todo + '</b><span>⬜ 미완료</span></div>' +
+    '<div class="sp-tile pct"><b id="spPct">' + c.pct + '%</b><span>완료율</span></div></div>';
+  out += '<div class="sp-line" id="spRevLine">' + esc(revTxt) + '</div>';
+  out += '<div class="sp-sec" id="spDirs"><h4>📌 열린 핵심 지시 <span>' + openAll.length + '건</span></h4>' +
+    (open.length ? open.map(d => dirCardHtml(d)).join('')
+      : '<div class="sp-empty" style="padding:14px 10px"><b>열린 지시가 없습니다</b><span>＋ 지시 내리기로 새 지시를 내려 보세요.</span></div>') +
+    '</div>';
+  const td = sideDailyTodoRows(6);
+  out += '<div class="sp-sec" id="spDaily"><h4>✅ 오늘 미완료 체크 <span>' + td.total + '건</span></h4>' +
+    (td.rows.length ? td.rows.map(r =>
+      '<div class="sp-task"><button type="button" class="sp-chk" data-act="daily-toggle" data-id="' + esc(r.t.id) + '" title="체크 — 완료로 표시" aria-label="' + esc(r.t.title || '') + ' 체크">○</button>' +
+      '<span class="sp-tx">' + esc(r.t.title || '') + '</span><span class="sp-who">' + esc(r.who) + '</span></div>').join('')
+      : '<div class="sp-empty" style="padding:14px 10px"><b>미완료 항목이 없습니다</b><span>오늘 일일 체크를 모두 마쳤거나 아직 불러오지 않았습니다.</span></div>') +
+    '</div>';
+  out += '<div class="sp-foot"><button type="button" class="btn sm" data-act="side-open-full" data-view="board">상황판 전체 열기</button>' +
+    '<button type="button" class="btn sm ghost" data-act="relay-pull">↻ 동기화</button></div>';
+  out += '</div>';
+  return out;
+}
+/* ---------- 조직도 탭: 부대원 접속 상태 · 직책 · 지금 하는 일 1줄 · 원탭 @호명 ---------- */
+function sideOrgHtml() {
+  const staff = (state.staff || []).slice();
+  try {
+    if (typeof roleRankCmp === 'function') {
+      staff.sort((a, b) => roleRankCmp({ role: a.title, name: a.name, order: a.order, created: a.created }, { role: b.title, name: b.name, order: b.order, created: b.created }) || (Number(a.order || 0) - Number(b.order || 0)) || (Number(a.created || 0) - Number(b.created || 0)));
+    }
+  } catch (e) { }
+  const online = staff.filter(sideOnline).length;
+  let out = '<div class="sp-orghead"><b id="spOrgCount">부대원 ' + staff.length + '명</b><span>● 접속 ' + online + ' · 탭하면 @호명</span></div>';
+  if (!staff.length) {
+    out += '<div class="sp-empty"><b>등록된 부대원이 없습니다</b><span>＋ AI 추가로 부대원을 부르면 여기에 접속 상태와 지금 하는 일이 보입니다.</span></div>';
+  } else {
+    out += staff.map(s => {
+      const on = sideOnline(s);
+      const cur = String(s.currentTask || '').trim();
+      const k = kindInfo(s.kind);
+      const lbl = mentionLabel(s);
+      return '<button type="button" class="sp-orgrow' + (on ? ' on' : '') + '" data-act="side-mention" data-id="' + esc(s.id) + '" data-who="' + esc(lbl) + '" title="탭하면 @' + esc(lbl) + ' 호명을 채팅 입력칸에 넣습니다">' +
+        '<span class="sp-dot' + (on ? ' on' : '') + '" aria-label="' + (on ? '접속' : '오프라인') + '"></span>' +
+        pbgHtml(s.title || s.name, s.kind, 'sm') +
+        '<span class="sp-orgmain"><span class="sp-orgl1"><b>' + esc(s.title || '직책 없음') + '</b>' + (s.title && s.name ? '<em>' + esc(s.name) + '</em>' : '') + '<small>' + esc(k.label) + '</small></span>' +
+        '<span class="sp-orgl2">' + (cur ? esc(cur) : '<i>지금 하는 일 없음</i>') + '</span></span>' +
+        '<span class="sp-at">@</span></button>';
+    }).join('');
+  }
+  out += '<div class="sp-foot"><button type="button" class="btn sm" data-act="side-open-full" data-view="org">조직도 전체 열기</button></div>';
+  return out;
+}
+/* ---------- 세부내용 탭: 슬랙 스레드 패널처럼 보고서 전체(가독성 렌더 본문)를 시원하게 ---------- */
+function sideDetailHtml() {
+  const mid = (ui.sideDetail && ui.sideDetail.mid != null) ? String(ui.sideDetail.mid) : '';
+  if (!mid) {
+    return '<div class="sp-empty" id="sideDetailEmpty"><b>선택한 보고서가 없습니다</b><span>왼쪽 채팅에서 「▸ 세부내용 전체보기」를 누르면 그 보고서 전체가 여기에 크게 열립니다.</span></div>';
+  }
+  const m = findMsgById(mid);
+  if (!m) {
+    return '<div class="sp-empty" id="sideDetailEmpty"><b>원문을 찾지 못했습니다</b><span>이 보고서가 삭제되었거나 아직 불러오지 못했습니다.</span></div>';
+  }
+  const raw = String(m.text || '');
+  const clean = raw.replace(/(^|\n)[ \t]*\[\[세부내용\]\][ \t]*(?=\n|$)/g, '\n');
+  let body = '';
+  try { body = reportBodyHtml(chiefDisplayText(clean)); } catch (e) { body = richText(clean, false); }
+  const who = (m.role ? '[' + m.role + '] ' : '') + (m.author || '부대원');
+  const at = Number(m.at || m.ts || 0);
+  return '<div class="sp-detail" id="sideDetail" data-mid="' + esc(mid) + '">' +
+    '<div class="sp-dh"><div class="sp-dt"><b>' + esc(who) + '</b>' + (at ? '<span>' + esc(fmtDT(at)) + '</span>' : '') + '</div>' +
+    '<div class="sp-da">' +
+    '<button type="button" class="btn sm" data-act="side-detail-reply" data-mid="' + esc(mid) + '" title="이 보고서에 답장">↩ 답장</button>' +
+    '<button type="button" class="btn sm ghost" data-act="msg-copy" data-mid="' + esc(mid) + '" title="보고서 원문 전체 복사">📋 복사</button>' +
+    '<button type="button" class="btn sm ghost" data-act="side-detail-close" title="세부내용 닫기">✕ 닫기</button>' +
+    '</div></div>' +
+    '<div class="sp-dbody bubble crb" id="sideDetailBody">' + body + '</div></div>';
+}
+/* ---------- 보조 패널 렌더(변경 지문 비교 — 바뀔 때만 다시 그린다) ---------- */
+function sideBodySig(tab) {
+  try {
+    if (tab === 'org') {
+      return (state.staff || []).map(s => [s.id, s.title, s.name, s.kind, s.currentTask || '', Math.floor(Number(s.lastActiveAt || s.lastSeen || 0) / 60000), s.called ? 1 : 0].join(':')).join('§');
+    }
+    if (tab === 'detail') {
+      const mid = (ui.sideDetail && ui.sideDetail.mid != null) ? String(ui.sideDetail.mid) : '';
+      const m = mid ? findMsgById(mid) : null;
+      return mid + '|' + (m ? (String(m.text || '').length + ':' + Number(m.editedAt || 0) + ':' + String(m.author || '')) : 'none');
+    }
+    const ds = dirsOf().map(d => [d.id, d.status, d.title, d.assignedTo, d.progress, d.progressNote, d.updatedAt].join(':')).join(',');
+    const c = dailyStatCounts();
+    const rm = (typeof revMetricsData === 'function') ? revMetricsData() : null;
+    const rvs = rm ? [rm.todayRev && rm.todayRev.adsenseUsd, rm.revenue && rm.revenue.adsense && rm.revenue.adsense.todayUsd, rm.updatedLabel || ''].join(':') : '';
+    const ts = (dailyData().members || []).map(m => (m.tasks || []).map(t => [t.id, t.done ? 1 : 0, t.count || 0].join(':')).join('|')).join(';');
+    return [ds, c.total, c.done, c.prog, c.todo, c.pct, rvs, ts, (state.staff || []).length].join('§');
+  } catch (e) { return 'x'; }
+}
+function renderSide(force) {
+  const sp = document.getElementById('sidePanel');
+  if (!sp) return;
+  const on = twoColActive();
+  try { document.documentElement.classList.toggle('ct-2col', on); } catch (e) { }
+  try {
+    const btn = document.querySelector('#topbar [data-act="side-toggle"]');
+    if (btn) {
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? '◧ 보조 패널 접기' : '◧ 보조 패널 펼치기';
+    }
+  } catch (e) { }
+  if (!on) { try { sp.setAttribute('aria-hidden', 'true'); } catch (e) { } sp._sig = ''; return; }
+  try { sp.removeAttribute('aria-hidden'); } catch (e) { }
+  const tab = sideTabNow();
+  ui.sideTab = tab;
+  try {
+    Array.prototype.forEach.call(sp.querySelectorAll('.sp-tab'), b => {
+      const sel = b.getAttribute('data-stab') === tab;
+      b.classList.toggle('on', sel);
+      b.setAttribute('aria-selected', sel ? 'true' : 'false');
+    });
+  } catch (e) { }
+  const sig = tab + '|' + sideBodySig(tab);
+  if (!force && sp._sig === sig) return;
+  const body = document.getElementById('sideBody');
+  if (!body) return;
+  const prevTab = sp._tab || '';
+  const prevTop = body.scrollTop;
+  let html = '';
+  if (tab === 'org') html = sideOrgHtml();
+  else if (tab === 'detail') html = sideDetailHtml();
+  else html = sideBoardHtml();
+  body.innerHTML = html;
+  sp._sig = sig; sp._tab = tab;
+  try { body.scrollTop = (prevTab === tab) ? prevTop : 0; } catch (e) { }
+  try { refreshAgoLabels(body); } catch (e) { }
+}
+function sideSetTab(tab) {
+  ui.sideTab = (tab === 'org' || tab === 'detail') ? tab : 'board';
+  renderSide(true);
+}
+/* 조직도 원탭 @호명 — 왼쪽 채팅 입력칸에 '@직책 ' 자동 삽입 + 포커스 */
+function sideMention(who) {
+  const w = String(who || '').trim();
+  if (!w) return;
+  try { appendMention(w); } catch (e) { }
+  const ta = $('#ta');
+  if (ta) { try { ta.focus(); } catch (e) { } }
+  toast('@' + w + ' 호명을 입력칸에 넣었습니다');
+}
+/* 채팅의 '▸ 세부내용 전체보기' → 우측 '세부내용' 탭 자동 오픈(채팅 스크롤은 그대로) */
+function sideOpenDetail(mid) {
+  const m = findMsgById(mid);
+  if (!m) { toast('원문을 찾지 못했습니다'); return; }
+  ui.sideDetail = { mid: String(m.id) };
+  ui.sideTab = 'detail';
+  renderSide(true);
+  toast('📄 세부내용 — ' + (m.author || '보고서'));
+}
+/* ◧ 패널 접기/펼치기 — 1단/2단 전환 · 상태를 localStorage 에 기억 */
+function toggleSideCollapsed() {
+  const next = !sideCollapsedGet();
+  sideCollapsedSet(next);
+  const m = $('#main');
+  const sc = m ? m.scrollTop : 0;
+  const wasChat = ui.tab === 'chat';
+  if (wasChat) ui.keepScroll = true;
+  render();
+  if (m && wasChat) { try { m.scrollTop = sc; } catch (e) { } }
+  toast(next ? '◧ 보조 패널을 접었습니다 — 1단으로 넓게 봅니다' : '◧ 보조 패널을 펼쳤습니다 — 채팅 + 상황판·조직도·세부내용');
+}
+function sideFullOpen(view) {
+  const v = String(view || 'board');
+  if (v === 'org') { ui.tab = 'org'; render(); return; }
+  ui.boardView = (v === 'daily') ? 'daily' : (v === 'revenue' ? 'revenue' : 'board');
+  ui.tab = 'board';
+  render();
+}
 </script>
 </body>
 </html>
